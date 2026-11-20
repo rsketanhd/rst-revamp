@@ -133,8 +133,16 @@ export type AiEvaluationDetail = {
   scorePercent: number
 }
 
+/** One labelled point of the AI's overall recommendation. */
+export type AiRecommendationPoint = {
+  label: string
+  text: string
+}
+
 export type AiAssessmentPanel = {
   overallSummary: string
+  /** Labelled breakdown of the recommendation; falls back to the summary. */
+  recommendationPoints?: AiRecommendationPoint[]
   overallStars: number
   feedbackVote: 'up' | 'down' | null
   summaryPercent: number
@@ -349,10 +357,32 @@ function buildEvaluations(
 
 const AI_ASSESSMENT: AiAssessmentPanel = {
   overallSummary:
-    'The candidate struggled to provide coherent and relevant answers across most questions. Responses lacked structure, depth, and clear examples tied to the role requirements. Communication was unclear in places, and there was limited evidence of technical ownership or leadership impact.',
-  overallStars: 2,
+    'The candidate struggled to provide coherent and relevant answers to the interview questions. There was a lack of specific examples and clarity in their responses, which hindered the assessment of their skills and experiences. Given the unclear communication and insufficient detail, I would not recommend moving forward with this candidate.',
+  recommendationPoints: [
+    {
+      label: 'Educational Background',
+      text: "No information was given about the candidate's education, degrees, certifications, or training.",
+    },
+    {
+      label: 'Work Experience',
+      text: "No information was given about the candidate's prior roles, years of experience, or work history.",
+    },
+    {
+      label: 'Technical Skills',
+      text: 'No technical details were provided. The answer did not describe manual testing, test cases, defect tracking, tools, or any related testing skills.',
+    },
+    {
+      label: 'Leadership',
+      text: 'No leadership example was given. The response did not show initiative, teamwork, decision-making, or collaboration.',
+    },
+    {
+      label: 'Communication Skills',
+      text: 'The response was extremely brief and provided no substantive information. It did not demonstrate clarity, structure, or depth in communication.',
+    },
+  ],
+  overallStars: 1,
   feedbackVote: 'up',
-  summaryPercent: 42,
+  summaryPercent: 88,
   categories: AI_CATEGORIES,
   evaluations: buildEvaluations(QUESTIONS, AI_EVALUATION_NOTES),
 }
@@ -458,7 +488,7 @@ const R2_AI_ASSESSMENT: AiAssessmentPanel = {
     'A clear improvement on the first round. The candidate gave structured, example-led answers on analytics and employee relations, and showed sound judgement on process. Depth on conflict resolution was still limited.',
   overallStars: 4,
   feedbackVote: null,
-  summaryPercent: 74,
+  summaryPercent: 82,
   categories: [
     {
       id: 'technical',
@@ -595,7 +625,7 @@ const R3_AI_ASSESSMENT: AiAssessmentPanel = {
     'Strongest round so far. The candidate described a real organisation redesign with clear stakeholder management and a phased plan, and gave a practical, empathetic coaching approach. Ready for a final conversation with the hiring manager.',
   overallStars: 4,
   feedbackVote: null,
-  summaryPercent: 81,
+  summaryPercent: 90,
   categories: [
     {
       id: 'technical',
@@ -675,7 +705,7 @@ export function getOneWayAssessment(
         completedOn: '08 Nov, 2025',
         currentStatus: 'Moved to next round',
         result: {
-          aiScore: 42,
+          aiScore: 10,
           mustHaveMatched: '3 of 8 matched',
           goodToHaveMatched: '2 of 7 matched',
           skillGroups: SKILL_GROUPS,
