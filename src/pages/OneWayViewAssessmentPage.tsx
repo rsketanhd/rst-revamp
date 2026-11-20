@@ -1,24 +1,46 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
+  BellRing,
   Bot,
+  CalendarCheck,
+  CalendarClock,
+  CalendarX,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  CircleAlert,
+  Clock3,
   EyeOff,
+  FileText,
+  Hourglass,
   Info,
-  Mail,
+  Layers,
   MousePointer2,
   Phone,
   RefreshCw,
   Search,
+  Send,
+  Share2,
   ShieldCheck,
   Sparkles,
+  X,
   type LucideIcon,
 } from 'lucide-react'
 import { AiAssessmentSection } from '../components/interviews/assessment/AiAssessmentSection'
+import { AiRecommendationSection } from '../components/interviews/assessment/AiRecommendationSection'
+import { PrintRoundsMenu } from '../components/interviews/assessment/PrintRoundsMenu'
 import { VideoResponsesSection } from '../components/interviews/assessment/VideoResponsesSection'
 import { PageContainer } from '../components/layout'
 import {
@@ -33,16 +55,19 @@ import {
   MATCH_BAR_CLASS,
   PROCTOR_CARD_CLASS,
   SKILL_BAR_CLASS,
+  SKILL_GROUP_PROMPT,
   SKILL_PERCENT_CLASS,
-  SKILL_TAG_CLASS,
   getOneWayAssessment,
   type AssessmentMatchRow,
   type AssessmentProctorId,
   type AssessmentProctorMetric,
+  type AssessmentRoundResult,
+  type AssessmentRoundStatus,
+  type AssessmentRoundTab,
   type AssessmentSkillGroup,
   type OneWayAssessment,
 } from '../data/oneWayAssessment'
-import { getOneWayInvites } from '../data/oneWayInterviews'
+import { ONE_WAY_TYPE_META, getOneWayInvites } from '../data/oneWayInterviews'
 import { cn } from '../lib/cn'
 
 const DECISION_OPTIONS = [
@@ -105,7 +130,6 @@ const CHIP_CLASS =
   'rounded-full bg-[#F4F5F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#4B4A66]'
 
 /** Collapsed Role-Based Assessment cards show this many tags before Show All. */
-const SKILL_TAG_PREVIEW_COUNT = 3
 
 /**
  * One-Way Interview → Completed → View Assessment.
@@ -127,18 +151,26 @@ export function OneWayViewAssessmentPage() {
     (invite) => invite.id === inviteId,
   )
 
-  const [activeRound, setActiveRound] = useState(
-    assessment?.rounds[0]?.id ?? 'r1',
-  )
   const [contentTab, setContentTab] = useState<ContentTab>('video')
   const [skillQuery, setSkillQuery] = useState('')
   const [skillSort, setSkillSort] = useState<SkillSortOption>('Relevance')
-  const [showAllSkills, setShowAllSkills] = useState(false)
-  const [hmRating, setHmRating] = useState(assessment?.hmRating ?? 3)
-  const [hmNotes, setHmNotes] = useState(assessment?.hmNotes ?? '')
-  const [hmDecision, setHmDecision] = useState(
-    assessment?.hmDecision ?? 'Short List',
+  // Hiring-manager form shows the active round; saved values live per round.
+  const firstResult = assessment?.rounds.find(
+    (r) => r.status === 'Completed',
   )
+  const firstForm =
+    firstResult?.status === 'Completed' ? firstResult.result : undefined
+  const [activeRound, setActiveRound] = useState(
+    firstResult?.id ?? assessment?.rounds[0]?.id ?? 'r1',
+  )
+  const [hmRating, setHmRating] = useState(firstForm?.hmRating ?? 3)
+  const [hmNotes, setHmNotes] = useState(firstForm?.hmNotes ?? '')
+  const [hmDecision, setHmDecision] = useState(
+    firstForm?.hmDecision ?? 'Short List',
+  )
+  const [savedHm, setSavedHm] = useState<
+    Record<string, { hmRating: number; hmNotes: string; hmDecision: string }>
+  >({})
   const [recruiterStatus, setRecruiterStatus] = useState(
     assessment?.recruiterStatus ?? 'Short List',
   )
@@ -162,16 +194,53 @@ export function OneWayViewAssessmentPage() {
     )
   }
 
+  const rounds = assessment.rounds
+  const activeRoundIndex = Math.max(
+    0,
+    rounds.findIndex((round) => round.id === activeRound),
+  )
+  const round = rounds[activeRoundIndex] ?? rounds[0]!
+  const activeRoundStatus: AssessmentRoundStatus = round.status
+  /** Results exist only for completed rounds. */
+  const result = round.status === 'Completed' ? round.result : null
+
+  function savedHmFor(
+    roundId: string,
+    source: AssessmentRoundResult,
+  ): { hmRating: number; hmNotes: string; hmDecision: string } {
+    return (
+      savedHm[roundId] ?? {
+        hmRating: source.hmRating,
+        hmNotes: source.hmNotes,
+        hmDecision: source.hmDecision,
+      }
+    )
+  }
+
+  function selectRound(roundId: string) {
+    const next = rounds.find((r) => r.id === roundId)
+    if (!next || next.id === round.id) return
+    setActiveRound(next.id)
+    if (next.status === 'Completed') {
+      const form = savedHmFor(next.id, next.result)
+      setHmRating(form.hmRating)
+      setHmNotes(form.hmNotes)
+      setHmDecision(form.hmDecision)
+    }
+    setSkillQuery('')
+  }
+
   const skillQueryNormalized = skillQuery.trim().toLowerCase()
-  const filteredGroups = assessment.skillGroups
-    .map((group) => ({
-      ...group,
-      tags: skillQueryNormalized
-        ? group.tags.filter((tag) =>
-            tag.label.toLowerCase().includes(skillQueryNormalized),
-          )
-        : group.tags,
-    }))
+  const filteredGroups = (result?.skillGroups ?? [])
+    // Search matches the area name, the AI explanation or any skill in it
+    .filter(
+      (group) =>
+        !skillQueryNormalized ||
+        [group.title, group.aiExplanation, ...group.tags.map((t) => t.label)]
+          .join(' ')
+          .toLowerCase()
+          .includes(skillQueryNormalized),
+    )
     .slice()
     .sort((a, b) => {
       switch (skillSort) {
@@ -188,10 +257,13 @@ export function OneWayViewAssessmentPage() {
       }
     })
 
+
   function resetHiringManagerForm() {
-    setHmRating(assessment.hmRating)
-    setHmNotes(assessment.hmNotes)
-    setHmDecision(assessment.hmDecision as DecisionOption)
+    if (!result) return
+    const form = savedHmFor(round.id, result)
+    setHmRating(form.hmRating)
+    setHmNotes(form.hmNotes)
+    setHmDecision(form.hmDecision as DecisionOption)
     toast.success('Hiring manager form reset.', { title: 'Assessment' })
   }
 
@@ -211,13 +283,7 @@ export function OneWayViewAssessmentPage() {
     toast.success(`Opened ${nextInvite.name}.`, { title: 'Assessment' })
   }
 
-  function handleShortList() {
-    setHmDecision('Short List')
-    setRecruiterStatus('Short List')
-    toast.success(`${assessment.invite.name} moved to Short List.`, {
-      title: 'Short List',
-    })
-  }
+
 
   function cycleSkillSort() {
     const index = SKILL_SORT_OPTIONS.indexOf(skillSort)
@@ -229,9 +295,33 @@ export function OneWayViewAssessmentPage() {
 
   return (
     <PageContainer contentClassName="gap-4 !bg-white sm:gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <BackLink onClick={() => navigate(backPath)} />
-        <div className="flex items-center gap-2">
+      {/* Top bar: back · candidate · round + status | candidate nav + actions */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E8E6F0] bg-white px-4 py-2.5 sm:px-5">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
+          <BackLink onClick={() => navigate(backPath)} />
+          <span aria-hidden className="h-6 w-px bg-[#E8E6F0]" />
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ECE9F7] text-[13px] font-semibold text-[#2D2061]">
+              {assessment.invite.name.charAt(0).toUpperCase()}
+            </span>
+            <p className="truncate text-[15px] font-bold text-[#2D2061]">
+              {assessment.invite.name}
+            </p>
+            <span className="shrink-0 text-[13px] text-[#8B8B9E]">
+              · {round.label}
+            </span>
+            <span
+              className={cn(
+                'shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold',
+                ROUND_STATUS_BADGE_CLASS[activeRoundStatus],
+              )}
+            >
+              {activeRoundStatus}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
           <IconNavButton
             label="Previous candidate"
             onClick={() => goToCompletedInvite(-1)}
@@ -240,7 +330,6 @@ export function OneWayViewAssessmentPage() {
           </IconNavButton>
           <IconNavButton
             label="Next candidate"
-            tone="solid"
             onClick={() => goToCompletedInvite(1)}
           >
             <ChevronRight className="size-4" strokeWidth={2} />
@@ -248,35 +337,35 @@ export function OneWayViewAssessmentPage() {
         </div>
       </div>
 
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-center gap-3 lg:flex-nowrap lg:gap-4">
-          <div className="min-w-0 shrink-0 pr-2 lg:max-w-[14rem]">
-            <p className="text-xl font-bold text-[#2D2061]">
-              {assessment.invite.name}
-            </p>
+      {/* Candidate card: identity, job, recruiter, round stepper */}
+      <header className="rounded-xl border border-[#E8E6F0] bg-white px-4 py-4 sm:px-5">
+        <div className="flex flex-wrap items-start gap-x-10 gap-y-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-lg font-bold text-[#1F1D4F]">
+                {assessment.invite.name}
+              </p>
+              <span className="rounded-full bg-[#EFEBFB] px-2.5 py-0.5 text-[12px] font-semibold text-[#5B4BB7]">
+                {recruiterStatus}
+              </span>
+            </div>
             <a
               href={`mailto:${assessment.invite.email}`}
-              className="mt-1 flex items-center gap-1.5 truncate text-sm text-[#8B8B9E] hover:text-[#2D2061] hover:underline"
+              className="mt-0.5 block truncate text-[13px] text-[#4B4A66] hover:text-[#2D2061] hover:underline"
             >
-              <Mail className="size-3.5 shrink-0" strokeWidth={1.75} />
               {assessment.invite.email}
             </a>
           </div>
 
-          <MetaBox label="Job" value={assessment.jobLabel} />
-          <MetaBox
-            label="Recruiter"
-            value={`${assessment.recruiterName} (${assessment.recruiterEmail})`}
-          />
+          <HeaderField label="Job">{assessment.jobLabel}</HeaderField>
+          <HeaderField label="Recruiter">
+            {assessment.recruiterName}{' '}
+            <span className="text-[#6B6B80]">
+              ({assessment.recruiterEmail})
+            </span>
+          </HeaderField>
 
-          <div className="ml-auto flex shrink-0 flex-wrap items-center gap-2">
-            <Button
-              type="button"
-              onClick={handleShortList}
-              className="!h-9 !rounded-full !border-0 !bg-[#EEF1F6] px-5 text-sm font-semibold text-[#2D2061] hover:!bg-[#E4E8F0]"
-            >
-              Short List
-            </Button>
+          <div className="flex w-full flex-wrap items-center gap-2 lg:ml-auto lg:w-auto lg:self-center">
             <Button
               type="button"
               variant="outline"
@@ -287,193 +376,271 @@ export function OneWayViewAssessmentPage() {
                   'Share',
                 )
               }
-              className="!h-9 !rounded-md border-[#2D2061] !bg-white px-5 text-sm font-semibold text-[#2D2061] hover:!bg-[#F7F6FA]"
+              className="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
             >
+              <Share2 className="size-4" strokeWidth={1.75} />
               Share
             </Button>
-          </div>
-        </div>
-
-        <div className="border-t border-[#E8E6F0] pt-4">
-          <div className="flex flex-wrap gap-2">
-            {assessment.rounds.map((round) => {
-              const active = round.id === activeRound
-              return (
-                <button
-                  key={round.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveRound(round.id)
-                    toast.success(
-                      round.expired
-                        ? `${round.label} selected (expired round).`
-                        : `Viewing ${round.label}.`,
-                      { title: 'Round' },
-                    )
-                  }}
-                  className={cn(
-                    'rounded-lg border px-4 py-2 text-[13px] font-semibold transition-colors',
-                    active
-                      ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                      : 'border-[#E0DDEA] bg-white text-[#4B4A66] hover:bg-[#F7F6FA]',
-                  )}
-                >
-                  {round.label}
-                </button>
-              )
-            })}
+            <PrintRoundsMenu
+              assessment={assessment}
+              activeRoundId={round.id}
+              interviewTypeLabel={
+                ONE_WAY_TYPE_META[assessment.interview.type]?.label ??
+                'One-way'
+              }
+              triggerClassName="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
+            />
           </div>
         </div>
       </header>
 
-      <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] px-4 py-3.5 sm:px-5">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
-            Round Status
-          </p>
-          <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D]">
-            <CheckCircle2 className="size-4" strokeWidth={2} />
-            {assessment.roundStatus}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-2">
-            <StarRating value={assessment.overallStars} size="md" />
-            <span className="text-sm font-bold tabular-nums text-[#2D2061]">
-              {assessment.overallStars}/5
-            </span>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EEFF] px-3 py-1.5 text-[12px] font-semibold text-[#6D5BD0]">
-            <Sparkles className="size-3.5" strokeWidth={1.75} />
-            AI Score {assessment.aiScorePercent}%
-          </span>
-        </div>
-      </div>
+      {/* Round body: round details + stepper, then every round section */}
+      <div className="grid items-start gap-4 sm:gap-5 md:grid-cols-[minmax(0,4fr)_minmax(0,1fr)]">
+      <div className="min-w-0">
+        <RoundStepper
+          rounds={rounds}
+          activeId={activeRound}
+          onSelect={selectRound}
+        />
 
-      <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-base font-bold text-[#2D2061]">
-              Role-Based Assessment
-            </h2>
-            <p className="mt-1 text-xs text-[#8B8B9E]">
-              Must have skills : {assessment.mustHaveMatched} · Good to have
-              skills : {assessment.goodToHaveMatched}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex h-9 items-center gap-2 rounded-md border border-[#E0DDEA] bg-white px-2.5">
-              <Search className="size-3.5 text-[#8B8B9E]" strokeWidth={1.75} />
-              <input
-                value={skillQuery}
-                onChange={(e) => setSkillQuery(e.target.value)}
-                placeholder="Search"
-                className="w-32 border-0 bg-transparent text-sm text-[#1F1D4F] outline-none placeholder:text-[#8B8B9E] sm:w-40"
-              />
-            </label>
-            <button
-              type="button"
-              onClick={cycleSkillSort}
-              className="inline-flex h-9 items-center gap-1 rounded-md border border-[#E0DDEA] bg-white px-3 text-[12px] font-semibold text-[#4B4A66]"
-            >
-              Sort By : {skillSort}
-              <ChevronDown className="size-3.5" strokeWidth={2} />
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-3 lg:grid-cols-3">
-          {filteredGroups.map((group) => (
-            <SkillGroupCard
-              key={group.id}
-              group={group}
-              showAll={showAllSkills}
-              previewCount={SKILL_TAG_PREVIEW_COUNT}
-            />
-          ))}
-        </div>
-
-        {filteredGroups.some(
-          (group) => group.tags.length > SKILL_TAG_PREVIEW_COUNT,
-        ) ? (
-          <div className="mt-3 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAllSkills((open) => !open)}
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#2D2061] hover:underline"
-            >
-              {showAllSkills ? 'Show Less' : 'Show All'}
-              <ChevronDown
-                className={cn(
-                  'size-3.5 transition-transform',
-                  showAllSkills && 'rotate-180',
-                )}
-              />
-            </button>
-          </div>
-        ) : null}
-      </section>
-
-      <div className="flex gap-5 border-b border-[#E8E6F0]">
-        {CONTENT_TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setContentTab(tab.id)}
-            className={cn(
-              'border-b-2 px-0.5 pb-2.5 text-sm font-semibold transition-colors',
-              contentTab === tab.id
-                ? 'border-[#2D2061] text-[#2D2061]'
-                : 'border-transparent text-[#8B8B9E] hover:text-[#2D2061]',
+        <div
+          id="round-panel"
+          role="tabpanel"
+          aria-labelledby={`round-tab-${activeRound}`}
+          className="flex flex-col gap-4 rounded-b-xl border border-t-0 border-[#E8E6F0] bg-white p-4 sm:gap-5 sm:p-5"
+        >
+        {/* Round overview: what this round is + where the candidate stands */}
+        <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] px-4 py-4 sm:px-5">
+          <dl className="flex min-w-0 flex-wrap gap-x-8 gap-y-3 text-[13px]">
+            {ONE_WAY_TYPE_META[assessment.interview.type]?.label ? (
+              <RoundMetaField icon={Layers} label="Interview Type">
+                {ONE_WAY_TYPE_META[assessment.interview.type]?.label}
+              </RoundMetaField>
+            ) : null}
+            <RoundMetaField icon={FileText} label="Template">
+              {round.templateName}
+            </RoundMetaField>
+            <RoundMetaField icon={Send} label="Invited On">
+              {round.invitedOn}
+            </RoundMetaField>
+            {round.status === 'Completed' ? (
+              <>
+                <RoundMetaField icon={Clock3} label="Time">
+                  {round.result.interviewDuration}
+                </RoundMetaField>
+                <RoundMetaField icon={CalendarCheck} label="Completed On">
+                  {round.completedOn}
+                </RoundMetaField>
+              </>
+            ) : round.status === 'Expired' ? (
+              <RoundMetaField icon={CalendarX} label="Expired On">
+                {round.expiredOn}
+              </RoundMetaField>
+            ) : (
+              <RoundMetaField icon={CalendarClock} label="Due By">
+                {round.dueOn}
+              </RoundMetaField>
             )}
+          </dl>
+
+          <dl className="flex flex-wrap items-stretch gap-x-5 gap-y-3">
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+                Round Status
+              </dt>
+              <dd
+                className={cn(
+                  'mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold',
+                  ROUND_STATUS_TEXT[activeRoundStatus].className,
+                )}
+              >
+                {(() => {
+                  const StatusIcon = ROUND_STATUS_TEXT[activeRoundStatus].icon
+                  return <StatusIcon className="size-4" strokeWidth={2} />
+                })()}
+                {activeRoundStatus}
+              </dd>
+            </div>
+            <span aria-hidden className="w-px bg-[#E0DDEA]" />
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+                Current Status
+              </dt>
+              <dd className="mt-1.5">
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-semibold',
+                    CURRENT_STATUS_TAG_CLASS[activeRoundStatus],
+                  )}
+                >
+                  <span className="size-1.5 rounded-full bg-current" aria-hidden />
+                  {round.currentStatus}
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        {round.status !== 'Completed' ? (
+          <RoundNotCompletedState
+            round={round}
+            candidateName={assessment.invite.name}
+          />
+        ) : null}
+
+        {result ? (
+        <>
+        <AiRecommendationSection
+          key={round.id}
+          result={result}
+          onViewAllQuestions={() => {
+            setContentTab('video')
+            document
+              .getElementById('interview-responses')
+              ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }}
+        />
+
+        <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-base font-bold text-[#2D2061]">
+                Role-Based Assessment
+              </h2>
+              <p className="mt-1 text-xs text-[#8B8B9E]">
+                Must have skills : {result.mustHaveMatched} · Good to have
+                skills : {result.goodToHaveMatched}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex h-9 items-center gap-2 rounded-md border border-[#E0DDEA] bg-white px-2.5">
+                <Search className="size-3.5 text-[#8B8B9E]" strokeWidth={1.75} />
+                <input
+                  value={skillQuery}
+                  onChange={(e) => setSkillQuery(e.target.value)}
+                  placeholder="Search"
+                  className="w-32 border-0 bg-transparent text-sm text-[#1F1D4F] outline-none placeholder:text-[#8B8B9E] sm:w-40"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={cycleSkillSort}
+                className="inline-flex h-9 items-center gap-1 rounded-md border border-[#E0DDEA] bg-white px-3 text-[12px] font-semibold text-[#4B4A66]"
+              >
+                Sort By : {skillSort}
+                <ChevronDown className="size-3.5" strokeWidth={2} />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-3 lg:grid-cols-3">
+            {filteredGroups.map((group) => (
+              <SkillGroupCard key={group.id} group={group} />
+            ))}
+          </div>
+          {filteredGroups.length === 0 ? (
+            <p className="py-6 text-center text-sm text-[#8B8B9E]">
+              No assessment areas match “{skillQuery}”.
+            </p>
+          ) : null}
+        </section>
+
+        {/* Interview Responses: recorded answers and the AI's read of them */}
+        <section
+          id="interview-responses"
+          className="scroll-mt-4 rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5"
+        >
+          <h2 className="text-base font-bold text-[#2D2061]">
+            Interview Responses
+          </h2>
+          <p className="mt-1 text-xs text-[#8B8B9E]">
+            {result.questions.length} questions · {result.interviewDuration} ·
+            Watch the recorded answers or review the AI evaluation
+          </p>
+
+          <div
+            role="tablist"
+            aria-label="Interview responses view"
+            className="mt-4 flex gap-5 border-b border-[#E8E6F0]"
           >
-            {tab.label}
-          </button>
-        ))}
+            {CONTENT_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={contentTab === tab.id}
+                onClick={() => setContentTab(tab.id)}
+                className={cn(
+                  '-mb-px border-b-2 px-0.5 pb-2.5 text-sm font-semibold transition-colors',
+                  contentTab === tab.id
+                    ? 'border-[#2D2061] text-[#2D2061]'
+                    : 'border-transparent text-[#8B8B9E] hover:text-[#2D2061]',
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-4">
+            {contentTab === 'video' ? (
+              <div className="rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+                <VideoResponsesSection
+                  key={round.id}
+                  durationLabel={result.interviewDuration}
+                  questions={result.questions}
+                  candidateName={assessment.invite.name}
+                />
+              </div>
+            ) : (
+              <AiAssessmentSection key={round.id} data={result.aiAssessment} />
+            )}
+          </div>
+        </section>
+
+            <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+              <ProctoringDetailsSection items={result.proctoring} />
+            </section>
+
+            <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+              <ReviewAndRatingSection
+                recruiterRating={result.recruiterRating}
+                recruiterStatus={recruiterStatus}
+                hmRating={hmRating}
+                hmNotes={hmNotes}
+                hmDecision={hmDecision}
+                onHmRatingChange={setHmRating}
+                onHmNotesChange={setHmNotes}
+                onHmDecisionChange={setHmDecision}
+                onSave={() => {
+                  setSavedHm((prev) => ({
+                    ...prev,
+                    [round.id]: { hmRating, hmNotes, hmDecision },
+                  }))
+                  setRecruiterStatus(hmDecision)
+                  toast.success(
+                    `Saved ${round.label} rating ${hmRating}/5 with status “${hmDecision}”.`,
+                    { title: 'Assessment' },
+                  )
+                }}
+                onReset={resetHiringManagerForm}
+              />
+            </section>
+        </>
+        ) : null}
+        </div>
       </div>
 
-      {contentTab === 'video' ? (
-        <>
-          <section className="space-y-4 rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
-            <VideoResponsesSection
-              durationLabel={assessment.interviewDuration}
-              questions={assessment.questions}
-              candidateName={assessment.invite.name}
-            />
-            <ProctoringDetailsSection items={assessment.proctoring} />
-            <ReviewAndRatingSection
-              assessment={assessment}
-              recruiterStatus={recruiterStatus}
-              hmRating={hmRating}
-              hmNotes={hmNotes}
-              hmDecision={hmDecision}
-              onHmRatingChange={setHmRating}
-              onHmNotesChange={setHmNotes}
-              onHmDecisionChange={setHmDecision}
-              onSave={() => {
-                setRecruiterStatus(hmDecision)
-                toast.success(
-                  `Saved rating ${hmRating}/5 with status “${hmDecision}”.`,
-                  { title: 'Assessment' },
-                )
-              }}
-              onReset={resetHiringManagerForm}
-            />
-          </section>
-
-          <ResumeJdMatchSection
-            assessment={assessment}
-            onOpenScore={() => setDetailPanel('score')}
-            onOpenCv={() => setDetailPanel('cv')}
-            onOpenJob={() => {
-              toast.success('Opening job in SAI.', { title: 'Job' })
-              navigate('/jobs')
-            }}
-          />
-        </>
-      ) : (
-        <AiAssessmentSection data={assessment.aiAssessment} />
-      )}
+        <ResumeJdMatchSection
+          assessment={assessment}
+          onOpenScore={() => setDetailPanel('score')}
+          onOpenCv={() => setDetailPanel('cv')}
+          onOpenJob={() => {
+            toast.success('Opening job in SAI.', { title: 'Job' })
+            navigate('/jobs')
+          }}
+        />
+      </div>
 
       <SidePanel
         open={detailPanel === 'score'}
@@ -588,7 +755,7 @@ function ProctoringDetailsSection({
 }
 
 function ReviewAndRatingSection({
-  assessment,
+  recruiterRating,
   recruiterStatus,
   hmRating,
   hmNotes,
@@ -599,7 +766,7 @@ function ReviewAndRatingSection({
   onSave,
   onReset,
 }: {
-  assessment: OneWayAssessment
+  recruiterRating: number
   recruiterStatus: string
   hmRating: number
   hmNotes: string
@@ -619,7 +786,7 @@ function ReviewAndRatingSection({
           <div className="mt-4">
             <p className="text-[11px] font-semibold text-[#8B8B9E]">Rating</p>
             <StarRating
-              value={assessment.recruiterRating}
+              value={recruiterRating}
               size="md"
               className="mt-1.5"
             />
@@ -701,8 +868,8 @@ function ResumeJdMatchSection({
   onOpenJob: () => void
 }) {
   return (
-    <section className="grid gap-4 rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:grid-cols-3 sm:p-5 lg:grid-cols-3">
-      <article className="flex flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+    <aside className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-1">
+      <article className="flex min-w-0 flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
         <div className="flex items-start justify-between gap-2">
           <h2 className="text-base font-bold text-[#2D2061]">
             Resume & JD Match
@@ -725,7 +892,7 @@ function ResumeJdMatchSection({
         </button>
       </article>
 
-      <article className="flex flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+      <article className="flex min-w-0 flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
         <h2 className="text-base font-bold text-[#2D2061]">CV Summary</h2>
         <dl className="mt-4 flex-1 space-y-3 text-[13px]">
           <SummaryField
@@ -749,7 +916,7 @@ function ResumeJdMatchSection({
         </button>
       </article>
 
-      <article className="flex flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+      <article className="flex min-w-0 flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
         <h2 className="text-base font-bold text-[#2D2061]">Job Description</h2>
         <dl className="mt-4 flex-1 space-y-3 text-[13px]">
           <SummaryField
@@ -776,7 +943,7 @@ function ResumeJdMatchSection({
           View Job in SAI
         </button>
       </article>
-    </section>
+    </aside>
   )
 }
 
@@ -793,13 +960,433 @@ function BackLink({ onClick }: { onClick: () => void }) {
   )
 }
 
-function MetaBox({ label, value }: { label: string; value: string }) {
+const ROUND_STATUS_BADGE_CLASS: Record<AssessmentRoundStatus, string> = {
+  Completed: 'bg-[#E3F5EA] text-[#1F8F57]',
+  Pending: 'bg-[#FEF3C7] text-[#B45309]',
+  Expired: 'bg-[#FCE8EC] text-[#BE123C]',
+}
+
+const ROUND_STATUS_TEXT: Record<
+  AssessmentRoundStatus,
+  { icon: LucideIcon; className: string }
+> = {
+  Completed: { icon: CheckCircle2, className: 'text-[#15803D]' },
+  Pending: { icon: Clock3, className: 'text-[#B45309]' },
+  Expired: { icon: CircleAlert, className: 'text-[#BE123C]' },
+}
+
+const CURRENT_STATUS_TAG_CLASS: Record<AssessmentRoundStatus, string> = {
+  Completed: 'border-[#DDD3FB] bg-[#F3EEFF] text-[#6D5BD0]',
+  Pending: 'border-[#FDE3A7] bg-[#FFF8E8] text-[#B45309]',
+  Expired: 'border-[#F8C9D3] bg-[#FDF2F5] text-[#BE123C]',
+}
+
+/** Filled badge + colour per status so a tab reads its state at a glance. */
+const ROUND_TAB_STATUS: Record<
+  AssessmentRoundStatus,
+  { icon: LucideIcon; badgeClass: string; textClass: string }
+> = {
+  Completed: {
+    icon: Check,
+    badgeClass: 'bg-[#16A34A] text-white',
+    textClass: 'text-[#15803D]',
+  },
+  Pending: {
+    icon: Clock3,
+    badgeClass: 'bg-[#F59E0B] text-white',
+    textClass: 'text-[#B45309]',
+  },
+  Expired: {
+    icon: X,
+    badgeClass: 'bg-[#E11D48] text-white',
+    textClass: 'text-[#BE123C]',
+  },
+}
+
+/** Short date for tab sub-lines: "19 Nov, 2025" → "19 Nov". */
+function shortDate(value: string) {
+  return value.replace(/,\s*\d{4}$/, '')
+}
+
+/** Second line of a round tab: status + the date that matters for it. */
+function roundTabMeta(round: AssessmentRoundTab): string {
+  switch (round.status) {
+    case 'Completed':
+      return `Completed · ${shortDate(round.completedOn)}`
+    case 'Expired':
+      return `Expired · ${shortDate(round.expiredOn)}`
+    case 'Pending':
+      return `Pending · Due ${shortDate(round.dueOn)}`
+    default: {
+      const _exhaustive: never = round
+      return _exhaustive
+    }
+  }
+}
+
+/**
+ * Shown in place of results for a round the candidate has not completed:
+ * explains why there is no data and offers the next recruiter action.
+ */
+function RoundNotCompletedState({
+  round,
+  candidateName,
+}: {
+  round: Extract<AssessmentRoundTab, { status: 'Pending' | 'Expired' }>
+  candidateName: string
+}) {
+  const expired = round.status === 'Expired'
+  const Icon = expired ? CalendarX : Hourglass
   return (
-    <div className="min-w-0 flex-1 rounded-lg border border-[#E0DDEA] bg-[#F8FAFC] px-3.5 py-2.5">
-      <p className="text-[11px] font-medium text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 truncate text-sm font-semibold text-[#2D2061]">
-        {value}
+    <section
+      className={cn(
+        'rounded-xl border border-dashed px-4 py-8 text-center sm:px-6',
+        expired
+          ? 'border-[#F8C9D3] bg-[#FFF7F9]'
+          : 'border-[#FDE3A7] bg-[#FFFBF0]',
+      )}
+    >
+      <span
+        className={cn(
+          'mx-auto grid size-12 place-items-center rounded-full',
+          expired ? 'bg-[#FCE8EC] text-[#BE123C]' : 'bg-[#FEF3C7] text-[#B45309]',
+        )}
+      >
+        <Icon className="size-6" strokeWidth={1.75} />
+      </span>
+      <h2 className="mt-3 text-base font-bold text-[#2D2061]">
+        {expired
+          ? `${round.label} expired before ${candidateName} completed it`
+          : `Waiting for ${candidateName} to complete ${round.label}`}
+      </h2>
+      <p className="mx-auto mt-1 max-w-md text-[13px] text-[#6B6B80]">
+        {expired
+          ? `The invite sent on ${round.invitedOn} expired on ${round.expiredOn}. No responses, proctoring data or ratings were recorded.`
+          : `Invite sent on ${round.invitedOn} and due by ${round.dueOn}. Results will appear here once the candidate submits.`}
       </p>
+
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        {expired ? (
+          <>
+            <Button
+              type="button"
+              onClick={() =>
+                toast.success(`${round.label} invite re-sent to ${candidateName}.`, {
+                  title: 'Invite',
+                })
+              }
+              className="!h-10 gap-2 !rounded-lg !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241A52]"
+            >
+              <Send className="size-4" strokeWidth={1.75} />
+              Re-send Invite
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() =>
+                toast.success(`${round.label} deadline extended by 3 days.`, {
+                  title: 'Invite',
+                })
+              }
+              className="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
+            >
+              <CalendarClock className="size-4" strokeWidth={1.75} />
+              Extend Deadline
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button
+              type="button"
+              onClick={() =>
+                toast.success(`Reminder sent to ${candidateName}.`, {
+                  title: 'Invite',
+                })
+              }
+              className="!h-10 gap-2 !rounded-lg !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241A52]"
+            >
+              <BellRing className="size-4" strokeWidth={1.75} />
+              Send Reminder
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() =>
+                toast.success(`${round.label} deadline extended by 3 days.`, {
+                  title: 'Invite',
+                })
+              }
+              className="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
+            >
+              <CalendarClock className="size-4" strokeWidth={1.75} />
+              Extend Deadline
+            </Button>
+          </>
+        )}
+      </div>
+
+      <div className="mx-auto mt-6 max-w-xl border-t border-[#E8E6F0] pt-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+          {expired ? 'Not recorded for this round' : 'Available after completion'}
+        </p>
+        <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
+          {[
+            'Role-Based Assessment',
+            'Video Responses',
+            'AI Assessment',
+            'Proctoring Details',
+            'Review & Rating',
+          ].map((item) => (
+            <li
+              key={item}
+              className="rounded-full border border-[#E8E6F0] bg-white px-2.5 py-1 text-[12px] font-medium text-[#8B8B9E]"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function RoundStepper({
+  rounds,
+  activeId,
+  onSelect,
+  className,
+}: {
+  rounds: AssessmentRoundTab[]
+  activeId: string
+  onSelect: (roundId: string) => void
+  className?: string
+}) {
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const [scroll, setScroll] = useState({
+    overflow: false,
+    left: false,
+    right: false,
+  })
+
+  useEffect(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      setScroll({
+        overflow: max > 1,
+        left: el.scrollLeft > 0,
+        right: el.scrollLeft < max - 1,
+      })
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => {
+      el.removeEventListener('scroll', update)
+      observer.disconnect()
+    }
+  }, [rounds.length])
+
+  // Keep the selected round visible when it changes
+  useEffect(() => {
+    scrollerRef.current
+      ?.querySelector<HTMLElement>('[aria-selected="true"]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+  }, [activeId])
+
+  function scrollByPage(direction: -1 | 1) {
+    const el = scrollerRef.current
+    el?.scrollBy({ left: direction * el.clientWidth * 0.75, behavior: 'smooth' })
+  }
+
+  const activeIndex = rounds.findIndex((round) => round.id === activeId)
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const step =
+      event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+    if (!step || rounds.length === 0) return
+    event.preventDefault()
+    const next = rounds[(activeIndex + step + rounds.length) % rounds.length]
+    if (!next) return
+    onSelect(next.id)
+    scrollerRef.current
+      ?.querySelector<HTMLElement>(`#round-tab-${next.id}`)
+      ?.focus()
+  }
+
+  // Folder-style tabs: every piece of the strip draws the card's top border
+  // except the active tab, which opens into the card below it.
+  return (
+    <div className={cn('flex items-stretch', className)}>
+      {scroll.overflow ? (
+        <RoundScrollArrow
+          direction="left"
+          visible={scroll.left}
+          onClick={() => scrollByPage(-1)}
+        />
+      ) : null}
+
+      <div className="relative flex min-w-0 flex-1">
+      <div
+        ref={scrollerRef}
+        role="tablist"
+        aria-label="Interview rounds"
+        onKeyDown={handleKeyDown}
+        className="flex min-w-0 snap-x items-stretch overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {rounds.map((round, index) => {
+          const active = round.id === activeId
+          const status = ROUND_TAB_STATUS[round.status]
+          const StatusIcon = status.icon
+          return (
+            <Fragment key={round.id}>
+              {index > 0 ? (
+                <span
+                  aria-hidden
+                  className="w-1.5 shrink-0 border-b border-[#E8E6F0]"
+                />
+              ) : null}
+              <button
+                type="button"
+                role="tab"
+                id={`round-tab-${round.id}`}
+                aria-selected={active}
+                aria-controls="round-panel"
+                tabIndex={active ? 0 : -1}
+                onClick={() => onSelect(round.id)}
+                className={cn(
+                  'flex min-w-[11rem] shrink-0 snap-start items-start gap-2.5 rounded-t-xl border border-[#E8E6F0] px-3.5 pb-2.5 pt-2.5 text-left transition-colors',
+                  active
+                    ? 'border-b-transparent bg-white shadow-[inset_0_3px_0_#2D2061]'
+                    : 'bg-[#F4F3F8] hover:bg-[#ECEAF4]',
+                )}
+              >
+                {/* Status badge: a filled check reads as "done" at a glance */}
+                <span
+                  className={cn(
+                    'mt-0.5 grid size-5 shrink-0 place-items-center rounded-full',
+                    status.badgeClass,
+                  )}
+                >
+                  <StatusIcon className="size-3" strokeWidth={3} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block whitespace-nowrap text-sm leading-5">
+                    <span
+                      className={cn(
+                        'font-bold',
+                        active ? 'text-[#2D2061]' : 'text-[#4B4A66]',
+                      )}
+                    >
+                      {round.label}
+                    </span>
+                    <span className="font-medium text-[#8B8B9E]">
+                      {' '}
+                      · {round.name}
+                    </span>
+                  </span>
+                  <span className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-[12px] leading-4">
+                    <span className={cn('font-semibold', status.textClass)}>
+                      {roundTabMeta(round)}
+                    </span>
+                    {round.status === 'Completed' ? (
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[#F3EEFF] px-1.5 py-px text-[11px] font-semibold text-[#6D5BD0]">
+                        <Sparkles className="size-3" strokeWidth={1.75} />
+                        {round.result.aiScore}%
+                      </span>
+                    ) : null}
+                  </span>
+                </span>
+              </button>
+            </Fragment>
+          )
+        })}
+      </div>
+
+      {/* Fills the rest of the row with the card's top border */}
+      <span aria-hidden className="min-w-0 flex-1 border-b border-[#E8E6F0]" />
+
+      {/* Edge fades hint that more rounds are hidden on that side */}
+      <span
+        aria-hidden
+        className={cn(
+          'pointer-events-none absolute top-0 bottom-px left-0 w-10 bg-gradient-to-r from-white to-transparent transition-opacity',
+          scroll.left ? 'opacity-100' : 'opacity-0',
+        )}
+      />
+      <span
+        aria-hidden
+        className={cn(
+          'pointer-events-none absolute top-0 bottom-px right-0 w-10 bg-gradient-to-l from-white to-transparent transition-opacity',
+          scroll.right ? 'opacity-100' : 'opacity-0',
+        )}
+      />
+      </div>
+
+      {scroll.overflow ? (
+        <RoundScrollArrow
+          direction="right"
+          visible={scroll.right}
+          onClick={() => scrollByPage(1)}
+        />
+      ) : null}
+    </div>
+  )
+}
+
+/**
+ * Arrow at either end of the round strip. Its slot stays in place (drawing
+ * the strip's bottom border) so tabs don't shift when it hides at an end.
+ */
+function RoundScrollArrow({
+  direction,
+  visible,
+  onClick,
+}: {
+  direction: 'left' | 'right'
+  visible: boolean
+  onClick: () => void
+}) {
+  const Icon = direction === 'left' ? ChevronLeft : ChevronRight
+  return (
+    <div
+      className={cn(
+        'flex shrink-0 items-center border-b border-[#E8E6F0]',
+        direction === 'left' ? 'pr-1.5' : 'pl-1.5',
+      )}
+    >
+      <button
+        type="button"
+        aria-label={`Scroll rounds ${direction}`}
+        onClick={onClick}
+        tabIndex={visible ? 0 : -1}
+        aria-hidden={!visible}
+        className={cn(
+          'grid size-8 place-items-center rounded-full border border-[#E0DDEA] bg-white text-[#2D2061] shadow-sm transition-[opacity,background-color] hover:bg-[#F4F3F8]',
+          visible ? 'opacity-100' : 'pointer-events-none opacity-0',
+        )}
+      >
+        <Icon className="size-4" strokeWidth={2} />
+      </button>
+    </div>
+  )
+}
+
+function HeaderField({
+  label,
+  children,
+}: {
+  label: string
+  children: ReactNode
+}) {
+  return (
+    <div className="min-w-0">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B6B80]">
+        {label}
+      </p>
+      <p className="mt-0.5 truncate text-sm text-[#1F1D4F]">{children}</p>
     </div>
   )
 }
@@ -808,11 +1395,13 @@ function IconNavButton({
   label,
   onClick,
   tone = 'outline',
+  disabled = false,
   children,
 }: {
   label: string
   onClick: () => void
   tone?: 'outline' | 'solid'
+  disabled?: boolean
   children: ReactNode
 }) {
   return (
@@ -820,11 +1409,12 @@ function IconNavButton({
       type="button"
       aria-label={label}
       onClick={onClick}
+      disabled={disabled}
       className={cn(
-        'grid size-8 place-items-center rounded-md',
+        'grid size-8 shrink-0 place-items-center rounded-md disabled:cursor-not-allowed disabled:opacity-40',
         tone === 'solid'
           ? 'border border-[#2D2061] bg-[#2D2061] text-white hover:bg-[#241A52]'
-          : 'border border-[#E0DDEA] bg-white text-[#2D2061] hover:bg-[#F0EEF5]',
+          : 'border border-[#E0DDEA] bg-white text-[#2D2061] hover:bg-[#F0EEF5] disabled:hover:bg-white',
       )}
     >
       {children}
@@ -832,27 +1422,16 @@ function IconNavButton({
   )
 }
 
-function SkillGroupCard({
-  group,
-  showAll,
-  previewCount,
-}: {
-  group: AssessmentSkillGroup
-  showAll: boolean
-  previewCount: number
-}) {
-  const hiddenCount = Math.max(0, group.tags.length - previewCount)
-  const tags = showAll ? group.tags : group.tags.slice(0, previewCount)
-
+function SkillGroupCard({ group }: { group: AssessmentSkillGroup }) {
   return (
-    <article className="rounded-xl border border-[#E8E6F0] bg-white p-3.5 shadow-sm">
+    <article className="flex flex-col rounded-xl border border-[#E8E6F0] bg-white p-4">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-[13px] font-semibold text-[#1F1D4F]">
+        <h3 className="text-[15px] font-semibold text-[#1F1D4F]">
           {group.title}
         </h3>
         <p
           className={cn(
-            'shrink-0 text-sm font-bold tabular-nums',
+            'shrink-0 text-[15px] font-bold tabular-nums',
             SKILL_PERCENT_CLASS[group.tone],
           )}
         >
@@ -865,23 +1444,22 @@ function SkillGroupCard({
           style={{ width: `${group.percent}%` }}
         />
       </div>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {tags.map((tag) => (
-          <span
-            key={tag.id}
-            className={cn(
-              'rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
-              SKILL_TAG_CLASS[tag.tone],
-            )}
-          >
-            {tag.label}
-          </span>
-        ))}
-        {!showAll && hiddenCount > 0 ? (
-          <span className="rounded-full bg-[#F0EEF5] px-2.5 py-0.5 text-[11px] font-semibold text-[#6B6B80]">
-            +{hiddenCount} more
-          </span>
-        ) : null}
+      <p className="mt-2.5 text-[12px] leading-snug text-[#8B8B9E]">
+        {SKILL_GROUP_PROMPT[group.id]}
+      </p>
+
+      <p className="mt-2.5 text-[12px] font-semibold text-[#2D2061]">
+        AI Explanation
+      </p>
+      <div className="mt-1.5 flex flex-1 gap-2.5 rounded-lg bg-[#F5F2FF] px-3 py-2.5">
+        <Sparkles
+          className="mt-0.5 size-4 shrink-0 text-[#7C5CE0]"
+          strokeWidth={1.75}
+          aria-hidden
+        />
+        <p className="text-[13px] leading-relaxed text-[#4B4A66]">
+          {group.aiExplanation}
+        </p>
       </div>
     </article>
   )
@@ -905,6 +1483,27 @@ function MatchBarRow({ row }: { row: AssessmentMatchRow }) {
         </span>
       </div>
     </li>
+  )
+}
+
+/** Labelled round detail, styled like SummaryField with a leading icon. */
+function RoundMetaField({
+  icon: Icon,
+  label,
+  children,
+}: {
+  icon: LucideIcon
+  label: string
+  children: ReactNode
+}) {
+  return (
+    <div>
+      <dt className="text-[12px] font-semibold text-[#8B8B9E]">{label}</dt>
+      <dd className="mt-0.5 inline-flex items-center gap-1.5 font-medium text-[#1F1D4F]">
+        <Icon className="size-3.5 text-[#8B8B9E]" strokeWidth={1.75} />
+        {children}
+      </dd>
+    </div>
   )
 }
 

@@ -26,6 +26,11 @@ const TITLES: Record<string, { title: string; subtitle: string }> = {
     title: 'Jeeves AI',
     subtitle: 'AI-assisted recruiting workflows and insights.',
   },
+  '/telephonic-interview': {
+    title: 'Telephonic Interview',
+    subtitle:
+      'Yes / no question sets the voice agent asks over the phone. The Default set is used when none is chosen.',
+  },
   '/e2e-interviews': {
     title: 'E2E Interviews',
     subtitle: 'Run and track end-to-end interview workflows.',

@@ -25,8 +25,27 @@ export type MyDocumentCategory = {
   documents: MyDocumentFile[]
 }
 
-export const MY_DOCUMENT_ACCEPT = '.pdf,.jpg,.jpeg,.png'
-export const MY_DOCUMENT_MAX_BYTES = 10 * 1024 * 1024
+const MY_DOCUMENT_EXTENSIONS = [
+  'pdf',
+  'doc',
+  'docx',
+  'png',
+  'jpg',
+  'jpeg',
+  'txt',
+  'rtf',
+  'xls',
+  'xlsx',
+] as const
+
+export const MY_DOCUMENT_ACCEPT = MY_DOCUMENT_EXTENSIONS.map(
+  (extension) => `.${extension}`,
+).join(',')
+
+export const MY_DOCUMENT_TYPE_SUMMARY =
+  'PDF, DOC, DOCX, PNG, JPG, TXT, RTF, XLS, XLSX'
+
+export const MY_DOCUMENT_MAX_BYTES = 1024 * 1024
 
 export const DOCUMENT_TYPE_OPTIONS: Array<{
   id: MyDocumentCategoryId
@@ -171,13 +190,23 @@ export function documentFileMetaLine(file: MyDocumentFile): string {
 }
 
 export function isAcceptedDocumentFile(file: File): boolean {
-  const name = file.name.toLowerCase()
-  return (
-    name.endsWith('.pdf') ||
-    name.endsWith('.jpg') ||
-    name.endsWith('.jpeg') ||
-    name.endsWith('.png')
-  )
+  const parts = file.name.toLowerCase().split('.')
+  if (parts.length < 2) return false
+  const extension = parts.pop() ?? ''
+  return MY_DOCUMENT_EXTENSIONS.some((item) => item === extension)
+}
+
+export function documentUploadError(file: File): string | null {
+  if (!isAcceptedDocumentFile(file)) {
+    return `${file.name} isn’t a supported file type.`
+  }
+
+  if (file.size > MY_DOCUMENT_MAX_BYTES) {
+    const limitMb = MY_DOCUMENT_MAX_BYTES / (1024 * 1024)
+    return `${file.name} is ${formatDocumentFileSize(file.size)}. The limit is ${limitMb} MB per file.`
+  }
+
+  return null
 }
 
 export function formatDocumentFileSize(bytes: number): string {

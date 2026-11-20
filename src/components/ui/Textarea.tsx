@@ -1,4 +1,4 @@
-import type { ReactNode, TextareaHTMLAttributes } from 'react'
+import type { ReactNode, Ref, TextareaHTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
@@ -8,6 +8,7 @@ export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   /** Optional action rendered opposite the label (e.g. AI generate link) */
   labelAction?: ReactNode
   helperText?: string
+  ref?: Ref<HTMLTextAreaElement>
 }
 
 /**

@@ -18,6 +18,7 @@ import {
   Headphones,
   LayoutGrid,
   LogOut,
+  Phone,
   Search,
   Settings,
   Sparkles,
@@ -148,6 +149,12 @@ const RECRUITER_NAV_SECTIONS: NavSection[] = [
         to: '/jeeves-ai',
         icon: navIcon(Sparkles),
         badge: 'PRO',
+      },
+      {
+        id: 'telephonic-interview',
+        label: 'Telephonic Interview',
+        to: '/telephonic-interview',
+        icon: navIcon(Phone),
       },
       {
         id: 'e2e-interviews',

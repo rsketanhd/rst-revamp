@@ -8,11 +8,10 @@ import {
 import { toast } from '../components/ui'
 import {
   documentFormatFromName,
+  documentUploadError,
   filterMyDocuments,
   formatDocumentFileSize,
   getMyDocuments,
-  isAcceptedDocumentFile,
-  MY_DOCUMENT_MAX_BYTES,
   type MyDocumentCategoryId,
   type MyDocumentFile,
 } from '../data/myDocuments'
@@ -44,24 +43,7 @@ export function MyDocumentsPage() {
   }
 
   function handleFiles(files: File[]) {
-    const accepted: File[] = []
-
-    for (const file of files) {
-      if (!isAcceptedDocumentFile(file)) {
-        toast.error(`${file.name} must be a PDF, JPG, or PNG.`, {
-          title: 'My Documents',
-        })
-        continue
-      }
-      if (file.size > MY_DOCUMENT_MAX_BYTES) {
-        toast.error(`${file.name} exceeds the 10 MB limit.`, {
-          title: 'My Documents',
-        })
-        continue
-      }
-      accepted.push(file)
-    }
-
+    const accepted = files.filter((file) => documentUploadError(file) === null)
     if (accepted.length === 0) return
 
     const uploadType: MyDocumentCategoryId = typeId === '' ? 'onboarding' : typeId

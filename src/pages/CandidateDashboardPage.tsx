@@ -1,73 +1,103 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageContainer, PageHeader } from '../components/layout'
 import {
   CandidateStatCards,
-  ProfileCompletenessBanner,
+  DashboardActionBanner,
+  DashboardApplications,
+  DocumentsToAdd,
+  ProfileStrengthCard,
   RecentActivityList,
-  RecentlyAppliedList,
+  RecommendedJobs,
   ReplayCopilotSetupBanner,
+  UpcomingInterviewsCard,
 } from '../components/candidate-dashboard'
 import {
-  CANDIDATE_DASHBOARD_STATS,
-  CANDIDATE_PROFILE_COMPLETENESS,
+  buildCandidateDashboardStats,
   CANDIDATE_RECENT_ACTIVITY,
-  withLiveApplicationCount,
+  CANDIDATE_UPCOMING_INTERVIEWS,
+  dashboardActionApplication,
 } from '../data/candidateDashboard'
 import { getMyApplications } from '../data/myApplications'
-import { getMyProfile } from '../data/myProfile'
-
-const BANNER_DISMISS_KEY = 'rst_dismiss_profile_banner'
+import { getMyJobs } from '../data/myJobs'
+import { getMyProfile, getProfileDisplayName } from '../data/myProfile'
+import { Button } from '../components/ui'
 
 /**
- * Candidate home — applications, profile completeness, and recent activity.
+ * Candidate home — applications, profile strength, and what to do next.
  */
 export function CandidateDashboardPage() {
   const navigate = useNavigate()
   const profile = getMyProfile()
-  const [bannerDismissed, setBannerDismissed] = useState(readBannerDismissed)
   const applications = useMemo(() => getMyApplications(), [])
   const stats = useMemo(
-    () =>
-      withLiveApplicationCount(
-        CANDIDATE_DASHBOARD_STATS,
-        applications.length,
-      ),
-    [applications.length],
+    () => buildCandidateDashboardStats(applications),
+    [applications],
   )
-
-  function dismissBanner() {
-    sessionStorage.setItem(BANNER_DISMISS_KEY, '1')
-    setBannerDismissed(true)
-  }
+  const action = dashboardActionApplication(applications)
+  const recommended = useMemo(
+    () =>
+      [...getMyJobs()]
+        .sort((left, right) => right.resumeMatchScore - left.resumeMatchScore)
+        .slice(0, 3),
+    [],
+  )
+  const activeCount = applications.filter(
+    (application) => application.currentStageId !== 'hired',
+  ).length
+  const waitingCount = applications.filter(
+    (application) => application.currentStageId === 'interview',
+  ).length
 
   return (
     <PageContainer contentClassName="gap-6">
       <PageHeader
-        title="Dashboard"
-        subtitle="Track your applications, profile views, and recent activity."
+        title={greetingTitle(getProfileDisplayName(profile))}
+        subtitle={`You have ${activeCount} active ${
+          activeCount === 1 ? 'application' : 'applications'
+        } and ${waitingCount} ${waitingCount === 1 ? 'step' : 'steps'} waiting for you.`}
+        actions={
+          <Button
+            type="button"
+            size="sm"
+            className="!rounded-md"
+            onClick={() => navigate('/my-jobs')}
+          >
+            Browse jobs
+          </Button>
+        }
       />
 
       <ReplayCopilotSetupBanner />
 
       <CandidateStatCards stats={stats} />
 
-      {bannerDismissed ? null : (
-        <ProfileCompletenessBanner
-          profile={profile}
-          percent={CANDIDATE_PROFILE_COMPLETENESS}
-          onDismiss={dismissBanner}
-          onEditProfile={() => navigate('/my-profile')}
-        />
-      )}
-
-      <RecentlyAppliedList applications={applications} />
-      <RecentActivityList items={CANDIDATE_RECENT_ACTIVITY} />
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(22rem,26rem)]">
+        <div className="flex min-w-0 flex-col gap-6">
+          {action ? <DashboardActionBanner application={action} /> : null}
+          <DashboardApplications applications={applications} />
+          <RecommendedJobs jobs={recommended} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-6">
+          <ProfileStrengthCard profile={profile} />
+          <UpcomingInterviewsCard interviews={CANDIDATE_UPCOMING_INTERVIEWS} />
+          <DocumentsToAdd />
+          <RecentActivityList items={CANDIDATE_RECENT_ACTIVITY} />
+        </div>
+      </div>
     </PageContainer>
   )
 }
 
-function readBannerDismissed(): boolean {
-  if (typeof sessionStorage === 'undefined') return false
-  return sessionStorage.getItem(BANNER_DISMISS_KEY) === '1'
+function greetingTitle(displayName: string): string {
+  const greeting = greetingForHour(new Date().getHours())
+  if (!displayName || displayName === 'Your Name') return greeting
+  const firstName = displayName.split(/\s+/)[0]
+  return `${greeting}, ${firstName}`
+}
+
+function greetingForHour(hour: number): string {
+  if (hour < 12) return 'Good morning'
+  if (hour < 17) return 'Good afternoon'
+  return 'Good evening'
 }

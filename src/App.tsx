@@ -48,6 +48,8 @@ import { CampaignDetailPage } from './pages/CampaignDetailPage'
 import { CampaignsPage } from './pages/CampaignsPage'
 import { CreateCampaignPage } from './pages/CreateCampaignPage'
 import { CommunicationHubPage } from './pages/CommunicationHubPage'
+import { TelephonicInterviewPage } from './pages/TelephonicInterviewPage'
+import { CreateTelephonicInterviewSetPage } from './pages/CreateTelephonicInterviewSetPage'
 
 export default function App() {
   return (
@@ -141,6 +143,14 @@ export default function App() {
             <Route
               path="/jeeves-ai/pre-interview-sets/:setId"
               element={<PreInterviewSetDetailPage />}
+            />
+            <Route
+              path="/telephonic-interview"
+              element={<TelephonicInterviewPage />}
+            />
+            <Route
+              path="/telephonic-interview/sets/new"
+              element={<CreateTelephonicInterviewSetPage />}
             />
             <Route path="/e2e-interviews" element={<ModulePage />} />
             <Route
