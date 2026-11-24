@@ -26,9 +26,10 @@ export type JobViewEditPanelProps = {
   /** Mode the panel opens in (default: view) */
   initialMode?: PanelMode
   /**
-   * View-mode footer. `edit-only` shows Edit Job alone (e.g. Approvals → Submitted by me).
+   * View-mode footer. `edit-only` shows Edit Job alone (e.g. Approvals → Submitted by me);
+   * `close-only` is read-only with just Close (e.g. Assessment → View Job in SAI).
    */
-  viewFooter?: 'default' | 'edit-only'
+  viewFooter?: 'default' | 'edit-only' | 'close-only'
   /**
    * When set (Approvals → Waiting for me), show the decision card above job details.
    */
@@ -178,7 +179,7 @@ export function JobViewEditPanel({
             </>
           ) : (
             <>
-              {viewFooter === 'default' ? (
+              {viewFooter !== 'edit-only' ? (
                 <Button
                   type="button"
                   variant="outline"
@@ -189,7 +190,7 @@ export function JobViewEditPanel({
                   Close
                 </Button>
               ) : null}
-              {editJobButton}
+              {viewFooter !== 'close-only' ? editJobButton : null}
             </>
           )
         ) : (

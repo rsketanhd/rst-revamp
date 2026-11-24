@@ -1,3 +1,7 @@
+import { JobViewEditPanel } from '../components/jobs/JobViewEditPanel'
+import { getJobByCode } from '../data/applications'
+import { ResumePreview } from '../components/candidate-profile/ResumePreview'
+import { ScoreSummaryPanel } from '../components/candidate-profile/ScoreSummaryPanel'
 import {
   Fragment,
   useEffect,
@@ -174,7 +178,7 @@ export function OneWayViewAssessmentPage() {
   const [recruiterStatus, setRecruiterStatus] = useState(
     assessment?.recruiterStatus ?? 'Short List',
   )
-  const [detailPanel, setDetailPanel] = useState<'score' | 'cv' | null>(null)
+  const [detailPanel, setDetailPanel] = useState<'score' | 'cv' | 'job' | null>(null)
 
   const backPath = `/e2e-interviews/one-way/${interviewId}`
 
@@ -193,6 +197,9 @@ export function OneWayViewAssessmentPage() {
       </PageContainer>
     )
   }
+
+  /** The job this interview is for, opened read-only from "View Job in SAI" */
+  const assessmentJob = getJobByCode(assessment.interview.jobReqId)
 
   const rounds = assessment.rounds
   const activeRoundIndex = Math.max(
@@ -636,8 +643,8 @@ export function OneWayViewAssessmentPage() {
           onOpenScore={() => setDetailPanel('score')}
           onOpenCv={() => setDetailPanel('cv')}
           onOpenJob={() => {
-            toast.success('Opening job in SAI.', { title: 'Job' })
-            navigate('/jobs')
+            if (assessmentJob) setDetailPanel('job')
+            else toast.error('This job could not be found in SAI.', { title: 'Job' })
           }}
         />
       </div>
@@ -646,66 +653,25 @@ export function OneWayViewAssessmentPage() {
         open={detailPanel === 'score'}
         onClose={() => setDetailPanel(null)}
         title="Score Explanation"
-        widthClassName="w-full max-w-[28rem]"
+        widthClassName="w-full max-w-[56rem]"
       >
-        <div className="space-y-4 text-sm text-[#4B4A66]">
-          <p>
-            Overall resume match for {assessment.invite.name} is{' '}
-            <span className="font-bold text-[#1F8F57]">
-              {assessment.resumeMatchPercent}%
-            </span>
-            .
-          </p>
-          <ul className="space-y-3">
-            {assessment.matchRows.map((row) => (
-              <li key={row.id}>
-                <p className="font-semibold text-[#2D2061]">
-                  {row.label} · {row.percent}%
-                </p>
-                <p className="mt-0.5 text-[13px]">
-                  {row.percent >= 80
-                    ? 'Strong alignment with the job requirements.'
-                    : row.percent >= 60
-                      ? 'Partial alignment; review gaps before advancing.'
-                      : 'Weak alignment; consider clarifying with the candidate.'}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ScoreSummaryPanel />
       </SidePanel>
 
       <SidePanel
         open={detailPanel === 'cv'}
         onClose={() => setDetailPanel(null)}
         title="Full CV"
-        widthClassName="w-full max-w-[28rem]"
+        widthClassName="w-full max-w-[48rem]"
       >
-        <div className="space-y-4 text-sm">
-          <div>
-            <p className="text-[12px] font-semibold text-[#8B8B9E]">Candidate</p>
-            <p className="mt-0.5 font-semibold text-[#2D2061]">
-              {assessment.invite.name}
-            </p>
-            <p className="text-[#8B8B9E]">{assessment.invite.email}</p>
-          </div>
-          <SummaryField
-            label="Current Role"
-            value={assessment.cvSummary.currentRole}
-          />
-          <SummaryField
-            label="Experience"
-            value={assessment.cvSummary.experience}
-          />
-          <SummaryField
-            label="Education"
-            value={assessment.cvSummary.education}
-          />
-          <SummaryField label="Top Skills">
-            <ChipList items={assessment.cvSummary.skills} />
-          </SummaryField>
-        </div>
+        <ResumePreview />
       </SidePanel>
+      <JobViewEditPanel
+        open={detailPanel === 'job'}
+        job={assessmentJob ?? null}
+        viewFooter="close-only"
+        onClose={() => setDetailPanel(null)}
+      />
     </PageContainer>
   )
 }

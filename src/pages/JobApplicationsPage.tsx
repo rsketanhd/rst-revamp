@@ -11,6 +11,12 @@ import {
 import { PageContainer, PageHeader } from '../components/layout'
 import { JobViewEditPanel } from '../components/jobs/JobViewEditPanel'
 import { AddFetchCandidatePanel } from '../components/applications/AddFetchCandidatePanel'
+import { CompareCandidatesPanel } from '../components/applications/CompareCandidatesPanel'
+import {
+  MAX_COMPARE,
+  toComparisonCandidate,
+  type ComparisonCandidate,
+} from '../data/candidateComparison'
 import { applyCreateFormToListing } from '../components/jobs/create/jobListingToForm'
 import type { JobListing } from '../data/jobs'
 import {
@@ -107,7 +113,23 @@ export function JobApplicationsPage() {
   )
   const [columnsOpen, setColumnsOpen] = useState(false)
   const [selected, setSelected] = useState<Record<string, boolean>>({})
+  const [compareOpen, setCompareOpen] = useState(false)
+  /** Snapshot of the selection taken when Compare is clicked */
+  const [compareCandidates, setCompareCandidates] = useState<
+    ComparisonCandidate[]
+  >([])
   const [statuses, setStatuses] = useState<Record<string, ApplicantStatus>>({})
+  /** Every applicant for the job, so more can be added inside the panel */
+  const comparePool = useMemo(
+    () =>
+      allApplicants.map((applicant) =>
+        toComparisonCandidate(
+          applicant,
+          APPLICANT_STATUS_META[statuses[applicant.id] ?? applicant.status].label,
+        ),
+      ),
+    [allApplicants, statuses],
+  )
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
@@ -149,8 +171,8 @@ export function JobApplicationsPage() {
     pageIds.some((id) => selected[id]) && !allPageSelected
   const selectedIds = Object.keys(selected).filter((id) => selected[id])
   const selectedCount = selectedIds.length
-  /** Bulk bar when every row on the current page is selected */
-  const showBulkActions = allPageSelected && pageIds.length > 0
+  /** Bulk bar as soon as any applicant is selected (same as Candidates) */
+  const showBulkActions = selectedCount > 0
 
   function getStatus(applicant: Applicant): ApplicantStatus {
     return statuses[applicant.id] ?? applicant.status
@@ -176,6 +198,27 @@ export function JobApplicationsPage() {
   }
 
   function handleBulkAction(actionId: string) {
+    if (actionId === 'compare') {
+      if (selectedCount > MAX_COMPARE) {
+        toast.error(
+          `You can compare up to ${MAX_COMPARE} candidates at a time. You have ${selectedCount} selected.`,
+          { title: 'Compare' },
+        )
+        return
+      }
+      setCompareCandidates(
+        allApplicants
+          .filter((applicant) => selected[applicant.id])
+          .map((applicant) =>
+            toComparisonCandidate(
+              applicant,
+              APPLICANT_STATUS_META[getStatus(applicant)].label,
+            ),
+          ),
+      )
+      setCompareOpen(true)
+      return
+    }
     console.info('applicant bulk action', actionId, selectedIds)
   }
 
@@ -411,6 +454,15 @@ export function JobApplicationsPage() {
         />
       </div>
 
+      <CompareCandidatesPanel
+        key={compareCandidates.map((c) => c.id).join()}
+        open={compareOpen}
+        onClose={() => setCompareOpen(false)}
+        job={job}
+        candidates={compareCandidates}
+        pool={comparePool}
+      />
+
       <ApplicationMoreFiltersPanel
         open={moreFiltersOpen}
         onClose={() => setMoreFiltersOpen(false)}
@@ -425,7 +477,7 @@ export function JobApplicationsPage() {
         <BulkActionsBar
           selectedCount={selectedCount}
           entityLabel="Candidates"
-          actions={getApplicantBulkActions()}
+          actions={getApplicantBulkActions(selectedCount)}
           onAction={handleBulkAction}
           onClear={clearSelection}
           selectAll={{
@@ -434,6 +486,7 @@ export function JobApplicationsPage() {
             label: 'Select All',
             onChange: toggleAll,
           }}
+          className="border-[#e0dde8] bg-[#F2F1F6] shadow-none"
         />
       ) : null}
 
