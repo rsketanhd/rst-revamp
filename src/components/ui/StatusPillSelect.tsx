@@ -249,7 +249,7 @@ export function StatusPillSelect({
                 type="button"
                 onClick={closePanel}
                 aria-label="Close"
-                className="inline-flex size-7 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-[#F5F4F8] hover:text-[#2A2740] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
+                className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F5F4F8] hover:text-[#2A2740] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
               >
                 <X className="size-4" strokeWidth={2} aria-hidden="true" />
               </button>

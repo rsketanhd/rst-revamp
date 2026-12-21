@@ -161,7 +161,7 @@ const USERS: PlatformUser[] = [
     role: 'Recruiter',
     createdDate: '01 Sep 2024',
     lastSeen: '12 Sep 2025',
-    status: 'inactive',
+    status: 'active',
     userType: 'Internal',
   },
 ]

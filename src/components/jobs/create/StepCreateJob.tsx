@@ -1,14 +1,19 @@
 import { useMemo, useRef, useState } from 'react'
 import { Calendar, CloudUpload, Copy, FileUp, MapPin, Plus, Search, Sparkles } from 'lucide-react'
-import { Textarea, toast } from '../../ui'
+import { StatusPillBadge, Textarea, toast } from '../../ui'
 import { cn } from '../../../lib/cn'
-import { JOBS, type JobListing } from '../../../data/jobs'
+import {
+  JOBS,
+  jobStatusPillOption,
+  type JobListing,
+} from '../../../data/jobs'
 import { getExtraJobs } from '../../../data/jobStore'
 import {
   defaultCreateJobForm,
   jobTitleAnalyzerTags,
   type CreateJobFormState,
   type CreateMethod,
+  type CreateStepErrors,
 } from './types'
 import { jobListingToCreateForm } from './jobListingToForm'
 import { FieldInput, StepHeader } from './StepChrome'
@@ -16,6 +21,8 @@ import { FieldInput, StepHeader } from './StepChrome'
 type Props = {
   value: CreateJobFormState
   onChange: (patch: Partial<CreateJobFormState>) => void
+  /** Messages shown beside the fields that stopped Continue */
+  errors?: CreateStepErrors
 }
 
 const METHODS: Array<{
@@ -71,7 +78,7 @@ function templateCatalog(): JobListing[] {
   return [...extras, ...JOBS.filter((job) => !extraIds.has(job.id))]
 }
 
-export function StepCreateJob({ value, onChange }: Props) {
+export function StepCreateJob({ value, onChange, errors }: Props) {
   if (value.aiEntry) {
     return (
       <div>
@@ -85,7 +92,12 @@ export function StepCreateJob({ value, onChange }: Props) {
             onClear={() => onChange({ providedRole: '' })}
           />
         ) : null}
-        <ScratchFields value={value} onChange={onChange} split />
+        <ScratchFields
+          value={value}
+          onChange={onChange}
+          errors={errors}
+          split
+        />
       </div>
     )
   }
@@ -139,7 +151,7 @@ export function StepCreateJob({ value, onChange }: Props) {
                 <span
                   className={cn(
                     'mt-0.5 block text-xs leading-relaxed',
-                    active ? 'text-white/80' : 'text-[#8B8B9E]',
+                    active ? 'text-white/80' : 'text-[#6B6B80]',
                   )}
                 >
                   {method.description}
@@ -150,19 +162,19 @@ export function StepCreateJob({ value, onChange }: Props) {
         })}
       </div>
 
-      <MethodBody value={value} onChange={onChange} />
+      <MethodBody value={value} onChange={onChange} errors={errors} />
     </div>
   )
 }
 
-function MethodBody({ value, onChange }: Props) {
+function MethodBody({ value, onChange, errors }: Props) {
   switch (value.method) {
     case 'copy':
-      return <CopyFromExisting value={value} onChange={onChange} />
+      return <CopyFromExisting value={value} onChange={onChange} errors={errors} />
     case 'scratch':
-      return <ScratchFields value={value} onChange={onChange} />
+      return <ScratchFields value={value} onChange={onChange} errors={errors} />
     case 'upload':
-      return <UploadJd value={value} onChange={onChange} />
+      return <UploadJd value={value} onChange={onChange} errors={errors} />
     default: {
       const exhaustive: never = value.method
       return exhaustive
@@ -170,7 +182,7 @@ function MethodBody({ value, onChange }: Props) {
   }
 }
 
-function CopyFromExisting({ value, onChange }: Props) {
+function CopyFromExisting({ value, onChange, errors }: Props) {
   const [query, setQuery] = useState('')
   const catalog = useMemo(() => templateCatalog(), [])
 
@@ -254,7 +266,7 @@ function CopyFromExisting({ value, onChange }: Props) {
       <label className="relative mt-4 block">
         <span className="sr-only">Search by Job Title OR Job ID</span>
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#A0A0B2]"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
           strokeWidth={1.75}
           aria-hidden="true"
         />
@@ -263,14 +275,24 @@ function CopyFromExisting({ value, onChange }: Props) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by Job Title OR Job ID"
-          className="h-11 w-full rounded-md border border-[#E4E1EE] bg-white py-2 pl-10 pr-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          aria-invalid={errors?.sourceJobId ? true : undefined}
+          aria-describedby={
+            errors?.sourceJobId ? 'copy-job-error' : undefined
+          }
+          className="h-11 w-full rounded-md border border-[#E4E1EE] bg-white py-2 pl-10 pr-3 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
         />
       </label>
 
-      <p className="mt-3 text-xs text-[#8B8B9E]">{countLabel}</p>
+      {errors?.sourceJobId ? (
+        <p id="copy-job-error" className="mt-2 text-xs text-[#C62828]">
+          {errors.sourceJobId}
+        </p>
+      ) : null}
+
+      <p className="mt-3 text-xs text-[#6B6B80]">{countLabel}</p>
 
       {filtered.length === 0 ? (
-        <p className="py-8 text-center text-sm text-[#8B8B9E]">
+        <p className="py-8 text-center text-sm text-[#6B6B80]">
           No jobs match that search.
         </p>
       ) : (
@@ -291,17 +313,22 @@ function CopyFromExisting({ value, onChange }: Props) {
                   )}
                 >
                   <span className="min-w-0">
-                    <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="truncate text-sm font-semibold text-[#1a1a2e]">
                         {row.title}
                       </span>
                       {row.code ? (
-                        <span className="shrink-0 text-sm font-medium text-[#8B8B9E]">
+                        <span className="shrink-0 text-sm font-medium text-[#6B6B80]">
                           {row.code}
                         </span>
                       ) : null}
+                      {row.listing ? (
+                        <StatusPillBadge
+                          option={jobStatusPillOption(row.listing.status)}
+                        />
+                      ) : null}
                     </span>
-                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#8B8B9E]">
+                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6B6B80]">
                       {row.location ? (
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -373,6 +400,7 @@ function ProvidedRoleBanner({
 function ScratchFields({
   value,
   onChange,
+  errors,
   split = false,
 }: Props & { split?: boolean }) {
   return (
@@ -389,6 +417,7 @@ function ScratchFields({
           label="Job Title"
           requiredMark
           placeholder="Enter job title"
+          error={errors?.jobTitle}
           value={value.jobTitle}
           onChange={(event) => onChange({ jobTitle: event.target.value })}
           helperText="Be specific and use standard industry titles."
@@ -408,7 +437,7 @@ function ScratchFields({
 const JD_MAX_BYTES = 10 * 1024 * 1024
 const JD_FILE_PATTERN = /\.(pdf|doc|docx|txt)$/i
 
-function UploadJd({ value, onChange }: Props) {
+function UploadJd({ value, onChange, errors }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [fileName, setFileName] = useState('')
   const [dragging, setDragging] = useState(false)
@@ -488,7 +517,7 @@ function UploadJd({ value, onChange }: Props) {
         <p className="text-sm font-semibold text-[#1a1a2e]">
           Drag & drop your JD here
         </p>
-        <p className="mt-1 text-xs text-[#A0A0B2]">
+        <p className="mt-1 text-xs text-[#6B6B80]">
           PDF, DOC, DOCX or TXT · up to 10 MB
         </p>
         {fileName ? (
@@ -505,7 +534,7 @@ function UploadJd({ value, onChange }: Props) {
 
       <div className="my-6 flex items-center gap-4">
         <span className="h-px flex-1 bg-[#E6E4EF]" />
-        <span className="text-xs font-medium tracking-wide text-[#8B8B9E]">
+        <span className="text-xs font-medium tracking-wide text-[#6B6B80]">
           OR Paste below
         </span>
         <span className="h-px flex-1 bg-[#E6E4EF]" />
@@ -513,6 +542,7 @@ function UploadJd({ value, onChange }: Props) {
 
       <Textarea
         label="Paste JD text"
+        error={errors?.jobDescription}
         rows={6}
         value={value.jobDescription}
         placeholder="Paste the job description here..."

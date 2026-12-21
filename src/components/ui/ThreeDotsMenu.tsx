@@ -19,6 +19,8 @@ export type ThreeDotsMenuItem = {
   disabled?: boolean
   /** Optional destructive styling for delete/remove actions */
   destructive?: boolean
+  /** Draws a divider above this item to start a new group */
+  dividerBefore?: boolean
 }
 
 export type ThreeDotsMenuProps = {
@@ -36,9 +38,10 @@ export type ThreeDotsMenuProps = {
   /**
    * Overlay opens on this side of the trigger.
    * Jobs design: menu left of ⋮ with caret pointing right.
+   * `bottom` drops the menu under the trigger, without a caret.
    */
-  side?: 'left' | 'right'
-  /** Vertical alignment relative to the trigger */
+  side?: 'left' | 'right' | 'bottom'
+  /** Alignment along the trigger edge (horizontal when `side` is `bottom`) */
   align?: 'center' | 'start' | 'end'
   /** Show the caret pointing at the trigger (design default: true) */
   showCaret?: boolean
@@ -60,6 +63,7 @@ type MenuCoords = {
 
 const MENU_GAP = 12
 const VIEWPORT_PAD = 8
+const DROPDOWN_GAP = 6
 
 /**
  * App-wide 3-dots (⋮) menu overlay.
@@ -106,6 +110,31 @@ export function ThreeDotsMenu({
     const menuRect = menu.getBoundingClientRect()
     const menuW = menuRect.width || menu.offsetWidth
     const menuH = menuRect.height || menu.offsetHeight
+
+    if (side === 'bottom') {
+      const preferredLeft =
+        align === 'start'
+          ? rect.left
+          : align === 'end'
+            ? rect.right - menuW
+            : rect.left + rect.width / 2 - menuW / 2
+      const below = rect.bottom + DROPDOWN_GAP
+      const above = rect.top - DROPDOWN_GAP - menuH
+      // Open upwards only when it fits there and not below
+      const opensUp =
+        below + menuH > window.innerHeight - VIEWPORT_PAD &&
+        above >= VIEWPORT_PAD
+
+      setCoords({
+        top: opensUp ? above : below,
+        left: Math.max(
+          VIEWPORT_PAD,
+          Math.min(preferredLeft, window.innerWidth - menuW - VIEWPORT_PAD),
+        ),
+        caretTop: 0,
+      })
+      return
+    }
 
     let left =
       side === 'left'
@@ -214,7 +243,7 @@ export function ThreeDotsMenu({
               menuClassName,
             )}
           >
-            {showCaret && coords ? (
+            {showCaret && side !== 'bottom' && coords ? (
               <span
                 aria-hidden="true"
                 /* Arrow sits on the right edge of the menu, pointing toward the ⋮ */
@@ -225,7 +254,13 @@ export function ThreeDotsMenu({
 
             <ul className="flex max-h-[min(24rem,calc(100vh-1rem))] flex-col overflow-y-auto">
               {items.map((item) => (
-                <li key={item.id} role="none">
+                <li
+                  key={item.id}
+                  role="none"
+                  className={cn(
+                    item.dividerBefore && 'mt-1 border-t border-[#E8E6F0] pt-1',
+                  )}
+                >
                   <button
                     type="button"
                     role="menuitem"

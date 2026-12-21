@@ -638,18 +638,118 @@ export function filterDiscoveryCandidates(
   })
 }
 
+/** Most frequent values first; ties keep their original order. */
+function topByCount(values: string[], limit: number): Array<[string, number]> {
+  const counts = new Map<string, number>()
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1)
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit)
+}
+
+/** Summary of the whole result set, so it always agrees with the list. */
 export function buildAssistantSummary(
-  count: number,
   candidates: DiscoveryCandidate[],
 ): string {
-  const companies = [...new Set(candidates.slice(0, 12).map((c) => c.company))]
-    .slice(0, 3)
+  if (candidates.length === 0) {
+    return 'No candidates matched your criteria. Try removing a skill, widening the location or changing the experience range.'
+  }
+
+  if (candidates.length === 1) {
+    const [only] = candidates
+    return `The search found 1 candidate: ${only.name}, ${only.title} at ${only.company}. Skills: ${only.skills.slice(0, 3).join(', ')}.`
+  }
+
+  const companies = topByCount(
+    candidates.map((candidate) => candidate.company),
+    3,
+  )
+    .map(([company, count]) => `${company} (${count})`)
     .join(', ')
-  const skills = [...new Set(candidates.flatMap((c) => c.skills))]
-    .slice(0, 3)
+  const skills = topByCount(
+    candidates.flatMap((candidate) => candidate.skills),
+    3,
+  )
+    .map(([skill]) => skill)
     .join(', ')
 
-  return `The search yielded ${count} candidates who match your criteria, showcasing a notable concentration from top companies like ${companies || 'leading firms'}, with core strengths in ${skills || 'in-demand skills'}.`
+  return `The search found ${candidates.length} candidates. Most common employers: ${companies}. Most common skills: ${skills}.`
+}
+
+function mentionsSkill(text: string, skill: string): boolean {
+  const escaped = skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(^|[^a-z0-9])${escaped}(?![a-z0-9])`, 'i').test(text)
+}
+
+/** Split a candidate's skills into the ones searched for and the rest. */
+export function splitMatchedSkills(
+  skills: string[],
+  searchText: string,
+): { matched: string[]; others: string[] } {
+  return {
+    matched: skills.filter((skill) => mentionsSkill(searchText, skill)),
+    others: skills.filter((skill) => !mentionsSkill(searchText, skill)),
+  }
+}
+
+const PLACE_NAMES: Array<[hint: string, label: string]> = [
+  ['jeddah', 'Jeddah'],
+  ['riyadh', 'Riyadh'],
+  ['abu dhabi', 'Abu Dhabi'],
+  ['dubai', 'Dubai'],
+  ['ahmedabad', 'Ahmedabad'],
+  ['bengaluru', 'Bengaluru'],
+  ['bangalore', 'Bengaluru'],
+  ['mumbai', 'Mumbai'],
+  ['delhi', 'Delhi'],
+  ['london', 'London'],
+  ['doha', 'Doha'],
+  ['saudi', 'Saudi Arabia'],
+  ['ksa', 'Saudi Arabia'],
+  ['uae', 'UAE'],
+  ['india', 'India'],
+  ['gcc', 'GCC'],
+  ['mena', 'MENA'],
+  ['remote', 'Remote'],
+]
+
+/** The actual values recognised in the prompt, shown on the criteria chips. */
+export function describePromptCriteria(
+  prompt: string,
+): Partial<Record<PromptFilterId, string>> {
+  const places = PLACE_NAMES.filter(([hint]) => mentionsSkill(prompt, hint)).map(
+    ([, label]) => label,
+  )
+  const skills = SKILL_POOL.filter((skill) => mentionsSkill(prompt, skill))
+  const range = prompt.match(/(\d+)\s*(?:to|-|–)\s*(\d+)\s*(?:years?|yrs?)/i)
+  const minimum = prompt.match(/(\d+)\s*(\+?)\s*(?:years?|yrs?)/i)
+  const radius = prompt.match(/(\d+)\s*(km|kilometers|miles|mi)\b/i)
+  const score = prompt.match(/(\d+)\s*%/)
+
+  return {
+    skills: skills.join(', ') || undefined,
+    experience: range
+      ? `${range[1]}–${range[2]} years`
+      : minimum
+        ? `${minimum[1]}${minimum[2]} years`
+        : undefined,
+    location: [...new Set(places)].join(', ') || undefined,
+    jobRadius: radius ? `${radius[1]} ${radius[2].toLowerCase()}` : undefined,
+    score: score ? `${score[1]}%` : undefined,
+  }
+}
+
+const SOURCE_STORAGE_KEY = 'rst_discovery_source'
+
+/** Last source the recruiter chose; free internal candidates the first time. */
+export function getSavedDiscoverySource(): DiscoverySource {
+  const saved = localStorage.getItem(SOURCE_STORAGE_KEY)
+  return (
+    DISCOVERY_SOURCE_OPTIONS.find((option) => option === saved) ??
+    'Internal Candidates'
+  )
+}
+
+export function saveDiscoverySource(source: DiscoverySource) {
+  localStorage.setItem(SOURCE_STORAGE_KEY, source)
 }
 
 export const AVATAR_TONES = [

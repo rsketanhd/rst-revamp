@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode } from 'react'
+import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
 
 export function StepHeader({
@@ -11,7 +11,7 @@ export function StepHeader({
   return (
     <div className="mb-6">
       <h2 className="text-lg font-bold text-[#2D2061]">{title}</h2>
-      <p className="mt-0.5 text-sm text-[#8B8B9E]">{description}</p>
+      <p className="mt-0.5 text-sm text-[#6B6B80]">{description}</p>
     </div>
   )
 }
@@ -49,20 +49,29 @@ export function FormGrid({
 
 /** Lightweight labeled text input matching jobs form styling */
 export function FieldInput({
+  id,
   label,
   requiredMark,
   helperText,
+  error,
   className,
   ...props
 }: InputHTMLAttributes<HTMLInputElement> & {
   label?: string
   requiredMark?: boolean
   helperText?: string
+  error?: string
 }) {
+  const fallbackId = useId()
+  const inputId = id ?? props.name ?? fallbackId
+
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       {label ? (
-        <label className="text-xs font-medium text-[#2D2061]">
+        <label
+          htmlFor={inputId}
+          className="text-xs font-medium text-[#2D2061]"
+        >
           {label}
           {requiredMark ? (
             <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
@@ -72,16 +81,32 @@ export function FieldInput({
         </label>
       ) : null}
       <input
+        id={inputId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={
+          error
+            ? `${inputId}-error`
+            : helperText
+              ? `${inputId}-help`
+              : undefined
+        }
         className={cn(
           'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061]',
-          'placeholder:text-[#A0A0B2] outline-none transition-colors',
+          'placeholder:text-[#6B6B80] outline-none transition-colors',
           'focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+          error && '!border-[#E53935] focus:ring-[#E53935]/15',
           className,
         )}
         {...props}
       />
-      {helperText ? (
-        <p className="text-xs text-[#8B8B9E]">{helperText}</p>
+      {error ? (
+        <p id={`${inputId}-error`} className="text-xs text-[#C62828]">
+          {error}
+        </p>
+      ) : helperText ? (
+        <p id={`${inputId}-help`} className="text-xs text-[#6B6B80]">
+          {helperText}
+        </p>
       ) : null}
     </div>
   )
@@ -96,7 +121,7 @@ export function ReviewField({
 }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs text-[#8B8B9E]">{label}</p>
+      <p className="text-xs text-[#6B6B80]">{label}</p>
       <p className="mt-0.5 text-sm font-semibold text-[#1a1a2e]">{value || '—'}</p>
     </div>
   )

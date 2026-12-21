@@ -66,6 +66,9 @@ export { RoleManagementPanel } from './RoleManagementPanel'
 export { AdminPanel } from './AdminPanel'
 export { DocumentsSettingsPanel } from './DocumentsSettingsPanel'
 export { MaskingSettingsPanel } from './MaskingSettingsPanel'
+export { BillingPanel } from './billing/BillingPanel'
+export { SingleSignOnPanel } from './signin/SingleSignOnPanel'
+export { CandidateSignInPanel } from './signin/CandidateSignInPanel'
 export { LicenseLimitsPanel } from './LicenseLimitsPanel'
 export { TalentCrmConfigPanel } from './TalentCrmConfigPanel'
 export { JeevesAiConfigPanel } from './JeevesAiConfigPanel'
@@ -95,6 +98,7 @@ export {
   DEFAULT_CANDIDATES_SECTION,
   DEFAULT_CANDIDATE_DISCOVERY_SECTION,
   DEFAULT_APPROVALS_SECTION,
+  DEFAULT_BILLING_SECTION,
   DEFAULT_OFFER_MANAGEMENT_SECTION,
   DEFAULT_JOBS_SECTION,
   DEFAULT_TALENT_CRM_SECTION,

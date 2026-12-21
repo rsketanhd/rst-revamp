@@ -25,8 +25,44 @@ import {
   setAuthEmail,
 } from '../lib/copilot'
 import { reactivateAccountOnLogin } from '../data/accountSettings'
+import { usePageTitle } from '../lib/usePageTitle'
 
 type AuthView = 'sign-in' | 'sign-up' | 'forgot-password' | 'check-mail'
+
+const SIGN_IN_HELP = [
+  {
+    question: 'I forgot my password',
+    answer:
+      'Select “Forgot password?” on the sign-in form and enter your email to get a reset link.',
+  },
+  {
+    question: 'My email or password is not accepted',
+    answer:
+      'Check that the right account type, Recruiter or Candidate, is selected at the top. Passwords are case-sensitive.',
+  },
+  {
+    question: 'I don’t have an account',
+    answer:
+      'Candidates can switch to Candidate and select “Sign Up”. Recruiters should ask their company administrator for access.',
+  },
+]
+
+function pageTitle(view: AuthView, role: UserRole): string {
+  switch (view) {
+    case 'sign-in':
+      return role === 'candidate' ? 'Candidate sign in' : 'Sign in'
+    case 'sign-up':
+      return 'Candidate sign up'
+    case 'forgot-password':
+      return 'Reset password'
+    case 'check-mail':
+      return 'Check your mail'
+    default: {
+      const exhaustive: never = view
+      return exhaustive
+    }
+  }
+}
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -35,6 +71,8 @@ export function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isHelpOpen, setIsHelpOpen] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
+
+  usePageTitle(pageTitle(view, role))
 
   const showRoleChrome = view === 'sign-in' || view === 'sign-up'
 
@@ -184,6 +222,8 @@ export function LoginPage() {
 
       <HelpFeedbackModal
         open={isHelpOpen}
+        topics={SIGN_IN_HELP}
+        topicsTitle="Common sign-in problems"
         onClose={() => setIsHelpOpen(false)}
         onSubmit={async (payload) => {
           console.info('feedback submit', payload)

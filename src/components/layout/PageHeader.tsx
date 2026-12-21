@@ -45,7 +45,7 @@ export function PageHeader({
         </h1>
         <div
           className={cn(
-            'mt-0.5 text-sm font-normal text-[#8B8B9E]',
+            'mt-0.5 text-sm font-normal text-[#6B6B80]',
             subtitleClassName,
           )}
         >

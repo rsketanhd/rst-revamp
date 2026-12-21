@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, Send, Upload } from 'lucide-react'
 import { cn } from '../lib/cn'
+import { matchesSearch } from '../lib/textSearch'
 import { PageContainer, PageHeader } from '../components/layout'
 import {
   countCandidateFilters,
+  DEFAULT_EXPERIENCE,
   emptyCandidatesMoreFilters,
   getCandidates,
   PORTAL_ACCESS_META,
@@ -17,6 +19,7 @@ import {
   BulkActionsBar,
   Button,
   ConfigureColumnsPanel,
+  ConfirmDeleteModal,
   FilterCtaButton,
   DataTable,
   DataTableActionsHeader,
@@ -32,9 +35,14 @@ import {
   Pagination,
   StatusPillBadge,
   ThreeDotsMenu,
+  toast,
   type TableColumnConfig,
 } from '../components/ui'
 import { getApplicantRowMenuItems } from '../components/applications/applicantRowActions'
+import {
+  ActiveFilterChips,
+  type ActiveFilterChip,
+} from '../components/candidates/ActiveFilterChips'
 import { CandidatesMoreFiltersPanel } from '../components/candidates/CandidatesMoreFiltersPanel'
 import { ImportCandidatesPanel } from '../components/candidates/ImportCandidatesPanel'
 import { ProfileCompletionCell } from '../components/candidates/ProfileCompletionCell'
@@ -60,22 +68,54 @@ type CandidateColumnId =
 const DEFAULT_CANDIDATE_COLUMNS: Array<
   TableColumnConfig & { id: CandidateColumnId }
 > = [
-  { id: 'candidateId', label: 'Candidate ID', visible: true },
+  // What recruiters compare first; IDs and contact details follow
   { id: 'name', label: 'Name', visible: true },
+  { id: 'designation', label: 'Designation', visible: true },
+  { id: 'experience', label: 'Experience (Total)', visible: true },
+  { id: 'skills', label: 'Skills', visible: true },
+  { id: 'city', label: 'City', visible: true },
+  { id: 'profileCompleted', label: 'Profile (%)', visible: true },
+  { id: 'portalAccess', label: 'Candidate Portal Access', visible: true },
+  { id: 'candidateId', label: 'Candidate ID', visible: true },
   { id: 'email', label: 'Email', visible: true },
   { id: 'phone', label: 'Phone', visible: true },
   { id: 'linkedin', label: 'LinkedIn', visible: true },
   { id: 'country', label: 'Country', visible: true },
-  { id: 'city', label: 'City', visible: true },
-  { id: 'designation', label: 'Designation', visible: true },
   { id: 'source', label: 'Source', visible: false },
   { id: 'createdBy', label: 'Created By', visible: false },
-  { id: 'skills', label: 'Skills', visible: false },
-  { id: 'experience', label: 'Experience (Total)', visible: false },
-  { id: 'profileCompleted', label: 'Profile (%)', visible: true },
-  { id: 'portalAccess', label: 'Candidate Portal Access', visible: true },
   { id: 'associatedJob', label: 'Associated to Job', visible: false },
 ]
+
+type CandidateSort = { column: CandidateColumnId; direction: 'asc' | 'desc' }
+
+function sortValue(
+  candidate: Candidate,
+  column: CandidateColumnId,
+): string | number {
+  switch (column) {
+    case 'experience':
+      return candidate.experienceYears
+    case 'profileCompleted':
+      return candidate.profileCompletion
+    case 'portalAccess':
+      return portalAccessLabel(candidate.portalAccess)
+    default:
+      return candidate[column]
+  }
+}
+
+const SINGLE_VALUE_FILTERS = [
+  ['source', 'Source'],
+  ['createdBy', 'Created by'],
+  ['skills', 'Skill'],
+  ['companies', 'Company'],
+  ['job', 'Job'],
+  ['applicationStatus', 'Status'],
+] as const
+
+function candidateCountLabel(count: number): string {
+  return `${count} ${count === 1 ? 'candidate' : 'candidates'}`
+}
 
 /**
  * Candidates list — search, scope, and the design table columns.
@@ -95,13 +135,18 @@ export function CandidatesPage() {
     emptyCandidatesMoreFilters,
   )
   const [selected, setSelected] = useState<Record<string, boolean>>({})
+  const [sort, setSort] = useState<CandidateSort | null>(null)
+  const [deletedIds, setDeletedIds] = useState<ReadonlySet<string>>(new Set())
+  const [blockedIds, setBlockedIds] = useState<ReadonlySet<string>>(new Set())
+  const [confirmAction, setConfirmAction] = useState<'block' | 'delete' | null>(
+    null,
+  )
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-
     return allCandidates.filter((candidate) => {
+      if (deletedIds.has(candidate.id)) return false
       if (scope === 'my' && !candidate.isMine) return false
       if (
         candidate.experienceYears < moreFilters.experience[0] ||
@@ -149,30 +194,41 @@ export function CandidatesPage() {
       ) {
         return false
       }
-      if (!needle) return true
-      const haystack = [
-        candidate.candidateId,
-        candidate.name,
-        candidate.email,
-        candidate.phone,
-        candidate.linkedin,
-        candidate.country,
-        candidate.city,
-        candidate.designation,
-        candidate.source,
-        candidate.skills,
-        portalAccessLabel(candidate.portalAccess),
-      ]
-        .join(' ')
-        .toLowerCase()
-      return haystack.includes(needle)
+      return matchesSearch(
+        [
+          candidate.candidateId,
+          candidate.name,
+          candidate.email,
+          candidate.phone,
+          candidate.linkedin,
+          candidate.country,
+          candidate.city,
+          candidate.designation,
+          candidate.source,
+          candidate.skills,
+          portalAccessLabel(candidate.portalAccess),
+        ],
+        query,
+      )
     })
-  }, [allCandidates, scope, query, moreFilters])
+  }, [allCandidates, deletedIds, scope, query, moreFilters])
+
+  const sorted = useMemo(() => {
+    if (!sort) return filtered
+    const order = sort.direction === 'asc' ? 1 : -1
+    return [...filtered].sort((a, b) => {
+      const left = sortValue(a, sort.column)
+      const right = sortValue(b, sort.column)
+      return typeof left === 'number' && typeof right === 'number'
+        ? (left - right) * order
+        : String(left).localeCompare(String(right)) * order
+    })
+  }, [filtered, sort])
 
   const totalFound = filtered.length
   const totalPages = Math.max(1, Math.ceil(totalFound / rowsPerPage))
   const currentPage = Math.min(page, totalPages)
-  const pageRows = filtered.slice(
+  const pageRows = sorted.slice(
     (currentPage - 1) * rowsPerPage,
     currentPage * rowsPerPage,
   )
@@ -212,7 +268,85 @@ export function CandidatesPage() {
   }
 
   function handleBulkAction(actionId: string) {
+    if (actionId === 'block' || actionId === 'delete') {
+      setConfirmAction(actionId)
+      return
+    }
     console.info('candidate bulk action', actionId, selectedIds)
+  }
+
+  function handleConfirmAction() {
+    const people = candidateCountLabel(selectedCount)
+    if (confirmAction === 'delete') {
+      setDeletedIds((current) => new Set([...current, ...selectedIds]))
+      toast.success(`${people} deleted.`)
+    } else {
+      setBlockedIds((current) => new Set([...current, ...selectedIds]))
+      toast.success(`${people} blocked.`)
+    }
+    setConfirmAction(null)
+    clearSelection()
+  }
+
+  function toggleSort(column: CandidateColumnId) {
+    setSort((current) => {
+      if (current?.column !== column) return { column, direction: 'asc' }
+      return current.direction === 'asc' ? { column, direction: 'desc' } : null
+    })
+    setPage(1)
+  }
+
+  function updateFilters(patch: Partial<CandidatesMoreFilters>) {
+    setMoreFilters((current) => ({ ...current, ...patch }))
+    setPage(1)
+  }
+
+  function clearSearch() {
+    setQuery('')
+    setPage(1)
+  }
+
+  function clearAllFilters() {
+    clearSearch()
+    setMoreFilters(emptyCandidatesMoreFilters)
+  }
+
+  const filterChips: ActiveFilterChip[] = []
+  if (query.trim()) {
+    filterChips.push({
+      id: 'search',
+      label: `Search: “${query.trim()}”`,
+      onRemove: clearSearch,
+    })
+  }
+  if (
+    moreFilters.experience[0] !== DEFAULT_EXPERIENCE[0] ||
+    moreFilters.experience[1] !== DEFAULT_EXPERIENCE[1]
+  ) {
+    filterChips.push({
+      id: 'experience',
+      label: `Experience: ${moreFilters.experience[0]}–${moreFilters.experience[1]} yrs`,
+      onRemove: () => updateFilters({ experience: DEFAULT_EXPERIENCE }),
+    })
+  }
+  for (const [key, label] of SINGLE_VALUE_FILTERS) {
+    if (moreFilters[key]) {
+      filterChips.push({
+        id: key,
+        label: `${label}: ${moreFilters[key]}`,
+        onRemove: () => updateFilters({ [key]: '' }),
+      })
+    }
+  }
+  for (const tag of moreFilters.tags) {
+    filterChips.push({
+      id: `tag-${tag}`,
+      label: `Tag: ${tag}`,
+      onRemove: () =>
+        updateFilters({
+          tags: moreFilters.tags.filter((item) => item !== tag),
+        }),
+    })
   }
 
   const visibleColumns = useMemo(
@@ -234,6 +368,11 @@ export function CandidatesPage() {
             >
               {candidate.name}
             </Link>
+            {blockedIds.has(candidate.id) ? (
+              <span className="ml-2 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[11px] font-semibold text-[#B42318]">
+                Blocked
+              </span>
+            ) : null}
           </DataTableTd>
         )
       case 'email':
@@ -305,7 +444,19 @@ export function CandidatesPage() {
     <PageContainer contentClassName="gap-5">
       <PageHeader
         title="Candidates"
-        subtitle="Monitor and optimize your job postings performance"
+        subtitle={
+          <>
+            Find and manage people already in your database. To search by
+            describing a role, use{' '}
+            <Link
+              to="/candidate-discovery"
+              className="font-medium text-[#2D2061] underline underline-offset-2"
+            >
+              Candidate Discovery
+            </Link>
+            .
+          </>
+        }
         actions={
           <Button
             type="button"
@@ -323,7 +474,7 @@ export function CandidatesPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -334,9 +485,9 @@ export function CandidatesPage() {
               setQuery(event.target.value)
               setPage(1)
             }}
-            placeholder="Type here to search"
+            placeholder="Search name, ID, designation, skill or city"
             aria-label="Search candidates"
-            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
           />
           <span
             className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
@@ -374,20 +525,17 @@ export function CandidatesPage() {
         />
       </div>
 
+      <ActiveFilterChips chips={filterChips} onClearAll={clearAllFilters} />
+
       {showBulkActions ? (
         <BulkActionsBar
           selectedCount={selectedCount}
           entityLabel="Candidates"
-          actions={getCandidateBulkActions()}
+          actions={getCandidateBulkActions(selectedCount)}
+          actionsAlign="end"
           onAction={handleBulkAction}
           onClear={clearSelection}
-          selectAll={{
-            checked: allPageSelected,
-            indeterminate: somePageSelected,
-            label: 'Select All',
-            onChange: toggleAll,
-          }}
-          className="border-[#e0dde8] bg-[#F2F1F6] shadow-none"
+          className="shadow-none"
         />
       ) : null}
 
@@ -414,6 +562,9 @@ export function CandidatesPage() {
           <DataTableTh checkbox>
             <input
               type="checkbox"
+              ref={(input) => {
+                if (input) input.indeterminate = somePageSelected
+              }}
               checked={allPageSelected}
               onChange={(event) => toggleAll(event.target.checked)}
               aria-label="Select all candidates on this page"
@@ -429,6 +580,8 @@ export function CandidatesPage() {
               sortable={
                 column.id !== 'linkedin' && column.id !== 'portalAccess'
               }
+              direction={sort?.column === column.id ? sort.direction : null}
+              onSort={() => toggleSort(column.id as CandidateColumnId)}
             />
           ))}
           <DataTableActionsHeader onSettingsClick={() => setColumnsOpen(true)} />
@@ -460,7 +613,35 @@ export function CandidatesPage() {
 
           {pageRows.length === 0 ? (
             <DataTableEmpty colSpan={colSpan}>
-              No candidates match the current filters.
+              <p className="font-semibold text-[#2D2061]">
+                No candidates match your search or filters
+              </p>
+              <p className="mt-1">
+                {filterChips.length > 0
+                  ? 'Remove a filter, or describe who you need in Candidate Discovery.'
+                  : 'Upload a resume, or find people in Candidate Discovery.'}
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-3">
+                {filterChips.length > 0 ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={clearAllFilters}
+                    className="!h-9 !rounded-md !border-[#2D2061]/40 !text-[#2D2061]"
+                  >
+                    Clear all filters
+                  </Button>
+                ) : null}
+                <Link
+                  to="/candidate-discovery"
+                  state={query.trim() ? { prompt: query.trim() } : undefined}
+                  className="inline-flex h-9 items-center rounded-md bg-[#2D2061] px-4 text-sm font-medium text-white transition-colors hover:bg-[#241a52]"
+                >
+                  {query.trim()
+                    ? `Search “${query.trim()}” in Candidate Discovery`
+                    : 'Open Candidate Discovery'}
+                </Link>
+              </div>
             </DataTableEmpty>
           ) : null}
         </DataTableBody>
@@ -471,6 +652,23 @@ export function CandidatesPage() {
         onClose={() => setColumnsOpen(false)}
         columns={columns}
         onApply={setColumns}
+      />
+
+      <ConfirmDeleteModal
+        open={confirmAction !== null}
+        title={confirmAction === 'block' ? 'Block Candidates' : 'Delete Candidates'}
+        confirmLabel={
+          confirmAction === 'block'
+            ? `Block ${selectedCount}`
+            : `Delete ${selectedCount}`
+        }
+        message={
+          confirmAction === 'block'
+            ? `Block ${candidateCountLabel(selectedCount)}?`
+            : `Delete ${candidateCountLabel(selectedCount)}? This action cannot be undone.`
+        }
+        onClose={() => setConfirmAction(null)}
+        onConfirm={handleConfirmAction}
       />
 
       <ImportCandidatesPanel

@@ -21,6 +21,7 @@ import { KnowledgebaseArticlePage } from './pages/KnowledgebaseArticlePage'
 import { KnowledgebasePage } from './pages/KnowledgebasePage'
 import { CopilotSetupPage } from './pages/CopilotSetupPage'
 import { LoginPage } from './pages/LoginPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import { ModulePage } from './pages/ModulePage'
 import { MyApplicationsPage } from './pages/MyApplicationsPage'
 import { MyDocumentsPage } from './pages/MyDocumentsPage'
@@ -32,6 +33,9 @@ import { OneWayInterviewDetailPage } from './pages/OneWayInterviewDetailPage'
 import { OneWayViewAssessmentPage } from './pages/OneWayViewAssessmentPage'
 import { OneWayInterviewsPage } from './pages/OneWayInterviewsPage'
 import { ReportsPage } from './pages/ReportsPage'
+import { OfferManagementReportPage } from './pages/OfferManagementReportPage'
+import { TalentCrmReportPage } from './pages/TalentCrmReportPage'
+import { UsageReportPage } from './pages/UsageReportPage'
 import { JobStatisticsOverviewPage } from './pages/JobStatisticsOverviewPage'
 import { HiringStageTimeAnalyticsPage } from './pages/HiringStageTimeAnalyticsPage'
 import { OfferHiredDistributionPage } from './pages/OfferHiredDistributionPage'
@@ -217,12 +221,21 @@ export default function App() {
               path="/reports/offer-hired-distribution"
               element={<OfferHiredDistributionPage />}
             />
+            <Route
+              path="/reports/offer-management"
+              element={<OfferManagementReportPage />}
+            />
+            <Route
+              path="/reports/talent-crm"
+              element={<TalentCrmReportPage />}
+            />
+            <Route path="/reports/usage-report" element={<UsageReportPage />} />
             <Route path="/settings" element={<SettingsLandingPage />} />
             <Route path="/settings/:sectionId" element={<SettingsPage />} />
           </Route>
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </ToastProvider>

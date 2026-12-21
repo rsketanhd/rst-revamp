@@ -168,7 +168,7 @@ export function ConfigureColumnsPanel({
             >
               <span
                 className={cn(
-                  'inline-flex shrink-0 text-[#8B8B9E]',
+                  'inline-flex shrink-0 text-[#6B6B80]',
                   column.locked && 'opacity-40',
                 )}
                 aria-hidden="true"

@@ -47,7 +47,7 @@ export function SuccessMessage({
         {title}
       </h2>
       {description ? (
-        <p className="mt-2 max-w-md text-sm text-[#8B8B9E]">{description}</p>
+        <p className="mt-2 max-w-md text-sm text-[#6B6B80]">{description}</p>
       ) : null}
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

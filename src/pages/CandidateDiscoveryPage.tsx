@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { BookmarkPlus, X } from 'lucide-react'
 import { PageContainer } from '../components/layout'
 import {
@@ -20,6 +21,8 @@ import {
   emptyDiscoveryListFilters,
   filterDiscoveryCandidates,
   getDiscoveryCandidates,
+  getSavedDiscoverySource,
+  saveDiscoverySource,
   type ChatMessage,
   type DiscoveryListFilters,
   type DiscoverySource,
@@ -35,16 +38,23 @@ type MobileResultsPane = 'chat' | 'list'
 export function CandidateDiscoveryPage() {
   const allCandidates = useMemo(() => getDiscoveryCandidates(), [])
 
+  const location = useLocation()
+  // Set when arriving from an empty Candidates search
+  const initialPrompt =
+    (location.state as { prompt?: string } | null)?.prompt ?? DEFAULT_PROMPT
+
   const [view, setView] = useState<ViewMode>('prompt')
-  const [prompt, setPrompt] = useState(DEFAULT_PROMPT)
-  const [activePrompt, setActivePrompt] = useState(DEFAULT_PROMPT)
+  const [prompt, setPrompt] = useState(initialPrompt)
+  const [activePrompt, setActivePrompt] = useState(initialPrompt)
   const [promptFilters, setPromptFilters] = useState(() =>
-    detectPromptCriteria(DEFAULT_PROMPT),
+    detectPromptCriteria(initialPrompt),
   )
   const [manualFilters, setManualFilters] = useState<
     Partial<Record<PromptFilterId, boolean>>
   >({})
-  const [sourcing, setSourcing] = useState<DiscoverySource>('Internal Candidates')
+  const [sourcing, setSourcing] = useState<DiscoverySource>(
+    getSavedDiscoverySource,
+  )
   const [listFilters, setListFilters] = useState<DiscoveryListFilters>(
     emptyDiscoveryListFilters,
   )
@@ -145,7 +155,7 @@ export function CandidateDiscoveryPage() {
       {
         id: `a-sum-${Date.now()}`,
         role: 'assistant',
-        content: buildAssistantSummary(filtered.length, filtered),
+        content: buildAssistantSummary(filtered),
       },
     ])
     setView('results')
@@ -172,7 +182,7 @@ export function CandidateDiscoveryPage() {
       {
         id: `a-${Date.now()}`,
         role: 'assistant',
-        content: buildAssistantSummary(filtered.length, filtered),
+        content: buildAssistantSummary(filtered),
       },
     ])
     setSelected({})
@@ -225,7 +235,10 @@ export function CandidateDiscoveryPage() {
           promptFilters={promptFilters}
           onToggleFilter={togglePromptFilter}
           sourcing={sourcing}
-          onSourcingChange={setSourcing}
+          onSourcingChange={(next) => {
+            setSourcing(next)
+            saveDiscoverySource(next)
+          }}
           onSearch={() => runSearch()}
           onUsePrompt={(text) => {
             // Only fill the prompt box — user submits to open results
@@ -389,7 +402,7 @@ export function CandidateDiscoveryPage() {
                   <p className="text-sm font-semibold text-[#2D2061]">
                     No candidates match these filters
                   </p>
-                  <p className="mt-1 text-sm text-[#8B8B9E]">
+                  <p className="mt-1 text-sm text-[#6B6B80]">
                     Adjust your prompt, chat refinement, or Filters to expand
                     results.
                   </p>
@@ -399,6 +412,7 @@ export function CandidateDiscoveryPage() {
                   <DiscoveryCandidateCard
                     key={candidate.id}
                     candidate={candidate}
+                    searchText={`${activePrompt} ${listFilters.skillsQuery}`}
                     selected={Boolean(selected[candidate.id])}
                     onSelectChange={(checked) =>
                       setSelected((current) => ({

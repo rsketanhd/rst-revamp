@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ChevronDown, ChevronsUpDown, Settings } from 'lucide-react'
+import { ChevronDown, ChevronsUpDown, ChevronUp, Settings } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 /**
@@ -87,13 +87,16 @@ export function DataTableTh({
   children,
   className,
   checkbox,
+  'aria-sort': ariaSort,
 }: {
   children?: ReactNode
   className?: string
   checkbox?: boolean
+  'aria-sort'?: 'ascending' | 'descending' | 'none'
 }) {
   return (
     <th
+      aria-sort={ariaSort}
       className={cn(
         'whitespace-nowrap text-left align-middle text-[12px] font-medium text-[#6B6B80]',
         checkbox
@@ -139,15 +142,33 @@ export function DataTableSortHeader({
     )
   }
 
+  const SortIcon =
+    direction === 'asc'
+      ? ChevronUp
+      : direction === 'desc'
+        ? ChevronDown
+        : ChevronsUpDown
+
   return (
-    <DataTableTh className={className}>
+    <DataTableTh
+      className={className}
+      aria-sort={
+        direction === 'asc'
+          ? 'ascending'
+          : direction === 'desc'
+            ? 'descending'
+            : onSort
+              ? 'none'
+              : undefined
+      }
+    >
       <button
         type="button"
         onClick={onSort}
         className="inline-flex items-center gap-1 text-[12px] font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
       >
         {label}
-        <ChevronsUpDown
+        <SortIcon
           className={cn(
             'size-3.5 shrink-0',
             direction ? 'text-[#2D2061]' : 'text-[#B0ACC4]',
@@ -244,7 +265,7 @@ export function DataTableEmpty({
     <tr>
       <td
         colSpan={colSpan}
-        className="bg-white px-4 py-12 text-center text-sm text-[#8B8B9E]"
+        className="bg-white px-4 py-12 text-center text-sm text-[#6B6B80]"
       >
         {children}
       </td>

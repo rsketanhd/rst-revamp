@@ -6,6 +6,8 @@ export type ReportMetricGridItem = {
   label: string
   value: string
   description?: string
+  /** "?" tooltip text */
+  help?: string
 }
 
 export type ReportMetricGridProps = {
@@ -30,6 +32,7 @@ export function ReportMetricGrid({ items, className }: ReportMetricGridProps) {
           label={item.label}
           value={item.value}
           description={item.description}
+          help={item.help}
         />
       ))}
     </div>

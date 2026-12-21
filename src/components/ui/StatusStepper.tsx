@@ -38,8 +38,8 @@ function stepClasses(tone: StepTone): { circle: string; label: string } {
       }
     case 'upcoming':
       return {
-        circle: 'bg-[#EBECF2] text-[#8B8FA3]',
-        label: 'font-medium text-[#8B8FA3]',
+        circle: 'bg-[#EBECF2] text-[#6B6B80]',
+        label: 'font-medium text-[#6B6B80]',
       }
     default: {
       const _exhaustive: never = tone

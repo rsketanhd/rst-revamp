@@ -3,6 +3,7 @@ export type ReportCategoryId =
   | 'candidate-reports'
   | 'leadership-reports'
   | 'feature-reports'
+  | 'module-reports'
 
 export type ReportItem = {
   id: string
@@ -76,6 +77,12 @@ export const REPORT_CATEGORIES: ReportCategory[] = [
         description:
           'Track user activity, license usage, and account utilization.',
       },
+      {
+        id: 'usage-report',
+        title: 'Usage Report',
+        description:
+          'Review feature consumption against plan limits and who opened sensitive data.',
+      },
     ],
   },
   {
@@ -96,6 +103,27 @@ export const REPORT_CATEGORIES: ReportCategory[] = [
         title: 'Job Board',
         description:
           'Track job board activity, postings, applications, and source performance.',
+      },
+    ],
+  },
+  {
+    id: 'module-reports',
+    navLabel: 'Module Reports',
+    title: 'Module Reports',
+    description:
+      'Review usage and outcomes for each recruitment module in one place.',
+    reports: [
+      {
+        id: 'offer-management',
+        title: 'Offer Management',
+        description:
+          'Track offers created, approved, accepted, and declined by job and recruiter.',
+      },
+      {
+        id: 'talent-crm',
+        title: 'Talent CRM',
+        description:
+          'Monitor talent pools, campaigns, and candidate engagement over time.',
       },
     ],
   },
@@ -121,6 +149,12 @@ export function getReportDetailPath(reportId: string): string | null {
       return '/reports/hiring-stage-time-analytics'
     case 'offer-to-offer-conversion':
       return '/reports/offer-hired-distribution'
+    case 'offer-management':
+      return '/reports/offer-management'
+    case 'talent-crm':
+      return '/reports/talent-crm'
+    case 'usage-report':
+      return '/reports/usage-report'
     default:
       return null
   }

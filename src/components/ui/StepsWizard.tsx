@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react'
+import { useEffect, useId, useState } from 'react'
+import { Check, ChevronDown } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 export type WizardStep = {
@@ -35,12 +36,45 @@ export function StepsWizard({
   onStepClick,
   className,
 }: StepsWizardProps) {
+  const listId = useId()
+  const [expanded, setExpanded] = useState(false)
+
+  useEffect(() => {
+    setExpanded(false)
+  }, [currentStep])
+
   return (
     <nav
       aria-label="Wizard steps"
       className={cn('w-full min-w-0', className)}
     >
-      <ol className="flex w-full min-w-0 flex-col">
+      {/* Phones: one summary row, so the form starts near the top */}
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={listId}
+        onClick={() => setExpanded((current) => !current)}
+        className="flex w-full items-center justify-between gap-3 rounded-md bg-[#2D2061] px-3.5 py-2.5 text-left text-[13px] text-white sm:hidden"
+      >
+        <span className="min-w-0 truncate">
+          Step {currentStep + 1} of {steps.length}
+          <span className="font-semibold"> · {steps[currentStep]?.label}</span>
+        </span>
+        <ChevronDown
+          className={cn(
+            'size-4 shrink-0 transition-transform',
+            expanded && 'rotate-180',
+          )}
+          aria-hidden="true"
+        />
+      </button>
+      <ol
+        id={listId}
+        className={cn(
+          'w-full min-w-0 flex-col sm:flex',
+          expanded ? 'flex' : 'hidden',
+        )}
+      >
         {steps.map((step, index) => {
           const isActive = index === currentStep
           const showCompleted = index < currentStep
@@ -65,7 +99,7 @@ export function StepsWizard({
                 className={cn(
                   'relative flex w-full min-w-0 items-center gap-2.5 py-3 pl-3 pr-2.5 text-left sm:pl-3.5',
                   isActive && 'bg-[#2D2061] text-white',
-                  !isActive && 'bg-white text-[#8B8FA3]',
+                  !isActive && 'bg-white text-[#6B6B80]',
                   !isActive && isClickable && 'hover:bg-[#f8f7fb]',
                   !isClickable && !isActive && 'cursor-default',
                 )}
@@ -79,7 +113,7 @@ export function StepsWizard({
                     <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
                   </span>
                 ) : (
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#EBECF2] text-[11px] font-semibold leading-none text-[#8B8FA3]">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#EBECF2] text-[11px] font-semibold leading-none text-[#5C5878]">
                     {stepNumber}
                   </span>
                 )}
@@ -89,7 +123,7 @@ export function StepsWizard({
                     'min-w-0 truncate text-[13px] leading-none',
                     isActive && 'font-semibold text-white',
                     !isActive && showCompleted && 'font-medium text-[#1B9E4B]',
-                    !isActive && !showCompleted && 'font-medium text-[#8B8FA3]',
+                    !isActive && !showCompleted && 'font-medium text-[#6B6B80]',
                   )}
                 >
                   {step.label}

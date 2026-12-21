@@ -140,7 +140,7 @@ export function SignUpForm({
       {authError ? (
         <div
           role="alert"
-          className="mb-5 rounded-control border border-accent-500/30 bg-accent-500/10 px-3.5 py-3 text-sm text-accent-500"
+          className="mb-5 rounded-control border border-accent-500/30 bg-accent-500/10 px-3.5 py-3 text-sm text-[#C2334A]"
         >
           {authError}
         </div>
@@ -229,7 +229,10 @@ export function SignUpForm({
 
         {/* Captcha */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-ink">
+          <label
+            htmlFor="captcha"
+            className="text-sm font-medium text-ink"
+          >
             Captcha
             <span className="ml-0.5 text-accent-500" aria-hidden="true">
               *
@@ -253,12 +256,12 @@ export function SignUpForm({
               <RefreshCw className="size-4" aria-hidden="true" />
             </button>
             <input
+              id="captcha"
               name="captcha"
               type="text"
               autoComplete="off"
               value={captcha}
               placeholder="Enter Captcha"
-              aria-label="Enter captcha"
               aria-invalid={fieldErrors.captcha ? true : undefined}
               aria-describedby={
                 fieldErrors.captcha ? 'captcha-error' : undefined
@@ -273,12 +276,12 @@ export function SignUpForm({
                 'placeholder:text-subtle',
                 'transition-colors focus:border-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-800/10',
                 fieldErrors.captcha &&
-                  'border-accent-500 focus:border-accent-500 focus:ring-accent-500/15',
+                  '!border-accent-500 focus:ring-accent-500/15',
               )}
             />
           </div>
           {fieldErrors.captcha ? (
-            <p id="captcha-error" className="text-xs text-accent-500">
+            <p id="captcha-error" className="text-xs text-[#C2334A]">
               {fieldErrors.captcha}
             </p>
           ) : null}

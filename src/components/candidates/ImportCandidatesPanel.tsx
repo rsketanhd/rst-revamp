@@ -459,7 +459,7 @@ function UploadStep({
         <h3 className="text-base font-bold text-[#2D2061]">
           Upload Candidate Resumes
         </h3>
-        <p className="mt-1 text-sm text-[#8B8B9E]">
+        <p className="mt-1 text-sm text-[#6B6B80]">
           Drag and drop your files here or click to browse. RecruitmentSMART
           supports bulk uploads for efficient candidate processing.
         </p>
@@ -501,7 +501,7 @@ function UploadStep({
         <p className="mt-3 text-sm font-bold text-[#2D2061]">
           Drop files here or click to upload
         </p>
-        <p className="mt-1 max-w-md text-xs leading-relaxed text-[#8B8B9E]">
+        <p className="mt-1 max-w-md text-xs leading-relaxed text-[#6B6B80]">
           You can upload single resumes or multiple resumes at once. We support
           bulk ZIP files for large imports.
         </p>
@@ -570,7 +570,7 @@ function UploadStep({
           onCheckedChange={onAutoProcessChange}
           label="Auto Process Resumes"
         />
-        <p className="text-xs text-[#8B8B9E] sm:text-right">
+        <p className="text-xs text-[#6B6B80] sm:text-right">
           Automatically extract candidate details and skills.
         </p>
       </div>
@@ -827,7 +827,7 @@ function FileListColumn({
   return (
     <div className="min-h-0 overflow-y-auto border-b border-[#F0EEF5] lg:border-b-0 lg:border-r">
       {items.length === 0 ? (
-        <p className="px-4 py-8 text-center text-sm text-[#8B8B9E]">
+        <p className="px-4 py-8 text-center text-sm text-[#6B6B80]">
           No files in this status.
         </p>
       ) : (
@@ -920,7 +920,7 @@ function PreviewColumn({
           </div>
         </>
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-[#8B8B9E]">
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-[#6B6B80]">
           <Folder className="size-14" strokeWidth={1.25} />
           <p className="text-sm font-medium">No Preview Available</p>
         </div>
@@ -940,20 +940,20 @@ function ResumePreview({ nameFromFile }: { nameFromFile: string }) {
       <p className="mt-2 text-[11px] text-[#6B6B80]">
         New York, NY · 8905550401 · Parsed from {display}
       </p>
-      <p className="mt-4 text-[11px] font-bold uppercase text-[#8B8B9E]">
+      <p className="mt-4 text-[11px] font-bold uppercase text-[#6B6B80]">
         Summary
       </p>
       <p className="mt-1 text-xs leading-relaxed text-[#3D3A52]">
         Product-minded UX designer with experience across research, interaction
         design, and design systems. Currently at Real Vision Group, New York.
       </p>
-      <p className="mt-4 text-[11px] font-bold uppercase text-[#8B8B9E]">
+      <p className="mt-4 text-[11px] font-bold uppercase text-[#6B6B80]">
         Experience
       </p>
       <p className="mt-1 text-xs font-semibold text-[#2D2061]">
         Real Vision Group — UX Designer
       </p>
-      <p className="text-[11px] text-[#8B8B9E]">New York · 2022 — Present</p>
+      <p className="text-[11px] text-[#6B6B80]">New York · 2022 — Present</p>
     </article>
   )
 }
@@ -1038,7 +1038,7 @@ function DetailsForm({
         onToggle={() => setEmploymentOpen((v) => !v)}
       />
       {employmentOpen ? (
-        <p className="py-3 text-xs text-[#8B8B9E]">
+        <p className="py-3 text-xs text-[#6B6B80]">
           No employment records extracted.
         </p>
       ) : null}

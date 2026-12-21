@@ -94,10 +94,10 @@ export function DiscoveryChatPanel({
             }}
             rows={3}
             placeholder="Type or speak"
-            className="w-full resize-none border-0 bg-transparent px-3 pt-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2]"
+            className="w-full resize-none border-0 bg-transparent px-3 pt-3 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
           />
           <div className="flex items-center justify-between px-2.5 pb-2.5">
-            <div className="flex items-center gap-2 text-[#8B8B9E]">
+            <div className="flex items-center gap-2 text-[#6B6B80]">
               <button
                 type="button"
                 aria-label="Voice input"

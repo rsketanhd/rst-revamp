@@ -34,20 +34,25 @@ export function AiCreateJobPromptPanel({
 }: AiCreateJobPromptPanelProps) {
   const [prompt, setPrompt] = useState('')
   const [selectedPromptId, setSelectedPromptId] = useState<string | null>(null)
+  /** The recruiter's own text, kept when a suggestion replaces it */
+  const [replacedText, setReplacedText] = useState('')
 
   useEffect(() => {
     if (!open) return
     setPrompt('')
     setSelectedPromptId(null)
+    setReplacedText('')
   }, [open])
 
   function handleSelectSuggested(id: string, text: string) {
+    if (prompt.trim() && !selectedPromptId) setReplacedText(prompt)
     setSelectedPromptId(id)
     setPrompt(text)
   }
 
   function handlePromptChange(value: string) {
     setPrompt(value)
+    setReplacedText('')
     const match = AI_SUGGESTED_PROMPTS.find((item) => item.text === value)
     setSelectedPromptId(match?.id ?? null)
   }
@@ -111,7 +116,7 @@ export function AiCreateJobPromptPanel({
           <h2 className="text-lg font-bold text-[#1a1a2e]">
             Describe the Job Role
           </h2>
-          <p className="mt-1 text-sm text-[#8B8B9E]">
+          <p className="mt-1 text-sm text-[#6B6B80]">
             SniperAI will extract requirements, responsibilities, and key
             criteria from your prompt.
           </p>
@@ -124,7 +129,21 @@ export function AiCreateJobPromptPanel({
           placeholder={AI_JOB_PROMPT_PLACEHOLDER}
           onChange={(e) => handlePromptChange(e.target.value)}
           className="min-h-[9rem] resize-y"
+          aria-label="Job role description"
         />
+
+        {replacedText ? (
+          <p role="status" className="-mt-2 text-sm text-[#4A4760]">
+            The suggested prompt replaced your text.{' '}
+            <button
+              type="button"
+              onClick={() => handlePromptChange(replacedText)}
+              className="font-semibold text-[#2D2061] underline underline-offset-2"
+            >
+              Restore my text
+            </button>
+          </p>
+        ) : null}
 
         <div>
           <p className="mb-3 text-sm font-semibold text-[#7B6BA8]">

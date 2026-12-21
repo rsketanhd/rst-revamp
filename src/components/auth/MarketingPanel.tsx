@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 import sliderImg01 from '../../assets/slider-img-01.png'
 import sliderImg02 from '../../assets/slider-img-02.png'
 import sliderImg03 from '../../assets/slider-img-03.png'
@@ -49,10 +50,11 @@ export function MarketingPanel({
 }: MarketingPanelProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [userPaused, setUserPaused] = useState(false)
   const slideCount = slides.length
 
   useEffect(() => {
-    if (slideCount <= 1 || isPaused || autoPlayMs <= 0) {
+    if (slideCount <= 1 || isPaused || userPaused || autoPlayMs <= 0) {
       return
     }
 
@@ -61,7 +63,7 @@ export function MarketingPanel({
     }, autoPlayMs)
 
     return () => window.clearInterval(timer)
-  }, [autoPlayMs, isPaused, slideCount])
+  }, [autoPlayMs, isPaused, userPaused, slideCount])
 
   if (slideCount === 0) {
     return null
@@ -91,10 +93,7 @@ export function MarketingPanel({
       >
         <div className="flex w-full flex-col items-center gap-5">
           {/* Headline carousel */}
-          <div
-            className="relative w-full min-h-[4.5rem] text-center"
-            aria-live="polite"
-          >
+          <div className="relative w-full min-h-[4.5rem] text-center">
             {slides.map((slide, index) => {
               const isActive = index === activeIndex
               return (
@@ -149,32 +148,48 @@ export function MarketingPanel({
             </div>
           </div>
 
-          {/* Dot controls */}
-          <div
-            className="relative z-10 flex items-center justify-center gap-2"
-            role="tablist"
-            aria-label="Carousel controls"
-          >
-            {slides.map((slide, index) => {
-              const isActive = index === activeIndex
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Show slide ${index + 1}: ${slide.headlineAccent}`}
-                  aria-controls={`marketing-slide-label-${slide.id}`}
-                  onClick={() => setActiveIndex(index)}
-                  className={cn(
-                    'size-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900',
-                    isActive
-                      ? 'w-5 bg-accent-400'
-                      : 'bg-white/35 hover:bg-white/55',
-                  )}
-                />
-              )
-            })}
+          {/* Dot controls + pause */}
+          <div className="relative z-10 flex items-center justify-center gap-3">
+            <div
+              className="flex items-center justify-center gap-2"
+              role="tablist"
+              aria-label="Carousel controls"
+            >
+              {slides.map((slide, index) => {
+                const isActive = index === activeIndex
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show slide ${index + 1}: ${slide.headlineAccent}`}
+                    aria-controls={`marketing-slide-label-${slide.id}`}
+                    onClick={() => setActiveIndex(index)}
+                    className={cn(
+                      'size-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900',
+                      isActive
+                        ? 'w-5 bg-accent-400'
+                        : 'bg-white/35 hover:bg-white/55',
+                    )}
+                  />
+                )
+              })}
+            </div>
+            {slideCount > 1 ? (
+              <button
+                type="button"
+                onClick={() => setUserPaused((current) => !current)}
+                aria-label={userPaused ? 'Play slideshow' : 'Pause slideshow'}
+                className="inline-flex size-8 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                {userPaused ? (
+                  <Play className="size-3.5" aria-hidden="true" />
+                ) : (
+                  <Pause className="size-3.5" aria-hidden="true" />
+                )}
+              </button>
+            ) : null}
           </div>
         </div>
       </div>

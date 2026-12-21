@@ -1,10 +1,12 @@
-import type { InputHTMLAttributes } from 'react'
+import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
   requiredMark?: boolean
   error?: string
+  /** Hint under the field, hidden while there is an error */
+  helperText?: ReactNode
 }
 
 export function Input({
@@ -12,10 +14,12 @@ export function Input({
   label,
   requiredMark = false,
   error,
+  helperText,
   className,
   ...props
 }: InputProps) {
-  const inputId = id ?? props.name
+  const fallbackId = useId()
+  const inputId = id ?? props.name ?? fallbackId
 
   return (
     <div className="flex flex-col gap-2">
@@ -33,16 +37,20 @@ export function Input({
           'h-11 w-full rounded-control border border-line bg-surface px-3.5 text-sm text-ink',
           'placeholder:text-subtle',
           'transition-colors focus:border-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-800/10',
-          error && 'border-accent-500 focus:border-accent-500 focus:ring-accent-500/15',
+          error && '!border-accent-500 focus:ring-accent-500/15',
           className,
         )}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error && inputId ? `${inputId}-error` : undefined}
+        aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-help` : undefined}
         {...props}
       />
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs text-accent-500">
+        <p id={`${inputId}-error`} className="text-xs text-[#C2334A]">
           {error}
+        </p>
+      ) : helperText ? (
+        <p id={`${inputId}-help`} className="text-xs text-[#6B6B80]">
+          {helperText}
         </p>
       ) : null}
     </div>

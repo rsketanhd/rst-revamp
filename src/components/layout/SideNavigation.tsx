@@ -772,7 +772,7 @@ function CollapsedGroupFlyout({
               style={{ top: pos.top, left: pos.left }}
               className="fixed z-[90] w-60 origin-left animate-scale-in rounded-xl bg-white p-2 shadow-[0_10px_32px_rgba(26,22,56,0.16)] ring-1 ring-black/5"
             >
-              <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B6B80]">
                 {item.label}
               </p>
               <ul className="flex flex-col gap-0.5">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { InputHTMLAttributes } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { cn } from '../../lib/cn'
@@ -21,7 +21,8 @@ export function PasswordInput({
   ...props
 }: PasswordInputProps) {
   const [visible, setVisible] = useState(false)
-  const inputId = id ?? props.name
+  const fallbackId = useId()
+  const inputId = id ?? props.name ?? fallbackId
 
   return (
     <div className="flex flex-col gap-2">
@@ -43,11 +44,11 @@ export function PasswordInput({
             'placeholder:text-subtle',
             'transition-colors focus:border-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-800/10',
             error &&
-              'border-accent-500 focus:border-accent-500 focus:ring-accent-500/15',
+              '!border-accent-500 focus:ring-accent-500/15',
             className,
           )}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error && inputId ? `${inputId}-error` : undefined}
+          aria-describedby={error ? `${inputId}-error` : undefined}
           {...props}
         />
 
@@ -67,7 +68,7 @@ export function PasswordInput({
       </div>
 
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs text-accent-500">
+        <p id={`${inputId}-error`} className="text-xs text-[#C2334A]">
           {error}
         </p>
       ) : null}

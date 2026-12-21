@@ -7,7 +7,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
-import { useMemo, useState, type KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import {
   Button,
   ConfirmDeleteModal,
@@ -17,6 +17,7 @@ import {
   toast,
 } from '../../ui'
 import { FieldInput } from './StepChrome'
+import { CriteriaWeightPill, CriteriaWeightWarning } from './CriteriaWeightTotal'
 import {
   jobTitleAnalyzerTags,
   type AnalyzerCriteria,
@@ -40,11 +41,6 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null)
   const [draftValueInput, setDraftValueInput] = useState<Record<string, string>>(
     {},
-  )
-
-  const totalWeight = useMemo(
-    () => value.criteria.reduce((sum, row) => sum + row.weight, 0),
-    [value.criteria],
   )
 
   function updateCriteria(id: string, patch: Partial<AnalyzerCriteria>) {
@@ -136,9 +132,11 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
     <div>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#2D2061]">Job Analyzer</h2>
-          <p className="mt-0.5 text-sm text-[#8B8B9E]">
-            Market benchmark and standard analysis.
+          <h2 className="text-lg font-bold text-[#2D2061]">
+            Candidate Scoring
+          </h2>
+          <p className="mt-0.5 text-sm text-[#6B6B80]">
+            Set the criteria and weights used to score candidates for this job.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -147,7 +145,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
             variant="outline"
             className="h-9 border-[#2D2061]/30 text-[#2D2061]"
           >
-            Check New Job Analyzer
+            Check New Criteria
           </Button>
           <Button
             type="button"
@@ -160,6 +158,11 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         </div>
       </div>
 
+      <CriteriaWeightWarning
+        criteria={value.criteria}
+        onBalance={(criteria) => onChange({ criteria })}
+      />
+
       <div className="rounded-xl border border-[#E4E3EC] bg-[#F5F5F5]">
         <button
           type="button"
@@ -170,19 +173,10 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
             General Criteria
           </span>
           <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                'rounded-full px-2.5 py-1 text-[11px] font-semibold',
-                totalWeight === 100
-                  ? 'bg-[#E6F6EC] text-[#15803D]'
-                  : 'bg-[#FDF3D7] text-[#B7791F]',
-              )}
-            >
-              Total weight: {totalWeight}%
-            </span>
+            <CriteriaWeightPill criteria={value.criteria} />
             <ChevronDown
               className={cn(
-                'size-5 text-[#8B8FA3] transition-transform',
+                'size-5 text-[#6B6B80] transition-transform',
                 !generalOpen && '-rotate-90',
               )}
               strokeWidth={1.75}
@@ -230,7 +224,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
                   </span>
                 ) : null}
               </span>
-              <span className="mt-0.5 block text-sm text-[#8B8B9E]">
+              <span className="mt-0.5 block text-sm text-[#6B6B80]">
                 Criteria that count against a candidate.
               </span>
             </span>
@@ -268,7 +262,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
           <div className="border-t border-[#F0C7C3] bg-white px-5 py-4">
             {value.penaltyCriteria.length === 0 ? (
               <div className="rounded-xl border border-dashed border-[#F0C7C3] bg-[#FFF8F8] px-4 py-8 text-center">
-                <p className="text-sm text-[#8B8B9E]">
+                <p className="text-sm text-[#6B6B80]">
                   No penalty criteria yet — add one for anything that should
                   lower a candidate&apos;s score.
                 </p>
@@ -300,7 +294,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
                     onChange={(patch) => updatePenalty(row.id, patch)}
                     onSave={() =>
                       toast.success(`“${row.label.trim() || 'Penalty'}” saved.`, {
-                        title: 'Job Analyzer',
+                        title: 'Candidate Scoring',
                       })
                     }
                     onRemove={() =>
@@ -402,10 +396,10 @@ function PenaltyCriteriaForm({
                     ? 'Add another value'
                     : 'Add what to look for — e.g. “No work permit for the UK”'
                 }
-                className="min-w-[12rem] flex-1 border-0 bg-transparent py-1 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2]"
+                className="min-w-[12rem] flex-1 border-0 bg-transparent py-1 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
               />
             </div>
-            <p className="text-xs text-[#8B8B9E]">
+            <p className="text-xs text-[#6B6B80]">
               Press Enter or a comma to add each value
             </p>
           </div>
@@ -453,7 +447,7 @@ function CriteriaInfoIcon({ content }: { content: string }) {
       <button
         type="button"
         aria-label="More information"
-        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#E8E6F0] text-[10px] font-bold leading-none text-[#8B8B9E] outline-none transition-colors hover:bg-[#DCD9E8] hover:text-[#2D2061] focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
+        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#E8E6F0] text-[10px] font-bold leading-none text-[#6B6B80] outline-none transition-colors hover:bg-[#DCD9E8] hover:text-[#2D2061] focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
       >
         <span aria-hidden="true" className="translate-y-px">
           i
@@ -494,7 +488,7 @@ function CriteriaRow({
           />
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-[13px] font-semibold text-[#8B8B9E]">
+            <span className="text-[13px] font-semibold text-[#6B6B80]">
               {row.label}
             </span>
             <CriteriaInfoIcon
@@ -524,7 +518,7 @@ function CriteriaRow({
             <button
               type="button"
               aria-label={`Edit ${row.label}`}
-              className="inline-flex size-9 items-center justify-center rounded-full bg-[#FDECEC] text-[#E04B4B] transition-colors hover:bg-[#fadada]"
+              className="inline-flex size-9 items-center justify-center rounded-full bg-[#F0EFF4] text-[#2D2061] transition-colors hover:bg-[#E4E1EE]"
             >
               <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
             </button>

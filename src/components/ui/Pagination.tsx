@@ -74,7 +74,7 @@ export function Pagination({
         item === 'ellipsis' ? (
           <span
             key={`e-${index}`}
-            className="inline-flex h-9 min-w-8 items-center justify-center text-sm text-[#8B8B9E] sm:min-w-9"
+            className="inline-flex h-9 min-w-8 items-center justify-center text-sm text-[#6B6B80] sm:min-w-9"
           >
             …
           </span>

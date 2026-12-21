@@ -9,7 +9,9 @@ import {
   ApprovalsGeneralPanel,
   ApprovalsJobApprovalsPanel,
   ApprovalsOfferApprovalsPanel,
+  BillingPanel,
   CampaignSettingsPanel,
+  CandidateSignInPanel,
   CandidatesGeneralPanel,
   CandidateDiscoveryGeneralPanel,
   ColumnFilterVisibilityPanel,
@@ -17,6 +19,7 @@ import {
   DEFAULT_CANDIDATES_SECTION,
   DEFAULT_CANDIDATE_DISCOVERY_SECTION,
   DEFAULT_APPROVALS_SECTION,
+  DEFAULT_BILLING_SECTION,
   DEFAULT_OFFER_MANAGEMENT_SECTION,
   DEFAULT_JOBS_SECTION,
   DEFAULT_JEEVES_AI_SECTION,
@@ -26,6 +29,7 @@ import {
   DEFAULT_TALENT_CRM_SECTION,
   DocumentsSettingsPanel,
   DomainRulesPanel,
+  flattenSettingsNavItems,
   getDefaultSettingsSectionForRole,
   getSettingsNavGroupsForRole,
   getSettingsSectionPath,
@@ -56,6 +60,7 @@ import {
   SettingsNav,
   SettingsPlaceholderPanel,
   TalentCrmPanel,
+  SingleSignOnPanel,
   TemplatesPanel,
   TriggersPanel,
   UserManagementPanel,
@@ -70,6 +75,37 @@ export function SettingsPage() {
   const role = getUserRole()
   const defaultSection = getDefaultSettingsSectionForRole(role)
   const activeSectionId = sectionId ?? defaultSection
+
+  // Hooks stay above the redirects below so their order never changes
+  const navigate = useNavigate()
+  const navGroups = useMemo(() => {
+    const groups = getSettingsNavGroupsForRole(role)
+    // Platform Administration pages (Billing & Payments etc.) show only their own menu
+    const platformAdmin = groups.filter(
+      (group) =>
+        group.id === 'platform-admin' &&
+        flattenSettingsNavItems([group]).some((item) => item.id === activeSectionId),
+    )
+    return platformAdmin.length > 0 ? platformAdmin : groups
+  }, [role, activeSectionId])
+  const mobileSectionOptions = useMemo(() => {
+    const options: Array<{ value: string; label: string }> = []
+    for (const group of navGroups) {
+      for (const item of group.items) {
+        if (item.children?.length) {
+          for (const child of item.children) {
+            options.push({
+              value: child.id,
+              label: `${item.label} · ${child.label}`,
+            })
+          }
+        } else {
+          options.push({ value: item.id, label: item.label })
+        }
+      }
+    }
+    return options
+  }, [navGroups])
 
   if (!isSettingsSectionIdForRole(activeSectionId, role)) {
     return <Navigate to={`/settings/${defaultSection}`} replace />
@@ -142,32 +178,15 @@ export function SettingsPage() {
     return <Navigate to={`/settings/${DEFAULT_APPROVALS_SECTION}`} replace />
   }
 
-  const navigate = useNavigate()
+  if (role === 'recruiter' && activeSectionId === 'billing') {
+    return <Navigate to={`/settings/${DEFAULT_BILLING_SECTION}`} replace />
+  }
+
   const resolvedId = resolveSettingsSectionId(activeSectionId)
-  const navGroups = getSettingsNavGroupsForRole(role)
   const pageSubtitle =
     role === 'candidate'
       ? 'Manage your account and notification preferences.'
       : 'Track credit balance, usage, and purchase history.'
-
-  const mobileSectionOptions = useMemo(() => {
-    const options: Array<{ value: string; label: string }> = []
-    for (const group of navGroups) {
-      for (const item of group.items) {
-        if (item.children?.length) {
-          for (const child of item.children) {
-            options.push({
-              value: child.id,
-              label: `${item.label} · ${child.label}`,
-            })
-          }
-        } else {
-          options.push({ value: item.id, label: item.label })
-        }
-      }
-    }
-    return options
-  }, [navGroups])
 
   return (
     <PageContainer contentClassName="gap-5">
@@ -374,11 +393,27 @@ function SettingsSectionContent({
     case 'approvals-offer-approvals':
       return <ApprovalsOfferApprovalsPanel />
 
+    case 'billing':
+    case 'billing-overview':
+    case 'billing-plan-credits':
+    case 'billing-seats-limits':
+    case 'billing-credit-usage':
+    case 'billing-payment-methods':
+    case 'billing-invoices':
+    case 'billing-details':
+      return <BillingPanel sectionId={sectionId} />
+
     case 'user-management':
       return <UserManagementPanel />
 
     case 'role-management':
       return <RoleManagementPanel />
+
+    case 'single-sign-on':
+      return <SingleSignOnPanel />
+
+    case 'candidate-sign-in':
+      return <CandidateSignInPanel />
 
     case 'admin-panel':
       return <AdminPanel />

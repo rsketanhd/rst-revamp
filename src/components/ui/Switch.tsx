@@ -46,7 +46,7 @@ export function Switch({
             </label>
           ) : null}
           {description ? (
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[#6B6B80]">
               {description}
             </p>
           ) : null}

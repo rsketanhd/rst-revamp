@@ -1,7 +1,7 @@
 export const CREATE_JOB_STEPS = [
   { id: 'createJob', label: 'Create Job' },
   { id: 'jobDetails', label: 'Job Details' },
-  { id: 'jobAnalyzer', label: 'Job Analyzer' },
+  { id: 'jobAnalyzer', label: 'Candidate Scoring' },
   { id: 'clientDetails', label: 'Client Details' },
   { id: 'jobBoards', label: 'Job Boards' },
   { id: 'review', label: 'Review' },
@@ -49,6 +49,39 @@ export function jobTitleAnalyzerTags(primaryTitle = ''): string[] {
   )
   return [primary, ...rest]
 }
+
+export function totalCriteriaWeight(criteria: AnalyzerCriteria[]): number {
+  return criteria.reduce((sum, row) => sum + row.weight, 0)
+}
+
+/**
+ * Scale weights so they total exactly 100%, keeping their proportions.
+ * Leftover points go to the rows that lost the most in rounding.
+ */
+export function balanceCriteriaWeights(
+  criteria: AnalyzerCriteria[],
+): AnalyzerCriteria[] {
+  if (criteria.length === 0) return criteria
+  const total = totalCriteriaWeight(criteria)
+  const exact = criteria.map((row) =>
+    total > 0 ? (row.weight / total) * 100 : 100 / criteria.length,
+  )
+  const weights = exact.map(Math.floor)
+  const leftover = 100 - weights.reduce((sum, weight) => sum + weight, 0)
+  exact
+    .map((value, index) => ({ index, lost: value - Math.floor(value) }))
+    .sort((a, b) => b.lost - a.lost)
+    .slice(0, leftover)
+    .forEach(({ index }) => {
+      weights[index] += 1
+    })
+  return criteria.map((row, index) => ({ ...row, weight: weights[index] }))
+}
+
+/** Inline messages for step 1, keyed by the field they belong to. */
+export type CreateStepErrors = Partial<
+  Record<'sourceJobId' | 'jobTitle' | 'jobDescription', string>
+>
 
 export type CreateJobFormState = {
   method: CreateMethod

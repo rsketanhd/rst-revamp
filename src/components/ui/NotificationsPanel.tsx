@@ -198,14 +198,14 @@ export function NotificationsPanel({
             <Bell className="size-6 text-[#4A4E7B]" strokeWidth={1.5} />
           </span>
           <p className="text-base font-bold text-[#2A2A38]">No Notification!</p>
-          <p className="mt-1.5 max-w-[14rem] text-sm leading-snug text-[#8B8B9E]">
+          <p className="mt-1.5 max-w-[14rem] text-sm leading-snug text-[#6B6B80]">
             Notifications about your activity will show up here!
           </p>
         </div>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
           {visible.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-[#8B8B9E]">
+            <p className="px-4 py-8 text-center text-sm text-[#6B6B80]">
               No unread notifications.
             </p>
           ) : (
@@ -240,7 +240,7 @@ export function NotificationsPanel({
                           id === item.id ? null : item.id,
                         )
                       }
-                      className="inline-flex size-7 items-center justify-center rounded-md text-[#A0A0B2] hover:bg-black/5 hover:text-[#2D2061]"
+                      className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] hover:bg-black/5 hover:text-[#2D2061]"
                     >
                       <MoreVertical className="size-4" strokeWidth={1.75} />
                     </button>

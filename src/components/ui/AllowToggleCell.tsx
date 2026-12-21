@@ -33,7 +33,7 @@ export function AllowToggleCell({
         'flex h-8 w-full min-w-16 items-center justify-center rounded-md border text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-60',
         allowed
           ? 'border-[#C8ECD5] bg-[#C8ECD5] text-[#0F6B32] hover:bg-[#B6E4C6]'
-          : 'border-[#E4E3EA] bg-white text-[#A0A0B2] hover:bg-[#F7F7FA]',
+          : 'border-[#E4E3EA] bg-white text-[#6B6B80] hover:bg-[#F7F7FA]',
         className,
       )}
     >

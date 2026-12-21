@@ -20,6 +20,9 @@ export type SearchSelectProps = {
   onChange: (value: string[]) => void
   options: Array<SearchSelectOption | string>
   placeholder?: string
+  /** Accessible name, or the id of a visible label, for the search box */
+  'aria-label'?: string
+  'aria-labelledby'?: string
   disabled?: boolean
   className?: string
   /** Max height of the suggestion list */
@@ -55,6 +58,8 @@ export function SearchSelect({
   onChange,
   options,
   placeholder = 'Search and select multiple',
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   disabled = false,
   className,
   listClassName,
@@ -236,6 +241,8 @@ export function SearchSelect({
     }
 
     if (event.key === 'Escape') {
+      // With nothing open, let the surrounding panel or modal handle Escape
+      if (!open && !moreOpen) return
       event.preventDefault()
       setOpen(false)
       setMoreOpen(false)
@@ -284,7 +291,7 @@ export function SearchSelect({
         }}
       >
         <Search
-          className="ml-0.5 size-4 shrink-0 text-[#A0A0B2]"
+          className="ml-0.5 size-4 shrink-0 text-[#6B6B80]"
           aria-hidden="true"
         />
 
@@ -335,7 +342,7 @@ export function SearchSelect({
                   className="absolute left-0 top-full z-30 mt-1.5 min-w-[14rem] max-w-[18rem] overflow-hidden rounded-lg border border-[#E4E1EE] bg-white py-1 shadow-[0_8px_24px_rgba(26,22,56,0.14)]"
                   onClick={(event) => event.stopPropagation()}
                 >
-                  <p className="border-b border-[#F0EEF5] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.05em] text-[#8B8B9E]">
+                  <p className="border-b border-[#F0EEF5] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.05em] text-[#6B6B80]">
                     {overflowCount} more selected
                   </p>
                   <ul className="max-h-48 overflow-y-auto py-0.5">
@@ -354,7 +361,7 @@ export function SearchSelect({
                             type="button"
                             disabled={disabled}
                             aria-label={`Remove ${label}`}
-                            className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[#8B8B9E] hover:bg-[#EDEAF8] hover:text-[#2D2061]"
+                            className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[#6B6B80] hover:bg-[#EDEAF8] hover:text-[#2D2061]"
                             onClick={() => removeValue(item)}
                           >
                             <X className="size-3" strokeWidth={2.25} />
@@ -374,8 +381,10 @@ export function SearchSelect({
             value={query}
             disabled={disabled}
             placeholder={value.length === 0 ? placeholder : ''}
-            className="min-w-[6rem] flex-1 border-0 bg-transparent py-1 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2]"
+            className="min-w-[6rem] flex-1 border-0 bg-transparent py-1 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
             role="combobox"
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledBy}
             aria-expanded={open}
             aria-controls={listboxId}
             aria-autocomplete="list"
@@ -403,7 +412,7 @@ export function SearchSelect({
           )}
         >
           {filtered.length === 0 ? (
-            <li className="px-3 py-2.5 text-sm text-[#A0A0B2]">No results</li>
+            <li className="px-3 py-2.5 text-sm text-[#6B6B80]">No results</li>
           ) : (
             filtered.map((option, index) => {
               const active = index === highlightIndex

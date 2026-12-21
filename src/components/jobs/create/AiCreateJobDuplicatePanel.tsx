@@ -108,7 +108,7 @@ export function AiCreateJobDuplicatePanel({
           <h2 className="text-lg font-bold text-[#1a1a2e]">
             Avoid duplicate listings
           </h2>
-          <p className="mt-1 text-sm text-[#8B8B9E]">
+          <p className="mt-1 text-sm text-[#6B6B80]">
             We found active roles that are highly similar to your description.
             Duplicate listings may confuse candidates.
           </p>

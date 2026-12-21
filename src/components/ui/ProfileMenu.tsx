@@ -181,7 +181,7 @@ export function ProfileMenu({
             <p className="truncate text-sm font-semibold text-[#2D2061]">
               {candidateSummary.name}
             </p>
-            <p className="truncate text-xs text-[#8B8B9E]">
+            <p className="truncate text-xs text-[#6B6B80]">
               {candidateSummary.designation}
             </p>
             <button

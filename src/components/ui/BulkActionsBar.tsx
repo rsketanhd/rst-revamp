@@ -4,8 +4,9 @@ import {
   useRef,
   type ReactNode,
 } from 'react'
-import { X } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import { cn } from '../../lib/cn'
+import { ThreeDotsMenu } from './ThreeDotsMenu'
 
 export type BulkActionItem = {
   id: string
@@ -14,6 +15,28 @@ export type BulkActionItem = {
   disabled?: boolean
   /** Optional destructive styling for delete/remove actions */
   destructive?: boolean
+  /** Groups related actions: renders a dropdown button instead of a plain one */
+  menu?: BulkActionItem[]
+  /** Inside a `menu`, draws a divider above this action */
+  dividerBefore?: boolean
+}
+
+const ACTION_BUTTON_CLASS =
+  'inline-flex h-9 items-center gap-1.5 rounded-md border bg-white px-3 text-xs font-medium transition-colors sm:text-sm'
+const ACTION_DEFAULT_CLASS =
+  'border-[#2D2061] text-[#2D2061] hover:bg-[#f7f6fb] disabled:opacity-50'
+
+function ActionContent({ action }: { action: BulkActionItem }) {
+  return (
+    <>
+      {action.icon ? (
+        <span className="inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
+          {action.icon}
+        </span>
+      ) : null}
+      {action.label}
+    </>
+  )
 }
 
 export type BulkActionsBarProps = {
@@ -29,6 +52,8 @@ export type BulkActionsBarProps = {
   onAction?: (id: string) => void
   /** Called when the trailing X is pressed (typically clears selection) */
   onClear: () => void
+  /** Side of the bar the action buttons sit on (default: after the count) */
+  actionsAlign?: 'start' | 'end'
   /**
    * Select-all control. When omitted, the checkbox row is hidden.
    */
@@ -52,6 +77,7 @@ export function BulkActionsBar({
   onAction,
   onClear,
   selectAll,
+  actionsAlign = 'start',
   className,
 }: BulkActionsBarProps) {
   const selectAllId = useId()
@@ -107,27 +133,44 @@ export function BulkActionsBar({
           </span>
         </p>
 
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          {actions.map((action) => (
+        <div
+          className={cn(
+            'flex w-full flex-wrap items-center gap-2 sm:w-auto',
+            actionsAlign === 'end' && 'sm:ml-auto',
+          )}
+        >
+          {actions.map((action) => action.menu ? (
+            <ThreeDotsMenu
+              key={action.id}
+              items={action.menu}
+              triggerLabel={`${action.label} actions`}
+              onItemSelect={onAction}
+              side="bottom"
+              align="end"
+              triggerClassName={cn(
+                ACTION_BUTTON_CLASS,
+                ACTION_DEFAULT_CLASS,
+                'w-auto aria-expanded:bg-[#f7f6fb]',
+              )}
+            >
+              <ActionContent action={action} />
+              <ChevronDown className="size-4" strokeWidth={1.75} aria-hidden="true" />
+            </ThreeDotsMenu>
+          ) : (
             <button
               key={action.id}
               type="button"
               disabled={action.disabled}
               onClick={() => onAction?.(action.id)}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-md border bg-white px-3 text-xs font-medium transition-colors sm:text-sm',
+                ACTION_BUTTON_CLASS,
                 action.destructive
                   ? 'border-[#e5b4b4] text-[#b42318] hover:bg-[#fef3f2] disabled:opacity-50'
-                  : 'border-[#2D2061] text-[#2D2061] hover:bg-[#f7f6fb] disabled:opacity-50',
+                  : ACTION_DEFAULT_CLASS,
                 'disabled:cursor-not-allowed',
               )}
             >
-              {action.icon ? (
-                <span className="inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
-                  {action.icon}
-                </span>
-              ) : null}
-              {action.label}
+              <ActionContent action={action} />
             </button>
           ))}
         </div>

@@ -5,8 +5,13 @@ import { Button } from './Button'
 import { Modal } from './Modal'
 import { cn } from '../../lib/cn'
 
+export type HelpTopic = { question: string; answer: string }
+
 export type HelpFeedbackModalProps = {
   open: boolean
+  /** Common questions answered above the feedback form */
+  topics?: HelpTopic[]
+  topicsTitle?: string
   onClose: () => void
   onSubmit?: (payload: {
     feedback: string
@@ -16,6 +21,8 @@ export type HelpFeedbackModalProps = {
 
 export function HelpFeedbackModal({
   open,
+  topics = [],
+  topicsTitle = 'Common questions',
   onClose,
   onSubmit,
 }: HelpFeedbackModalProps) {
@@ -55,13 +62,35 @@ export function HelpFeedbackModal({
     <Modal
       open={open}
       onClose={handleClose}
-      title="Help - Send Feedback"
+      title={topics.length > 0 ? 'Help' : 'Help - Send Feedback'}
       className="max-w-2xl"
       contentClassName="p-0"
     >
+      {topics.length > 0 ? (
+        <section className="border-b border-line px-5 pb-5 pt-5">
+          <h3 className="text-sm font-semibold text-brand-800">{topicsTitle}</h3>
+          <dl className="mt-3 flex flex-col gap-3">
+            {topics.map((topic) => (
+              <div key={topic.question}>
+                <dt className="text-sm font-medium text-ink">{topic.question}</dt>
+                <dd className="mt-0.5 text-sm leading-relaxed text-muted">
+                  {topic.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+
       <form onSubmit={handleSubmit} className="flex flex-col gap-5 p-5">
+        {topics.length > 0 ? (
+          <h3 className="-mb-2 text-sm font-semibold text-brand-800">
+            Still stuck? Send us feedback
+          </h3>
+        ) : null}
         <textarea
           name="feedback"
+          aria-label="Feedback"
           value={feedback}
           onChange={(event) => setFeedback(event.target.value)}
           placeholder="Enter feedback"

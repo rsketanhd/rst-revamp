@@ -189,6 +189,8 @@ export function createFormFromAiNavState(
       method: 'scratch',
       aiEntry: true,
       providedRole: prompt,
+      jobCategory: 'Data & Analytics',
+      jobSubCategory: 'Data Science',
       jobTitle: defaultCreateJobForm.jobTitle,
       jobDescription: `Job Overview
 ${defaultCreateJobForm.jobDescription}`,

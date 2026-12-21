@@ -20,7 +20,9 @@ export function ReportChartPanel({
   return (
     <section
       className={cn(
-        'overflow-hidden rounded-xl border border-[#E4E1EE] bg-white',
+        // shrink-0: inside the page's scrolling flex column, overflow-hidden
+        // would otherwise let the panel be squashed instead of scrolling
+        'shrink-0 overflow-hidden rounded-xl border border-[#E4E1EE] bg-white',
         className,
       )}
     >

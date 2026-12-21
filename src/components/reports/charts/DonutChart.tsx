@@ -5,6 +5,8 @@ export type DonutChartProps = {
   slices: DonutSlice[]
   centerValue: string
   centerLabel: string
+  /** Hide the built-in legend when the page shows its own */
+  hideLegend?: boolean
   className?: string
 }
 
@@ -37,6 +39,7 @@ export function DonutChart({
   slices,
   centerValue,
   centerLabel,
+  hideLegend = false,
   className,
 }: DonutChartProps) {
   const size = 230
@@ -93,6 +96,7 @@ export function DonutChart({
         </text>
       </svg>
 
+      {hideLegend ? null : (
       <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1">
         {slices.map((slice) => (
           <span
@@ -108,6 +112,7 @@ export function DonutChart({
           </span>
         ))}
       </div>
+      )}
     </div>
   )
 }

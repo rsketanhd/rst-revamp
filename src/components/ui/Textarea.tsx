@@ -1,4 +1,9 @@
-import type { ReactNode, Ref, TextareaHTMLAttributes } from 'react'
+import {
+  useId,
+  type ReactNode,
+  type Ref,
+  type TextareaHTMLAttributes,
+} from 'react'
 import { cn } from '../../lib/cn'
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
@@ -25,7 +30,8 @@ export function Textarea({
   rows = 6,
   ...props
 }: TextareaProps) {
-  const fieldId = id ?? props.name
+  const fallbackId = useId()
+  const fieldId = id ?? props.name ?? fallbackId
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -55,16 +61,16 @@ export function Textarea({
         rows={rows}
         className={cn(
           'w-full resize-y rounded-md border border-[#ddd9e8] bg-white px-3 py-2.5 text-sm text-[#2D2061]',
-          'placeholder:text-[#A0A0B2]',
+          'placeholder:text-[#6B6B80]',
           'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
-          error && 'border-[#E53935] focus:border-[#E53935] focus:ring-[#E53935]/15',
+          error && '!border-[#E53935] focus:ring-[#E53935]/15',
           className,
         )}
         aria-invalid={error ? true : undefined}
         aria-describedby={
-          error && fieldId
+          error
             ? `${fieldId}-error`
-            : helperText && fieldId
+            : helperText
               ? `${fieldId}-help`
               : undefined
         }
@@ -72,7 +78,7 @@ export function Textarea({
       />
 
       {helperText && !error ? (
-        <p id={`${fieldId}-help`} className="text-xs text-[#8B8B9E]">
+        <p id={`${fieldId}-help`} className="text-xs text-[#6B6B80]">
           {helperText}
         </p>
       ) : null}

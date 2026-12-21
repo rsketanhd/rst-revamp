@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, Checkbox, Input, PasswordInput } from '../ui'
 import { validateLoginFields } from '../../lib/auth'
 import { cn } from '../../lib/cn'
@@ -40,6 +40,16 @@ export function LoginForm({
   }>({})
   const [showFormError, setShowFormError] = useState(true)
 
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // The submit button is disabled while signing in, which drops keyboard focus
+  useEffect(() => {
+    if (!formError) return
+    formRef.current
+      ?.querySelector<HTMLInputElement>('input[name="password"]')
+      ?.focus()
+  }, [formError])
+
   const roleLabel = role === 'recruiter' ? 'Recruiter' : 'Candidate'
   const authError = showFormError ? formError : null
   const canSubmit = email.trim().length > 0 || password.length > 0
@@ -71,6 +81,7 @@ export function LoginForm({
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       className={className}
       noValidate
@@ -88,7 +99,7 @@ export function LoginForm({
       {authError ? (
         <div
           role="alert"
-          className="mb-5 rounded-control border border-accent-500/30 bg-accent-500/10 px-3.5 py-3 text-sm text-accent-500"
+          className="mb-5 rounded-control border border-accent-500/30 bg-accent-500/10 px-3.5 py-3 text-sm text-[#C2334A]"
         >
           {authError}
         </div>

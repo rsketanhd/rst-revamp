@@ -65,10 +65,20 @@ export type SettingsSectionId =
   | 'approvals-general'
   | 'approvals-job-approvals'
   | 'approvals-offer-approvals'
+  | 'billing'
+  | 'billing-overview'
+  | 'billing-plan-credits'
+  | 'billing-seats-limits'
+  | 'billing-credit-usage'
+  | 'billing-payment-methods'
+  | 'billing-invoices'
+  | 'billing-details'
   | 'user-management'
   | 'role-management'
+  | 'single-sign-on'
   | 'admin-panel'
   | 'license-limits'
+  | 'candidate-sign-in'
   | 'domain-rules'
   | 'candidate-privacy'
   | 'data-retention'
@@ -172,6 +182,16 @@ export const APPROVALS_NAV_CHILDREN: SettingsNavItem[] = [
   { id: 'approvals-offer-approvals', label: 'Offer Approvals' },
 ]
 
+export const BILLING_NAV_CHILDREN: SettingsNavItem[] = [
+  { id: 'billing-overview', label: 'Overview' },
+  { id: 'billing-plan-credits', label: 'Plan & Credits' },
+  { id: 'billing-seats-limits', label: 'Seats & Limits' },
+  { id: 'billing-credit-usage', label: 'Credit Usage' },
+  { id: 'billing-payment-methods', label: 'Payment Methods' },
+  { id: 'billing-invoices', label: 'Invoices' },
+  { id: 'billing-details', label: 'Billing Details' },
+]
+
 /**
  * Secondary settings navigation —
  * Module Configuration + Settings Hub + Platform Administration + Security & Privacy.
@@ -248,10 +268,17 @@ export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
     id: 'platform-admin',
     title: 'Platform Administration',
     items: [
+      {
+        id: 'billing',
+        label: 'Billing & Payments',
+        children: BILLING_NAV_CHILDREN,
+      },
       { id: 'user-management', label: 'User Management' },
       { id: 'role-management', label: 'Role Management' },
+      { id: 'single-sign-on', label: 'Single Sign-On' },
       { id: 'admin-panel', label: 'Admin Panel' },
       { id: 'license-limits', label: 'License & Limit Management' },
+      { id: 'candidate-sign-in', label: 'Candidate Sign-in' },
     ],
   },
   {
@@ -288,6 +315,9 @@ export const DEFAULT_OFFER_MANAGEMENT_SECTION: SettingsSectionId =
 
 /** Default landing page when opening Approvals parent. */
 export const DEFAULT_APPROVALS_SECTION: SettingsSectionId = 'approvals-general'
+
+/** Default landing page when opening Billing & Payments parent. */
+export const DEFAULT_BILLING_SECTION: SettingsSectionId = 'billing-overview'
 
 /** Default landing page when opening Talent CRM parent. */
 export const DEFAULT_TALENT_CRM_SECTION: SettingsSectionId =
@@ -420,5 +450,6 @@ export function resolveSettingsSectionId(
   if (sectionId === 'one-way-interview') return DEFAULT_ONE_WAY_INTERVIEW_SECTION
   if (sectionId === 'two-way-interview') return DEFAULT_TWO_WAY_INTERVIEW_SECTION
   if (sectionId === 'approvals') return DEFAULT_APPROVALS_SECTION
+  if (sectionId === 'billing') return DEFAULT_BILLING_SECTION
   return sectionId
 }

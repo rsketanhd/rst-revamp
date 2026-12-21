@@ -65,7 +65,7 @@ export function DiscoveryFiltersPanel({
       }
     >
       <div className="flex flex-col gap-5">
-        <p className="text-sm leading-relaxed text-[#8B8B9E]">
+        <p className="text-sm leading-relaxed text-[#6B6B80]">
           Refine the candidate list. Changes apply when you click Apply Filters.
         </p>
 
@@ -167,4 +167,4 @@ export function DiscoveryFiltersPanel({
 }
 
 const inputClass =
-  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'

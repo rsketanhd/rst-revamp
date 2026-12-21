@@ -21,9 +21,17 @@ const RECRUITERS = [
   'Priya Shah',
   'David Park',
 ]
-const INDUSTRIES = ['SaaS', 'Healthcare', 'Finance', 'Retail']
-const CATEGORIES = ['Engineering', 'Design', 'Product', 'Sales']
-const SUB_CATEGORIES = ['Frontend', 'Backend', 'Full Stack', 'UI/UX']
+const INDUSTRIES = ['Data Science', 'SaaS', 'Healthcare', 'Finance', 'Retail']
+const CATEGORIES = ['Data & Analytics', 'Engineering', 'Design', 'Product', 'Sales']
+const SUB_CATEGORIES = ['Data Science', 'Frontend', 'Backend', 'Full Stack', 'UI/UX']
+
+/**
+ * Keep a copied or suggested value selectable even when it is not in the
+ * standard list; otherwise the field looks blank while Review shows a value.
+ */
+function withCurrent(options: string[], current: string): string[] {
+  return !current || options.includes(current) ? options : [current, ...options]
+}
 
 export function StepJobDetails({ value, onChange }: Props) {
   function toggleSameAsPrimary(checked: boolean) {
@@ -37,6 +45,18 @@ export function StepJobDetails({ value, onChange }: Props) {
       return
     }
     onChange({ sameAsPrimary: false })
+  }
+
+  /** Candidate scoring uses the same industry, so both steps stay in sync. */
+  function changeIndustry(industry: string) {
+    onChange({
+      industry,
+      criteria: value.criteria.map((row) =>
+        row.id === 'industry'
+          ? { ...row, value: industry, tags: industry ? [industry] : [] }
+          : row,
+      ),
+    })
   }
 
   return (
@@ -58,19 +78,22 @@ export function StepJobDetails({ value, onChange }: Props) {
             </p>
             <FormGrid>
               <FieldInput
+                aria-label="Primary city"
                 placeholder="Enter City"
                 value={value.primaryCity}
                 onChange={(e) => onChange({ primaryCity: e.target.value })}
               />
               <Select
+                aria-label="Primary state"
                 placeholder="Select State"
-                options={STATES}
+                options={withCurrent(STATES, value.primaryState)}
                 value={value.primaryState}
                 onChange={(e) => onChange({ primaryState: e.target.value })}
               />
               <Select
+                aria-label="Primary country"
                 placeholder="Select Country"
-                options={COUNTRIES}
+                options={withCurrent(COUNTRIES, value.primaryCountry)}
                 value={value.primaryCountry}
                 onChange={(e) => onChange({ primaryCountry: e.target.value })}
               />
@@ -93,21 +116,24 @@ export function StepJobDetails({ value, onChange }: Props) {
             </div>
             <FormGrid>
               <FieldInput
+                aria-label="Secondary city"
                 placeholder="Enter City"
                 value={value.secondaryCity}
                 disabled={value.sameAsPrimary}
                 onChange={(e) => onChange({ secondaryCity: e.target.value })}
               />
               <Select
+                aria-label="Secondary state"
                 placeholder="Select State"
-                options={STATES}
+                options={withCurrent(STATES, value.secondaryState)}
                 value={value.secondaryState}
                 disabled={value.sameAsPrimary}
                 onChange={(e) => onChange({ secondaryState: e.target.value })}
               />
               <Select
+                aria-label="Secondary country"
                 placeholder="Select Country"
-                options={COUNTRIES}
+                options={withCurrent(COUNTRIES, value.secondaryCountry)}
                 value={value.secondaryCountry}
                 disabled={value.sameAsPrimary}
                 onChange={(e) =>
@@ -147,19 +173,19 @@ export function StepJobDetails({ value, onChange }: Props) {
           <FormGrid>
             <Select
               label="Client"
-              options={CLIENTS}
+              options={withCurrent(CLIENTS, value.client)}
               value={value.client}
               onChange={(e) => onChange({ client: e.target.value })}
             />
             <Select
               label="Project"
-              options={PROJECTS}
+              options={withCurrent(PROJECTS, value.project)}
               value={value.project}
               onChange={(e) => onChange({ project: e.target.value })}
             />
             <Select
               label="Department"
-              options={DEPARTMENTS}
+              options={withCurrent(DEPARTMENTS, value.department)}
               value={value.department}
               onChange={(e) => onChange({ department: e.target.value })}
             />
@@ -187,7 +213,7 @@ export function StepJobDetails({ value, onChange }: Props) {
           <FormGrid>
             <Select
               label="Support Recruiter"
-              options={RECRUITERS}
+              options={withCurrent(RECRUITERS, value.supportRecruiter)}
               value={value.supportRecruiter}
               onChange={(e) => onChange({ supportRecruiter: e.target.value })}
             />
@@ -222,21 +248,21 @@ export function StepJobDetails({ value, onChange }: Props) {
           <FormGrid>
             <Select
               label="Industry"
-              options={INDUSTRIES}
+              options={withCurrent(INDUSTRIES, value.industry)}
               value={value.industry}
-              onChange={(e) => onChange({ industry: e.target.value })}
+              onChange={(e) => changeIndustry(e.target.value)}
             />
             <Select
               label="Job Category"
               requiredMark
-              options={CATEGORIES}
+              options={withCurrent(CATEGORIES, value.jobCategory)}
               value={value.jobCategory}
               onChange={(e) => onChange({ jobCategory: e.target.value })}
             />
             <Select
               label="Job Sub Category"
               requiredMark
-              options={SUB_CATEGORIES}
+              options={withCurrent(SUB_CATEGORIES, value.jobSubCategory)}
               value={value.jobSubCategory}
               onChange={(e) => onChange({ jobSubCategory: e.target.value })}
             />

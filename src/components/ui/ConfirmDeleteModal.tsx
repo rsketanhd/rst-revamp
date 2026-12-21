@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Button } from './Button'
 import { Modal } from './Modal'
 
@@ -7,6 +8,9 @@ export type ConfirmDeleteModalProps = {
   onConfirm: () => void
   title?: string
   itemName?: string
+  /** Replaces the default “Are you sure you want to delete…” text */
+  message?: ReactNode
+  confirmLabel?: string
 }
 
 export function ConfirmDeleteModal({
@@ -15,6 +19,8 @@ export function ConfirmDeleteModal({
   onConfirm,
   title = 'Delete',
   itemName,
+  message,
+  confirmLabel = 'Delete',
 }: ConfirmDeleteModalProps) {
   const label = itemName?.trim()
 
@@ -27,13 +33,17 @@ export function ConfirmDeleteModal({
       zClassName="z-[70]"
     >
       <p className="text-sm leading-relaxed text-[#4A4A5A]">
-        Are you sure you want to delete{' '}
-        {label ? (
-          <span className="font-semibold text-[#2D2061]">“{label}”</span>
-        ) : (
-          'this item'
+        {message ?? (
+          <>
+            Are you sure you want to delete{' '}
+            {label ? (
+              <span className="font-semibold text-[#2D2061]">“{label}”</span>
+            ) : (
+              'this item'
+            )}
+            ? This action cannot be undone.
+          </>
         )}
-        ? This action cannot be undone.
       </p>
       <div className="mt-6 flex justify-end gap-3">
         <Button
@@ -49,7 +59,7 @@ export function ConfirmDeleteModal({
           onClick={onConfirm}
           className="!h-10 !rounded-md !bg-[#E53935] !px-5 text-sm font-semibold text-white hover:!bg-[#C62828]"
         >
-          Delete
+          {confirmLabel}
         </Button>
       </div>
     </Modal>

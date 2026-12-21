@@ -1,4 +1,4 @@
-import type { SelectHTMLAttributes } from 'react'
+import { useId, type SelectHTMLAttributes } from 'react'
 import { ChevronDown, Info } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { Tooltip } from './Tooltip'
@@ -19,7 +19,8 @@ export type SelectProps = Omit<
   error?: string
   helperText?: string
   options: Array<SelectOption | string>
-  placeholder?: string
+  /** First, empty choice. Pass null when a value is always set. */
+  placeholder?: string | null
 }
 
 function normalizeOptions(
@@ -47,7 +48,8 @@ export function Select({
   className,
   ...props
 }: SelectProps) {
-  const selectId = id ?? props.name
+  const fallbackId = useId()
+  const selectId = id ?? props.name ?? fallbackId
   const items = normalizeOptions(options)
 
   return (
@@ -70,7 +72,7 @@ export function Select({
               <button
                 type="button"
                 aria-label={`About ${label}`}
-                className="inline-flex text-[#8B8B9E] outline-none transition-colors hover:text-[#2D2061] focus-visible:text-[#2D2061]"
+                className="inline-flex text-[#6B6B80] outline-none transition-colors hover:text-[#2D2061] focus-visible:text-[#2D2061]"
               >
                 <Info className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -85,15 +87,21 @@ export function Select({
           className={cn(
             'h-11 w-full appearance-none rounded-md border border-[#ddd9e8] bg-white px-3 pr-9 text-sm text-[#2D2061]',
             'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
-            !props.value && 'text-[#A0A0B2]',
-            error && 'border-[#E53935] focus:border-[#E53935] focus:ring-[#E53935]/15',
+            !props.value && 'text-[#6B6B80]',
+            error && '!border-[#E53935] focus:ring-[#E53935]/15',
             className,
           )}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error && selectId ? `${selectId}-error` : undefined}
+          aria-describedby={
+            error
+              ? `${selectId}-error`
+              : helperText
+                ? `${selectId}-help`
+                : undefined
+          }
           {...props}
         >
-          <option value="">{placeholder}</option>
+          {placeholder === null ? null : <option value="">{placeholder}</option>}
           {items.map((item) => (
             <option key={item.value} value={item.value}>
               {item.label}
@@ -101,7 +109,7 @@ export function Select({
           ))}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#A0A0B2]"
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
           aria-hidden="true"
         />
       </div>
@@ -111,7 +119,7 @@ export function Select({
           {error}
         </p>
       ) : helperText ? (
-        <p className="text-xs italic text-[#8B8B9E]">{helperText}</p>
+        <p id={`${selectId}-help`} className="text-xs italic text-[#6B6B80]">{helperText}</p>
       ) : null}
     </div>
   )

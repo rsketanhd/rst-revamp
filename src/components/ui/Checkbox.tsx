@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode } from 'react'
+import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 export type CheckboxProps = Omit<
@@ -16,7 +16,8 @@ export function Checkbox({
   className,
   ...props
 }: CheckboxProps) {
-  const inputId = id ?? props.name
+  const fallbackId = useId()
+  const inputId = id ?? props.name ?? fallbackId
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
@@ -34,13 +35,13 @@ export function Checkbox({
             error && 'outline outline-1 outline-accent-500',
           )}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error && inputId ? `${inputId}-error` : undefined}
+          aria-describedby={error ? `${inputId}-error` : undefined}
           {...props}
         />
         <span className="text-sm leading-snug text-ink">{label}</span>
       </label>
       {error ? (
-        <p id={`${inputId}-error`} className="pl-6 text-xs text-accent-500">
+        <p id={`${inputId}-error`} className="pl-6 text-xs text-[#C2334A]">
           {error}
         </p>
       ) : null}

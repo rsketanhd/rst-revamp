@@ -113,9 +113,12 @@ export function OfferManagementPage() {
   const [columnsOpen, setColumnsOpen] = useState(false)
 
   useEffect(() => {
-    const state = location.state as { createOffer?: boolean } | null
-    if (!state?.createOffer) return
-    openCreate()
+    const state = location.state as
+      | { createOffer?: boolean; statuses?: OffersFilters['statuses'] }
+      | null
+    if (!state?.createOffer && !state?.statuses) return
+    if (state.createOffer) openCreate()
+    if (state.statuses) setFilters({ ...emptyOffersFilters, statuses: state.statuses })
     navigate(location.pathname, { replace: true, state: null })
   }, [location.state, location.pathname, navigate])
 

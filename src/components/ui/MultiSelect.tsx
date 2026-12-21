@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { SearchSelect, type SearchSelectOption } from './SearchSelect'
 
@@ -30,6 +30,8 @@ export function MultiSelect({
   disabled = false,
   className,
 }: MultiSelectProps) {
+  const labelId = useId()
+
   function handleChange(next: string[]) {
     if (maxSelections !== undefined && next.length > maxSelections) {
       onChange(next.slice(0, maxSelections))
@@ -41,7 +43,7 @@ export function MultiSelect({
   return (
     <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
       {label ? (
-        <span className="text-xs font-medium text-[#2D2061]">
+        <span id={labelId} className="text-xs font-medium text-[#2D2061]">
           {label}
           {requiredMark ? (
             <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
@@ -51,6 +53,7 @@ export function MultiSelect({
         </span>
       ) : null}
       <SearchSelect
+        aria-labelledby={label ? labelId : undefined}
         value={value}
         onChange={handleChange}
         options={options}
@@ -58,7 +61,7 @@ export function MultiSelect({
         disabled={disabled}
       />
       {helperText ? (
-        <div className="text-xs text-[#8B8B9E]">{helperText}</div>
+        <div className="text-xs text-[#6B6B80]">{helperText}</div>
       ) : null}
     </div>
   )

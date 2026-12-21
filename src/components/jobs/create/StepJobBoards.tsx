@@ -186,7 +186,7 @@ export function StepJobBoards({ value, onChange }: Props) {
 
       {!hasAnySource ? (
         <div className="rounded-xl border border-dashed border-[#E4E3EC] bg-[#FAFAFC] px-5 py-8 text-center">
-          <p className="text-sm text-[#8B8B9E]">
+          <p className="text-sm text-[#6B6B80]">
             Select at least one source to configure job boards.
           </p>
         </div>
@@ -843,14 +843,14 @@ function LinkedInFiltersContent({
                             <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6B6B80]">
                               <span className="inline-flex items-center gap-1">
                                 <MapPin
-                                  className="size-3.5 shrink-0 text-[#8B8B9E]"
+                                  className="size-3.5 shrink-0 text-[#6B6B80]"
                                   aria-hidden="true"
                                 />
                                 {candidate.location}
                               </span>
                               <span className="inline-flex items-center gap-1">
                                 <Calendar
-                                  className="size-3.5 shrink-0 text-[#8B8B9E]"
+                                  className="size-3.5 shrink-0 text-[#6B6B80]"
                                   aria-hidden="true"
                                 />
                                 {candidate.experienceYears} years of experience
@@ -920,7 +920,7 @@ function LinkedInFiltersContent({
           </span>
           <p className="text-sm leading-snug text-[#E08A00]">
             Filters unlock once LinkedIn is connected. They&apos;re carried over
-            from the Job Analyzer step and will run on your first search
+            from the Candidate Scoring step and will run on your first search
           </p>
         </div>
 
@@ -1039,7 +1039,7 @@ function LinkedInField({
         onChange={(e) => onChange(e.target.value)}
         className={cn(
           'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061]',
-          'placeholder:text-[#A0A0B2] outline-none transition-colors',
+          'placeholder:text-[#6B6B80] outline-none transition-colors',
           'focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
           disabled && 'cursor-not-allowed bg-[#fafafa]',
         )}
@@ -1115,7 +1115,7 @@ function LinkedInChipField({
             }
           }}
           onBlur={commitDraft}
-          className="min-w-[6rem] flex-1 border-0 bg-transparent px-1 py-0.5 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2]"
+          className="min-w-[6rem] flex-1 border-0 bg-transparent px-1 py-0.5 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
         />
       </div>
     </div>
@@ -1204,7 +1204,7 @@ function RsPlusFiltersContent({
             placeholder="Search for a location."
           />
           <div className="mt-0.5 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#8B8B9E]">
+            <span className="text-xs font-medium text-[#6B6B80]">
               AI suggests:
             </span>
             {AI_LOCATION_SUGGESTIONS.map((city) => {
@@ -1238,7 +1238,7 @@ function RsPlusFiltersContent({
             className="text-xs font-medium text-[#2D2061]"
           >
             RS Plus Candidates Count{' '}
-            <span className="font-normal text-[#8B8B9E]">
+            <span className="font-normal text-[#6B6B80]">
               (Please add value ≤ 100)
             </span>
           </label>

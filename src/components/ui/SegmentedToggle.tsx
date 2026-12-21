@@ -48,7 +48,7 @@ export function SegmentedToggle<T extends string>({
               'inline-flex h-7 items-center justify-center rounded-full px-3 text-[11px] font-semibold whitespace-nowrap transition-colors',
               active
                 ? 'bg-[#2D2061] text-white shadow-sm'
-                : 'bg-transparent text-[#8B8FA3] hover:text-[#2D2061]',
+                : 'bg-transparent text-[#6B6B80] hover:text-[#2D2061]',
             )}
           >
             {option.label}

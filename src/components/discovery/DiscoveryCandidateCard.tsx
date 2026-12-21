@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import {
   Briefcase,
+  Check,
   IdCard,
   Lock,
   Mail,
@@ -12,11 +13,14 @@ import { cn } from '../../lib/cn'
 import {
   AVATAR_TONES,
   candidateInitials,
+  splitMatchedSkills,
   type DiscoveryCandidate,
 } from '../../data/discovery'
 
 export type DiscoveryCandidateCardProps = {
   candidate: DiscoveryCandidate
+  /** Search words; matching skills are shown first and highlighted */
+  searchText?: string
   selected: boolean
   onSelectChange: (checked: boolean) => void
   onViewProfile?: () => void
@@ -29,14 +33,19 @@ export type DiscoveryCandidateCardProps = {
  */
 export function DiscoveryCandidateCard({
   candidate,
+  searchText = '',
   selected,
   onSelectChange,
   onViewProfile,
   onMessage,
   onAdd,
 }: DiscoveryCandidateCardProps) {
-  const visibleSkills = candidate.skills.slice(0, 2)
-  const extraSkills = Math.max(0, candidate.skills.length - 2)
+  const { matched, others } = splitMatchedSkills(candidate.skills, searchText)
+  const visibleSkills = [
+    ...matched,
+    ...others.slice(0, Math.max(0, 2 - matched.length)),
+  ]
+  const extraSkills = candidate.skills.length - visibleSkills.length
   const avatarClass = AVATAR_TONES[candidate.avatarTone % AVATAR_TONES.length]
 
   return (
@@ -124,26 +133,26 @@ export function DiscoveryCandidateCard({
 
               <ul className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#6B6B80]">
                 <li className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-3.5 text-[#8B8B9E]" aria-hidden="true" />
+                  <MapPin className="size-3.5 text-[#6B6B80]" aria-hidden="true" />
                   {candidate.location}
                 </li>
                 <li className="inline-flex items-center gap-1.5">
-                  <Timer className="size-3.5 text-[#8B8B9E]" aria-hidden="true" />
+                  <Timer className="size-3.5 text-[#6B6B80]" aria-hidden="true" />
                   {candidate.noticePeriod}
                 </li>
                 <li className="inline-flex items-center gap-1.5">
                   <Briefcase
-                    className="size-3.5 text-[#8B8B9E]"
+                    className="size-3.5 text-[#6B6B80]"
                     aria-hidden="true"
                   />
                   {candidate.experienceYears}+ Years of Experience
                 </li>
                 <li className="inline-flex max-w-full items-center gap-1.5">
-                  <Mail className="size-3.5 shrink-0 text-[#8B8B9E]" aria-hidden="true" />
+                  <Mail className="size-3.5 shrink-0 text-[#6B6B80]" aria-hidden="true" />
                   <span className="truncate">{candidate.email}</span>
                   {candidate.emailLocked ? (
                     <Lock
-                      className="size-3 shrink-0 text-[#A0A0B2]"
+                      className="size-3 shrink-0 text-[#6B6B80]"
                       aria-label="Email locked"
                     />
                   ) : null}
@@ -154,7 +163,7 @@ export function DiscoveryCandidateCard({
 
           <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[#F0EEF5] pt-3.5 sm:grid-cols-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#8B8B9E]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
                 Experience
               </p>
               <p className="mt-1 text-sm leading-snug text-[#2A2740]">
@@ -162,7 +171,7 @@ export function DiscoveryCandidateCard({
               </p>
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#8B8B9E]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
                 Education
               </p>
               <p className="mt-1 text-sm leading-snug text-[#2A2740]">
@@ -170,15 +179,27 @@ export function DiscoveryCandidateCard({
               </p>
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#8B8B9E]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
                 Skills
               </p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {visibleSkills.map((skill) => (
                   <span
                     key={skill}
-                    className="inline-flex h-6 items-center rounded-full border border-[#E4E1EE] bg-[#F7F6FA] px-2.5 text-xs font-medium text-[#2D2061]"
+                    className={cn(
+                      'inline-flex h-6 items-center gap-1 rounded-full border px-2.5 text-xs font-medium',
+                      matched.includes(skill)
+                        ? 'border-[#9DD4C8] bg-[#E8F7F3] text-[#1F7A68]'
+                        : 'border-[#E4E1EE] bg-[#F7F6FA] text-[#2D2061]',
+                    )}
                   >
+                    {matched.includes(skill) ? (
+                      <Check
+                        className="size-3"
+                        strokeWidth={2.5}
+                        aria-label="Matches your search:"
+                      />
+                    ) : null}
                     {skill}
                   </span>
                 ))}

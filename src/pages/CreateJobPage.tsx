@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import {
@@ -13,6 +13,7 @@ import {
   CREATE_JOB_STEPS,
   defaultCreateJobForm,
   type CreateJobFormState,
+  type CreateStepErrors,
 } from '../components/jobs/create/types'
 import type { AiCreateJobNavState } from '../components/jobs/create/aiCreateJobData'
 import {
@@ -31,20 +32,18 @@ const LAST_STEP = CREATE_JOB_STEPS.length - 1
 const wizardOutlineBtnClass =
   'border-[#2D2061]/40 text-[#2D2061] hover:bg-[#f7f6fb]'
 
-function canLeaveCreateStep(form: CreateJobFormState): boolean {
+function validateCreateStep(form: CreateJobFormState): CreateStepErrors {
   switch (form.method) {
     case 'copy':
-      if (form.sourceJobId) return true
-      toast.error('Select an existing job to use as your template.')
-      return false
+      return form.sourceJobId
+        ? {}
+        : { sourceJobId: 'Select an existing job to use as your template.' }
     case 'scratch':
-      if (form.jobTitle.trim()) return true
-      toast.error('Enter a job title.')
-      return false
+      return form.jobTitle.trim() ? {} : { jobTitle: 'Enter a job title.' }
     case 'upload':
-      if (form.jobDescription.trim()) return true
-      toast.error('Upload a job description or paste the text.')
-      return false
+      return form.jobDescription.trim()
+        ? {}
+        : { jobDescription: 'Upload a job description or paste the text.' }
     default: {
       const exhaustive: never = form.method
       return exhaustive
@@ -63,9 +62,20 @@ export function CreateJobPage() {
     createFormFromAiNavState(aiNavState),
   )
   const [success, setSuccess] = useState(false)
+  const [createErrors, setCreateErrors] = useState<CreateStepErrors>({})
+  const formBodyRef = useRef<HTMLDivElement>(null)
+
+  // Take the user to the field that stopped Continue
+  useEffect(() => {
+    if (Object.keys(createErrors).length === 0) return
+    formBodyRef.current
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      ?.focus()
+  }, [createErrors])
 
   function patchForm(patch: Partial<CreateJobFormState>) {
     setForm((current) => ({ ...current, ...patch }))
+    setCreateErrors({})
   }
 
   function goTo(next: number) {
@@ -74,7 +84,15 @@ export function CreateJobPage() {
   }
 
   function handleContinue() {
-    if (step === 0 && !canLeaveCreateStep(form)) return
+    if (step === 0) {
+      const errors = validateCreateStep(form)
+      const message = Object.values(errors)[0]
+      if (message) {
+        setCreateErrors(errors)
+        toast.error(message)
+        return
+      }
+    }
     if (step >= LAST_STEP) {
       setSuccess(true)
       return
@@ -102,6 +120,7 @@ export function CreateJobPage() {
     setForm(defaultCreateJobForm)
     setStep(0)
     setMaxReached(0)
+    setCreateErrors({})
     setSuccess(false)
   }
 
@@ -159,9 +178,16 @@ export function CreateJobPage() {
                 />
               </aside>
 
-              <div className="relative z-0 min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-white px-4 py-3 sm:pl-6 sm:pr-0 scrollbar-none">
+              <div
+                ref={formBodyRef}
+                className="relative z-0 min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-white px-4 py-3 sm:pl-6 sm:pr-0 scrollbar-none"
+              >
                 {step === 0 ? (
-                  <StepCreateJob value={form} onChange={patchForm} />
+                  <StepCreateJob
+                    value={form}
+                    onChange={patchForm}
+                    errors={createErrors}
+                  />
                 ) : null}
                 {step === 1 ? (
                   <StepJobDetails value={form} onChange={patchForm} />
@@ -193,6 +219,13 @@ export function CreateJobPage() {
                 Save as Draft
               </Button>
               <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+                {step >= LAST_STEP ? (
+                  <p className="text-sm text-[#4A4760] sm:max-w-[18rem] sm:text-right">
+                    {form.visibleOnCareerPage
+                      ? 'This job will appear on your public careers page.'
+                      : 'This job will not appear on your public careers page.'}
+                  </p>
+                ) : null}
                 {step > 0 ? (
                   <Button
                     type="button"

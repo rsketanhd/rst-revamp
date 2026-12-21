@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { ChevronDown, ThumbsDown, ThumbsUp } from 'lucide-react'
 import type { AssessmentRoundResult } from '../../../data/oneWayAssessment'
 import { cn } from '../../../lib/cn'
 import { StarRating, Tooltip, toast } from '../../ui'
@@ -26,6 +26,9 @@ function scoreTone(percent: number) {
 }
 
 /** Splits a paragraph into sentences so each can be shown as a bullet. */
+/** Points shown before "Show More"; the rest are revealed on demand. */
+const VISIBLE_POINTS = 2
+
 function toSentences(text: string): string[] {
   return text
     .split(/(?<=[.!?])\s+/)
@@ -43,12 +46,27 @@ export function AiRecommendationSection({
 }: AiRecommendationSectionProps) {
   const ai = result.aiAssessment
   const [vote, setVote] = useState<FeedbackVote | null>(ai.feedbackVote)
+  const [showAllPoints, setShowAllPoints] = useState(false)
 
   const suitability = ai.summaryPercent
   const overallTone = scoreTone(result.aiScore)
   const suitabilityTone = scoreTone(suitability)
   const total = result.questions.length
   const answered = result.questions.filter((q) => q.answer.trim()).length
+
+  const points: Array<{ key: string; label?: string; text: string }> =
+    ai.recommendationPoints?.length
+      ? ai.recommendationPoints.map((point) => ({
+          key: point.label,
+          label: point.label,
+          text: point.text,
+        }))
+      : toSentences(ai.overallSummary).map((sentence) => ({
+          key: sentence,
+          text: sentence,
+        }))
+  const hiddenCount = Math.max(0, points.length - VISIBLE_POINTS)
+  const shownPoints = showAllPoints ? points : points.slice(0, VISIBLE_POINTS)
 
   function handleVote(next: FeedbackVote) {
     setVote((current) => (current === next ? null : next))
@@ -116,19 +134,37 @@ export function AiRecommendationSection({
             </span>
           </div>
           <ul className="mt-2.5 max-w-3xl list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-[#3D3A4F] marker:text-[#8B8B9E]">
-            {ai.recommendationPoints?.length
-              ? ai.recommendationPoints.map((point) => (
-                  <li key={point.label}>
+            {shownPoints.map((point) => (
+              <li key={point.key}>
+                {point.label ? (
+                  <>
                     <span className="font-semibold text-[#1F1D4F]">
                       {point.label}:
                     </span>{' '}
-                    {point.text}
-                  </li>
-                ))
-              : toSentences(ai.overallSummary).map((sentence) => (
-                  <li key={sentence}>{sentence}</li>
-                ))}
+                  </>
+                ) : null}
+                {point.text}
+              </li>
+            ))}
           </ul>
+          {hiddenCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => setShowAllPoints((open) => !open)}
+              aria-expanded={showAllPoints}
+              className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-[#6D5BD0] transition-colors hover:text-[#2D2061]"
+            >
+              {showAllPoints ? 'Show Less' : `Show More (${hiddenCount})`}
+              <ChevronDown
+                className={cn(
+                  'size-4 transition-transform duration-200',
+                  showAllPoints && 'rotate-180',
+                )}
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </button>
+          ) : null}
         </div>
 
         {/* Actions */}

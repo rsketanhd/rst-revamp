@@ -254,4 +254,4 @@ export function getUserRole(): UserRole {
 }
 
 export const INVALID_CREDENTIALS_MESSAGE =
-  'Invalid email or password. Please check your credentials and try again.'
+  'Email or password is incorrect. Try again or reset your password.'

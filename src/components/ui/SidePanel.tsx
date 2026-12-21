@@ -12,6 +12,8 @@ export type SidePanelProps = {
   open: boolean
   onClose: () => void
   title: string
+  /** Badge or tag shown right after the title */
+  titleAside?: ReactNode
   children: ReactNode
   footer?: ReactNode
   /** Extra classes on the panel shell */
@@ -48,6 +50,7 @@ export function SidePanel({
   open,
   onClose,
   title,
+  titleAside,
   children,
   footer,
   className,
@@ -94,7 +97,8 @@ export function SidePanel({
     document.body.style.overflow = 'hidden'
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
+      // An open list inside the panel handles the first Escape itself
+      if (event.key === 'Escape' && !event.defaultPrevented) onClose()
     }
 
     window.addEventListener('keydown', handleKeyDown)
@@ -147,15 +151,18 @@ export function SidePanel({
             headerClassName ?? 'bg-[#2D2061]',
           )}
         >
-          <h2
-            id={titleId}
-            className={cn(
-              'min-w-0 flex-1 truncate text-base font-semibold tracking-tight',
-              titleClassName ?? 'text-white',
-            )}
-          >
-            {title}
-          </h2>
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <h2
+              id={titleId}
+              className={cn(
+                'min-w-0 truncate text-base font-semibold tracking-tight',
+                titleClassName ?? 'text-white',
+              )}
+            >
+              {title}
+            </h2>
+            {titleAside}
+          </div>
           <div className="flex shrink-0 items-center gap-0.5">
             {headerActions}
             <button

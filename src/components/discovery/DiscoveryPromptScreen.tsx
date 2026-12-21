@@ -1,6 +1,7 @@
 import { Check, ChevronDown, ArrowRight } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import {
+  describePromptCriteria,
   DISCOVERY_SOURCE_OPTIONS,
   PROMPT_FILTERS,
   type DiscoverySource,
@@ -9,6 +10,7 @@ import {
   type AiSuggestion,
 } from '../../data/discovery'
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const SAVED_SEARCHES_PREVIEW = 3
 
@@ -53,8 +55,16 @@ export function DiscoveryPromptScreen({
         <h1 className="text-2xl font-bold tracking-tight text-[#2D2061] sm:text-3xl">
           Who do you want to hire?
         </h1>
-        <p className="mt-2 text-sm text-[#8B8B9E] sm:text-base">
-          Define your hiring needs to find the right candidates faster.
+        <p className="mt-2 text-sm text-[#6B6B80] sm:text-base">
+          Describe a role to find matching people. To look up someone already
+          in your database, use{' '}
+          <Link
+            to="/candidates"
+            className="font-medium text-[#2D2061] underline underline-offset-2"
+          >
+            Candidates
+          </Link>
+          .
         </p>
       </header>
 
@@ -91,9 +101,9 @@ export function DiscoveryPromptScreen({
             >
               <div className="mb-2 flex items-start justify-between gap-2">
                 <p className="text-sm font-bold text-[#2D2061]">{item.title}</p>
-                <span className="shrink-0 text-xs text-[#A0A0B2]">{item.date}</span>
+                <span className="shrink-0 text-xs text-[#6B6B80]">{item.date}</span>
               </div>
-              <p className="line-clamp-3 text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="line-clamp-3 text-xs leading-relaxed text-[#6B6B80]">
                 {item.description}
               </p>
             </button>
@@ -141,6 +151,7 @@ function DiscoveryPromptBox({
   onSearch: () => void
 }) {
   const [sourceOpen, setSourceOpen] = useState(false)
+  const recognised = describePromptCriteria(prompt)
   const sourceRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -160,7 +171,7 @@ function DiscoveryPromptBox({
         onChange={(e) => onPromptChange(e.target.value)}
         rows={5}
         placeholder="Describe the candidates you want to find…"
-        className="w-full resize-none border-0 bg-transparent px-5 pt-5 text-sm leading-relaxed text-[#2A2740] outline-none placeholder:text-[#A0A0B2]"
+        className="w-full resize-none border-0 bg-transparent px-5 pt-5 text-sm leading-relaxed text-[#2A2740] outline-none placeholder:text-[#6B6B80]"
       />
 
       <div className="flex flex-col gap-3 border-t border-[#F0EEF5] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -173,21 +184,26 @@ function DiscoveryPromptBox({
                 type="button"
                 onClick={() => onToggleFilter(filter.id)}
                 className={cn(
-                  'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors',
+                  'inline-flex h-8 max-w-full items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors',
                   active
                     ? 'border-[#9DD4C8] bg-[#E8F7F3] text-[#1F7A68]'
                     : 'border-[#E0DDEA] bg-white text-[#6B6B80] hover:bg-[#FAFAFC]',
                 )}
               >
                 {active ? (
-                  <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                  <Check className="size-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                 ) : (
                   <span
                     className="size-3.5 rounded-full border border-[#C8C5D6]"
                     aria-hidden="true"
                   />
                 )}
-                {filter.label}
+                <span className="min-w-0 truncate">
+                  {filter.label}
+                  {active && recognised[filter.id]
+                    ? `: ${recognised[filter.id]}`
+                    : null}
+                </span>
               </button>
             )
           })}
@@ -201,9 +217,9 @@ function DiscoveryPromptBox({
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E0DDEA] bg-white px-3 text-xs font-medium text-[#2D2061] transition-colors hover:bg-[#FAFAFC]"
               aria-expanded={sourceOpen}
             >
-              <span className="text-[#8B8B9E]">Sourcing :</span>
+              <span className="text-[#6B6B80]">Sourcing :</span>
               <span className="max-w-[9rem] truncate font-semibold">{sourcing}</span>
-              <ChevronDown className="size-3.5 text-[#8B8B9E]" aria-hidden="true" />
+              <ChevronDown className="size-3.5 text-[#6B6B80]" aria-hidden="true" />
             </button>
             {sourceOpen ? (
               <ul
@@ -246,6 +262,14 @@ function DiscoveryPromptBox({
           </button>
         </div>
       </div>
+      {sourcing === 'RS Plus' ? (
+        <p
+          role="status"
+          className="border-t border-[#FDE3A7] bg-[#FFF8E8] px-5 py-2.5 text-xs font-medium text-[#92400E] sm:text-right"
+        >
+          RS Plus is a paid source: each profile returned uses 1 sourcing credit.
+        </p>
+      ) : null}
     </div>
   )
 }

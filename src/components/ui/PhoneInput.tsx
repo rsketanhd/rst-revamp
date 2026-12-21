@@ -71,7 +71,7 @@ export function PhoneInput({
           'relative flex h-11 items-stretch overflow-hidden rounded-control border border-line bg-surface',
           'transition-colors focus-within:border-brand-800 focus-within:ring-2 focus-within:ring-brand-800/10',
           error &&
-            'border-accent-500 focus-within:border-accent-500 focus-within:ring-accent-500/15',
+            '!border-accent-500 focus-within:ring-accent-500/15',
         )}
       >
         <div className="relative flex shrink-0">
@@ -153,7 +153,7 @@ export function PhoneInput({
       </div>
 
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs text-accent-500">
+        <p id={`${inputId}-error`} className="text-xs text-[#C2334A]">
           {error}
         </p>
       ) : null}

@@ -143,8 +143,14 @@ export function CandidatesMoreFiltersPanel({
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-medium text-[#2D2061]">Tags</span>
+          <span
+            id="cand-filter-tags-label"
+            className="text-xs font-medium text-[#2D2061]"
+          >
+            Tags
+          </span>
           <SearchSelect
+            aria-labelledby="cand-filter-tags-label"
             value={draft.tags}
             onChange={(next) => updateField('tags', next)}
             options={CANDIDATE_TAG_OPTIONS}

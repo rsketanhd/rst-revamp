@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Switch } from '../../ui'
 import type { CreateJobFormState, LinkedInAllFilters } from './types'
+import { CriteriaWeightPill, CriteriaWeightWarning } from './CriteriaWeightTotal'
 import { ReviewField, SectionTitle, StepHeader } from './StepChrome'
 
 type Props = {
@@ -134,7 +135,7 @@ export function StepReview({
           <ReviewField label="Job Title" value={text(value.jobTitle)} />
         </div>
         <div className="mt-4">
-          <p className="text-xs text-[#8B8B9E]">Job Description</p>
+          <p className="text-xs text-[#6B6B80]">Job Description</p>
           <p className="mt-1 whitespace-pre-wrap text-sm font-semibold leading-relaxed text-[#1a1a2e]">
             {text(value.jobDescription)}
           </p>
@@ -143,7 +144,7 @@ export function StepReview({
 
       {/* 2. Job Details */}
       <ReviewSection title="Job Details">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#8B8B9E]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
           Location & Eligibility
         </p>
         <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -172,7 +173,7 @@ export function StepReview({
           <ReviewField label="Job Type" value={text(value.jobType)} />
         </div>
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#8B8B9E]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
           Organization
         </p>
         <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -193,7 +194,7 @@ export function StepReview({
           />
         </div>
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#8B8B9E]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
           Classification
         </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -210,10 +211,21 @@ export function StepReview({
         </div>
       </ReviewSection>
 
-      {/* 3. Job Analyzer */}
-      <ReviewSection title="Job Analyzer">
+      {/* 3. Candidate Scoring */}
+      <ReviewSection title="Candidate Scoring">
+        {value.criteria.length > 0 ? (
+          <div className="mb-3">
+            <CriteriaWeightPill criteria={value.criteria} />
+          </div>
+        ) : null}
+        <CriteriaWeightWarning
+          criteria={value.criteria}
+          onBalance={
+            readOnly ? undefined : (criteria) => onChange({ criteria })
+          }
+        />
         {value.criteria.length === 0 ? (
-          <p className="text-sm text-[#8B8B9E]">No analyzer criteria set.</p>
+          <p className="text-sm text-[#6B6B80]">No scoring criteria set.</p>
         ) : (
           <div className="flex flex-col gap-3">
             {value.criteria.map((item) => (
@@ -255,11 +267,11 @@ export function StepReview({
           </div>
         )}
         <div className="mt-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#8B8B9E]">
+          <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#6B6B80]">
             Penalty criteria
           </p>
           {value.penaltyCriteria.length === 0 ? (
-            <p className="mt-1.5 text-sm text-[#8B8B9E]">None</p>
+            <p className="mt-1.5 text-sm text-[#6B6B80]">None</p>
           ) : (
             <div className="mt-2 flex flex-col gap-2">
               {value.penaltyCriteria.map((item) => (
@@ -319,7 +331,7 @@ export function StepReview({
 
         {value.rsPlusEnabled ? (
           <div className="mb-5">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#8B8B9E]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
               RS Plus Filters
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -344,7 +356,7 @@ export function StepReview({
 
         {value.linkedInEnabled ? (
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#8B8B9E]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
               LinkedIn Filters
             </p>
             <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -364,7 +376,7 @@ export function StepReview({
 
             {hasAllFilterValues(value.linkedInAllFilters) ? (
               <>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#8B8B9E]">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
                   LinkedIn All Filters
                 </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -415,7 +427,7 @@ export function StepReview({
         ) : null}
 
         {!value.rsPlusEnabled && !value.linkedInEnabled ? (
-          <p className="text-sm text-[#8B8B9E]">No job board sources selected.</p>
+          <p className="text-sm text-[#6B6B80]">No job board sources selected.</p>
         ) : null}
       </ReviewSection>
     </div>

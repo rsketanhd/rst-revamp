@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import { Plus } from 'lucide-react'
+import { AiCreateJobFlow } from '../components/jobs/create/AiCreateJobFlow'
 import { PageContainer, PageHeader } from '../components/layout'
+import { Button } from '../components/ui'
 import {
   ActiveCandidatesPanel,
   ActivityStatusPanel,
@@ -19,6 +23,8 @@ import {
  * inside PageContainer's scrollable flex layout.
  */
 export function RecruiterDashboardPage() {
+  const [createJobOpen, setCreateJobOpen] = useState(false)
+
   return (
     <PageContainer
       className="bg-[#F7F7FA]"
@@ -28,6 +34,16 @@ export function RecruiterDashboardPage() {
         <PageHeader
           title="Dashboard"
           subtitle="At a glance you can see all of this."
+          actions={
+            <Button
+              type="button"
+              onClick={() => setCreateJobOpen(true)}
+              className="!h-10 !rounded-md !bg-[#2D2061] !px-4 text-sm font-semibold hover:!bg-[#241a52]"
+            >
+              <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
+              Create New Job
+            </Button>
+          }
         />
 
         <DashboardKpiStrip />
@@ -53,6 +69,11 @@ export function RecruiterDashboardPage() {
 
         <UpcomingActivitiesPanel />
       </div>
+
+      <AiCreateJobFlow
+        open={createJobOpen}
+        onClose={() => setCreateJobOpen(false)}
+      />
     </PageContainer>
   )
 }

@@ -223,7 +223,7 @@ export function FilterSortPanel({
             type="button"
             onClick={handleClearFilters}
             disabled={!hasDraftFilters}
-            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md px-3 text-sm font-medium text-[#2D2061] transition-colors hover:bg-[#f7f6fb] disabled:cursor-not-allowed disabled:text-[#A0A0B2] disabled:hover:bg-transparent"
+            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md px-3 text-sm font-medium text-[#2D2061] transition-colors hover:bg-[#f7f6fb] disabled:cursor-not-allowed disabled:text-[#6B6B80] disabled:hover:bg-transparent"
           >
             Clear filters
           </button>
@@ -308,7 +308,7 @@ export function FilterSortPanel({
                     className={cn(
                       panelInputClass,
                       'appearance-none pr-9',
-                      !draft[field.key] && 'text-[#A0A0B2]',
+                      !draft[field.key] && 'text-[#6B6B80]',
                     )}
                   >
                     <option value="">Select</option>
@@ -319,7 +319,7 @@ export function FilterSortPanel({
                     ))}
                   </select>
                   <ChevronDown
-                    className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#A0A0B2]"
+                    className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
                     aria-hidden="true"
                   />
                 </div>
@@ -348,4 +348,4 @@ function FieldLabel({
 }
 
 const panelInputClass =
-  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'

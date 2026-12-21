@@ -92,6 +92,8 @@ export function RangeSlider({
 
   const [lowText, setLowText] = useState(formatValue(low))
   const [highText, setHighText] = useState(formatValue(high))
+  /** Tells the user when a typed value had to be corrected */
+  const [correction, setCorrection] = useState('')
 
   useEffect(() => {
     setLowText(formatValue(low))
@@ -130,6 +132,15 @@ export function RangeSlider({
       return
     }
     const next = Math.min(snap(parsed), high)
+    if (parsed > high) {
+      setCorrection(
+        `Minimum changed to ${formatValue(next)}. It can't be higher than the maximum.`,
+      )
+    } else if (parsed < min) {
+      setCorrection(
+        `Minimum changed to ${formatValue(next)}. ${formatValue(min)} is the lowest value allowed.`,
+      )
+    }
     setLowText(formatValue(next))
     onChange([next, high])
   }
@@ -141,24 +152,34 @@ export function RangeSlider({
       return
     }
     const next = Math.max(snap(parsed), low)
+    if (parsed < low) {
+      setCorrection(
+        `Maximum changed to ${formatValue(next)}. It can't be lower than the minimum.`,
+      )
+    } else if (parsed > max) {
+      setCorrection(
+        `Maximum changed to ${formatValue(next)}. ${formatValue(max)} is the highest value allowed.`,
+      )
+    }
     setHighText(formatValue(next))
     onChange([low, next])
   }
 
   function handleLowInputChange(raw: string) {
     setLowText(raw)
+    setCorrection('')
     const parsed = parseInput(raw)
-    if (parsed === null) return
-    const next = Math.min(snap(parsed), high)
-    onChange([next, high])
+    // Out-of-range values wait for blur/Enter, so typing is never overwritten
+    if (parsed === null || parsed < min || parsed > high) return
+    onChange([snap(parsed), high])
   }
 
   function handleHighInputChange(raw: string) {
     setHighText(raw)
+    setCorrection('')
     const parsed = parseInput(raw)
-    if (parsed === null) return
-    const next = Math.max(snap(parsed), low)
-    onChange([low, next])
+    if (parsed === null || parsed < low || parsed > max) return
+    onChange([low, snap(parsed)])
   }
 
   function valueFromClientX(clientX: number) {
@@ -172,6 +193,7 @@ export function RangeSlider({
   function startDrag(thumb: 'low' | 'high', event: ReactPointerEvent) {
     if (disabled) return
     event.preventDefault()
+    setCorrection('')
     const target = event.currentTarget
     target.setPointerCapture(event.pointerId)
 
@@ -256,6 +278,11 @@ export function RangeSlider({
             className="text-right"
           />
         </div>
+      ) : null}
+      {showInputs ? (
+        <p role="status" className="text-xs text-[#B45309] empty:hidden">
+          {correction}
+        </p>
       ) : null}
 
       <div
@@ -350,7 +377,7 @@ function RangeNumberInput({
       )}
     >
       {prefix ? (
-        <span className="mr-0.5 shrink-0 text-[11px] text-[#8B8B9E]">
+        <span className="mr-0.5 shrink-0 text-[11px] text-[#6B6B80]">
           {prefix}
         </span>
       ) : null}
