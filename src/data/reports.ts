@@ -83,6 +83,12 @@ export const REPORT_CATEGORIES: ReportCategory[] = [
         description:
           'Review feature consumption against plan limits and who opened sensitive data.',
       },
+      {
+        id: 'audit-log',
+        title: 'Audit Log',
+        description:
+          'See every settings change, who made it, and what the values were before and after.',
+      },
     ],
   },
   {
@@ -103,6 +109,35 @@ export const REPORT_CATEGORIES: ReportCategory[] = [
         title: 'Job Board',
         description:
           'Track job board activity, postings, applications, and source performance.',
+      },
+      {
+        id: 'score-accuracy',
+        title: 'Score Accuracy',
+        description:
+          'Check whether the AI’s Suitability score matches what your team decides.',
+      },
+      {
+        id: 'ai-vs-recruiter',
+        title: 'AI vs Recruiter',
+        description:
+          'Compare the AI’s score with your team’s star ratings and see who predicts success better.',
+      },
+      {
+        id: 'score-trends',
+        title: 'Score Trends',
+        description:
+          'See if the AI’s score is getting better or worse each month and with each AI model.',
+      },
+      {
+        id: 'pipeline-funnel',
+        title: 'Pipeline funnel',
+        description:
+          'See how far applications get, and where they wait or stop, by stage and by job.',
+      },
+      {
+        id: 'source-effectiveness',
+        title: 'Source effectiveness',
+        description: 'See which sources bring people who move forward and get hired.',
       },
     ],
   },
@@ -155,6 +190,18 @@ export function getReportDetailPath(reportId: string): string | null {
       return '/reports/talent-crm'
     case 'usage-report':
       return '/reports/usage-report'
+    case 'score-accuracy':
+      return '/reports/score-accuracy'
+    case 'ai-vs-recruiter':
+      return '/reports/ai-vs-recruiter'
+    case 'score-trends':
+      return '/reports/score-trends'
+    case 'pipeline-funnel':
+      return '/reports/pipeline-funnel'
+    case 'audit-log':
+      return '/reports/audit-log'
+    case 'source-effectiveness':
+      return '/reports/source-effectiveness'
     default:
       return null
   }

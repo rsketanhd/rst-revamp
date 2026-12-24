@@ -36,6 +36,12 @@ import { ReportsPage } from './pages/ReportsPage'
 import { OfferManagementReportPage } from './pages/OfferManagementReportPage'
 import { TalentCrmReportPage } from './pages/TalentCrmReportPage'
 import { UsageReportPage } from './pages/UsageReportPage'
+import { ScoreAccuracyPage } from './pages/ScoreAccuracyPage'
+import { AiVsRecruiterPage } from './pages/AiVsRecruiterPage'
+import { ScoreTrendsPage } from './pages/ScoreTrendsPage'
+import { PipelineFunnelPage } from './pages/PipelineFunnelPage'
+import { AuditLogPage } from './pages/AuditLogPage'
+import { SourceEffectivenessPage } from './pages/SourceEffectivenessPage'
 import { JobStatisticsOverviewPage } from './pages/JobStatisticsOverviewPage'
 import { HiringStageTimeAnalyticsPage } from './pages/HiringStageTimeAnalyticsPage'
 import { OfferHiredDistributionPage } from './pages/OfferHiredDistributionPage'
@@ -43,8 +49,12 @@ import { CreateOfferPage } from './pages/CreateOfferPage'
 import { OfferManagementPage } from './pages/OfferManagementPage'
 import { SettingsLandingPage } from './pages/SettingsLandingPage'
 import { SettingsPage } from './pages/SettingsPage'
-import { ClientsPage } from './pages/ClientsPage'
-import { CreateClientPage } from './pages/CreateClientPage'
+import { AgenciesPage } from './pages/partners/AgenciesPage'
+import { AgencyDetailPage } from './pages/partners/AgencyDetailPage'
+import { AgencyFormPage } from './pages/partners/AgencyFormPage'
+import { ClientDetailPage } from './pages/partners/ClientDetailPage'
+import { ClientFormPage } from './pages/partners/ClientFormPage'
+import { ClientsListPage } from './pages/partners/ClientsListPage'
 import { TalentCrmPage } from './pages/TalentCrmPage'
 import { CreateTalentPoolPage } from './pages/CreateTalentPoolPage'
 import { TalentPoolDetailPage } from './pages/TalentPoolDetailPage'
@@ -105,11 +115,15 @@ export default function App() {
               element={<CandidateDiscoveryPage />}
             />
             <Route path="/approvals" element={<ApprovalsPage />} />
-            <Route path="/client-management" element={<ClientsPage />} />
-            <Route
-              path="/client-management/new"
-              element={<CreateClientPage />}
-            />
+            <Route path="/clients" element={<ClientsListPage />} />
+            <Route path="/clients/new" element={<ClientFormPage />} />
+            <Route path="/clients/:clientId" element={<ClientDetailPage />} />
+            <Route path="/clients/:clientId/edit" element={<ClientFormPage />} />
+            <Route path="/agencies" element={<AgenciesPage />} />
+            <Route path="/agencies/new" element={<AgencyFormPage />} />
+            <Route path="/agencies/:agencyId" element={<AgencyDetailPage />} />
+            <Route path="/agencies/:agencyId/edit" element={<AgencyFormPage />} />
+            <Route path="/client-management/*" element={<Navigate to="/clients" replace />} />
             <Route
               path="/talent-crm"
               element={<Navigate to="/talent-crm/talent-pool" replace />}
@@ -230,6 +244,12 @@ export default function App() {
               element={<TalentCrmReportPage />}
             />
             <Route path="/reports/usage-report" element={<UsageReportPage />} />
+            <Route path="/reports/score-accuracy" element={<ScoreAccuracyPage />} />
+            <Route path="/reports/ai-vs-recruiter" element={<AiVsRecruiterPage />} />
+            <Route path="/reports/score-trends" element={<ScoreTrendsPage />} />
+            <Route path="/reports/pipeline-funnel" element={<PipelineFunnelPage />} />
+            <Route path="/reports/audit-log" element={<AuditLogPage />} />
+            <Route path="/reports/source-effectiveness" element={<SourceEffectivenessPage />} />
             <Route path="/settings" element={<SettingsLandingPage />} />
             <Route path="/settings/:sectionId" element={<SettingsPage />} />
           </Route>

@@ -3,6 +3,10 @@ import { cn } from '../../lib/cn'
 
 export type ReportChartPanelProps = {
   title: string
+  /** Supporting line under the title */
+  description?: ReactNode
+  /** Controls on the right of the header strip (e.g. a chart / table switch) */
+  headerActions?: ReactNode
   toolbar?: ReactNode
   children: ReactNode
   className?: string
@@ -13,6 +17,8 @@ export type ReportChartPanelProps = {
  */
 export function ReportChartPanel({
   title,
+  description,
+  headerActions,
   toolbar,
   children,
   className,
@@ -26,8 +32,19 @@ export function ReportChartPanel({
         className,
       )}
     >
-      <header className="border-b border-[#ECEAF3] bg-[#F7F6FA] px-4 py-3.5 sm:px-5">
-        <h2 className="text-base font-bold text-[#2D2061]">{title}</h2>
+      <header
+        className={cn(
+          'border-b border-[#ECEAF3] bg-[#F7F6FA] px-4 py-3.5 sm:px-5',
+          Boolean(headerActions) && 'flex items-start justify-between gap-3',
+        )}
+      >
+        <div className="min-w-0">
+          <h2 className="text-base font-bold text-[#2D2061]">{title}</h2>
+          {description ? (
+            <p className="mt-0.5 text-[13px] leading-snug text-[#5C5878]">{description}</p>
+          ) : null}
+        </div>
+        {headerActions ? <div className="flex shrink-0 items-center gap-2">{headerActions}</div> : null}
       </header>
       <div className="flex flex-col gap-4 p-4 sm:gap-5 sm:p-5">
         {toolbar ? (

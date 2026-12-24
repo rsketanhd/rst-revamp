@@ -1,14 +1,24 @@
 import { ChevronDown } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
+type FieldOption = { value: string; label: string }
+
 export type ReportDateRangeFieldProps = {
   id: string
   label: string
   value: string
-  options: Array<{ value: string; label: string }>
+  options: FieldOption[]
+  /** Long lists: options under headings, listed after the plain ones */
+  groups?: Array<{ label: string; options: FieldOption[] }>
   onChange: (value: string) => void
   className?: string
 }
+
+const renderOption = ({ value, label }: FieldOption) => (
+  <option key={value} value={value}>
+    {label}
+  </option>
+)
 
 /**
  * Labeled date-range select used in report filter bars.
@@ -18,6 +28,7 @@ export function ReportDateRangeField({
   label,
   value,
   options,
+  groups = [],
   onChange,
   className,
 }: ReportDateRangeFieldProps) {
@@ -36,10 +47,11 @@ export function ReportDateRangeField({
             'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
           )}
         >
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
+          {options.map(renderOption)}
+          {groups.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.options.map(renderOption)}
+            </optgroup>
           ))}
         </select>
         <ChevronDown

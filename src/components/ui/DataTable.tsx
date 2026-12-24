@@ -301,6 +301,7 @@ export function DataTablePaginationBar({
         </span>
         <div className="relative">
           <select
+            aria-label="Items per page"
             value={String(rowsPerPage)}
             onChange={(e) => onRowsPerPageChange(Number(e.target.value))}
             className="h-9 appearance-none rounded-md border border-[#D5D2E2] bg-white py-0 pl-3 pr-8 text-[13px] font-medium text-[#2A2740] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"

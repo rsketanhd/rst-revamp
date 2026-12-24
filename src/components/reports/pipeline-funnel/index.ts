@@ -1,0 +1,5 @@
+export { FunnelFinding, FunnelFigures } from './FunnelSummary'
+export { StageCard } from './StageCard'
+export { FunnelJobsCard } from './FunnelJobsCard'
+export { FunnelPeoplePanel } from './FunnelPeoplePanel'
+export type { FunnelPanelView } from './funnelParts'
