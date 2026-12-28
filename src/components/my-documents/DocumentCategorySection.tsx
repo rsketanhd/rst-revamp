@@ -27,7 +27,7 @@ export function DocumentCategorySection({
   const headerId = `${category.id}-header`
 
   return (
-    <section className="rounded-xl border border-[#E8E6F0] bg-white">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white">
       <button
         type="button"
         id={headerId}
@@ -36,21 +36,21 @@ export function DocumentCategorySection({
         onClick={() => onToggle(category.id)}
         className="flex w-full items-center gap-2 px-4 py-3 text-left"
       >
-        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#2D2061]">
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--sx-neutral-900)]">
           {category.label}
         </span>
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#EEF0F6] px-1.5 text-[11px] font-semibold text-[#6B6B80]">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] px-1.5 text-[11px] font-semibold text-[var(--sx-neutral-600)]">
           {count}
         </span>
         {expanded ? (
           <ChevronUp
-            className="size-4 shrink-0 text-[#8B8B9E]"
+            className="size-4 shrink-0 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
         ) : (
           <ChevronDown
-            className="size-4 shrink-0 text-[#8B8B9E]"
+            className="size-4 shrink-0 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -60,7 +60,7 @@ export function DocumentCategorySection({
       {expanded ? (
         <div id={panelId} role="region" aria-labelledby={headerId} className="px-2 pb-2">
           {count === 0 ? (
-            <p className="rounded-xl bg-[#FAFAFC] px-4 py-6 text-center text-sm text-[#8B8B9E]">
+            <p className="rounded-xl bg-white px-4 py-6 text-center text-sm text-[var(--sx-neutral-500)] border border-line">
               No documents in this category yet.
             </p>
           ) : (

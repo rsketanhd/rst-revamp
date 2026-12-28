@@ -262,7 +262,7 @@ export function CandidateDiscoveryPage() {
         <div
           role="group"
           aria-label="Mobile discovery panes"
-          className="flex shrink-0 gap-1 border-b border-[#ECEAF3] bg-white px-3 py-2 lg:hidden"
+          className="flex shrink-0 gap-1 border-b border-[var(--sx-neutral-100)] bg-white px-3 py-2 lg:hidden"
         >
           <button
             type="button"
@@ -270,8 +270,8 @@ export function CandidateDiscoveryPage() {
             className={cn(
               'h-9 flex-1 rounded-full text-[12px] font-semibold transition-colors',
               mobilePane === 'list'
-                ? 'bg-[#2D2061] text-white'
-                : 'bg-[#F4F2F8] text-[#6B6B80]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
             )}
           >
             Results
@@ -282,8 +282,8 @@ export function CandidateDiscoveryPage() {
             className={cn(
               'h-9 flex-1 rounded-full text-[12px] font-semibold transition-colors',
               mobilePane === 'chat'
-                ? 'bg-[#2D2061] text-white'
-                : 'bg-[#F4F2F8] text-[#6B6B80]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
             )}
           >
             Chat
@@ -324,12 +324,12 @@ export function CandidateDiscoveryPage() {
         ) : (
           <section
             className={cn(
-              'min-h-0 min-w-0 flex-1 flex-col bg-[#FAFAFC]',
+              'min-h-0 min-w-0 flex-1 flex-col bg-white',
               mobilePane === 'list' ? 'flex' : 'hidden lg:flex',
             )}
           >
-            <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#ECEAF3] bg-white px-4 py-3 sm:px-5">
-              <p className="min-w-0 text-sm font-semibold text-[#2D2061]">
+            <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:px-5">
+              <p className="min-w-0 text-sm font-semibold text-[var(--sx-neutral-900)]">
                 <span className="sm:hidden">{displayed.length} candidates</span>
                 <span className="hidden sm:inline">
                   {displayed.length} Candidates matching your search criteria
@@ -344,7 +344,7 @@ export function CandidateDiscoveryPage() {
                   variant="outline"
                   size="sm"
                   onClick={handleSaveSearch}
-                  className="!h-9 !rounded-md border-[#E0DDEA] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#F7F6FA]"
+                  className="!h-9 !rounded-md border-[var(--sx-neutral-200)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                 >
                   <BookmarkPlus className="size-3.5" strokeWidth={2} />
                   <span className="hidden sm:inline">Save Search</span>
@@ -354,7 +354,7 @@ export function CandidateDiscoveryPage() {
                   type="button"
                   onClick={handleCloseResults}
                   aria-label="Close results"
-                  className="inline-flex size-9 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F7F6FA] hover:text-[#2D2061]"
+                  className="inline-flex size-9 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
                 >
                   <X className="size-5" strokeWidth={1.75} />
                 </button>
@@ -362,7 +362,7 @@ export function CandidateDiscoveryPage() {
             </header>
 
             {selectedCount > 0 ? (
-              <div className="shrink-0 border-b border-[#ECEAF3] bg-white px-4 py-2.5 sm:px-5">
+              <div className="shrink-0 border-b border-[var(--sx-neutral-100)] bg-white px-4 py-2.5 sm:px-5">
                 <BulkActionsBar
                   selectedCount={selectedCount}
                   entityLabel="Candidate"
@@ -398,11 +398,11 @@ export function CandidateDiscoveryPage() {
 
             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
               {displayed.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-white px-6 py-12 text-center">
-                  <p className="text-sm font-semibold text-[#2D2061]">
+                <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     No candidates match these filters
                   </p>
-                  <p className="mt-1 text-sm text-[#6B6B80]">
+                  <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
                     Adjust your prompt, chat refinement, or Filters to expand
                     results.
                   </p>

@@ -18,7 +18,7 @@ export function AuthLayout({ marketing, children, className }: AuthLayoutProps) 
       <aside className="relative hidden overflow-hidden lg:block">
         {marketing}
       </aside>
-      <main className="relative flex min-h-full flex-col bg-surface">
+      <main className="relative flex min-h-full flex-col bg-page">
         {children}
       </main>
     </div>

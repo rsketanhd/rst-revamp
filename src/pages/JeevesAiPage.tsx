@@ -62,7 +62,7 @@ const LIBRARY_TABS: Array<{ value: PreInterviewLibraryTab; label: string }> = [
 const BADGE_CLASS = 'rounded-full px-2 py-0.5 text-[10px] font-semibold'
 
 const SEARCH_INPUT_CLASS =
-  'h-10 w-full rounded-md border border-[#E0DDEA] bg-white py-2 pl-10 pr-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-10 w-full rounded-md border border-[var(--sx-neutral-200)] bg-white py-2 pl-10 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'
 
 type SortKey = 'name' | 'questions' | 'passMark' | 'sent' | 'updatedOn'
 type SortDir = 'asc' | 'desc'
@@ -185,7 +185,7 @@ export function JeevesAiPage() {
           <Button
             type="button"
             onClick={handleCreate}
-            className="!h-10 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Create Pre-Interview Set
           </Button>
@@ -232,7 +232,7 @@ export function JeevesAiPage() {
             <button
               type="button"
               onClick={handleFilter}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md border border-[#2D2061]/25 bg-white px-4 text-sm font-medium text-[#2D2061] transition-colors hover:bg-[#faf9fd]"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md border border-[var(--sx-neutral-900)]/25 bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
             >
               <SlidersHorizontal
                 className="size-4 shrink-0"
@@ -241,7 +241,7 @@ export function JeevesAiPage() {
               />
               Filter
             </button>
-            <p className="shrink-0 text-sm text-[#6B6B80] sm:ml-1">
+            <p className="shrink-0 text-sm text-[var(--sx-neutral-600)] sm:ml-1">
               {filteredSets.length}{' '}
               {filteredSets.length === 1
                 ? 'Pre-Interview Set'
@@ -276,7 +276,7 @@ export function JeevesAiPage() {
                   checked={allPageSelected}
                   onChange={(e) => toggleAll(e.target.checked)}
                   aria-label="Select all on this page"
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 />
               </DataTableTh>
               {TABLE_COLUMNS.map((column) => (
@@ -354,7 +354,7 @@ function SearchField({
   return (
     <div className={cn('relative', className)}>
       <Search
-        className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+        className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
         strokeWidth={1.75}
         aria-hidden="true"
       />
@@ -448,14 +448,14 @@ function PreInterviewSetRow({
   ]
 
   return (
-    <DataTableRow className={zebra ? 'bg-[#FAFAFC]' : undefined}>
+    <DataTableRow className={zebra ? 'bg-[var(--sx-neutral-50)]' : undefined}>
       <DataTableTd checkbox>
         <input
           type="checkbox"
           checked={checked}
           onChange={onCheckedChange}
           aria-label={`Select ${set.name}`}
-          className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+          className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
         />
       </DataTableTd>
       <DataTableTd className="!whitespace-normal">
@@ -463,32 +463,32 @@ function PreInterviewSetRow({
           <button
             type="button"
             onClick={onOpen}
-            className="text-left text-[13px] font-semibold text-[#1A1A2E] hover:text-[#2D2061] hover:underline"
+            className="text-left text-[13px] font-semibold text-[var(--sx-neutral-900)] hover:text-[var(--sx-neutral-900)] hover:underline"
           >
             {set.name}
           </button>
           {set.isDefault ? (
-            <span className={cn(BADGE_CLASS, 'bg-[#E8F1FE] text-[#2F6FD6]')}>
+            <span className={cn(BADGE_CLASS, 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]')}>
               Default
             </span>
           ) : null}
           <KindBadge kind={set.kind} />
         </div>
-        <p className="mt-1 text-[11px] text-[#8B8B9E]">
+        <p className="mt-1 text-[11px] text-[var(--sx-neutral-500)]">
           Saved {set.savedAt}
           {set.savedBy ? ` by ${set.savedBy}` : ''}
         </p>
         <div className="mt-2 flex max-w-xs items-center gap-2">
-          <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#E8E6F0]">
+          <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[var(--sx-neutral-200)]">
             <div
               className={cn(
                 'h-full rounded-full transition-[width]',
-                progressPct === 100 ? 'bg-[#2F9E6B]' : 'bg-[#2D2061]',
+                progressPct === 100 ? 'bg-[var(--sx-success-500)]' : 'bg-[var(--sx-neutral-900)]',
               )}
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <span className="shrink-0 text-[11px] tabular-nums text-[#6B6B80]">
+          <span className="shrink-0 text-[11px] tabular-nums text-[var(--sx-neutral-600)]">
             {set.completed} of {set.total} completed
           </span>
         </div>
@@ -518,13 +518,13 @@ function KindBadge({ kind }: { kind: PreInterviewSet['kind'] }) {
   switch (kind) {
     case 'prescreen':
       return (
-        <span className={cn(BADGE_CLASS, 'bg-[#F0EDF8] text-[#5B4A9A]')}>
+        <span className={cn(BADGE_CLASS, 'bg-[var(--sx-neutral-100)] text-[var(--sx-primary-600)]')}>
           Chat prescreen
         </span>
       )
     case 'assessment':
       return (
-        <span className={cn(BADGE_CLASS, 'bg-[#FCE8F0] text-[#B5476A]')}>
+        <span className={cn(BADGE_CLASS, 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]')}>
           Assessment
         </span>
       )
@@ -537,13 +537,13 @@ function KindBadge({ kind }: { kind: PreInterviewSet['kind'] }) {
 
 function PassMarkCell({ set }: { set: PreInterviewSet }) {
   if (set.passMarkPercent == null) {
-    return <span className="text-[#8B8B9E]">— No score</span>
+    return <span className="text-[var(--sx-neutral-500)]">— No score</span>
   }
   return (
     <span>
       <span className="font-semibold">{set.passMarkPercent}%</span>
       {set.bestScorePts != null ? (
-        <span className="text-[#8B8B9E]">
+        <span className="text-[var(--sx-neutral-500)]">
           {' '}
           Best score {set.bestScorePts} pts
         </span>

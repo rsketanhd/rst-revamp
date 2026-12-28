@@ -120,33 +120,33 @@ export function EditBadgeRulePanel({
       onClose={onClose}
       title={panelTitle}
       widthClassName="w-full max-w-[28rem]"
-      headerClassName="border-b border-[#ECEAF3] bg-white"
-      titleClassName="font-bold text-[#2D2061]"
-      closeButtonClassName="text-[#6B6B80] hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+      headerClassName="border-b border-[var(--sx-neutral-100)] bg-white"
+      titleClassName="font-bold text-[var(--sx-neutral-900)]"
+      closeButtonClassName="text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
       headerActions={
         <button
           type="button"
           aria-label="Help"
-          className="inline-flex size-8 items-center justify-center rounded-full text-[#6B6B80] transition-colors hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+          className="inline-flex size-8 items-center justify-center rounded-full text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
         >
           <CircleHelp className="size-5" strokeWidth={1.75} />
         </button>
       }
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="ghost"
             onClick={onClose}
-            className="!h-10 !rounded-md !px-4 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !px-4 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Save
           </Button>
@@ -202,7 +202,7 @@ export function EditBadgeRulePanel({
           placeholder="Select date"
         />
 
-        <div className="rounded-md border border-[#E4E1EE] bg-[#F7F7F9] px-3.5 py-3 text-sm text-[#5C5878]">
+        <div className="rounded-md border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3 text-sm text-[var(--sx-neutral-600)]">
           This rule matches ~{rule?.badgedCount ?? 0} candidates
         </div>
       </div>
@@ -225,10 +225,10 @@ function DateField({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-xs font-medium text-[#2D2061]">{label}</span>
+      <span className="text-xs font-medium text-[var(--sx-neutral-900)]">{label}</span>
       <div className="relative">
         <CalendarDays
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
           aria-hidden="true"
         />
         <input
@@ -245,8 +245,8 @@ function DateField({
           }}
           onChange={(event) => onChange(event.target.value)}
           className={cn(
-            'h-11 w-full rounded-md border border-[#ddd9e8] bg-white py-2 pl-10 pr-9 text-sm text-[#2D2061]',
-            'outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+            'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white py-2 pl-10 pr-9 text-sm text-[var(--sx-neutral-900)]',
+            'outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
           )}
         />
         {value ? (
@@ -254,7 +254,7 @@ function DateField({
             type="button"
             aria-label={`Clear ${label}`}
             onClick={onClear}
-            className="absolute right-2.5 top-1/2 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-[#8B8B9E] hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+            className="absolute right-2.5 top-1/2 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
           >
             <X className="size-3.5" strokeWidth={2} />
           </button>

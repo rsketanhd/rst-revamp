@@ -148,7 +148,7 @@ export function Tooltip({
                 : null),
             }}
             className={cn(
-              'pointer-events-none fixed z-[300] box-border rounded-md bg-[#2D2061] px-3 py-2 text-[11px] font-medium text-white shadow-lg',
+              'pointer-events-none fixed z-[300] box-border rounded-md bg-[var(--sx-neutral-900)] px-3 py-2 text-[11px] font-medium text-white shadow-lg',
               maxWidth || contentClassName
                 ? 'whitespace-normal break-words text-left leading-snug'
                 : 'whitespace-nowrap',

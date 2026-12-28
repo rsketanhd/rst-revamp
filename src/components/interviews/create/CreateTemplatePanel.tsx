@@ -526,18 +526,18 @@ export function CreateTemplatePanel({
       title="Create Template"
       width="60vw"
       widthClassName="w-[60vw] max-w-none min-w-[20rem]"
-      headerClassName="bg-[#2D2061]"
+      headerClassName="bg-[var(--sx-neutral-900)]"
       bodyClassName="!p-5 sm:!p-6"
       footerClassName="flex-wrap items-center justify-between"
       footer={
         <>
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#F1F0F7] text-[#2D2061]">
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]">
               <Clock className="size-4" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <div className="min-w-0 leading-tight">
-              <p className="text-xs text-[#8B8B9E]">Estimated interview duration</p>
-              <p className="text-sm text-[#2D2061]">
+              <p className="text-xs text-[var(--sx-neutral-500)]">Estimated interview duration</p>
+              <p className="text-sm text-[var(--sx-neutral-900)]">
                 {telephonic ? (
                   <span className="font-bold">
                     {questions.length}{' '}
@@ -548,7 +548,7 @@ export function CreateTemplatePanel({
                     <span className="font-bold tabular-nums">
                       {durationMins} mins
                     </span>
-                    <span className="text-[#8B8B9E]">
+                    <span className="text-[var(--sx-neutral-500)]">
                       {' '}
                       · {questions.length}{' '}
                       {questions.length === 1 ? 'question' : 'questions'}, prep +
@@ -564,14 +564,14 @@ export function CreateTemplatePanel({
             type="button"
             variant="outline"
             onClick={onClose}
-            className="min-w-[5.5rem] !rounded-md border-[#2D2061] text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleCreate}
-            className="min-w-[5.5rem] !rounded-md !bg-[#2D2061] text-white hover:!bg-[#241a52]"
+            className="min-w-[5.5rem] !rounded-md !bg-[var(--sx-action)] text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Create
           </Button>
@@ -600,7 +600,7 @@ export function CreateTemplatePanel({
                 if (nameError) setNameError('')
               }}
               error={nameError || undefined}
-              className="!rounded-md border-[#ddd9e8] !text-[#2D2061] placeholder:!text-[#A0A0B2]"
+              className="!rounded-md border-[var(--sx-neutral-300)] !text-[var(--sx-neutral-900)] placeholder:!text-[var(--sx-neutral-400)]"
             />
           </div>
           <div className="lg:col-span-2">
@@ -636,13 +636,13 @@ export function CreateTemplatePanel({
         </div>
 
         {difficulty && !round ? (
-          <div className="flex items-center gap-2.5 rounded-lg border border-[#E3D9FB] bg-[#F6F2FE] px-3.5 py-2.5">
+          <div className="flex items-center gap-2.5 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-2.5">
             <Sparkles
-              className="size-4 shrink-0 text-[#7C3AED]"
+              className="size-4 shrink-0 text-[var(--sx-primary-600)]"
               strokeWidth={2}
               aria-hidden="true"
             />
-            <p className="text-sm text-[#2D2061]">
+            <p className="text-sm text-[var(--sx-neutral-900)]">
               AI will generate{' '}
               <span className="font-semibold">{difficulty}</span> level
               questions, based on this round&apos;s difficulty.
@@ -710,14 +710,14 @@ function RoundContext({
 }) {
   const name = round.name.trim()
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-[#E4E1EE] bg-[#F5F5F9] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <div className="flex flex-col gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="min-w-0">
-        <p className="text-xs text-[#8B8B9E]">Creating template for</p>
-        <p className="truncate text-sm font-bold text-[#2D2061]">
+        <p className="text-xs text-[var(--sx-neutral-500)]">Creating template for</p>
+        <p className="truncate text-sm font-bold text-[var(--sx-neutral-900)]">
           {round.label}
           {name && name !== round.label ? (
             <>
-              <span className="mx-1.5 font-normal text-[#C8C5D6]">·</span>
+              <span className="mx-1.5 font-normal text-[var(--sx-neutral-300)]">·</span>
               {name}
             </>
           ) : null}
@@ -725,12 +725,12 @@ function RoundContext({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {interviewType ? (
-          <span className="inline-flex rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#2D2061] ring-1 ring-[#E4E1EE]">
+          <span className="inline-flex rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-200)]">
             {interviewType}
           </span>
         ) : null}
         {difficulty ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#F6F2FE] px-2.5 py-1 text-xs font-semibold text-[#7C3AED] ring-1 ring-[#E3D9FB]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--sx-neutral-50)] px-2.5 py-1 text-xs font-semibold text-[var(--sx-primary-600)] ring-1 ring-[var(--sx-neutral-200)]">
             <Sparkles className="size-3" strokeWidth={2} aria-hidden="true" />
             AI questions: {difficulty}
           </span>
@@ -773,13 +773,13 @@ function VideoTemplateBody({
   onDragEnd: () => void
 }) {
   return (
-    <div className="flex min-h-[22rem] flex-col overflow-hidden rounded-xl border border-[#E4E1EE] bg-white">
-      <div className="flex flex-col gap-3 border-b border-[#F0EEF5] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <div className="flex min-h-[22rem] flex-col overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white">
+      <div className="flex flex-col gap-3 border-b border-[var(--sx-neutral-100)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="min-w-0">
-          <p className="text-sm font-bold text-[#2D2061]">
+          <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
             {questions.length} Questions Selected
           </p>
-          <p className="mt-0.5 text-xs text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
             Questions you&apos;ve added will appear here
           </p>
         </div>
@@ -802,16 +802,16 @@ function VideoTemplateBody({
               onDragOver={(e) => onDragOver(e, question.id)}
               onDragEnd={onDragEnd}
               className={cn(
-                'rounded-lg border border-[#E4E1EE] bg-white px-2.5 py-2.5 sm:px-3',
-                dragId === question.id && 'opacity-70 ring-2 ring-[#2D2061]/20',
+                'rounded-lg border border-[var(--sx-neutral-200)] bg-white px-2.5 py-2.5 sm:px-3',
+                dragId === question.id && 'opacity-70 ring-2 ring-[var(--sx-neutral-900)]/20',
               )}
             >
               <div className="flex flex-col gap-2.5 lg:flex-row lg:items-end lg:gap-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                  <span className="inline-flex size-8 shrink-0 cursor-grab items-center justify-center text-[#A0A0B2] active:cursor-grabbing">
+                  <span className="inline-flex size-8 shrink-0 cursor-grab items-center justify-center text-[var(--sx-neutral-400)] active:cursor-grabbing">
                     <GripVertical className="size-4" strokeWidth={2} />
                   </span>
-                  <span className="inline-flex h-8 w-9 shrink-0 items-center justify-center rounded-md bg-[#2D2061] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-8 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--sx-neutral-900)] text-[11px] font-bold text-white">
                     Q{index + 1}
                   </span>
                   <input
@@ -821,7 +821,7 @@ function VideoTemplateBody({
                       onUpdateQuestion(question.id, { text: e.target.value })
                     }
                     placeholder="Enter question text"
-                    className="h-10 min-w-0 flex-1 rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                    className="h-10 min-w-0 flex-1 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                   />
                 </div>
                 <div className="flex flex-wrap items-end gap-2 pl-10 lg:pl-0">
@@ -843,7 +843,7 @@ function VideoTemplateBody({
                     type="button"
                     aria-label={`Remove question ${index + 1}`}
                     onClick={() => onRemoveQuestion(question.id)}
-                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[#E45C6A] text-white transition-colors hover:bg-[#D14A58]"
+                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--sx-danger-500)] text-white transition-colors hover:bg-[var(--sx-danger-500)]"
                   >
                     <Minus className="size-3.5" strokeWidth={2.5} />
                   </button>
@@ -881,7 +881,7 @@ function QuestionActions({
         type="button"
         onClick={onAutoGenerate}
         disabled={disabled}
-        className="!h-9 !rounded-md !bg-[#7C3AED] px-3 text-xs font-semibold text-white hover:!bg-[#6D28D9]"
+        className="!h-9 !rounded-md !bg-[var(--sx-primary-600)] px-3 text-xs font-semibold text-white hover:!bg-[var(--sx-primary-700)]"
       >
         <Sparkles className="size-3.5" strokeWidth={2} aria-hidden="true" />
         {hasQuestions ? 'Regenerate with AI' : 'Generate with AI'}
@@ -891,7 +891,7 @@ function QuestionActions({
         variant="outline"
         onClick={onAddQuestions}
         disabled={disabled}
-        className="!h-9 !rounded-md border-[#2D2061] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+        className="!h-9 !rounded-md border-[var(--sx-neutral-900)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
       >
         <Plus className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
         Add Question
@@ -902,7 +902,7 @@ function QuestionActions({
         onClick={onUploadClick}
         disabled={disabled}
         title="ZIP, CSV, TXT, XLSX or JSON"
-        className="!h-9 !rounded-md border-[#2D2061] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+        className="!h-9 !rounded-md border-[var(--sx-neutral-900)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
       >
         <Upload className="size-3.5" strokeWidth={2} aria-hidden="true" />
         Upload Bulk Question
@@ -915,14 +915,14 @@ function QuestionActions({
 function EmptyQuestionsNudge() {
   return (
     <div className="flex min-h-[12rem] max-w-md flex-col items-center justify-center text-center">
-      <span className="mb-3 inline-flex size-10 items-center justify-center rounded-full bg-[#F6F2FE] text-[#7C3AED]">
+      <span className="mb-3 inline-flex size-10 items-center justify-center rounded-full bg-[var(--sx-neutral-50)] text-[var(--sx-primary-600)]">
         <Lightbulb className="size-5" strokeWidth={1.75} aria-hidden="true" />
       </span>
-      <p className="text-sm font-bold text-[#2D2061]">No questions added yet</p>
-      <p className="mt-1 text-xs leading-relaxed text-[#8B8B9E]">
-        Use <span className="font-semibold text-[#7C3AED]">Generate with AI</span>,{' '}
-        <span className="font-semibold text-[#2D2061]">Add Question</span> or{' '}
-        <span className="font-semibold text-[#2D2061]">Upload Bulk Question</span>{' '}
+      <p className="text-sm font-bold text-[var(--sx-neutral-900)]">No questions added yet</p>
+      <p className="mt-1 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
+        Use <span className="font-semibold text-[var(--sx-primary-600)]">Generate with AI</span>,{' '}
+        <span className="font-semibold text-[var(--sx-neutral-900)]">Add Question</span> or{' '}
+        <span className="font-semibold text-[var(--sx-neutral-900)]">Upload Bulk Question</span>{' '}
         above to start building this template.
       </p>
     </div>
@@ -966,12 +966,12 @@ function TelephonicTemplateBody({
   onDragEnd: () => void
 }) {
   return (
-    <div className="flex min-h-[22rem] flex-col overflow-hidden rounded-xl border border-[#E4E1EE] bg-white">
-      <div className="border-b border-[#F0EEF5] px-4 py-3.5">
-        <p className="text-sm font-bold text-[#2D2061]">
+    <div className="flex min-h-[22rem] flex-col overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white">
+      <div className="border-b border-[var(--sx-neutral-100)] px-4 py-3.5">
+        <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
           {questions.length} Questions Selected
         </p>
-        <p className="mt-0.5 text-xs text-[#8B8B9E]">
+        <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
           Questions you&apos;ve added will appear here
         </p>
       </div>
@@ -981,10 +981,10 @@ function TelephonicTemplateBody({
         <div className="flex flex-col gap-2.5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <h3 className="text-sm font-bold text-[#2D2061]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Screening &amp; Logistics
               </h3>
-              <span className="inline-flex rounded-full bg-[#F5C56B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.04em] text-[#5C3D0A]">
+              <span className="inline-flex rounded-full bg-[var(--sx-warning-500)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.04em] text-[var(--sx-warning-700)]">
                 Fit Score
               </span>
             </div>
@@ -995,7 +995,7 @@ function TelephonicTemplateBody({
             />
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <p className="min-w-0 max-w-xl text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="min-w-0 max-w-xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Drawn from the shared screening library. Answers write back to the
               candidate record.
             </p>
@@ -1010,7 +1010,7 @@ function TelephonicTemplateBody({
         </div>
 
         {!screeningEnabled ? (
-          <p className="rounded-lg border border-dashed border-[#E4E1EE] bg-[#FAFAFC] px-4 py-8 text-center text-sm text-[#8B8B9E]">
+          <p className="rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
             Enable Screening &amp; Logistics to add fit-score questions.
           </p>
         ) : hasQuestions ? (
@@ -1023,15 +1023,15 @@ function TelephonicTemplateBody({
                 onDragOver={(e) => onDragOver(e, question.id)}
                 onDragEnd={onDragEnd}
                 className={cn(
-                  'rounded-xl border border-[#E4E1EE] bg-white p-3 sm:p-3.5',
-                  dragId === question.id && 'opacity-70 ring-2 ring-[#2D2061]/20',
+                  'rounded-xl border border-[var(--sx-neutral-200)] bg-white p-3 sm:p-3.5',
+                  dragId === question.id && 'opacity-70 ring-2 ring-[var(--sx-neutral-900)]/20',
                 )}
               >
                 <div className="flex items-start gap-2">
-                  <span className="mt-1 inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[#A0A0B2] active:cursor-grabbing">
+                  <span className="mt-1 inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[var(--sx-neutral-400)] active:cursor-grabbing">
                     <GripVertical className="size-4" strokeWidth={2} />
                   </span>
-                  <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#2D2061] text-[10px] font-bold text-white">
+                  <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-[10px] font-bold text-white">
                     Q{index + 1}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -1042,7 +1042,7 @@ function TelephonicTemplateBody({
                         onUpdateQuestion(question.id, { text: e.target.value })
                       }
                       placeholder="Enter screening question"
-                      className="mb-3 h-10 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                      className="mb-3 h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                     />
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <Select
@@ -1074,7 +1074,7 @@ function TelephonicTemplateBody({
                     type="button"
                     aria-label={`Remove question ${index + 1}`}
                     onClick={() => onRemoveQuestion(question.id)}
-                    className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[#E45C6A] text-white transition-colors hover:bg-[#D14A58]"
+                    className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--sx-danger-500)] text-white transition-colors hover:bg-[var(--sx-danger-500)]"
                   >
                     <Minus className="size-3.5" strokeWidth={2.5} />
                   </button>
@@ -1083,7 +1083,7 @@ function TelephonicTemplateBody({
             ))}
           </ul>
         ) : (
-          <p className="rounded-lg border border-dashed border-[#E4E1EE] bg-[#FAFAFC] px-4 py-8 text-center text-sm text-[#8B8B9E]">
+          <p className="rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
             Add or auto-generate screening questions for this template.
           </p>
         )}
@@ -1116,22 +1116,22 @@ function AcceptsWhenField({
   if (type === 'Range') {
     return (
       <div className="flex min-w-0 flex-col gap-1.5">
-        <span className="text-xs font-medium text-[#2D2061]">Accepts When</span>
+        <span className="text-xs font-medium text-[var(--sx-neutral-900)]">Accepts When</span>
         <div className="flex items-center gap-2">
           <input
             type="text"
             value={question.acceptRangeFrom ?? ''}
             onChange={(e) => onChange({ acceptRangeFrom: e.target.value })}
             placeholder="From"
-            className="h-11 min-w-0 flex-1 rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 min-w-0 flex-1 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
-          <span className="shrink-0 text-xs font-medium text-[#8B8B9E]">To</span>
+          <span className="shrink-0 text-xs font-medium text-[var(--sx-neutral-500)]">To</span>
           <input
             type="text"
             value={question.acceptRangeTo ?? ''}
             onChange={(e) => onChange({ acceptRangeTo: e.target.value })}
             placeholder="To"
-            className="h-11 min-w-0 flex-1 rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 min-w-0 flex-1 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
         </div>
       </div>
@@ -1140,7 +1140,7 @@ function AcceptsWhenField({
 
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-xs font-medium text-[#2D2061]">Accepts When</span>
+      <span className="text-xs font-medium text-[var(--sx-neutral-900)]">Accepts When</span>
       <input
         type="text"
         value={question.acceptValue ?? ''}
@@ -1150,7 +1150,7 @@ function AcceptsWhenField({
             ? 'Option A, Option B, Option C'
             : 'Immediate, 15 Days, 30 Days'
         }
-        className="h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+        className="h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
       />
     </div>
   )
@@ -1169,10 +1169,10 @@ function TimeField({
 }) {
   return (
     <label className="flex w-[6.5rem] shrink-0 flex-col gap-1">
-      <span className="text-[11px] font-medium text-[#2D2061]">
+      <span className="text-[11px] font-medium text-[var(--sx-neutral-900)]">
         {label}
         {requiredMark ? (
-          <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+          <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -1183,10 +1183,10 @@ function TimeField({
           inputMode="numeric"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-10 w-full rounded-md border border-[#ddd9e8] bg-white py-1.5 pl-2 pr-10 text-sm tabular-nums text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          className="h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white py-1.5 pl-2 pr-10 text-sm tabular-nums text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           aria-label={label}
         />
-        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-medium text-[#8B8B9E]">
+        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-medium text-[var(--sx-neutral-500)]">
           Mins
         </span>
       </span>

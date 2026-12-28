@@ -55,19 +55,19 @@ export function UpdateJoiningDateModal({
       className="max-w-lg"
     >
       <form onSubmit={handleSubmit}>
-        <p className="text-sm leading-relaxed text-[#4A4A5A]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           Modify the agreed onboarding / start date for{' '}
-          <span className="font-bold text-[#2D2061]">{candidateName}</span>.
+          <span className="font-bold text-[var(--sx-neutral-900)]">{candidateName}</span>.
           This will notify HR and update internal records.
         </p>
 
         <div className="mt-6 flex flex-col gap-2">
           <label
             htmlFor={fieldId}
-            className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]"
+            className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]"
           >
             New Proposed Joining Date
-            <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+            <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
               *
             </span>
           </label>
@@ -83,10 +83,10 @@ export function UpdateJoiningDateModal({
               }}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? errorId : undefined}
-              className="h-12 w-full rounded-lg border border-[#E4E1EE] bg-white px-3.5 pr-11 text-sm text-[#2D2061] outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
+              className="h-12 w-full rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 pr-11 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
             />
             <CalendarDays
-              className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+              className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
               aria-hidden="true"
             />
           </div>
@@ -102,13 +102,13 @@ export function UpdateJoiningDateModal({
             type="button"
             variant="outline"
             onClick={handleClose}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="submit"
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Save New Date
           </Button>

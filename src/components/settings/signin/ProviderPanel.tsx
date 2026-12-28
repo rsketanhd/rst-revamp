@@ -105,9 +105,9 @@ export function ProviderPanel({
     >
       <form id="provider-form" noValidate onSubmit={submit} className="flex flex-col gap-5">
         {provider ? (
-          <div className="rounded-lg bg-[#F7F6FA] px-4 py-3 text-sm">
-            <p className="font-semibold text-[#1A1A2E]">{PROVIDER_TYPES[type].label}</p>
-            <p className="mt-0.5 text-[#6B6B80]">{PROVIDER_TYPES[type].protocol}</p>
+          <div className="rounded-lg bg-white px-4 py-3 text-sm border border-line">
+            <p className="font-semibold text-[var(--sx-neutral-900)]">{PROVIDER_TYPES[type].label}</p>
+            <p className="mt-0.5 text-[var(--sx-neutral-600)]">{PROVIDER_TYPES[type].protocol}</p>
           </div>
         ) : (
           <FormSelect
@@ -152,15 +152,15 @@ export function ProviderPanel({
           </>
         )}
         {provider ? (
-          <div className="border-t border-[#EEEDF3] pt-5">
+          <div className="border-t border-[var(--sx-neutral-100)] pt-5">
             <OutlineButton
-              className="[&&]:!border-[#F5C6C0] [&&]:!text-[#A32A1E]"
+              className="[&&]:!border-[var(--sx-danger-200)] [&&]:!text-[var(--sx-danger-600)]"
               disabled={Boolean(removeBlocked)}
               onClick={remove}
             >
               Remove provider
             </OutlineButton>
-            <p className="mt-2 text-xs text-[#6B6B80]">
+            <p className="mt-2 text-xs text-[var(--sx-neutral-600)]">
               {removeBlocked ?? 'People on this domain will sign in with a password.'}
             </p>
           </div>

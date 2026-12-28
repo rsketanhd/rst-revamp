@@ -32,12 +32,12 @@ export function ConfirmDeleteModal({
       className="max-w-md"
       zClassName="z-[70]"
     >
-      <p className="text-sm leading-relaxed text-[#4A4A5A]">
+      <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">
         {message ?? (
           <>
             Are you sure you want to delete{' '}
             {label ? (
-              <span className="font-semibold text-[#2D2061]">“{label}”</span>
+              <span className="font-semibold text-[var(--sx-neutral-900)]">“{label}”</span>
             ) : (
               'this item'
             )}
@@ -50,14 +50,14 @@ export function ConfirmDeleteModal({
           type="button"
           variant="outline"
           onClick={onClose}
-          className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+          className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
         >
           Cancel
         </Button>
         <Button
           type="button"
           onClick={onConfirm}
-          className="!h-10 !rounded-md !bg-[#E53935] !px-5 text-sm font-semibold text-white hover:!bg-[#C62828]"
+          className="!h-10 !rounded-md !bg-[var(--sx-danger-500)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-danger-500)]"
         >
           {confirmLabel}
         </Button>

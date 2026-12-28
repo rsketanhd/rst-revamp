@@ -22,15 +22,15 @@ export const PLATFORM_USER_STATUS_META: Record<
 > = {
   active: {
     label: 'Active',
-    className: 'bg-[#E8F8E8] text-[#2F9E44]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
   },
   inactive: {
     label: 'Inactive',
-    className: 'bg-[#F0F0F3] text-[#6B6B80]',
+    className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
   },
   invited: {
     label: 'Invited',
-    className: 'bg-[#E8F1FF] text-[#2B6DE5]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
   },
 }
 

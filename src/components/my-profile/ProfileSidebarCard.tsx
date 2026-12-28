@@ -43,7 +43,7 @@ export function ProfileSidebarCard({
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#E85C7A] via-[#F28367] to-[#E8748C] p-5 shadow-[0_10px_28px_rgba(232,92,122,0.28)]">
+    <section className="overflow-hidden rounded-2xl bg-[image:var(--sx-gradient-brand)] p-5 shadow-[0_10px_28px_rgba(228,71,43,0.28)]">
       <input
         ref={inputRef}
         id={inputId}
@@ -73,7 +73,7 @@ export function ProfileSidebarCard({
             type="button"
             aria-label="Change profile photo"
             onClick={() => inputRef.current?.click()}
-            className="absolute -bottom-0.5 -right-0.5 inline-flex size-7 items-center justify-center rounded-full border-2 border-white bg-[#E98B49] text-white shadow-[0_2px_6px_rgba(0,0,0,0.18)] transition-transform hover:scale-105"
+            className="absolute -bottom-0.5 -right-0.5 inline-flex size-7 items-center justify-center rounded-full border-2 border-white bg-[var(--sx-warning-500)] text-white shadow-[0_2px_6px_rgba(0,0,0,0.18)] transition-transform hover:scale-105"
           >
             <Camera className="size-3.5" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -101,7 +101,7 @@ export function ProfileSidebarCard({
         </div>
       </div>
 
-      <div className="mt-5 rounded-xl bg-[#2D2061] px-4 py-4">
+      <div className="mt-5 rounded-xl bg-[var(--sx-neutral-900)] px-4 py-4">
         <div className="flex items-center justify-between gap-3">
           <span className="text-sm font-semibold text-white">Your Profile</span>
           <span className="text-sm font-medium text-white/75">
@@ -118,7 +118,7 @@ export function ProfileSidebarCard({
           aria-label="Profile completion"
         >
           <div
-            className="h-full rounded-full bg-[#22C55E] transition-all duration-300"
+            className="h-full rounded-full bg-[var(--sx-success-500)] transition-all duration-300"
             style={{ width: `${completion}%` }}
           />
         </div>

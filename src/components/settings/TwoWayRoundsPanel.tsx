@@ -187,7 +187,7 @@ export function TwoWayRoundsPanel() {
           <Button
             type="button"
             onClick={() => setPanel({ mode: 'create' })}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Add Round
           </Button>
@@ -270,13 +270,13 @@ function RoundRow({
       onDragOver={onDragOver}
       onDragEnd={onDragEnd}
       className={cn(
-        'rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-4 sm:px-5',
-        dragging && 'opacity-70 ring-2 ring-[#2D2061]/20',
+        'rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:px-5',
+        dragging && 'opacity-70 ring-2 ring-[var(--sx-neutral-900)]/20',
       )}
     >
       <div className="flex items-start gap-3 sm:items-center">
         <span
-          className="mt-0.5 inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[#C5C2D3] active:cursor-grabbing sm:mt-0"
+          className="mt-0.5 inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[var(--sx-neutral-300)] active:cursor-grabbing sm:mt-0"
           aria-hidden="true"
           title="Drag to reorder"
         >
@@ -285,15 +285,15 @@ function RoundRow({
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-bold text-[#2D2061] sm:text-[15px]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)] sm:text-[15px]">
               {round.name}
             </h3>
             <span
               className={cn(
                 'inline-flex h-5 items-center rounded-full px-2 text-[11px] font-semibold',
                 round.active
-                  ? 'bg-[#E6F6EC] text-[#15803D]'
-                  : 'bg-[#EEEEF2] text-[#6B6B80]',
+                  ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
+                  : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
               )}
             >
               {round.active ? 'Active' : 'Inactive'}
@@ -350,8 +350,8 @@ function RoundRow({
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 text-sm font-semibold text-[#2D2061]">{value}</p>
+      <p className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}</p>
+      <p className="mt-0.5 text-sm font-semibold text-[var(--sx-neutral-900)]">{value}</p>
     </div>
   )
 }

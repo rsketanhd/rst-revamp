@@ -42,8 +42,8 @@ export function SettingsPointerTabs<T extends string>({
             className={cn(
               'relative inline-flex h-9 min-w-[5.5rem] items-center justify-center border px-4 text-sm font-semibold transition-colors first:rounded-l-md last:rounded-r-md',
               active
-                ? 'z-[1] border-[#2D2061] bg-[#2D2061] text-white'
-                : 'border-[#E0DDEA] bg-white text-[#8B8B9E] hover:text-[#2D2061]',
+                ? 'z-[1] border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
               !active && options.indexOf(option) > 0 && '-ml-px',
             )}
           >
@@ -51,7 +51,7 @@ export function SettingsPointerTabs<T extends string>({
             {active ? (
               <span
                 aria-hidden="true"
-                className="absolute left-1/2 top-full -mt-px -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#2D2061]"
+                className="absolute left-1/2 top-full -mt-px -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[var(--sx-neutral-900)]"
               />
             ) : null}
           </button>

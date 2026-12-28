@@ -40,17 +40,17 @@ export function StepInterviewReview({
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h2 className="text-lg font-bold text-[#2D2061]">Review</h2>
-        <p className="mt-0.5 text-sm text-[#8B8B9E]">
+        <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Review</h2>
+        <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
           Set up the questions for the interview template
         </p>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-lg border border-[#D4DCF0] bg-[#EEF2FA] px-3.5 py-3">
-        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#2D2061] text-white">
+      <div className="flex items-start gap-2.5 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3.5 py-3">
+        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-white">
           <Info className="size-3" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <p className="text-sm leading-snug text-[#2D2061]">
+        <p className="text-sm leading-snug text-[var(--sx-neutral-900)]">
           Interview will be in{' '}
           <span className="font-semibold">{language}</span> as you have selected{' '}
           <span className="font-semibold">{language}</span>{' '}
@@ -59,15 +59,15 @@ export function StepInterviewReview({
       </div>
 
       {/* Interview Details */}
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <header className="mb-4 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-bold text-[#2D2061]">Interview Details</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Interview Details</h3>
           {onEditDetails ? (
             <button
               type="button"
               onClick={onEditDetails}
               aria-label="Edit interview details"
-              className="inline-flex size-8 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F5F4FA]"
+              className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
             >
               <Pencil className="size-4" strokeWidth={1.75} />
             </button>
@@ -79,20 +79,20 @@ export function StepInterviewReview({
           <DetailField label="Link Valid For (Days)" value={value.linkExpiration || '—'} />
         </div>
 
-        <div className="mt-4 border-t border-[#F0EEF5] pt-4">
-          <p className="text-xs font-medium text-[#8B8B9E]">
+        <div className="mt-4 border-t border-[var(--sx-neutral-100)] pt-4">
+          <p className="text-xs font-medium text-[var(--sx-neutral-500)]">
             Job Descriptions
           </p>
-          <p className="mt-1.5 text-sm leading-relaxed whitespace-pre-wrap text-[#2D2061]">
+          <p className="mt-1.5 text-sm leading-relaxed whitespace-pre-wrap text-[var(--sx-neutral-900)]">
             {description}
           </p>
         </div>
       </section>
 
       {/* Interview Rounds */}
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <header className="mb-4 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Interview Rounds ({String(value.rounds.length).padStart(2, '0')})
           </h3>
           {onEditRounds ? (
@@ -100,7 +100,7 @@ export function StepInterviewReview({
               type="button"
               onClick={onEditRounds}
               aria-label="Edit interview rounds"
-              className="inline-flex size-8 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F5F4FA]"
+              className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
             >
               <Pencil className="size-4" strokeWidth={1.75} />
             </button>
@@ -108,11 +108,11 @@ export function StepInterviewReview({
         </header>
 
         {value.rounds.length === 0 ? (
-          <p className="rounded-lg bg-[#F7F7FA] px-3.5 py-4 text-sm text-[#8B8B9E]">
+          <p className="rounded-lg bg-white px-3.5 py-4 text-sm text-[var(--sx-neutral-500)] border border-line">
             No rounds added yet.
           </p>
         ) : (
-          <ol className="flex flex-col divide-y divide-[#F0EEF5]">
+          <ol className="flex flex-col divide-y divide-[var(--sx-neutral-100)]">
             {value.rounds.map((round, index) => (
               <li key={round.id} className="py-4 first:pt-0 last:pb-0">
                 <RoundReview
@@ -151,16 +151,16 @@ function RoundReview({
   return (
     <>
       <div className="mb-4 flex items-start gap-3">
-        <span className="inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-md bg-[#2D2061] text-[11px] font-bold tabular-nums text-white">
+        <span className="inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--sx-neutral-900)] text-[11px] font-bold tabular-nums text-white">
           {String(number).padStart(2, '0')}
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-bold text-[#2D2061]">{round.name}</p>
-          <p className="mt-0.5 text-xs text-[#8B8B9E]">
+          <p className="text-sm font-bold text-[var(--sx-neutral-900)]">{round.name}</p>
+          <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
             {round.interviewType || 'Interview type not set'}
-            <span className="mx-1.5 text-[#C8C5D6]">•</span>
+            <span className="mx-1.5 text-[var(--sx-neutral-300)]">•</span>
             {round.difficulty ? `${round.difficulty} difficulty` : 'Difficulty not set'}
-            <span className="mx-1.5 text-[#C8C5D6]">•</span>
+            <span className="mx-1.5 text-[var(--sx-neutral-300)]">•</span>
             Avatar {round.avatarEnabled ? 'enabled' : 'disabled'}
           </p>
         </div>
@@ -173,11 +173,11 @@ function RoundReview({
           value={template?.language || '—'}
         />
         <div className="min-w-0 sm:col-span-2">
-          <p className="text-xs font-medium text-[#8B8B9E]">Resend Order</p>
+          <p className="text-xs font-medium text-[var(--sx-neutral-500)]">Resend Order</p>
           {resendTemplates.length === 0 ? (
-            <p className="mt-1 text-sm font-semibold text-[#2D2061]">—</p>
+            <p className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">—</p>
           ) : (
-            <ol className="mt-1 flex flex-col gap-0.5 text-sm font-semibold text-[#2D2061]">
+            <ol className="mt-1 flex flex-col gap-0.5 text-sm font-semibold text-[var(--sx-neutral-900)]">
               {resendTemplates.map((t, i) => (
                 <li key={t.id} dir="auto">
                   {i + 1}. {t.name}
@@ -188,35 +188,35 @@ function RoundReview({
         </div>
       </div>
 
-      <div className="mt-4 border-t border-[#F0EEF5] pt-4">
+      <div className="mt-4 border-t border-[var(--sx-neutral-100)] pt-4">
         {telephonic ? (
           <>
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <p className="text-sm font-bold text-[#2D2061]">
+              <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Screening &amp; Logistics ({questionCount})
               </p>
-              <span className="inline-flex rounded-full bg-[#F5C56B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.04em] text-[#5C3D0A]">
+              <span className="inline-flex rounded-full bg-[var(--sx-warning-500)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.04em] text-[var(--sx-warning-700)]">
                 Fit Score
               </span>
               {template?.screeningEnabled === false ? (
-                <span className="text-xs font-medium text-[#8B8B9E]">
+                <span className="text-xs font-medium text-[var(--sx-neutral-500)]">
                   Disabled
                 </span>
               ) : null}
             </div>
-            <p className="mb-3 text-xs text-[#8B8B9E]">
+            <p className="mb-3 text-xs text-[var(--sx-neutral-500)]">
               Drawn from the shared screening library. Answers write back to the
               candidate record.
             </p>
           </>
         ) : (
-          <p className="mb-3 text-sm font-bold text-[#2D2061]">
+          <p className="mb-3 text-sm font-bold text-[var(--sx-neutral-900)]">
             Default Template Questions ({questionCount})
           </p>
         )}
 
         {questions.length === 0 ? (
-          <p className="rounded-lg bg-[#F7F7FA] px-3.5 py-4 text-sm text-[#8B8B9E]">
+          <p className="rounded-lg bg-white px-3.5 py-4 text-sm text-[var(--sx-neutral-500)] border border-line">
             No questions added to this template yet.
           </p>
         ) : telephonic ? (
@@ -224,26 +224,26 @@ function RoundReview({
             {questions.map((question, index) => (
               <li
                 key={question.id}
-                className="rounded-lg bg-[#F5F5F8] px-3 py-2.5"
+                className="rounded-lg bg-white px-3 py-2.5 border border-line"
               >
                 <div className="flex items-start gap-2.5">
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#2D2061] text-[10px] font-bold text-white">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-[10px] font-bold text-white">
                     Q{index + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium leading-snug text-[#2D2061]">
+                    <p className="text-sm font-medium leading-snug text-[var(--sx-neutral-900)]">
                       {question.text.trim() || 'Untitled question'}
                     </p>
-                    <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#6B6B80]">
+                    <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--sx-neutral-600)]">
                       <span>
                         Type:{' '}
-                        <span className="font-semibold text-[#2D2061]">
+                        <span className="font-semibold text-[var(--sx-neutral-900)]">
                           {question.questionType ?? 'Yes/No'}
                         </span>
                       </span>
                       <span>
                         Accepts when:{' '}
-                        <span className="font-semibold text-[#2D2061]">
+                        <span className="font-semibold text-[var(--sx-neutral-900)]">
                           {formatAcceptsWhen(question)}
                         </span>
                       </span>
@@ -258,26 +258,26 @@ function RoundReview({
             {questions.map((question, index) => (
               <li
                 key={question.id}
-                className="flex flex-col gap-2 rounded-lg bg-[#F5F5F8] px-3 py-2.5 sm:flex-row sm:items-center sm:gap-3"
+                className="flex flex-col gap-2 rounded-lg bg-white px-3 py-2.5 sm:flex-row sm:items-center sm:gap-3 border border-line"
               >
                 <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center">
-                  <span className="inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-md bg-[#2D2061] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--sx-neutral-900)] text-[11px] font-bold text-white">
                     Q{index + 1}
                   </span>
-                  <p className="min-w-0 text-sm leading-snug text-[#2D2061]">
+                  <p className="min-w-0 text-sm leading-snug text-[var(--sx-neutral-900)]">
                     {question.text.trim() || 'Untitled question'}
                   </p>
                 </div>
-                <div className="flex shrink-0 gap-4 pl-10 text-[11px] leading-tight text-[#8B8B9E] sm:flex-col sm:items-end sm:gap-0.5 sm:pl-0 sm:text-right">
+                <div className="flex shrink-0 gap-4 pl-10 text-[11px] leading-tight text-[var(--sx-neutral-500)] sm:flex-col sm:items-end sm:gap-0.5 sm:pl-0 sm:text-right">
                   <p>
-                    <span className="font-medium text-[#6B6B80]">Prep Time</span>{' '}
-                    <span className="tabular-nums text-[#2D2061]">
+                    <span className="font-medium text-[var(--sx-neutral-600)]">Prep Time</span>{' '}
+                    <span className="tabular-nums text-[var(--sx-neutral-900)]">
                       {formatTimeDisplay(question.prep)} mins
                     </span>
                   </p>
                   <p>
-                    <span className="font-medium text-[#6B6B80]">Ans Time</span>{' '}
-                    <span className="tabular-nums text-[#2D2061]">
+                    <span className="font-medium text-[var(--sx-neutral-600)]">Ans Time</span>{' '}
+                    <span className="tabular-nums text-[var(--sx-neutral-900)]">
                       {formatTimeDisplay(question.answer)} mins
                     </span>
                   </p>
@@ -313,8 +313,8 @@ function formatAcceptsWhen(question: TemplateQuestion): string {
 function DetailField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs font-medium text-[#8B8B9E]">{label}</p>
-      <p className={cn('mt-1 text-sm font-semibold text-[#2D2061]')}>{value}</p>
+      <p className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</p>
+      <p className={cn('mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]')}>{value}</p>
     </div>
   )
 }

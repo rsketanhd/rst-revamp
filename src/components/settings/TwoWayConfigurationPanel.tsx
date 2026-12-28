@@ -112,7 +112,7 @@ export function TwoWayConfigurationPanel() {
                 placeholder="e.g. 72f988bf-86f1-41af-91ab-2d7cd011cb47"
                 disabled={!schedulerOn}
               />
-              <p className="mt-1.5 text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 Your IT admin finds it in Microsoft Entra → Overview. Meetings and calendar invites
                 are created in this tenant.
               </p>
@@ -182,7 +182,7 @@ export function TwoWayConfigurationPanel() {
               type="button"
               onClick={handleSave}
               disabled={!schedulerOn}
-              className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52] disabled:opacity-50"
+              className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:opacity-50"
             >
               Save
             </Button>
@@ -190,12 +190,12 @@ export function TwoWayConfigurationPanel() {
         </SectionCard>
 
         <SectionCard title="Working Hours">
-          <p className="text-sm leading-relaxed text-[#6B6B80]">
+          <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
             Slots are offered inside every panel member&apos;s working hours. Each person sets
             theirs in{' '}
             <Link
               to="/settings/recruiter-profile"
-              className="font-medium text-[#2D2061] underline-offset-2 hover:underline"
+              className="font-medium text-[var(--sx-neutral-900)] underline-offset-2 hover:underline"
               tabIndex={schedulerOn ? undefined : -1}
             >
               Recruiter Profile → Working hours
@@ -208,7 +208,7 @@ export function TwoWayConfigurationPanel() {
   )
 }
 
-/** Gray section card — title `#2D2061`, surface `#F8F9FB` (design). */
+/** Gray section card — title `#161616`, surface `#fbf8f2` (design). */
 function SectionCard({
   title,
   description,
@@ -221,7 +221,7 @@ function SectionCard({
   children?: ReactNode
 }) {
   return (
-    <div className="rounded-[8px] bg-[#F8F9FB] px-5 py-4 sm:px-6 sm:py-5">
+    <div className="rounded-[8px] bg-white px-5 py-4 sm:px-6 sm:py-5 border border-line">
       <div
         className={cn(
           'flex flex-wrap items-start justify-between gap-3',
@@ -229,9 +229,9 @@ function SectionCard({
         )}
       >
         <div className="min-w-0">
-          <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
           {description ? (
-            <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               {description}
             </p>
           ) : null}
@@ -265,20 +265,20 @@ function OptionCard({
       className={cn(
         'rounded-[8px] border px-4 py-3.5 text-left transition-colors',
         selected
-          ? 'border-[#2D2061] bg-[#F5F3FB]'
-          : 'border-[#E4E1EE] bg-white hover:border-[#2D2061]/40',
-        disabled && 'cursor-not-allowed bg-[#F8F9FB] opacity-60 hover:border-[#E4E1EE]',
+          ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-50)]'
+          : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-neutral-900)]/40',
+        disabled && 'cursor-not-allowed bg-[var(--sx-neutral-50)] opacity-60 hover:border-[var(--sx-neutral-200)]',
       )}
     >
       <p
         className={cn(
           'text-sm font-bold',
-          disabled ? 'text-[#8B8B9E]' : 'text-[#2D2061]',
+          disabled ? 'text-[var(--sx-neutral-500)]' : 'text-[var(--sx-neutral-900)]',
         )}
       >
         {title}
       </p>
-      <p className="mt-1 text-xs leading-relaxed text-[#8B8B9E]">{description}</p>
+      <p className="mt-1 text-xs leading-relaxed text-[var(--sx-neutral-500)]">{description}</p>
     </button>
   )
 }

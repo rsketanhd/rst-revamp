@@ -22,20 +22,20 @@ import {
 type InterviewTab = 'upcoming' | 'cancelled' | 'completed' | 'reschedule'
 
 const RESULT_TAG: Record<ScheduledInterviewResult, { label: string; className: string }> = {
-  selected: { label: 'Selected', className: 'bg-[#E6F6EC] text-[#15803D]' },
-  awaiting: { label: 'Awaiting', className: 'bg-[#FDF3D7] text-[#B7791F]' },
-  rejected: { label: 'Rejected', className: 'bg-[#FDECEC] text-[#D92D20]' },
+  selected: { label: 'Selected', className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]' },
+  awaiting: { label: 'Awaiting', className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]' },
+  rejected: { label: 'Rejected', className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]' },
 }
 
 const PANEL_COLORS: Record<string, string> = {
-  'Hiring Manager': 'bg-[#15A05B]',
-  Recruiter: 'bg-[#5BC8D6]',
+  'Hiring Manager': 'bg-[var(--sx-success-500)]',
+  Recruiter: 'bg-[var(--sx-success-200)]',
 }
 
 const OUTLINE_BTN =
-  '!h-8 !rounded-md border-[#E4E1EE] bg-white px-3 text-[13px] font-medium text-[#1A1A2E] hover:bg-[#F7F6FB]'
+  '!h-8 !rounded-md border-[var(--sx-neutral-200)] bg-white px-3 text-[13px] font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]'
 const PRIMARY_BTN =
-  '!h-8 !rounded-md !bg-[#2D2061] px-3 text-[13px] font-semibold text-white hover:!bg-[#241a52]'
+  '!h-8 !rounded-md !bg-[var(--sx-action)] px-3 text-[13px] font-semibold text-white hover:!bg-[var(--sx-action-hover)]'
 
 /**
  * E2E Interviews → Two-Way Interviews → Interviews (Two-way AI only).
@@ -107,7 +107,7 @@ export function TwoWayInterviewsPage() {
             <Button
               type="button"
               variant="outline"
-              className={cn(OUTLINE_BTN, '!border-[#F4B4AE] !text-[#D92D20] hover:!bg-[#FEF3F2]')}
+              className={cn(OUTLINE_BTN, '!border-[var(--sx-danger-200)] !text-[var(--sx-danger-500)] hover:!bg-[var(--sx-neutral-50)]')}
               onClick={() => setPendingCancel(row)}
             >
               Cancel
@@ -173,7 +173,7 @@ export function TwoWayInterviewsPage() {
       case 'cancelled':
         return (
           <>
-            <span className="rounded-md bg-[#FDECEC] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.04em] text-[#D92D20]">
+            <span className="rounded-md bg-[var(--sx-danger-50)] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-danger-500)]">
               Cancelled
             </span>
             <Button
@@ -194,7 +194,7 @@ export function TwoWayInterviewsPage() {
         title={
           <span className="inline-flex items-center gap-2">
             Interviews
-            <span className="rounded-md bg-[#FDE7EF] px-1.5 py-0.5 text-[11px] font-bold text-[#C2185B]">
+            <span className="rounded-md bg-[var(--sx-danger-50)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--sx-danger-500)]">
               AI
             </span>
           </span>
@@ -217,9 +217,9 @@ export function TwoWayInterviewsPage() {
 
       <div key={tab} className="flex animate-fade-up flex-col gap-2.5">
         {visible.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-white px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-[#2D2061]">Nothing here yet</p>
-            <p className="mt-1 text-sm text-[#8B8B9E]">Interviews will appear here as they move through this stage.</p>
+          <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">Nothing here yet</p>
+            <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">Interviews will appear here as they move through this stage.</p>
           </div>
         ) : (
           visible.map((row) => (
@@ -252,9 +252,9 @@ export function TwoWayInterviewsPage() {
         className="max-w-md"
         zClassName="z-[70]"
       >
-        <p className="text-sm leading-relaxed text-[#4A4A5A]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           Cancel the interview with{' '}
-          <span className="font-semibold text-[#2D2061]">{pendingCancel?.candidate}</span> on{' '}
+          <span className="font-semibold text-[var(--sx-neutral-900)]">{pendingCancel?.candidate}</span> on{' '}
           {pendingCancel?.slot}? The candidate and panel will be notified.
         </p>
         <div className="mt-6 flex justify-end gap-3">
@@ -262,14 +262,14 @@ export function TwoWayInterviewsPage() {
             type="button"
             variant="outline"
             onClick={() => setPendingCancel(null)}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Keep interview
           </Button>
           <Button
             type="button"
             onClick={confirmCancel}
-            className="!h-10 !rounded-md !bg-[#E53935] !px-5 text-sm font-semibold text-white hover:!bg-[#C62828]"
+            className="!h-10 !rounded-md !bg-[var(--sx-danger-500)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-danger-500)]"
           >
             Cancel interview
           </Button>
@@ -289,20 +289,20 @@ function InterviewCard({
   actions: ReactNode
 }) {
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:px-5 lg:flex-row lg:items-center">
+    <article className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:px-5 lg:flex-row lg:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-3.5">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#2D2061] text-base font-bold text-white">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-base font-bold text-white">
           {row.candidate.charAt(0)}
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm">
-            <span className="font-bold text-[#1A1A2E]">{row.candidate}</span>
-            <span className="text-[#8B8B9E]">
+            <span className="font-bold text-[var(--sx-neutral-900)]">{row.candidate}</span>
+            <span className="text-[var(--sx-neutral-500)]">
               {' '}
               · {row.job} · {row.roundName}
             </span>
           </p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-[#6B6B80]">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-[var(--sx-neutral-600)]">
             {tab === 'cancelled' ? (
               <>
                 <span className="inline-flex items-center gap-1.5">
@@ -344,7 +344,7 @@ function InterviewCard({
                       aria-label={person}
                       className={cn(
                         'inline-flex size-5 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-white',
-                        PANEL_COLORS[person] ?? 'bg-[#8B8B9E]',
+                        PANEL_COLORS[person] ?? 'bg-[var(--sx-neutral-500)]',
                       )}
                     >
                       {person.charAt(0)}
@@ -354,7 +354,7 @@ function InterviewCard({
               </span>
             </span>
             {row.rescheduleRequested ? (
-              <span className="rounded-md bg-[#FDF3D7] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#B7791F]">
+              <span className="rounded-md bg-[var(--sx-warning-50)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-warning-600)]">
                 Reschedule requested
               </span>
             ) : null}
@@ -366,8 +366,8 @@ function InterviewCard({
                 </span>
                 {row.aiFit != null ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <Target className="size-3.5 text-[#C2185B]" strokeWidth={1.75} aria-hidden="true" />
-                    AI fit <span className="font-bold text-[#1F1B4D]">{row.aiFit}%</span>
+                    <Target className="size-3.5 text-[var(--sx-danger-500)]" strokeWidth={1.75} aria-hidden="true" />
+                    AI fit <span className="font-bold text-[var(--sx-neutral-800)]">{row.aiFit}%</span>
                   </span>
                 ) : null}
               </>

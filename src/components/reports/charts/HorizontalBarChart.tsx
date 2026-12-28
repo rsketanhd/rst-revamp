@@ -36,7 +36,7 @@ export function HorizontalBarChart({
   xUnit = 'd',
   xTickStep = 10,
   leftPad = 168,
-  defaultBarColor = '#2D2061',
+  defaultBarColor = '#161616',
   rowHeight = 24,
   barThickness = 6,
   barRadius = 3,
@@ -76,7 +76,7 @@ export function HorizontalBarChart({
             y={pad.top + (height - pad.top - pad.bottom) / 2}
             textAnchor="middle"
             transform={`rotate(-90 12 ${pad.top + (height - pad.top - pad.bottom) / 2})`}
-            fill="#8B8B9E"
+            fill="#756d64"
             style={{ fontSize: tickFont }}
           >
             {yAxisLabel}
@@ -92,14 +92,14 @@ export function HorizontalBarChart({
                 x2={x}
                 y1={pad.top}
                 y2={height - pad.bottom}
-                stroke="#E8E6F0"
+                stroke="#ede4d3"
                 strokeWidth={1}
               />
               <text
                 x={x}
                 y={height - 10}
                 textAnchor="middle"
-                fill="#8B8B9E"
+                fill="#756d64"
                 style={{ fontSize: tickFont }}
               >
                 {tick}
@@ -120,7 +120,7 @@ export function HorizontalBarChart({
                 x={pad.left - 10}
                 y={labelY}
                 textAnchor="end"
-                fill="#5C5878"
+                fill="#5e5850"
                 style={{ fontSize: labelFont }}
               >
                 {item.label}

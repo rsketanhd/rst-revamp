@@ -1,5 +1,7 @@
 export { Button } from './Button'
 export type { ButtonProps } from './Button'
+export { MetricCard } from './MetricCard'
+export type { MetricCardProps } from './MetricCard'
 export { Input } from './Input'
 export type { InputProps } from './Input'
 export { PasswordInput } from './PasswordInput'

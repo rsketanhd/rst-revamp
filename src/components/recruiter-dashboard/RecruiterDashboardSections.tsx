@@ -36,7 +36,7 @@ import {
   type UpcomingActivity,
 } from '../../data/recruiterDashboard'
 import { VerticalBarChart } from '../reports/charts/VerticalBarChart'
-import { Modal, toast } from '../ui'
+import { MetricCard, Modal, toast } from '../ui'
 import { cn } from '../../lib/cn'
 import { DashboardPanel } from './DashboardPanel'
 import { MiniDonut } from './MiniDonut'
@@ -116,7 +116,7 @@ function InitialsAvatar({
   return (
     <span
       className={cn(
-        'grid shrink-0 place-items-center rounded-full font-bold text-[#2D2061]',
+        'grid shrink-0 place-items-center rounded-full font-bold text-[var(--sx-neutral-900)]',
         size === 'sm' ? 'size-8 text-[11px]' : 'size-9 text-xs',
       )}
       style={{ backgroundColor: tone }}
@@ -161,7 +161,7 @@ function ChangeLabel({
     <span
       className={cn(
         'text-[11px] font-semibold',
-        positive ? 'text-[#1F8F57]' : 'text-[#C44B7A]',
+        positive ? 'text-[var(--sx-success-500)]' : 'text-[var(--sx-primary-600)]',
       )}
     >
       {change}
@@ -179,7 +179,7 @@ function ColorLegend({
       {items.map((item) => (
         <li
           key={item.id}
-          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5C5878]"
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--sx-neutral-600)]"
         >
           <span
             className="size-2 rounded-full"
@@ -187,7 +187,7 @@ function ColorLegend({
             aria-hidden="true"
           />
           {item.label}
-          <span className="tabular-nums text-[#2D2061]">{item.value}</span>
+          <span className="tabular-nums text-[var(--sx-neutral-900)]">{item.value}</span>
         </li>
       ))}
     </ul>
@@ -223,7 +223,7 @@ function ActivityItemActions({
           )
         }
         className={cn(
-          'inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#F3DFB5] bg-[#FFF8EB] px-3 text-[12px] font-semibold text-[#B56A00] hover:bg-[#FFF1D6]',
+          'inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--sx-warning-200)] bg-[var(--sx-neutral-50)] px-3 text-[12px] font-semibold text-[var(--sx-warning-600)] hover:bg-[var(--sx-warning-50)]',
           stretch && 'flex-1 justify-center',
         )}
       >
@@ -241,7 +241,7 @@ function ActivityItemActions({
               'Candidate',
             )
           }
-          className="grid size-8 place-items-center rounded-full bg-[#2D2061] text-white hover:bg-[#241A52]"
+          className="grid size-8 place-items-center rounded-full bg-[var(--sx-action)] text-white hover:bg-[var(--sx-action-hover)]"
           aria-label={`Open profile for ${item.title}`}
         >
           <UserRound className="size-3.5" strokeWidth={2} />
@@ -257,21 +257,14 @@ export function DashboardKpiStrip() {
   return (
     <section className="grid shrink-0 grid-cols-2 items-stretch gap-3 md:grid-cols-3 xl:grid-cols-6">
       {RECRUITER_DASHBOARD_KPIS.map((kpi) => (
-        <button
+        <MetricCard
           key={kpi.id}
-          type="button"
+          label={kpi.label}
+          value={kpi.value}
           onClick={() =>
             goTo(navigate, kpi.href, `Opening ${kpi.label}.`, 'Dashboard')
           }
-          className="flex h-full min-h-0 flex-col rounded-xl border border-[#E8E6F0] bg-white px-3.5 py-3.5 text-left shadow-[0_1px_2px_rgba(45,32,97,0.04)] transition-colors hover:border-[#2D2061] hover:bg-[#FAFAFC]"
-        >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.05em] text-[#8B8B9E]">
-            {kpi.label}
-          </p>
-          <p className="mt-1.5 text-2xl font-bold tabular-nums text-[#2D2061]">
-            {kpi.value}
-          </p>
-        </button>
+        />
       ))}
     </section>
   )
@@ -289,7 +282,7 @@ export function LatestApplicantsPanel() {
       <div className="min-h-0 flex-1 overflow-x-auto">
         <table className="w-full min-w-[18rem] border-collapse text-left text-[12.5px]">
           <thead>
-            <tr className="border-b border-[#F0EEF5] text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8B8B9E]">
+            <tr className="border-b border-[var(--sx-neutral-100)] text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--sx-neutral-500)]">
               <th className="px-4 py-2.5 sm:px-5">Name</th>
               <th className="px-3 py-2.5">Applied Jobs</th>
               <th className="px-4 py-2.5 sm:px-5">Status</th>
@@ -297,7 +290,7 @@ export function LatestApplicantsPanel() {
           </thead>
           <tbody>
             {LATEST_APPLICANTS.map((row) => (
-              <tr key={row.id} className="border-b border-[#F7F6FA] last:border-0">
+              <tr key={row.id} className="border-b border-[var(--sx-neutral-50)] last:border-0">
                 <td className="px-4 py-3 sm:px-5" colSpan={3}>
                   <button
                     type="button"
@@ -309,7 +302,7 @@ export function LatestApplicantsPanel() {
                         'Candidate',
                       )
                     }
-                    className="grid w-full grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-3 text-left hover:bg-[#FAFAFC]"
+                    className="grid w-full grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-3 text-left hover:bg-[var(--sx-neutral-50)]"
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <InitialsAvatar
@@ -317,15 +310,15 @@ export function LatestApplicantsPanel() {
                         tone={row.avatarTone}
                       />
                       <span className="min-w-0">
-                        <span className="block truncate font-semibold text-[#1F1D4F]">
+                        <span className="block truncate font-semibold text-[var(--sx-neutral-900)]">
                           {row.name}
                         </span>
-                        <span className="block truncate text-[11px] text-[#8B8B9E]">
+                        <span className="block truncate text-[11px] text-[var(--sx-neutral-500)]">
                           {row.appliedAt}
                         </span>
                       </span>
                     </span>
-                    <span className="truncate text-[#4B4A66]">{row.jobTitle}</span>
+                    <span className="truncate text-[var(--sx-neutral-700)]">{row.jobTitle}</span>
                     <StatusBadge label={row.status} tone={row.statusTone} />
                   </button>
                 </td>
@@ -364,7 +357,7 @@ export function RecruiterJobOverviewPanel() {
       }
     >
       {rows.length === 0 ? (
-        <p className="text-sm text-[#8B8B9E]">No recruiters for this filter.</p>
+        <p className="text-sm text-[var(--sx-neutral-500)]">No recruiters for this filter.</p>
       ) : (
         <ul className="flex min-h-0 flex-1 flex-col gap-3">
           {rows.map((row) => (
@@ -379,20 +372,20 @@ export function RecruiterJobOverviewPanel() {
                     'Jobs',
                   )
                 }
-                className="flex w-full flex-wrap items-center gap-3 rounded-xl border border-[#F0EEF5] bg-[#FAFAFC] px-3 py-2.5 text-left transition-colors hover:border-[#2D2061]"
+                className="flex w-full flex-wrap items-center gap-3 rounded-xl border border-[var(--sx-neutral-100)] bg-white px-3 py-2.5 text-left transition-colors hover:border-[var(--sx-neutral-900)]"
               >
                 <InitialsAvatar
                   initials={row.initials}
                   tone={row.avatarTone}
                   size="md"
                 />
-                <p className="min-w-0 flex-1 text-sm font-semibold text-[#1F1D4F]">
+                <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
                   {row.name}
                 </p>
                 <div className="flex flex-wrap gap-3 text-[11px] font-semibold">
-                  <span className="text-[#1F8F57]">Active {row.active}</span>
-                  <span className="text-[#2D2061]">Hired {row.hired}</span>
-                  <span className="text-[#8B8B9E]">Rejected {row.rejected}</span>
+                  <span className="text-[var(--sx-success-500)]">Active {row.active}</span>
+                  <span className="text-[var(--sx-neutral-900)]">Hired {row.hired}</span>
+                  <span className="text-[var(--sx-neutral-500)]">Rejected {row.rejected}</span>
                 </div>
               </button>
             </li>
@@ -416,7 +409,7 @@ export function ActivityStatusPanel() {
           onClick={() =>
             goTo(navigate, '/jobs', 'Opening job list.', 'Jobs')
           }
-          className="text-xs font-semibold text-[#2D2061] hover:underline"
+          className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
         >
           View jobs
         </button>
@@ -466,26 +459,13 @@ export function HiringVelocityPanel() {
       bodyClassName="grid gap-3 p-4 sm:grid-cols-3 sm:p-5"
     >
       {stats.map((stat) => (
-        <div
+        <MetricCard
           key={stat.id}
-          className="rounded-xl border border-[#F0EEF5] bg-[#FAFAFC] px-4 py-4"
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8B8B9E]">
-            {stat.label}
-          </p>
-          <p
-            className="mt-2 text-3xl font-bold tabular-nums"
-            style={{ color: stat.accent }}
-          >
-            {stat.value}
-          </p>
-          <p className="mt-1 text-xs font-semibold text-[#4B4A66]">
-            {stat.unit}
-          </p>
-          <p className="mt-2 text-[11px] leading-snug text-[#8B8B9E]">
-            {stat.hint}
-          </p>
-        </div>
+          label={stat.label}
+          value={stat.value}
+          suffix={stat.unit}
+          hint={stat.hint}
+        />
       ))}
     </DashboardPanel>
   )
@@ -505,14 +485,14 @@ export function SystemLicensePanel() {
           onClick={() =>
             goTo(navigate, '/settings', 'Opening settings.', 'Licenses')
           }
-          className="text-xs font-semibold text-[#2D2061] hover:underline"
+          className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
         >
           Manage
         </button>
       }
     >
       <div className="mb-4 shrink-0">
-        <div className="flex h-3 overflow-hidden rounded-full bg-[#F0EEF5]">
+        <div className="flex h-3 overflow-hidden rounded-full bg-[var(--sx-neutral-100)]">
           {LICENSE_SEGMENTS.map((segment) => (
             <button
               key={segment.id}
@@ -558,7 +538,7 @@ export function PlatformEngagementPanel() {
           onClick={() =>
             goTo(navigate, '/reports', 'Opening reports.', 'Engagement')
           }
-          className="text-xs font-semibold text-[#2D2061] hover:underline"
+          className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
         >
           View reports
         </button>
@@ -567,45 +547,38 @@ export function PlatformEngagementPanel() {
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="grid shrink-0 gap-3 sm:grid-cols-3">
           {PLATFORM_ENGAGEMENT_KPIS.map((kpi) => (
-            <button
+            <MetricCard
               key={kpi.id}
-              type="button"
+              label={kpi.label}
+              value={kpi.value}
+              hint={kpi.hint}
               onClick={() =>
                 notify(`${kpi.label}: ${kpi.value}`, 'Engagement')
               }
-              className="rounded-xl border border-[#F0EEF5] bg-[#FAFAFC] px-3 py-3 text-left transition-colors hover:border-[#2D2061]"
-            >
-              <p className="text-[11px] font-semibold text-[#8B8B9E]">
-                {kpi.label}
-              </p>
-              <p className="mt-1 text-xl font-bold tabular-nums text-[#2D2061]">
-                {kpi.value}
-              </p>
-              <p className="mt-0.5 text-[11px] text-[#8B8B9E]">{kpi.hint}</p>
-            </button>
+            />
           ))}
         </div>
 
         <div className="mt-4 shrink-0">
           <div className="mb-1.5 flex items-center justify-between text-[12px]">
-            <span className="font-semibold text-[#4B4A66]">
+            <span className="font-semibold text-[var(--sx-neutral-700)]">
               Candidate Engagement
             </span>
-            <span className="font-bold text-[#2D2061]">
+            <span className="font-bold text-[var(--sx-neutral-900)]">
               {CANDIDATE_ENGAGEMENT_RATE}%
             </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-[#F0EEF5]">
+          <div className="h-2 overflow-hidden rounded-full bg-[var(--sx-neutral-100)]">
             <div
-              className="h-full rounded-full bg-[#6D5BD0]"
+              className="h-full rounded-full bg-[var(--sx-primary-600)]"
               style={{ width: `${CANDIDATE_ENGAGEMENT_RATE}%` }}
             />
           </div>
         </div>
 
-        <div className="mt-4 min-h-0 flex-1 overflow-x-auto rounded-xl border border-[#F0EEF5]">
+        <div className="mt-4 min-h-0 flex-1 overflow-x-auto rounded-xl border border-[var(--sx-neutral-100)]">
           <table className="w-full min-w-[16rem] text-left text-[12px]">
-            <thead className="bg-[#FAFAFC] text-[11px] uppercase tracking-[0.04em] text-[#8B8B9E]">
+            <thead className="bg-[var(--sx-neutral-50)] text-[11px] uppercase tracking-[0.04em] text-[var(--sx-neutral-500)]">
               <tr>
                 <th className="px-3 py-2 font-semibold">Segment</th>
                 <th className="px-3 py-2 font-semibold">Active</th>
@@ -614,14 +587,14 @@ export function PlatformEngagementPanel() {
             </thead>
             <tbody>
               {PLATFORM_ENGAGEMENT_SEGMENTS.map((row) => (
-                <tr key={row.id} className="border-t border-[#F0EEF5]">
-                  <td className="px-3 py-2 font-semibold text-[#1F1D4F]">
+                <tr key={row.id} className="border-t border-[var(--sx-neutral-100)]">
+                  <td className="px-3 py-2 font-semibold text-[var(--sx-neutral-900)]">
                     {row.segment}
                   </td>
-                  <td className="px-3 py-2 tabular-nums text-[#2D2061]">
+                  <td className="px-3 py-2 tabular-nums text-[var(--sx-neutral-900)]">
                     {row.active}
                   </td>
-                  <td className="px-3 py-2 tabular-nums text-[#1F8F57]">
+                  <td className="px-3 py-2 tabular-nums text-[var(--sx-success-500)]">
                     {row.newCount}
                   </td>
                 </tr>
@@ -662,22 +635,22 @@ export function GrowthTrendsPanel() {
       {trends.map((trend) => (
         <div
           key={trend.id}
-          className="rounded-xl border border-[#F0EEF5] bg-[#FAFAFC] px-4 py-3.5"
+          className="rounded-xl border border-[var(--sx-neutral-100)] bg-white px-4 py-3.5"
         >
           <div className="flex items-start justify-between gap-2">
-            <p className="text-sm font-bold text-[#2D2061]">{trend.title}</p>
+            <p className="text-sm font-bold text-[var(--sx-neutral-900)]">{trend.title}</p>
             <span
               className={cn(
                 'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold',
                 trend.changePositive
-                  ? 'bg-[#E3F5EA] text-[#1F8F57]'
-                  : 'bg-[#FDF2F5] text-[#C44B7A]',
+                  ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]'
+                  : 'bg-[var(--sx-danger-50)] text-[var(--sx-primary-600)]',
               )}
             >
               {trend.change}
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#8B8B9E]">{trend.value}</p>
+          <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">{trend.value}</p>
           <Sparkline
             points={trend.points}
             color={trend.color}
@@ -709,7 +682,7 @@ export function PipelineBreakdownPanel() {
       }))}
       yMax={Math.max(...pipeline.bars.map((item) => item.value), 1)}
       yLabel="Candidates"
-      barColor="#6D5BD0"
+      barColor="#c63c23"
       barThickness={14}
     />
   )
@@ -717,7 +690,7 @@ export function PipelineBreakdownPanel() {
   const table = (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[28rem] border-collapse text-left text-[12.5px]">
-        <thead className="bg-[#FAFAFC] text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8B8B9E]">
+        <thead className="bg-[var(--sx-neutral-50)] text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--sx-neutral-500)]">
           <tr>
             <th className="px-3 py-2">Stage</th>
             <th className="px-3 py-2">Candidates</th>
@@ -725,11 +698,11 @@ export function PipelineBreakdownPanel() {
         </thead>
         <tbody>
           {pipeline.bars.map((item) => (
-            <tr key={item.id} className="border-t border-[#F0EEF5]">
-              <td className="px-3 py-2 font-semibold text-[#1F1D4F]">
+            <tr key={item.id} className="border-t border-[var(--sx-neutral-100)]">
+              <td className="px-3 py-2 font-semibold text-[var(--sx-neutral-900)]">
                 {item.label}
               </td>
-              <td className="px-3 py-2 tabular-nums font-semibold text-[#2D2061]">
+              <td className="px-3 py-2 tabular-nums font-semibold text-[var(--sx-neutral-900)]">
                 {item.value.toLocaleString('en-US')}
               </td>
             </tr>
@@ -740,8 +713,8 @@ export function PipelineBreakdownPanel() {
   )
 
   return (
-    <section className="min-w-0 shrink-0 rounded-xl border border-[#E8E6F0] bg-white shadow-[0_1px_2px_rgba(45,32,97,0.04)]">
-      <div className="rounded-t-xl bg-[#2D2061] px-4 py-4 text-white sm:px-5">
+    <section className="min-w-0 shrink-0 rounded-xl border border-[var(--sx-neutral-200)] bg-white shadow-[0_1px_2px_rgba(22,22,22,0.04)]">
+      <div className="rounded-t-xl bg-[var(--sx-neutral-900)] px-4 py-4 text-white sm:px-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold">
@@ -754,7 +727,7 @@ export function PipelineBreakdownPanel() {
           <label className="inline-flex items-center gap-2 text-xs text-white/80">
             <span className="sr-only">Select Job ID</span>
             <select
-              className="h-8 rounded-lg border-0 bg-white px-2.5 text-[12px] font-semibold text-[#2D2061] outline-none"
+              className="h-8 rounded-lg border-0 bg-white px-2.5 text-[12px] font-semibold text-[var(--sx-neutral-900)] outline-none"
               value={jobId}
               aria-label="Select Job ID"
               onChange={(event) =>
@@ -796,18 +769,18 @@ export function PipelineBreakdownPanel() {
         </div>
       </div>
 
-      <div className="border-b border-[#F0EEF5] px-4 py-3 sm:px-5">
+      <div className="border-b border-[var(--sx-neutral-100)] px-4 py-3 sm:px-5">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Candidate Pipeline Breakdown By Stage
           </h3>
-          <div className="flex items-center gap-1 text-[#8B8B9E]">
+          <div className="flex items-center gap-1 text-[var(--sx-neutral-500)]">
             <button
               type="button"
               onClick={() => setPipelineView('table')}
               className={cn(
-                'grid size-7 place-items-center rounded-md hover:bg-[#F4F5F8]',
-                view === 'table' && 'bg-[#F0EEF5] text-[#2D2061]',
+                'grid size-7 place-items-center rounded-md hover:bg-[var(--sx-neutral-50)]',
+                view === 'table' && 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]',
               )}
               aria-label="Table view"
               aria-pressed={view === 'table'}
@@ -818,8 +791,8 @@ export function PipelineBreakdownPanel() {
               type="button"
               onClick={() => setPipelineView('chart')}
               className={cn(
-                'grid size-7 place-items-center rounded-md hover:bg-[#F4F5F8]',
-                view === 'chart' && 'bg-[#F0EEF5] text-[#2D2061]',
+                'grid size-7 place-items-center rounded-md hover:bg-[var(--sx-neutral-50)]',
+                view === 'chart' && 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]',
               )}
               aria-label="Chart view"
               aria-pressed={view === 'chart'}
@@ -829,7 +802,7 @@ export function PipelineBreakdownPanel() {
             <button
               type="button"
               onClick={() => setMaximized(true)}
-              className="grid size-7 place-items-center rounded-md hover:bg-[#F4F5F8]"
+              className="grid size-7 place-items-center rounded-md hover:bg-[var(--sx-neutral-50)]"
               aria-label="Maximize chart"
             >
               <Maximize2 className="size-3.5" strokeWidth={2} />
@@ -850,21 +823,21 @@ export function PipelineBreakdownPanel() {
                 'Pipeline stage',
               )
             }
-            className="relative rounded-xl border border-[#F0EEF5] bg-white px-3.5 py-3 text-left transition-colors hover:border-[#2D2061]"
+            className="relative rounded-xl border border-[var(--sx-neutral-100)] bg-white px-3.5 py-3 text-left transition-colors hover:border-[var(--sx-neutral-900)]"
           >
             <span
               className="absolute right-3 top-3 size-2 rounded-full"
               style={{ backgroundColor: stage.color }}
               aria-hidden="true"
             />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.05em] text-[#8B8B9E]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.05em] text-[var(--sx-neutral-500)]">
               Step {stage.step}
             </p>
-            <p className="mt-1 text-[12.5px] font-semibold leading-snug text-[#1F1D4F]">
+            <p className="mt-1 text-[12.5px] font-semibold leading-snug text-[var(--sx-neutral-900)]">
               {stage.title}
             </p>
             <div className="mt-2 flex items-end justify-between gap-2">
-              <p className="text-xl font-bold tabular-nums text-[#2D2061]">
+              <p className="text-xl font-bold tabular-nums text-[var(--sx-neutral-900)]">
                 {stage.count}
               </p>
               <ChangeLabel
@@ -890,8 +863,8 @@ export function PipelineBreakdownPanel() {
             className={cn(
               'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold',
               view === 'chart'
-                ? 'bg-[#2D2061] text-white'
-                : 'bg-[#F4F5F8] text-[#4B4A66]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-700)]',
             )}
           >
             <BarChart3 className="size-3.5" />
@@ -903,8 +876,8 @@ export function PipelineBreakdownPanel() {
             className={cn(
               'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold',
               view === 'table'
-                ? 'bg-[#2D2061] text-white'
-                : 'bg-[#F4F5F8] text-[#4B4A66]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-700)]',
             )}
           >
             <Table2 className="size-3.5" />
@@ -949,18 +922,12 @@ export function ActiveCandidatesPanel() {
     >
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => (
-          <button
+          <MetricCard
             key={kpi.id}
-            type="button"
+            label={kpi.label}
+            value={kpi.value}
             onClick={() => notify(`${kpi.label}: ${kpi.value}`, 'Engagement')}
-            className={cn(
-              'rounded-xl px-4 py-3.5 text-left transition-opacity hover:opacity-90',
-              kpi.className,
-            )}
-          >
-            <p className="text-[11px] font-semibold opacity-80">{kpi.label}</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums">{kpi.value}</p>
-          </button>
+          />
         ))}
       </div>
 
@@ -978,14 +945,14 @@ export function ActiveCandidatesPanel() {
         aria-label="Candidate status filter"
       />
 
-      <div className="overflow-x-auto rounded-xl border border-[#F0EEF5]">
+      <div className="overflow-x-auto rounded-xl border border-[var(--sx-neutral-100)]">
         {rows.length === 0 ? (
-          <p className="px-4 py-6 text-sm text-[#8B8B9E]">
+          <p className="px-4 py-6 text-sm text-[var(--sx-neutral-500)]">
             No candidates match this filter.
           </p>
         ) : (
           <table className="w-full min-w-[28rem] border-collapse text-left text-[12.5px] sm:min-w-[40rem] lg:min-w-[48rem]">
-            <thead className="bg-[#FAFAFC] text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8B8B9E]">
+            <thead className="bg-[var(--sx-neutral-50)] text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--sx-neutral-500)]">
               <tr>
                 <th className="px-4 py-2.5">Candidate</th>
                 <th className="px-3 py-2.5">Role</th>
@@ -997,7 +964,7 @@ export function ActiveCandidatesPanel() {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.id} className="border-t border-[#F0EEF5]">
+                <tr key={row.id} className="border-t border-[var(--sx-neutral-100)]">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2.5">
                       <InitialsAvatar
@@ -1005,29 +972,29 @@ export function ActiveCandidatesPanel() {
                         tone={row.avatarTone}
                       />
                       <div>
-                        <p className="font-semibold text-[#1F1D4F]">
+                        <p className="font-semibold text-[var(--sx-neutral-900)]">
                           {row.name}
                         </p>
-                        <p className="text-[11px] text-[#8B8B9E]">
+                        <p className="text-[11px] text-[var(--sx-neutral-500)]">
                           {row.lastActivity}
                         </p>
                       </div>
                     </div>
                   </td>
                   <td className="px-3 py-3">
-                    <p className="font-medium text-[#4B4A66]">{row.role}</p>
-                    <p className="text-[11px] text-[#8B8B9E]">{row.company}</p>
+                    <p className="font-medium text-[var(--sx-neutral-700)]">{row.role}</p>
+                    <p className="text-[11px] text-[var(--sx-neutral-500)]">{row.company}</p>
                   </td>
                   <td className="px-3 py-3">
                     <StatusBadge label={row.status} tone={row.statusTone} />
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded-full bg-[#F4F5F8] px-2 py-0.5 text-[11px] font-semibold text-[#4B4A66]">
+                    <span className="rounded-full bg-[var(--sx-neutral-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-700)]">
                       {row.department}
                     </span>
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded-full bg-[#E3F5EA] px-2 py-0.5 text-[11px] font-semibold text-[#1F8F57]">
+                    <span className="rounded-full bg-[var(--sx-success-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-success-500)]">
                       {row.score}
                     </span>
                   </td>
@@ -1042,7 +1009,7 @@ export function ActiveCandidatesPanel() {
                           'Candidate',
                         )
                       }
-                      className="inline-flex h-8 items-center rounded-lg bg-[#2D2061] px-3 text-[12px] font-semibold text-white hover:bg-[#241A52]"
+                      className="inline-flex h-8 items-center rounded-lg bg-[var(--sx-action)] px-3 text-[12px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
                     >
                       View Details
                     </button>
@@ -1100,8 +1067,8 @@ export function UpcomingActivitiesPanel() {
             className={cn(
               'inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold',
               viewMode === 'list'
-                ? 'bg-[#2D2061] text-white'
-                : 'bg-[#F4F5F8] text-[#6B6B80]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-600)]',
             )}
             aria-pressed={viewMode === 'list'}
           >
@@ -1114,8 +1081,8 @@ export function UpcomingActivitiesPanel() {
             className={cn(
               'inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold',
               viewMode === 'grid'
-                ? 'bg-[#2D2061] text-white'
-                : 'bg-[#F4F5F8] text-[#6B6B80]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-600)]',
             )}
             aria-pressed={viewMode === 'grid'}
           >
@@ -1139,12 +1106,12 @@ export function UpcomingActivitiesPanel() {
             className={cn(
               'rounded-xl border px-3.5 py-3 text-left transition-colors',
               tab === item.id
-                ? 'border-[#2D2061] bg-[#F7F6FA]'
-                : 'border-[#F0EEF5] bg-white hover:border-[#D8D4E8]',
+                ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-50)]'
+                : 'border-[var(--sx-neutral-100)] bg-white hover:border-[var(--sx-neutral-300)]',
             )}
           >
             <div className="flex items-start justify-between gap-2">
-              <p className="text-2xl font-bold tabular-nums text-[#1F1D4F]">
+              <p className="text-2xl font-bold tabular-nums text-[var(--sx-neutral-900)]">
                 {item.count}
               </p>
               <CalendarDays
@@ -1155,7 +1122,7 @@ export function UpcomingActivitiesPanel() {
             <p className={cn('mt-1 text-sm font-semibold', item.accent)}>
               {item.label}
             </p>
-            <p className="mt-1 text-[11px] leading-snug text-[#8B8B9E]">
+            <p className="mt-1 text-[11px] leading-snug text-[var(--sx-neutral-500)]">
               {item.hint}
             </p>
           </button>
@@ -1166,7 +1133,7 @@ export function UpcomingActivitiesPanel() {
         <button
           type="button"
           onClick={selectAll}
-          className="text-xs font-semibold text-[#2D2061] hover:underline"
+          className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
         >
           {allSelected ? 'Clear selection' : 'Select all'}
         </button>
@@ -1177,7 +1144,7 @@ export function UpcomingActivitiesPanel() {
               notify(`${selected.size} activities marked done.`, 'Activities')
               setSelected(new Set())
             }}
-            className="inline-flex h-8 items-center rounded-lg bg-[#2D2061] px-3 text-[12px] font-semibold text-white hover:bg-[#241A52]"
+            className="inline-flex h-8 items-center rounded-lg bg-[var(--sx-action)] px-3 text-[12px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Complete selected ({selected.size})
           </button>
@@ -1185,7 +1152,7 @@ export function UpcomingActivitiesPanel() {
       </div>
 
       {activities.length === 0 ? (
-        <p className="rounded-xl border border-[#F0EEF5] px-4 py-6 text-sm text-[#8B8B9E]">
+        <p className="rounded-xl border border-[var(--sx-neutral-100)] px-4 py-6 text-sm text-[var(--sx-neutral-500)]">
           No activities in this category.
         </p>
       ) : viewMode === 'grid' ? (
@@ -1193,14 +1160,14 @@ export function UpcomingActivitiesPanel() {
           {activities.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col gap-3 rounded-xl border border-[#F0EEF5] px-4 py-3.5"
+              className="flex flex-col gap-3 rounded-xl border border-[var(--sx-neutral-100)] px-4 py-3.5"
             >
               <div className="flex items-start gap-2">
                 <input
                   type="checkbox"
                   checked={selected.has(item.id)}
                   onChange={() => toggleSelected(item.id)}
-                  className="mt-1 size-4 shrink-0 rounded border-[#D5D2E2] text-[#2D2061]"
+                  className="mt-1 size-4 shrink-0 rounded border-[var(--sx-neutral-300)] text-[var(--sx-neutral-900)]"
                   aria-label={`Select ${item.title}`}
                 />
                 <div className="min-w-0 flex-1">
@@ -1209,11 +1176,11 @@ export function UpcomingActivitiesPanel() {
                     tone={item.badgeTone}
                     variant="badge"
                   />
-                  <p className="mt-1.5 text-sm font-semibold text-[#1F1D4F]">
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {item.title}
                   </p>
-                  <p className="mt-1 text-xs text-[#8B8B9E]">{item.meta}</p>
-                  <p className="mt-2 text-xs font-medium text-[#6B6B80]">
+                  <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">{item.meta}</p>
+                  <p className="mt-2 text-xs font-medium text-[var(--sx-neutral-600)]">
                     {item.when}
                   </p>
                 </div>
@@ -1223,7 +1190,7 @@ export function UpcomingActivitiesPanel() {
           ))}
         </ul>
       ) : (
-        <ul className="divide-y divide-[#F0EEF5] overflow-hidden rounded-xl border border-[#F0EEF5]">
+        <ul className="divide-y divide-[var(--sx-neutral-100)] overflow-hidden rounded-xl border border-[var(--sx-neutral-100)]">
           {activities.map((item) => (
             <li
               key={item.id}
@@ -1233,7 +1200,7 @@ export function UpcomingActivitiesPanel() {
                 type="checkbox"
                 checked={selected.has(item.id)}
                 onChange={() => toggleSelected(item.id)}
-                className="mt-1 size-4 shrink-0 rounded border-[#D5D2E2] text-[#2D2061] sm:mt-0"
+                className="mt-1 size-4 shrink-0 rounded border-[var(--sx-neutral-300)] text-[var(--sx-neutral-900)] sm:mt-0"
                 aria-label={`Select ${item.title}`}
               />
               <div className="min-w-0 flex-1">
@@ -1243,13 +1210,13 @@ export function UpcomingActivitiesPanel() {
                     tone={item.badgeTone}
                     variant="badge"
                   />
-                  <p className="text-sm font-semibold text-[#1F1D4F]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {item.title}
                   </p>
                 </div>
-                <p className="mt-1 text-xs text-[#8B8B9E]">{item.meta}</p>
+                <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">{item.meta}</p>
               </div>
-              <p className="shrink-0 text-xs font-medium text-[#6B6B80]">
+              <p className="shrink-0 text-xs font-medium text-[var(--sx-neutral-600)]">
                 {item.when}
               </p>
               <div className="shrink-0">

@@ -11,11 +11,11 @@ export type AiAssessmentSectionProps = {
 type FeedbackVote = 'up' | 'down'
 
 const OUTLINE_ACTION_CLASS =
-  '!h-9 !rounded-md border-[#D5D2E2] px-3.5 text-[13px] font-semibold text-[#2D2061]'
+  '!h-9 !rounded-md border-[var(--sx-neutral-300)] px-3.5 text-[13px] font-semibold text-[var(--sx-neutral-900)]'
 
-const PANEL_CLASS = 'rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5'
+const PANEL_CLASS = 'rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5'
 
-const CARD_CLASS = 'rounded-xl border border-[#F0EEF5] bg-[#FAFAFC] p-3.5'
+const CARD_CLASS = 'rounded-xl border border-[var(--sx-neutral-100)] bg-white p-3.5'
 
 /**
  * AI Assessment tab — overall summary, skill categories, and per-question evaluations.
@@ -38,17 +38,17 @@ export function AiAssessmentSection({ data }: AiAssessmentSectionProps) {
       <section className={PANEL_CLASS}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-3xl flex-1">
-            <h3 className="text-[15px] font-bold text-[#2D2061]">
+            <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">
               Overall Candidate Assessment
             </h3>
-            <p className="mt-2 text-[13px] leading-relaxed text-[#4B4A66]">
+            <p className="mt-2 text-[13px] leading-relaxed text-[var(--sx-neutral-700)]">
               {data.overallSummary}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="inline-flex items-center gap-1.5">
               <StarRating value={data.overallStars} size="md" />
-              <span className="text-sm font-bold tabular-nums text-[#2D2061]">
+              <span className="text-sm font-bold tabular-nums text-[var(--sx-neutral-900)]">
                 {data.overallStars}/5
               </span>
             </div>
@@ -111,18 +111,18 @@ export function AiAssessmentSection({ data }: AiAssessmentSectionProps) {
       <div className="grid gap-4 lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)] lg:items-start">
         <section className={PANEL_CLASS}>
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-[15px] font-bold text-[#2D2061]">AI Summary</h3>
-            <span className="text-lg font-bold tabular-nums text-[#1F8F57]">
+            <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">AI Summary</h3>
+            <span className="text-lg font-bold tabular-nums text-[var(--sx-success-500)]">
               {data.summaryPercent}%
             </span>
           </div>
           <div className="mt-3 space-y-3">
             {data.categories.map((category) => (
               <article key={category.id} className={CARD_CLASS}>
-                <h4 className="text-[13px] font-bold text-[#2D2061]">
+                <h4 className="text-[13px] font-bold text-[var(--sx-neutral-900)]">
                   {category.title}
                 </h4>
-                <p className="mt-1 text-[12px] leading-snug text-[#8B8B9E]">
+                <p className="mt-1 text-[12px] leading-snug text-[var(--sx-neutral-500)]">
                   {category.prompt}
                 </p>
                 <StarRating
@@ -130,7 +130,7 @@ export function AiAssessmentSection({ data }: AiAssessmentSectionProps) {
                   size="sm"
                   className="mt-2"
                 />
-                <p className="mt-2 text-[12.5px] leading-relaxed text-[#4B4A66]">
+                <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--sx-neutral-700)]">
                   {category.feedback}
                 </p>
               </article>
@@ -139,7 +139,7 @@ export function AiAssessmentSection({ data }: AiAssessmentSectionProps) {
         </section>
 
         <section className={PANEL_CLASS}>
-          <h3 className="text-[15px] font-bold text-[#2D2061]">
+          <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">
             AI Evaluation Details
           </h3>
           <div className="mt-3 space-y-3">
@@ -149,7 +149,7 @@ export function AiAssessmentSection({ data }: AiAssessmentSectionProps) {
                 className={cn(CARD_CLASS, 'sm:p-4')}
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <p className="min-w-0 flex-1 text-[13px] font-bold leading-snug text-[#2D2061]">
+                  <p className="min-w-0 flex-1 text-[13px] font-bold leading-snug text-[var(--sx-neutral-900)]">
                     Q{item.number}. {item.question}
                   </p>
                   <StarRating value={item.stars} size="sm" />
@@ -185,15 +185,15 @@ function DetailBlock({
 }) {
   return (
     <div>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
         {label}
       </p>
       <p
         className={cn(
           'mt-1',
           bold
-            ? 'text-sm font-bold tabular-nums text-[#2D2061]'
-            : 'text-[13px] leading-relaxed text-[#4B4A66]',
+            ? 'text-sm font-bold tabular-nums text-[var(--sx-neutral-900)]'
+            : 'text-[13px] leading-relaxed text-[var(--sx-neutral-700)]',
         )}
       >
         {body}
@@ -204,12 +204,12 @@ function DetailBlock({
 
 function feedbackVoteClass(active: boolean, tone: FeedbackVote): string {
   if (!active) {
-    return 'border-[#E0DDEA] bg-white text-[#8B8B9E] hover:bg-[#F7F6FA]'
+    return 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-50)]'
   }
   if (tone === 'up') {
-    return 'border-[#86EFAC] bg-[#E8F8EF] text-[#15803D]'
+    return 'border-[var(--sx-success-200)] bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
   }
-  return 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]'
+  return 'border-[var(--sx-danger-200)] bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]'
 }
 
 function FeedbackVoteButton({

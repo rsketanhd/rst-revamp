@@ -187,10 +187,10 @@ function buildExternalCandidateCvHtml(candidate: ExternalCandidate): string {
   <meta charset="utf-8" />
   <title>${name} — CV</title>
   <style>
-    body { font-family: Georgia, 'Times New Roman', serif; max-width: 720px; margin: 40px auto; padding: 0 24px; color: #1a1a2e; line-height: 1.5; }
-    h1 { font-size: 28px; margin: 0 0 4px; color: #2D2061; }
-    .meta { color: #6B6B80; font-size: 14px; margin-bottom: 24px; }
-    h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #D5D2E2; padding-bottom: 6px; margin: 28px 0 12px; color: #2D2061; }
+    body { font-family: Georgia, 'Times New Roman', serif; max-width: 720px; margin: 40px auto; padding: 0 24px; color: #161616; line-height: 1.5; }
+    h1 { font-size: 28px; margin: 0 0 4px; color: #161616; }
+    .meta { color: #5e5850; font-size: 14px; margin-bottom: 24px; }
+    h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #ded2be; padding-bottom: 6px; margin: 28px 0 12px; color: #161616; }
     p { margin: 0 0 10px; }
   </style>
 </head>

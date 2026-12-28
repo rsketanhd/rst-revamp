@@ -22,6 +22,7 @@ import {
   DataTableRow,
   DataTableTd,
   DataTableTh,
+  MetricCard,
 } from '../../ui'
 import { SettingsPanel } from '../SettingsPanel'
 import { getSettingsSectionPath } from '../settingsNavConfig'
@@ -82,7 +83,7 @@ export function BillingOverview() {
         />
       ) : null}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Plan" value={plan.name}>
           {seatsLabel(billing.seatsTotal)}, billed {billing.cycle === 'annual' ? 'annually' : 'monthly'}
           {billing.pending ? `. ${describePending(billing)}` : null}
@@ -133,7 +134,7 @@ export function BillingOverview() {
         }
       >
         <DataTable minWidthClassName="min-w-[38rem]">
-          <DataTableHead className="bg-[#F7F6FA]">
+          <DataTableHead className="bg-[var(--sx-neutral-50)]">
             <DataTableTh className="!py-2.5">Date</DataTableTh>
             <DataTableTh className="!py-2.5">What happened</DataTableTh>
             <DataTableTh className="!py-2.5 !text-right">Amount</DataTableTh>
@@ -141,13 +142,13 @@ export function BillingOverview() {
           </DataTableHead>
           <DataTableBody>
             {billing.activity.slice(0, 5).map((item) => (
-              <DataTableRow key={item.id} className="border-b border-[#EEEDF3] last:border-b-0">
+              <DataTableRow key={item.id} className="border-b border-[var(--sx-neutral-100)] last:border-b-0">
                 <DataTableTd className="!py-3" strong>
                   {formatBillingDate(item.date)}
                 </DataTableTd>
                 <DataTableTd className="!py-3">
                   {item.title}
-                  {item.detail ? <span className="block text-xs text-[#6B6B80]">{item.detail}</span> : null}
+                  {item.detail ? <span className="block text-xs text-[var(--sx-neutral-600)]">{item.detail}</span> : null}
                 </DataTableTd>
                 <DataTableTd className="!py-3 text-right tabular-nums">
                   {item.amount != null ? formatMoney(item.amount) : null}
@@ -175,16 +176,7 @@ function StatCard({
   suffix?: string
   children: ReactNode
 }) {
-  return (
-    <div className="min-w-0 rounded-xl border border-[#E4E1EE] bg-white p-4">
-      <p className="text-[13px] text-[#6B6B80]">{label}</p>
-      <p className="mt-1.5 text-2xl font-bold leading-tight tabular-nums text-[#1A1A2E]">
-        {value}
-        {suffix ? <span className="ml-1.5 text-sm font-normal text-[#6B6B80]">{suffix}</span> : null}
-      </p>
-      <div className="mt-1.5 text-[13px] leading-snug text-[#6B6B80]">{children}</div>
-    </div>
-  )
+  return <MetricCard label={label} value={value} suffix={suffix} hint={children} />
 }
 
 function OverviewSection({
@@ -199,11 +191,11 @@ function OverviewSection({
   children: ReactNode
 }) {
   return (
-    <section className="min-w-0 rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+    <section className="min-w-0 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
       <div className={cn('mb-4 flex flex-wrap justify-between gap-x-4 gap-y-1', description && 'items-start')}>
         <div className="min-w-0">
-          <h3 className="text-base font-bold text-[#1A1A2E]">{title}</h3>
-          {description ? <p className="mt-1 text-[13px] text-[#6B6B80]">{description}</p> : null}
+          <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">{title}</h3>
+          {description ? <p className="mt-1 text-[13px] text-[var(--sx-neutral-600)]">{description}</p> : null}
         </div>
         {link}
       </div>

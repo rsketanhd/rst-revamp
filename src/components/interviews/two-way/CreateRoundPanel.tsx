@@ -115,28 +115,28 @@ export function CreateRoundPanel({
       onClose={onClose}
       title={round ? 'Edit Round' : 'Create New Round'}
       widthClassName="w-full max-w-[40rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             {round ? 'Save' : 'Create New'}
           </Button>
         </>
       }
     >
-      <div className="divide-y divide-[#ECEAF3]">
+      <div className="divide-y divide-[var(--sx-neutral-100)]">
         <SettingRow
           label="Interview round name"
           required
@@ -152,9 +152,9 @@ export function CreateRoundPanel({
                 if (nameError) setNameError('')
               }}
               aria-invalid={nameError ? true : undefined}
-              className={nameError ? '!border-[#E53935]' : undefined}
+              className={nameError ? '!border-[var(--sx-danger-500)]' : undefined}
             />
-            {nameError ? <p className="text-xs text-[#E53935]">{nameError}</p> : null}
+            {nameError ? <p className="text-xs text-[var(--sx-danger-500)]">{nameError}</p> : null}
           </div>
         </SettingRow>
 
@@ -188,7 +188,7 @@ export function CreateRoundPanel({
                 }
               />
             </div>
-            <span className="text-sm text-[#6B6B80]">minutes</span>
+            <span className="text-sm text-[var(--sx-neutral-600)]">minutes</span>
           </div>
         </SettingRow>
 
@@ -199,7 +199,7 @@ export function CreateRoundPanel({
           <span
             className={cn(
               'inline-flex w-fit rounded-md px-2 py-0.5 text-xs font-semibold',
-              values.aiJoins ? 'bg-[#FDE7EF] text-[#C2185B]' : 'bg-[#EEEDF5] text-[#6B6B80]',
+              values.aiJoins ? 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]' : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
             )}
           >
             {values.aiJoins ? 'On' : 'Off'}
@@ -227,15 +227,15 @@ function SettingRow({
   return (
     <div className="grid grid-cols-1 items-start gap-3 py-4 first:pt-0 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-6">
       <div className="min-w-0">
-        <label htmlFor={htmlFor} className="text-sm font-semibold text-[#1A1A2E]">
+        <label htmlFor={htmlFor} className="text-sm font-semibold text-[var(--sx-neutral-900)]">
           {label}
           {required ? (
-            <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+            <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
               *
             </span>
           ) : null}
         </label>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#6B6B80]">{description}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-600)]">{description}</p>
       </div>
       <div className="min-w-0">{children}</div>
     </div>

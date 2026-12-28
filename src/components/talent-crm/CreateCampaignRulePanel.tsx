@@ -50,21 +50,21 @@ export function CreateCampaignRulePanel({
       onClose={onClose}
       title="Create Rule"
       widthClassName="w-full max-w-[28rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-sm !font-semibold !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-sm !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSet}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 !text-sm !font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 !text-sm !font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Set
           </Button>
@@ -73,7 +73,7 @@ export function CreateCampaignRulePanel({
     >
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium text-[#4A4A5C]">
+          <p className="text-sm font-medium text-[var(--sx-neutral-700)]">
             Send this Message If
           </p>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -91,14 +91,14 @@ export function CreateCampaignRulePanel({
                 className="!h-11"
               />
             </div>
-            <span className="shrink-0 text-sm text-[#4A4A5C]">
+            <span className="shrink-0 text-sm text-[var(--sx-neutral-700)]">
               to previous message
             </span>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-sm font-medium text-[#4A4A5C]">Wait</span>
+          <span className="text-sm font-medium text-[var(--sx-neutral-700)]">Wait</span>
           <input
             id="campaign-rule-wait-days"
             type="number"
@@ -109,9 +109,9 @@ export function CreateCampaignRulePanel({
               setWaitDays(Number.parseInt(event.target.value, 10) || 0)
             }
             aria-label="Wait days"
-            className="h-11 w-20 rounded-md border border-[#D5D2E2] bg-white px-3 text-center text-sm text-[#1A1A2E] outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/15"
+            className="h-11 w-20 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-center text-sm text-[var(--sx-neutral-900)] outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/15"
           />
-          <span className="text-sm text-[#4A4A5C]">days</span>
+          <span className="text-sm text-[var(--sx-neutral-700)]">days</span>
         </div>
       </div>
     </SidePanel>

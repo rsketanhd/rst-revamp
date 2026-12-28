@@ -114,14 +114,14 @@ export function CopilotInterview({ onComplete }: CopilotInterviewProps) {
   }
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col bg-[#F4F4FB]">
-      <header className="flex items-center gap-4 border-b border-[#E6E5F2] bg-white px-6 py-4 sm:px-8">
-        <div className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-[#5D5A8A] to-[#6B4DE6] text-white">
+    <div className="flex h-full min-h-0 w-full flex-col bg-white">
+      <header className="flex items-center gap-4 border-b border-[var(--sx-neutral-200)] bg-white px-6 py-4 sm:px-8">
+        <div className="grid size-10 place-items-center rounded-full bg-[image:var(--sx-gradient-brand)] text-white">
           <CircleDot className="size-5" strokeWidth={2} aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-[#1F1D4F]">AI Copilot</p>
-          <p className="text-xs text-[#4B4A66]">
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">AI Copilot</p>
+          <p className="text-xs text-[var(--sx-neutral-700)]">
             A 3-minute chat to set up your profile and find your first matches
           </p>
         </div>
@@ -132,10 +132,10 @@ export function CopilotInterview({ onComplete }: CopilotInterviewProps) {
               className={cn(
                 'h-1.5 w-7 rounded-full',
                 index < stepIndex
-                  ? 'bg-[#2D2061]'
+                  ? 'bg-[var(--sx-neutral-900)]'
                   : index === stepIndex
-                    ? 'bg-[#6B4DE6]'
-                    : 'bg-[#E6E5F2]',
+                    ? 'bg-[var(--sx-primary-600)]'
+                    : 'bg-[var(--sx-neutral-200)]',
               )}
             />
           ))}
@@ -143,7 +143,7 @@ export function CopilotInterview({ onComplete }: CopilotInterviewProps) {
         <button
           type="button"
           onClick={onComplete}
-          className="text-sm font-medium text-[#4B4A66] transition-colors hover:text-[#1F1D4F]"
+          className="text-sm font-medium text-[var(--sx-neutral-700)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           Skip for now
         </button>
@@ -169,10 +169,10 @@ export function CopilotInterview({ onComplete }: CopilotInterviewProps) {
                   key={turn.id}
                   className="flex items-start justify-end gap-3"
                 >
-                  <div className="max-w-[37.5rem] rounded-2xl rounded-br-sm bg-[#2D2061] px-4 py-3.5 text-sm leading-relaxed text-white">
+                  <div className="max-w-[37.5rem] rounded-2xl rounded-br-sm bg-[var(--sx-neutral-900)] px-4 py-3.5 text-sm leading-relaxed text-white">
                     {turn.text}
                   </div>
-                  <div className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#2D2061] to-[#C0436A] text-[11px] font-semibold text-white">
+                  <div className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[var(--sx-neutral-900)] to-[var(--sx-primary-500)] text-[11px] font-semibold text-white">
                     {COPILOT_PROFILE.initials}
                   </div>
                 </div>
@@ -206,9 +206,9 @@ export function CopilotInterview({ onComplete }: CopilotInterviewProps) {
         ) : null}
       </div>
 
-      <footer className="px-6 py-4 text-center text-xs text-[#8A89A3]">
+      <footer className="px-6 py-4 text-center text-xs text-[var(--sx-neutral-500)]">
         Everything you say here is saved to{' '}
-        <span className="font-semibold text-[#4B4A66]">My Profile</span> and you
+        <span className="font-semibold text-[var(--sx-neutral-700)]">My Profile</span> and you
         can change it any time.
       </footer>
     </div>
@@ -217,15 +217,15 @@ export function CopilotInterview({ onComplete }: CopilotInterviewProps) {
 
 function ProgressBar({ value }: { value: number }) {
   return (
-    <div className="flex items-center gap-2.5 text-xs text-[#4B4A66]">
+    <div className="flex items-center gap-2.5 text-xs text-[var(--sx-neutral-700)]">
       <span>Profile</span>
-      <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#E6E5F2]">
+      <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[var(--sx-neutral-200)]">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#2D2061] to-[#6B4DE6] transition-[width] duration-300"
+          className="h-full rounded-full bg-gradient-to-r from-[var(--sx-neutral-900)] to-[var(--sx-primary-600)] transition-[width] duration-300"
           style={{ width: `${value}%` }}
         />
       </div>
-      <span className="font-semibold text-[#1F1D4F]">{value}%</span>
+      <span className="font-semibold text-[var(--sx-neutral-900)]">{value}%</span>
     </div>
   )
 }
@@ -233,10 +233,10 @@ function ProgressBar({ value }: { value: number }) {
 function BotBubble({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#5D5A8A] to-[#6B4DE6] text-white">
+      <div className="grid size-9 shrink-0 place-items-center rounded-full bg-[image:var(--sx-gradient-brand)] text-white">
         <CircleDot className="size-4" strokeWidth={2} aria-hidden="true" />
       </div>
-      <div className="max-w-[37.5rem] rounded-2xl rounded-bl-sm border border-[#E6E5F2] bg-white px-4 py-3.5 text-[15px] leading-relaxed text-[#1F1D4F] shadow-[0_1px_2px_rgba(31,29,79,0.06),0_6px_18px_rgba(31,29,79,0.05)]">
+      <div className="max-w-[37.5rem] rounded-2xl rounded-bl-sm border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 text-[15px] leading-relaxed text-[var(--sx-neutral-900)] shadow-[0_1px_2px_rgba(22,22,22,0.06),0_6px_18px_rgba(22,22,22,0.05)]">
         {children}
       </div>
     </div>
@@ -246,14 +246,14 @@ function BotBubble({ children }: { children: ReactNode }) {
 function TypingDots() {
   return (
     <span className="inline-flex items-center gap-1 px-1 py-1">
-      <Loader2 className="size-4 animate-spin text-[#8A89A3]" aria-hidden="true" />
+      <Loader2 className="size-4 animate-spin text-[var(--sx-neutral-500)]" aria-hidden="true" />
       <span className="sr-only">AI Copilot is typing</span>
     </span>
   )
 }
 
 function Why({ children }: { children: ReactNode }) {
-  return <p className="mt-2 text-[12.5px] text-[#8A89A3]">{children}</p>
+  return <p className="mt-2 text-[12.5px] text-[var(--sx-neutral-500)]">{children}</p>
 }
 
 function BotCopy({
@@ -275,7 +275,7 @@ function BotCopy({
           <p className="mt-2">
             First, here&apos;s what I read from your resume. Is this right?
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 rounded-[10px] bg-[#F4F4FB] px-3.5 py-3 text-sm">
+          <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 rounded-[10px] bg-white px-3.5 py-3 text-sm border border-line">
             <Parsed label="Current title" value={COPILOT_PROFILE.title} />
             <Parsed label="Experience" value={COPILOT_PROFILE.years} />
             <Parsed label="Location" value={COPILOT_PROFILE.location} />
@@ -344,15 +344,15 @@ function BotCopy({
             {COPILOT_MATCHES.map((match) => (
               <li
                 key={match.title}
-                className="grid grid-cols-[1fr_auto] gap-x-3 rounded-[10px] border border-[#E6E5F2] bg-white px-3 py-2.5"
+                className="grid grid-cols-[1fr_auto] gap-x-3 rounded-[10px] border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5"
               >
-                <p className="text-sm font-semibold text-[#1F1D4F]">
+                <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                   {match.title}
                 </p>
-                <p className="row-span-2 self-center text-[15px] font-bold text-[#2F8F5B]">
+                <p className="row-span-2 self-center text-[15px] font-bold text-[var(--sx-success-500)]">
                   {match.score}%
                 </p>
-                <p className="text-xs text-[#8A89A3]">{match.company}</p>
+                <p className="text-xs text-[var(--sx-neutral-500)]">{match.company}</p>
               </li>
             ))}
           </ul>
@@ -368,8 +368,8 @@ function BotCopy({
 function Parsed({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <small className="block text-[11.5px] text-[#8A89A3]">{label}</small>
-      <span className="text-[#1F1D4F]">{value}</span>
+      <small className="block text-[11.5px] text-[var(--sx-neutral-500)]">{label}</small>
+      <span className="text-[var(--sx-neutral-900)]">{value}</span>
     </div>
   )
 }
@@ -395,13 +395,13 @@ function Chip({
       className={cn(
         'rounded-full border px-3.5 py-2 text-[13.5px] font-medium transition-colors disabled:opacity-45',
         variant === 'primary' &&
-          'border-[#6B4DE6] bg-[#6B4DE6] text-white hover:bg-[#5A3FD0]',
+          'border-[var(--sx-primary-600)] bg-[var(--sx-primary-600)] text-white hover:bg-[var(--sx-primary-700)]',
         variant === 'skip' &&
-          'border-dashed border-[#CFCDE3] bg-white text-[#8A89A3]',
+          'border-dashed border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-500)]',
         variant === 'default' &&
           (active
-            ? 'border-[#2D2061] bg-[#2D2061] text-white'
-            : 'border-[#CFCDE3] bg-white text-[#1F1D4F] hover:border-[#5D5A8A] hover:bg-[#ECEAF7]'),
+            ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+            : 'border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-primary-700)] hover:bg-[var(--sx-neutral-100)]'),
       )}
     >
       {children}
@@ -538,13 +538,13 @@ function StepControls({
               onChange={(e) => patch({ currency: e.target.value })}
             />
             <label className="flex min-w-0 flex-col gap-1.5">
-              <span className="text-xs font-medium text-[#2D2061]">
+              <span className="text-xs font-medium text-[var(--sx-neutral-900)]">
                 Minimum per month
               </span>
               <input
                 value={answers.minPay}
                 onChange={(e) => patch({ minPay: e.target.value })}
-                className="h-11 rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                className="h-11 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
               />
             </label>
           </div>

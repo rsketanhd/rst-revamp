@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn'
+import { MetricCard } from '../ui'
 import type { ReportHighlightStat as HighlightStat } from '../../data/jobStatisticsOverview'
 
 export type ReportHighlightStatCardProps = {
@@ -7,27 +8,13 @@ export type ReportHighlightStatCardProps = {
 }
 
 /**
- * Highlight stat tile — label left, value right (report chart summaries).
+ * Highlight stat tile for report chart summaries.
  */
 export function ReportHighlightStatCard({
   stat,
   className,
 }: ReportHighlightStatCardProps) {
-  return (
-    <div
-      className={cn(
-        'flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#E8E6F0] bg-white px-4 py-3.5 shadow-[0_1px_3px_rgba(45,32,97,0.06)]',
-        className,
-      )}
-    >
-      <p className="min-w-0 truncate text-sm font-medium text-[#9B97AE]">
-        {stat.label}
-      </p>
-      <p className="shrink-0 text-sm font-semibold tabular-nums text-[#6B5B95]">
-        {stat.value}
-      </p>
-    </div>
-  )
+  return <MetricCard label={stat.label} value={stat.value} className={className} />
 }
 
 export type ReportHighlightStatRowProps = {

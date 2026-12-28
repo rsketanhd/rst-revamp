@@ -20,7 +20,7 @@ import { ProfileMenu, type ProfileMenuItemId, type ProfileMenuProps } from './Pr
 import { getUserRole, setAuthenticated } from '../../lib/auth'
 
 const TOP_BAR_PILL =
-  'inline-flex size-8 items-center justify-center gap-1.5 rounded-full border border-[#D5D2E2] bg-white text-xs font-semibold text-[#2D2061] shadow-sm transition-colors hover:border-[#2D2061] hover:bg-[#F5F5F8] sm:h-8 sm:w-auto sm:px-3 sm:text-sm'
+  'inline-flex size-8 items-center justify-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-white text-xs font-semibold text-[var(--sx-neutral-900)] shadow-sm transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] sm:h-8 sm:w-auto sm:px-3 sm:text-sm'
 
 export type AppTopBarProps = {
   /** ISO or display string, e.g. `"08/14/2023 9:23 PM"` */
@@ -47,7 +47,7 @@ export type AppTopBarProps = {
 
 /**
  * Shared app header: Last Sync action + notifications + profile.
- * Background always `#F5F5F5` for consistency across pages.
+ * Background always `#fbf8f2` for consistency across pages.
  */
 export function AppTopBar({
   lastSyncLabel = '08/14/2023 9:23 PM',
@@ -166,7 +166,7 @@ export function AppTopBar({
   return (
     <div
       className={cn(
-        'sticky top-0 z-30 flex h-shell-header shrink-0 items-center justify-between gap-2 border-b border-[#ececf1] bg-[#F5F5F5] px-3 sm:gap-3 sm:px-5 lg:px-8',
+        'sticky top-0 z-30 flex h-shell-header shrink-0 items-center justify-between gap-2 border-b border-line bg-surface-soft px-3 sm:gap-3 sm:px-5 lg:px-8',
         className,
       )}
     >
@@ -176,7 +176,7 @@ export function AppTopBar({
           onClick={toggleMobileNav}
           aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={mobileNavOpen}
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-[#2D2061] transition-colors hover:bg-black/5 lg:hidden"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-[var(--sx-neutral-900)] transition-colors hover:bg-black/5 lg:hidden"
         >
           {mobileNavOpen ? (
             <X className="size-5" strokeWidth={2} aria-hidden="true" />
@@ -190,11 +190,11 @@ export function AppTopBar({
           onClick={() => {
             void handleSync()
           }}
-          className="inline-flex min-w-0 items-center gap-1.5 text-xs text-[#6B6B80] transition-colors hover:text-[#2D2061] sm:gap-2 sm:text-sm"
+          className="inline-flex min-w-0 items-center gap-1.5 text-xs text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)] sm:gap-2 sm:text-sm"
         >
           <RefreshCw
             className={cn(
-              'size-4 shrink-0 text-[#6B6B80]',
+              'size-4 shrink-0 text-[var(--sx-neutral-600)]',
               syncing && 'animate-spin',
             )}
             strokeWidth={1.75}
@@ -202,7 +202,7 @@ export function AppTopBar({
           />
           <span className="hidden min-w-0 truncate sm:inline">
             Last Sync :{' '}
-            <span className="font-medium text-[#4A4A60]">{lastSyncLabel}</span>
+            <span className="font-medium text-[var(--sx-neutral-700)]">{lastSyncLabel}</span>
           </span>
         </button>
       </div>
@@ -240,7 +240,7 @@ export function AppTopBar({
           <span className="hidden sm:inline">Knowledgebase</span>
           {hasUnseenKnowledgeRelease() ? (
             <span
-              className="absolute right-1 top-1 size-1.5 rounded-full bg-[#E91E8C] ring-2 ring-white sm:right-1.5 sm:top-1"
+              className="absolute right-1 top-1 size-1.5 rounded-full bg-[var(--sx-primary-500)] ring-2 ring-white sm:right-1.5 sm:top-1"
               aria-hidden="true"
             />
           ) : null}
@@ -253,11 +253,11 @@ export function AppTopBar({
           aria-expanded={panelOpen}
           aria-haspopup="dialog"
           onClick={handleBellClick}
-          className="relative inline-flex size-8 items-center justify-center rounded-full text-[#6B6B80] transition-colors hover:bg-black/5 hover:text-[#2D2061]"
+          className="relative inline-flex size-8 items-center justify-center rounded-full text-[var(--sx-neutral-600)] transition-colors hover:bg-black/5 hover:text-[var(--sx-neutral-900)]"
         >
           <Bell className="size-[1.125rem]" strokeWidth={1.75} />
           {showDot ? (
-            <span className="absolute right-1 top-1 size-1.5 rounded-full bg-[#E53935] ring-2 ring-[#F5F5F5]" />
+            <span className="absolute right-1 top-1 size-1.5 rounded-full bg-[var(--sx-danger-500)] ring-2 ring-surface-soft" />
           ) : null}
         </button>
 
@@ -276,9 +276,9 @@ export function AppTopBar({
           aria-expanded={profileOpen}
           aria-haspopup="menu"
           onClick={handleProfileClick}
-          className="size-7 overflow-hidden rounded-full bg-[#C9C4DE] shadow-[0_0_0_1px_rgba(45,32,97,0.08)] transition-opacity hover:opacity-90"
+          className="size-7 overflow-hidden rounded-full bg-[var(--sx-neutral-300)] shadow-[0_0_0_1px_rgba(22,22,22,0.08)] transition-opacity hover:opacity-90"
         >
-          <span className="flex h-full w-full items-center justify-center text-[10px] font-bold text-[#2D2061]">
+          <span className="flex h-full w-full items-center justify-center text-[10px] font-bold text-[var(--sx-neutral-900)]">
             {topBarInitials}
           </span>
         </button>

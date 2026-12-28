@@ -95,10 +95,10 @@ export function CreatePreInterviewSetPage() {
 
   if (setId && !editing) {
     return (
-      <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-white">
+      <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-page">
         <AppTopBar />
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-8">
-          <p className="text-sm font-semibold text-[#2D2061]">Set not found</p>
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">Set not found</p>
           <Button type="button" variant="outline" onClick={() => navigate(LIST_PATH)}>
             Back to Pre-Interview Sets
           </Button>
@@ -108,7 +108,7 @@ export function CreatePreInterviewSetPage() {
   }
 
   return (
-    <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-white">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-page">
       <AppTopBar />
 
       {success ? (
@@ -137,13 +137,13 @@ export function CreatePreInterviewSetPage() {
           />
         </div>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col bg-white">
+        <div className="flex min-h-0 flex-1 flex-col bg-page">
           <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8">
-            <header className="shrink-0 border-b border-[#eceaf3] bg-white pb-3">
+            <header className="shrink-0 border-b border-[var(--sx-neutral-100)] bg-page pb-3">
               <button
                 type="button"
                 onClick={() => navigate(detailPath)}
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+                className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
               >
                 <ArrowLeft
                   className="size-3.5 shrink-0"
@@ -169,7 +169,7 @@ export function CreatePreInterviewSetPage() {
             </header>
 
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
-              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[#eceaf3] bg-white pt-3 pb-2 lg:w-[15rem] lg:border-b-0 lg:border-r lg:border-[#E4E3EC] lg:pt-3 xl:w-[15.75rem]">
+              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[var(--sx-neutral-100)] bg-white pt-3 pb-2 lg:w-[15rem] lg:border-b-0 lg:border-r lg:border-[var(--sx-neutral-200)] lg:pt-3 xl:w-[15.75rem]">
                 <StepsWizard
                   steps={[...CREATE_PRE_INTERVIEW_STEPS]}
                   currentStep={step}
@@ -202,20 +202,20 @@ export function CreatePreInterviewSetPage() {
             </div>
           </div>
 
-          <footer className="z-30 shrink-0 border-t border-[#eceaf3] bg-white px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+          <footer className="z-30 shrink-0 border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               <Button
                 type="button"
                 variant="outline"
                 onClick={handlePrevious}
-                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] border-[#2D2061]/40 text-[#2D2061] hover:bg-[#f7f6fb]"
+                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] border-[var(--sx-neutral-900)]/40 text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
               >
                 Previous
               </Button>
               <Button
                 type="button"
                 onClick={handleContinue}
-                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] !bg-[#2D2061] hover:!bg-[#241a52]"
+                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
               >
                 {step >= LAST_STEP
                   ? editing

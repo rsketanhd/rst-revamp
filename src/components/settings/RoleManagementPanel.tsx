@@ -322,10 +322,10 @@ export function RoleManagementPanel() {
     >
       {/* Horizontal scroll helpers */}
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-[#8B8B9E]">
+        <p className="text-xs text-[var(--sx-neutral-500)]">
           Scroll roles horizontally when more columns are outside the view.
         </p>
-        <div className="inline-flex items-center gap-1 rounded-md border border-[#E4E1EE] bg-white p-0.5 shadow-[0_1px_2px_rgba(45,32,97,0.04)]">
+        <div className="inline-flex items-center gap-1 rounded-md border border-[var(--sx-neutral-200)] bg-white p-0.5 shadow-[0_1px_2px_rgba(22,22,22,0.04)]">
           <button
             type="button"
             onClick={() => scrollRoles('left')}
@@ -333,15 +333,15 @@ export function RoleManagementPanel() {
             aria-label="Scroll roles left"
             title="Scroll left"
             className={cn(
-              'inline-flex size-8 items-center justify-center rounded text-[#2D2061] transition-colors',
+              'inline-flex size-8 items-center justify-center rounded text-[var(--sx-neutral-900)] transition-colors',
               canScrollLeft
-                ? 'hover:bg-[#F2F1F6]'
-                : 'cursor-not-allowed text-[#C4C1D4]',
+                ? 'hover:bg-[var(--sx-neutral-100)]'
+                : 'cursor-not-allowed text-[var(--sx-neutral-300)]',
             )}
           >
             <ChevronLeft className="size-4" strokeWidth={2.25} aria-hidden="true" />
           </button>
-          <span className="h-4 w-px bg-[#E4E1EE]" aria-hidden="true" />
+          <span className="h-4 w-px bg-[var(--sx-neutral-200)]" aria-hidden="true" />
           <button
             type="button"
             onClick={() => scrollRoles('right')}
@@ -349,10 +349,10 @@ export function RoleManagementPanel() {
             aria-label="Scroll roles right"
             title="Scroll right"
             className={cn(
-              'inline-flex size-8 items-center justify-center rounded text-[#2D2061] transition-colors',
+              'inline-flex size-8 items-center justify-center rounded text-[var(--sx-neutral-900)] transition-colors',
               canScrollRight
-                ? 'hover:bg-[#F2F1F6]'
-                : 'cursor-not-allowed text-[#C4C1D4]',
+                ? 'hover:bg-[var(--sx-neutral-100)]'
+                : 'cursor-not-allowed text-[var(--sx-neutral-300)]',
             )}
           >
             <ChevronRight className="size-4" strokeWidth={2.25} aria-hidden="true" />
@@ -360,14 +360,14 @@ export function RoleManagementPanel() {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-lg border border-[#E4E1EE] bg-white">
+      <div className="relative overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white">
         {/* Floating edge scroll chips (desktop-friendly affordance) */}
         {canScrollLeft ? (
           <button
             type="button"
             onClick={() => scrollRoles('left')}
             aria-label="Scroll roles left"
-            className="absolute left-[calc(var(--perm-col,17.5rem)+0.35rem)] top-1/2 z-50 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#E4E1EE] bg-white size-9 text-[#2D2061] shadow-[0_4px_14px_rgba(45,32,97,0.14)] transition-colors hover:bg-[#F7F6FA] md:inline-flex"
+            className="absolute left-[calc(var(--perm-col,17.5rem)+0.35rem)] top-1/2 z-50 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[var(--sx-neutral-200)] bg-white size-9 text-[var(--sx-neutral-900)] shadow-[0_4px_14px_rgba(22,22,22,0.14)] transition-colors hover:bg-[var(--sx-neutral-50)] md:inline-flex"
           >
             <ChevronLeft className="size-4" strokeWidth={2.25} aria-hidden="true" />
           </button>
@@ -377,7 +377,7 @@ export function RoleManagementPanel() {
             type="button"
             onClick={() => scrollRoles('right')}
             aria-label="Scroll roles right"
-            className="absolute right-12 top-1/2 z-50 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#E4E1EE] bg-white size-9 text-[#2D2061] shadow-[0_4px_14px_rgba(45,32,97,0.14)] transition-colors hover:bg-[#F7F6FA] md:inline-flex"
+            className="absolute right-12 top-1/2 z-50 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[var(--sx-neutral-200)] bg-white size-9 text-[var(--sx-neutral-900)] shadow-[0_4px_14px_rgba(22,22,22,0.14)] transition-colors hover:bg-[var(--sx-neutral-50)] md:inline-flex"
           >
             <ChevronRight className="size-4" strokeWidth={2.25} aria-hidden="true" />
           </button>
@@ -390,7 +390,7 @@ export function RoleManagementPanel() {
             /* Hide horizontal scrollbar; vertical bar stays for long permission lists */
             '[-ms-overflow-style:auto] [scrollbar-width:thin]',
             '[&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-0',
-            '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#C8C5D6]',
+            '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--sx-neutral-300)]',
           )}
         >
           <div
@@ -403,14 +403,14 @@ export function RoleManagementPanel() {
             }
           >
             {/* Sticky header row */}
-            <div className="sticky top-0 z-30 flex h-11 border-b border-[#E4E1EE] bg-white">
+            <div className="sticky top-0 z-30 flex h-11 border-b border-[var(--sx-neutral-200)] bg-white">
               <div
-                className="sticky left-0 z-40 flex h-11 shrink-0 items-center border-r border-[#E4E1EE] bg-white px-2.5"
+                className="sticky left-0 z-40 flex h-11 shrink-0 items-center border-r border-[var(--sx-neutral-200)] bg-white px-2.5"
                 style={{ width: 'var(--perm-col)' }}
               >
                 <div className="relative w-full min-w-0">
                   <Search
-                    className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[#8B8B9E]"
+                    className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--sx-neutral-500)]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -419,7 +419,7 @@ export function RoleManagementPanel() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search permissions..."
-                    className="h-8 w-full rounded-md border border-[#ddd9e8] bg-white py-1 pl-8 pr-2.5 text-xs text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                    className="h-8 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white py-1 pl-8 pr-2.5 text-xs text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                     aria-label="Search permissions"
                   />
                 </div>
@@ -432,9 +432,9 @@ export function RoleManagementPanel() {
                     roleHeaderRefs.current[role.id] = el
                   }}
                   className={cn(
-                    'relative flex h-11 shrink-0 items-center gap-0.5 border-r border-[#E4E1EE] bg-[#2D2061] px-1 transition-shadow',
+                    'relative flex h-11 shrink-0 items-center gap-0.5 border-r border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-900)] px-1 transition-shadow',
                     highlightRoleId === role.id &&
-                      'ring-2 ring-inset ring-[#8B7FE0]',
+                      'ring-2 ring-inset ring-[var(--sx-primary-400)]',
                   )}
                   style={{ width: 'var(--role-col)' }}
                 >
@@ -487,13 +487,13 @@ export function RoleManagementPanel() {
                 </div>
               ))}
 
-              <div className="sticky right-0 z-40 flex h-11 w-11 shrink-0 items-center justify-center border-l border-[#E4E1EE] bg-white">
+              <div className="sticky right-0 z-40 flex h-11 w-11 shrink-0 items-center justify-center border-l border-[var(--sx-neutral-200)] bg-white">
                 <button
                   type="button"
                   onClick={handleAddRole}
                   aria-label="Add role"
                   title="Add role"
-                  className="inline-flex size-7 items-center justify-center rounded-md bg-[#2D2061] text-white shadow-sm transition-colors hover:bg-[#241a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/30"
+                  className="inline-flex size-7 items-center justify-center rounded-md bg-[var(--sx-action)] text-white shadow-sm transition-colors hover:bg-[var(--sx-action-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30"
                 >
                   <Plus className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
                 </button>
@@ -502,7 +502,7 @@ export function RoleManagementPanel() {
 
             {/* Body */}
             {filteredCategories.length === 0 ? (
-              <div className="px-4 py-10 text-center text-sm text-[#8B8B9E]">
+              <div className="px-4 py-10 text-center text-sm text-[var(--sx-neutral-500)]">
                 No permissions match your search.
               </div>
             ) : (
@@ -510,23 +510,23 @@ export function RoleManagementPanel() {
                 const isOpen = expanded[category.id] !== false
                 return (
                   <div key={category.id}>
-                    <div className="flex border-b border-[#E8E6F0] bg-[#F5F5F8]">
+                    <div className="flex border-b border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]">
                       <button
                         type="button"
                         onClick={() => toggleExpanded(category.id)}
                         aria-expanded={isOpen}
-                        className="sticky left-0 z-20 flex shrink-0 items-center gap-2 border-r border-[#E4E1EE] bg-[#F5F5F8] px-3 py-2.5 text-left hover:bg-[#EEEFF4]"
+                        className="sticky left-0 z-20 flex shrink-0 items-center gap-2 border-r border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-3 py-2.5 text-left hover:bg-[var(--sx-neutral-100)]"
                         style={{ width: 'var(--perm-col)' }}
                       >
-                        <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.04em] text-[#2D2061]">
+                        <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-900)]">
                           {category.label}{' '}
-                          <span className="font-semibold text-[#6B6B80]">
+                          <span className="font-semibold text-[var(--sx-neutral-600)]">
                             ({category.permissions.length})
                           </span>
                         </span>
                         <ChevronDown
                           className={cn(
-                            'size-4 shrink-0 text-[#6B6B80] transition-transform duration-200',
+                            'size-4 shrink-0 text-[var(--sx-neutral-600)] transition-transform duration-200',
                             isOpen && 'rotate-180',
                           )}
                           aria-hidden="true"
@@ -539,8 +539,8 @@ export function RoleManagementPanel() {
                           <div
                             key={role.id}
                             className={cn(
-                              'flex shrink-0 items-center justify-center border-r border-[#E8E6F0] bg-[#F5F5F8] px-1',
-                              highlightRoleId === role.id && 'bg-[#EEEBF8]',
+                              'flex shrink-0 items-center justify-center border-r border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-1',
+                              highlightRoleId === role.id && 'bg-[var(--sx-neutral-100)]',
                             )}
                             style={{ width: 'var(--role-col)' }}
                           >
@@ -556,20 +556,20 @@ export function RoleManagementPanel() {
                         )
                       })}
 
-                      <div className="sticky right-0 z-20 w-11 shrink-0 border-l border-[#E8E6F0] bg-[#F5F5F8]" />
+                      <div className="sticky right-0 z-20 w-11 shrink-0 border-l border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]" />
                     </div>
 
                     {isOpen
                       ? category.permissions.map((permission) => (
                           <div
                             key={permission.id}
-                            className="flex border-b border-[#F0EEF5] bg-white hover:bg-[#FAFAFC]"
+                            className="flex border-b border-[var(--sx-neutral-100)] bg-white hover:bg-[var(--sx-neutral-50)]"
                           >
                             <div
-                              className="sticky left-0 z-10 flex shrink-0 items-center gap-1.5 border-r border-[#E4E1EE] bg-white px-3 py-2.5 pl-8"
+                              className="sticky left-0 z-10 flex shrink-0 items-center gap-1.5 border-r border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 pl-8"
                               style={{ width: 'var(--perm-col)' }}
                             >
-                              <span className="min-w-0 flex-1 truncate text-[13px] text-[#2A2740]">
+                              <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--sx-neutral-900)]">
                                 {permission.label}
                               </span>
                               <Tooltip
@@ -580,7 +580,7 @@ export function RoleManagementPanel() {
                               >
                                 <button
                                   type="button"
-                                  className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[#5B8DEF] transition-colors hover:bg-[#EAF1FF] hover:text-[#2B6DE5]"
+                                  className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[var(--sx-info-500)] transition-colors hover:bg-[var(--sx-info-50)] hover:text-[var(--sx-info-500)]"
                                   aria-label={`About ${permission.label}`}
                                 >
                                   <Info
@@ -596,8 +596,8 @@ export function RoleManagementPanel() {
                               <div
                                 key={role.id}
                                 className={cn(
-                                  'flex shrink-0 items-center justify-center border-r border-[#F0EEF5] px-1 py-2',
-                                  highlightRoleId === role.id && 'bg-[#F7F5FC]',
+                                  'flex shrink-0 items-center justify-center border-r border-[var(--sx-neutral-100)] px-1 py-2',
+                                  highlightRoleId === role.id && 'bg-[var(--sx-neutral-50)]',
                                 )}
                                 style={{ width: 'var(--role-col)' }}
                               >
@@ -611,7 +611,7 @@ export function RoleManagementPanel() {
                               </div>
                             ))}
 
-                            <div className="sticky right-0 z-10 w-11 shrink-0 border-l border-[#F0EEF5] bg-white" />
+                            <div className="sticky right-0 z-10 w-11 shrink-0 border-l border-[var(--sx-neutral-100)] bg-white" />
                           </div>
                         ))
                       : null}
@@ -624,12 +624,12 @@ export function RoleManagementPanel() {
       </div>
 
       {/* Sticky save CTA */}
-      <div className="pointer-events-none sticky bottom-0 z-40 -mx-5 -mb-5 mt-4 border-t border-[#ECEAF3] bg-gradient-to-t from-white via-white to-white/90 px-5 py-4 sm:-mx-6 sm:-mb-6 sm:px-6">
+      <div className="pointer-events-none sticky bottom-0 z-40 -mx-5 -mb-5 mt-4 border-t border-[var(--sx-neutral-100)] bg-gradient-to-t from-white via-white to-white/90 px-5 py-4 sm:-mx-6 sm:-mb-6 sm:px-6">
         <div className="pointer-events-auto flex justify-end">
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md bg-[#2D2061] px-6 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-6 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save Changes
           </Button>
@@ -669,8 +669,8 @@ function MatrixCheckbox({
       onChange={(e) => onChange(e.target.checked)}
       aria-label={ariaLabel}
       className={cn(
-        'size-4 cursor-pointer rounded border-[#C8C5D6] accent-[#2D2061]',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25',
+        'size-4 cursor-pointer rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25',
       )}
     />
   )

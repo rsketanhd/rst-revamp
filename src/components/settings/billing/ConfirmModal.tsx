@@ -27,7 +27,7 @@ export function ConfirmModal({
       <div className="mt-6 flex justify-end gap-3">
         <OutlineButton onClick={onClose}>{cancelLabel}</OutlineButton>
         {destructive ? (
-          <PrimaryButton className="[&&]:!bg-[#C62828] [&&]:hover:!bg-[#A32A1E]" onClick={onConfirm}>
+          <PrimaryButton className="[&&]:!bg-[var(--sx-danger-500)] [&&]:hover:!bg-[var(--sx-danger-600)]" onClick={onConfirm}>
             {confirmLabel}
           </PrimaryButton>
         ) : (

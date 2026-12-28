@@ -37,7 +37,7 @@ export function ReportFiltersBar({
   return (
     <div
       className={cn(
-        'rounded-xl bg-[#F2F1F6] px-4 py-4 sm:px-5',
+        'rounded-xl bg-white px-4 py-4 sm:px-5 border border-line',
         className,
       )}
     >
@@ -71,7 +71,7 @@ export function ReportFiltersBar({
           label="Additional filters"
           count={additionalFilterCount}
           onClick={onAdditionalFilters}
-          className="!h-11 !rounded-md !border-[#2D2061] !font-semibold"
+          className="!h-11 !rounded-md !border-[var(--sx-neutral-900)] !font-semibold"
         />
       </div>
     </div>

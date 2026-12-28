@@ -10,7 +10,7 @@ import {
   type TeamPanelJobStatus,
   type TeamPanelParticipant,
 } from '../../data/teamPanelConfig'
-import { Button, Select, Switch, toast } from '../ui'
+import { Button, MetricCard, Select, Switch, toast } from '../ui'
 import { cn } from '../../lib/cn'
 
 type StatusFilter = 'all' | 'configured' | 'pending'
@@ -200,14 +200,14 @@ export function TeamPanelConfigurations() {
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 min-w-[5.5rem] !rounded-md !bg-[#2D2061] px-6 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 min-w-[5.5rem] !rounded-md !bg-[var(--sx-action)] px-6 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Save
           </Button>
           <button
             type="button"
             onClick={handleStartMail}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7C3AED] transition-colors hover:text-[#6D28D9]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sx-primary-600)] transition-colors hover:text-[var(--sx-primary-600)]"
           >
             Start Sending Mail to Applicants
             <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
@@ -217,18 +217,18 @@ export function TeamPanelConfigurations() {
 
       {/* Status sidebar */}
       <aside className="xl:col-span-4 2xl:col-span-3">
-        <div className="rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#2D2061]">
+        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--sx-neutral-900)]">
             Team Panel Configuration Status
           </h2>
 
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <SummaryCard tone="configured" count={configuredCount} />
-            <SummaryCard tone="pending" count={pendingCount} />
+            <MetricCard label="Configured" value={configuredCount} />
+            <MetricCard label="Pending" value={pendingCount} />
           </div>
 
           <div
-            className="mt-4 flex flex-wrap items-center gap-1 border-b border-[#F0EEF5] pb-2"
+            className="mt-4 flex flex-wrap items-center gap-1 border-b border-[var(--sx-neutral-100)] pb-2"
             role="tablist"
             aria-label="Filter by status"
           >
@@ -250,8 +250,8 @@ export function TeamPanelConfigurations() {
                   className={cn(
                     'rounded-md px-2.5 py-1 text-xs font-semibold transition-colors',
                     active
-                      ? 'bg-[#F0EEF8] text-[#2D2061]'
-                      : 'text-[#8B8B9E] hover:text-[#2D2061]',
+                      ? 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]'
+                      : 'text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
                   )}
                 >
                   {item.label}
@@ -268,11 +268,11 @@ export function TeamPanelConfigurations() {
                   onClick={() => selectJob(job.id)}
                   className={cn(
                     'flex w-full items-center justify-between gap-3 rounded-md px-1 py-2.5 text-left transition-colors',
-                    'hover:bg-[#FAFAFC]',
-                    job.id === selectedJobId && 'bg-[#F7F6FB]',
+                    'hover:bg-[var(--sx-neutral-50)]',
+                    job.id === selectedJobId && 'bg-[var(--sx-neutral-50)]',
                   )}
                 >
-                  <span className="min-w-0 truncate text-sm font-medium text-[#2D2061]">
+                  <span className="min-w-0 truncate text-sm font-medium text-[var(--sx-neutral-900)]">
                     {job.title}
                   </span>
                   <StatusPill status={job.status} />
@@ -296,10 +296,10 @@ function ConfigFieldRow({
   children: ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-[#E8E6F0] bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+    <div className="flex flex-col gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
       <div className="min-w-0 shrink-0 sm:max-w-[14rem] lg:max-w-[16rem]">
-        <p className="text-sm font-bold text-[#2D2061]">{label}</p>
-        <p className="mt-0.5 text-xs leading-snug text-[#8B8B9E]">{hint}</p>
+        <p className="text-sm font-bold text-[var(--sx-neutral-900)]">{label}</p>
+        <p className="mt-0.5 text-xs leading-snug text-[var(--sx-neutral-500)]">{hint}</p>
       </div>
       <div className="min-w-0 w-full flex-1">{children}</div>
     </div>
@@ -322,17 +322,17 @@ function RoleRadio({
           type="radio"
           checked={checked}
           onChange={onChange}
-          className="peer size-[1.125rem] appearance-none rounded-full border-2 border-[#C8C5D6] transition-colors checked:border-[#2D2061]"
+          className="peer size-[1.125rem] appearance-none rounded-full border-2 border-[var(--sx-neutral-300)] transition-colors checked:border-[var(--sx-neutral-900)]"
         />
         <span
           className={cn(
-            'pointer-events-none absolute size-2 rounded-full bg-[#2D2061] opacity-0 transition-opacity',
+            'pointer-events-none absolute size-2 rounded-full bg-[var(--sx-neutral-900)] opacity-0 transition-opacity',
             'peer-checked:opacity-100',
           )}
           aria-hidden="true"
         />
       </span>
-      <span className="text-sm font-medium text-[#2D2061]">{label}</span>
+      <span className="text-sm font-medium text-[var(--sx-neutral-900)]">{label}</span>
     </label>
   )
 }
@@ -362,7 +362,7 @@ function InterviewPanelAccordion({
     <section
       className={cn(
         'overflow-hidden rounded-xl border bg-white transition-colors',
-        muted ? 'border-[#E8E6F0] bg-[#FAFAFC]' : 'border-[#E4E1EE]',
+        muted ? 'border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]' : 'border-[var(--sx-neutral-200)]',
       )}
     >
       <header className="flex items-center gap-3 px-4 py-3.5 sm:px-5">
@@ -376,8 +376,8 @@ function InterviewPanelAccordion({
             className={cn(
               'min-w-0 text-sm font-bold',
               muted
-                ? 'text-[#A0A0B2] line-through decoration-[#A0A0B2]'
-                : 'text-[#2D2061]',
+                ? 'text-[var(--sx-neutral-400)] line-through decoration-[var(--sx-neutral-400)]'
+                : 'text-[var(--sx-neutral-900)]',
             )}
           >
             {panel.title} [{roleLabel}]
@@ -392,7 +392,7 @@ function InterviewPanelAccordion({
       </header>
 
       {open ? (
-        <div className="border-t border-[#F0EEF5] px-4 pb-4 pt-4 sm:px-5">
+        <div className="border-t border-[var(--sx-neutral-100)] px-4 pb-4 pt-4 sm:px-5">
           {/* Participants */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <ParticipantColumn
@@ -434,40 +434,40 @@ function InterviewPanelAccordion({
           </div>
 
           {/* Working hours summary */}
-          <div className="mt-4 rounded-lg border border-[#E8E6F0] bg-[#F7F7FA] px-3 py-3 sm:px-4">
+          <div className="mt-4 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-3 sm:px-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
                   Recruiter Details
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#2D2061]">
+                <p className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
                   {panel.workingHours.recruiterName}
                 </p>
-                <p className="truncate text-xs text-[#7C3AED]">
+                <p className="truncate text-xs text-[var(--sx-primary-600)]">
                   {panel.workingHours.recruiterEmail}
                 </p>
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
                   Working Days
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#2D2061]">
+                <p className="mt-1 text-sm font-medium text-[var(--sx-neutral-900)]">
                   {panel.workingHours.workingDays.join(', ')}
                 </p>
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
                   Start Time Hrs
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#12B76A]">
+                <p className="mt-1 text-sm font-semibold text-[var(--sx-success-500)]">
                   {panel.workingHours.startTime}
                 </p>
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
                   End Time Hrs
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#E53955]">
+                <p className="mt-1 text-sm font-semibold text-[var(--sx-danger-500)]">
                   {panel.workingHours.endTime}
                 </p>
               </div>
@@ -485,8 +485,8 @@ function LoopBadge({ enabled }: { enabled: boolean }) {
       className={cn(
         'inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.04em]',
         enabled
-          ? 'bg-[#F5C56B] text-[#5C3D0A]'
-          : 'bg-[#E5E5EA] text-[#6B6B80]',
+          ? 'bg-[var(--sx-warning-500)] text-[var(--sx-warning-700)]'
+          : 'bg-[var(--sx-neutral-200)] text-[var(--sx-neutral-600)]',
       )}
     >
       {enabled ? 'Active Loop' : 'Muted Loop'}
@@ -507,27 +507,27 @@ function ParticipantColumn({
 }) {
   const cardClass =
     variant === 'mandatory'
-      ? 'border-[#F5C4C8] bg-[#FFF5F6]'
+      ? 'border-[var(--sx-danger-200)] bg-[var(--sx-neutral-50)]'
       : variant === 'organizer'
-        ? 'border-[#E4E1EE] bg-white'
-        : 'border-[#E4E1EE] bg-[#F7F7FA]'
+        ? 'border-[var(--sx-neutral-200)] bg-white'
+        : 'border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]'
 
   const emailClass =
     variant === 'organizer'
-      ? 'text-[#7C3AED]'
+      ? 'text-[var(--sx-primary-600)]'
       : variant === 'mandatory'
-        ? 'text-[#E53955]'
-        : 'text-[#2D2061]'
+        ? 'text-[var(--sx-danger-500)]'
+        : 'text-[var(--sx-neutral-900)]'
 
   return (
     <div className="min-w-0">
-      <p className="mb-2 text-xs font-bold text-[#2D2061]">{title}</p>
+      <p className="mb-2 text-xs font-bold text-[var(--sx-neutral-900)]">{title}</p>
       <div className={cn('rounded-lg border px-3 py-2.5', cardClass)}>
-        <p className="text-sm font-semibold text-[#2D2061]">{person.name}</p>
+        <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{person.name}</p>
         <p className={cn('truncate text-xs font-medium', emailClass)}>
           {person.email}
         </p>
-        <p className="mt-1 text-[11px] leading-snug text-[#8B8B9E]">
+        <p className="mt-1 text-[11px] leading-snug text-[var(--sx-neutral-500)]">
           {person.hoursNote}
         </p>
         {person.tags.length > 0 ? (
@@ -535,7 +535,7 @@ function ParticipantColumn({
             {person.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#2D2061] ring-1 ring-[#E4E1EE]"
+                className="inline-flex rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-200)]"
               >
                 {tag}
               </span>
@@ -546,48 +546,11 @@ function ParticipantColumn({
       <button
         type="button"
         onClick={onAddTag}
-        className="mt-2 inline-flex h-8 items-center gap-1 rounded-md border border-[#E4E1EE] bg-white px-2.5 text-[11px] font-bold uppercase tracking-wide text-[#2D2061] transition-colors hover:bg-[#F7F6FB]"
+        className="mt-2 inline-flex h-8 items-center gap-1 rounded-md border border-[var(--sx-neutral-200)] bg-white px-2.5 text-[11px] font-bold uppercase tracking-wide text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
       >
         <Plus className="size-3" strokeWidth={2.5} aria-hidden="true" />
         Add Tag
       </button>
-    </div>
-  )
-}
-
-function SummaryCard({
-  tone,
-  count,
-}: {
-  tone: 'configured' | 'pending'
-  count: number
-}) {
-  const isConfigured = tone === 'configured'
-  return (
-    <div
-      className={cn(
-        'rounded-lg border px-3 py-3',
-        isConfigured
-          ? 'border-[#A7E7C3] bg-[#F0FDF6]'
-          : 'border-[#F5D08A] bg-[#FFF8EB]',
-      )}
-    >
-      <p
-        className={cn(
-          'text-xs font-semibold',
-          isConfigured ? 'text-[#15803D]' : 'text-[#B45309]',
-        )}
-      >
-        {isConfigured ? 'Configured' : 'Pending'}
-      </p>
-      <p
-        className={cn(
-          'mt-1 text-2xl font-bold tabular-nums',
-          isConfigured ? 'text-[#15803D]' : 'text-[#B45309]',
-        )}
-      >
-        {count}
-      </p>
     </div>
   )
 }
@@ -599,8 +562,8 @@ function StatusPill({ status }: { status: TeamPanelJobStatus }) {
       className={cn(
         'inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide',
         configured
-          ? 'bg-[#DCFCE7] text-[#15803D]'
-          : 'bg-[#FFEDD5] text-[#C2410C]',
+          ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
+          : 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
       )}
     >
       {configured ? 'Configured' : 'Pending'}

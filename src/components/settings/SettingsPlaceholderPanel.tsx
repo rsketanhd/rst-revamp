@@ -39,7 +39,7 @@ export function SettingsPlaceholderPanel({
       title={title}
       description="This settings module is ready for content. Configuration will appear here."
     >
-      <p className="text-sm text-[#6B6B80]">
+      <p className="text-sm text-[var(--sx-neutral-600)]">
         Configure {title.toLowerCase()} options from this panel. Details will be
         added in a future iteration.
       </p>

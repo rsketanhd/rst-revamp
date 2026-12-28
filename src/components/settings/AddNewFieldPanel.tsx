@@ -181,21 +181,21 @@ export function AddNewFieldPanel({
       onClose={onClose}
       title={isEdit ? 'Edit Field' : 'Add New Field'}
       widthClassName="w-full max-w-[28rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSubmit}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             {isEdit ? 'Save' : 'Create'}
           </Button>
@@ -213,7 +213,7 @@ export function AddNewFieldPanel({
             error={errors.name}
             onChange={(e) => updateField('name', e.target.value)}
           />
-          <p className="text-xs text-[#8B8B9E]">
+          <p className="text-xs text-[var(--sx-neutral-500)]">
             {form.name.length}/{NAME_MAX}
           </p>
         </div>
@@ -235,7 +235,7 @@ export function AddNewFieldPanel({
               <button
                 type="button"
                 onClick={addValue}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
               >
                 <Plus className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
                 Add value
@@ -243,7 +243,7 @@ export function AddNewFieldPanel({
             </div>
 
             {form.values.length === 0 ? (
-              <p className="rounded-md border border-dashed border-[#E0DDEA] bg-[#FAFAFC] px-3 py-3 text-xs text-[#8B8B9E]">
+              <p className="rounded-md border border-dashed border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-3 py-3 text-xs text-[var(--sx-neutral-500)]">
                 No values yet. Click “Add value” to create dropdown options.
               </p>
             ) : (
@@ -256,13 +256,13 @@ export function AddNewFieldPanel({
                       maxLength={VALUE_MAX}
                       placeholder={`Enter value ${index + 1}`}
                       onChange={(e) => updateValue(index, e.target.value)}
-                      className="h-11 min-w-0 flex-1 rounded-md border border-[#ddd9e8] bg-white px-3.5 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                      className="h-11 min-w-0 flex-1 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3.5 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                     />
                     <button
                       type="button"
                       aria-label={`Remove value ${index + 1}`}
                       onClick={() => setPendingValue(index)}
-                      className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-[#F7F6FA] hover:text-[#E53935]"
+                      className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                     >
                       <Trash2 className="size-4" strokeWidth={1.75} />
                     </button>
@@ -272,7 +272,7 @@ export function AddNewFieldPanel({
             )}
 
             {errors.values ? (
-              <p className="text-xs text-[#E53935]">{errors.values}</p>
+              <p className="text-xs text-[var(--sx-danger-500)]">{errors.values}</p>
             ) : null}
           </div>
         ) : null}
@@ -290,7 +290,7 @@ export function AddNewFieldPanel({
               onChange={(e) => updateField('description', e.target.value)}
               className="min-h-[6.5rem] resize-y"
             />
-            <p className="text-xs text-[#8B8B9E]">
+            <p className="text-xs text-[var(--sx-neutral-500)]">
               {form.description.length}/{DESCRIPTION_MAX}
             </p>
           </div>

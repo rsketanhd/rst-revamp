@@ -51,14 +51,14 @@ export function StepOfferLetter({ value, onChange }: CreateOfferStepProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-lg font-bold text-[#2D2061]">
+      <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
         Offer Letter & Documents
       </h2>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={letterId} className="text-xs font-medium text-[#2D2061]">
+        <label htmlFor={letterId} className="text-xs font-medium text-[var(--sx-neutral-900)]">
           Offer Letter Content (supports dynamic tokens)
-          <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+          <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
             *
           </span>
         </label>
@@ -69,16 +69,16 @@ export function StepOfferLetter({ value, onChange }: CreateOfferStepProps) {
           rows={12}
           value={value.letterContent}
           onChange={(event) => onChange({ letterContent: event.target.value })}
-          className="min-h-[14rem] w-full resize-y rounded-md border border-[#ddd9e8] bg-white px-3 py-2.5 text-sm leading-relaxed text-[#2D2061] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          className="min-h-[14rem] w-full resize-y rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 py-2.5 text-sm leading-relaxed text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
         />
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-[#8B8B9E]">Tokens:</span>
+          <span className="text-xs font-medium text-[var(--sx-neutral-500)]">Tokens:</span>
           {OFFER_LETTER_TOKENS.map((token) => (
             <button
               key={token}
               type="button"
               onClick={() => insertToken(token)}
-              className="inline-flex h-7 items-center rounded-md border border-[#E4E1EE] bg-white px-2 text-[11px] font-medium text-[#2D2061] transition-colors hover:border-[#2D2061] hover:bg-[#F7F6FB]"
+              className="inline-flex h-7 items-center rounded-md border border-[var(--sx-neutral-200)] bg-white px-2 text-[11px] font-medium text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               + {token}
             </button>
@@ -88,10 +88,10 @@ export function StepOfferLetter({ value, onChange }: CreateOfferStepProps) {
 
       <div className="flex flex-col gap-3">
         <div>
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Attached Documents & Files
           </h3>
-          <p className="mt-0.5 text-sm text-[#8B8B9E]">
+          <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
             Attach policies, benefit summaries, or NDAs to this offer package.
           </p>
         </div>
@@ -111,7 +111,7 @@ export function StepOfferLetter({ value, onChange }: CreateOfferStepProps) {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="flex min-h-[3.25rem] w-full items-center justify-center rounded-lg border border-dashed border-[#9B8EC4] bg-white px-4 py-3 text-sm font-semibold text-[#2D2061] transition-colors hover:bg-[#F7F6FB]"
+          className="flex min-h-[3.25rem] w-full items-center justify-center rounded-lg border border-dashed border-[var(--sx-primary-400)] bg-white px-4 py-3 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
         >
           + Click to Browse and Attach Files (.pdf, .docx, .png)
         </button>
@@ -120,18 +120,18 @@ export function StepOfferLetter({ value, onChange }: CreateOfferStepProps) {
           {value.attachments.map((file) => (
             <li
               key={file.id}
-              className="flex items-center gap-3 rounded-lg bg-[#EEF2F8] px-3 py-2.5"
+              className="flex items-center gap-3 rounded-lg bg-white px-3 py-2.5 border border-line"
             >
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-[#EDE9F8] text-[#6B5CE7]">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]">
                 <FileText className="size-4" strokeWidth={1.75} aria-hidden="true" />
               </span>
-              <p className="min-w-0 flex-1 truncate text-sm font-medium text-[#2D2061]">
+              <p className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--sx-neutral-900)]">
                 {file.name}
               </p>
               <button
                 type="button"
                 onClick={() => removeAttachment(file.id)}
-                className="shrink-0 text-sm font-medium text-[#8B8B9E] transition-colors hover:text-[#C62828]"
+                className="shrink-0 text-sm font-medium text-[var(--sx-neutral-500)] transition-colors hover:text-[var(--sx-danger-500)]"
               >
                 Remove
               </button>

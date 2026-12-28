@@ -56,16 +56,16 @@ type PipelineSyncState = {
 
 const TOAST_TITLE = 'Pipeline Sync'
 
-const SECTION_CLASS = 'rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6'
+const SECTION_CLASS = 'rounded-[8px] bg-white p-5 sm:p-6 border border-line'
 
 const TH =
-  '!h-auto !py-2.5 !text-[11px] !font-bold !tracking-[0.04em] !text-[#6B6B80] uppercase'
+  '!h-auto !py-2.5 !text-[11px] !font-bold !tracking-[0.04em] !text-[var(--sx-neutral-600)] uppercase'
 
 const BADGE_TAG_CLASS: Record<BadgeColor, string> = {
-  green: 'bg-[#DCFCE7] text-[#15803D]',
-  amber: 'bg-[#FEF3C7] text-[#B45309]',
-  grey: 'bg-[#F0EFF4] text-[#6B6B80]',
-  red: 'bg-[#FEE2E2] text-[#B91C1C]',
+  green: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+  amber: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  grey: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
+  red: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
 }
 
 const MOVE_TARGET_OPTIONS: Array<{ value: MoveTarget; label: string }> = [
@@ -304,33 +304,33 @@ export function OneWayPipelineSyncPanel() {
     >
       <section className={SECTION_CLASS}>
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-          <p className="max-w-2xl text-sm leading-relaxed text-[#6B6B80]">
+          <p className="max-w-2xl text-sm leading-relaxed text-[var(--sx-neutral-600)]">
             Move the candidate in the job pipeline when a one-way interview
             changes status, and choose which candidates can be invited.
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-[#E6F6EC] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]">
+            <span className="inline-flex items-center rounded-full bg-[var(--sx-success-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-success-600)]">
               Built-in rules
             </span>
             <Button
               type="button"
               variant="outline"
               onClick={handleDiscard}
-              className="!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3.5 !text-[#2D2061] hover:!bg-white"
+              className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
             >
               Discard
             </Button>
             <Button
               type="button"
               onClick={handleSave}
-              className="!h-9 !rounded-[8px] !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-9 !rounded-[8px] !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Save
             </Button>
           </div>
         </div>
 
-        <ul className="space-y-2 text-xs leading-relaxed text-[#2F5AA8]">
+        <ul className="space-y-2 text-xs leading-relaxed text-[var(--sx-info-600)]">
           <HelpNote>
             These are the rules that apply today. They change only when you save
             this page.
@@ -353,7 +353,7 @@ export function OneWayPipelineSyncPanel() {
 
         <div
           role="note"
-          className="mb-4 flex flex-wrap items-start gap-2 rounded-[8px] border border-[#E4DDF5] bg-[#F3F0FF] px-3.5 py-3 text-xs leading-relaxed text-[#4C3D8A]"
+          className="mb-4 flex flex-wrap items-start gap-2 rounded-[8px] border border-[var(--sx-neutral-200)] bg-[var(--sx-primary-50)] px-3.5 py-3 text-xs leading-relaxed text-[var(--sx-primary-600)]"
         >
           <Zap
             className="mt-0.5 size-3.5 shrink-0"
@@ -380,9 +380,9 @@ export function OneWayPipelineSyncPanel() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[48rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'pl-4')}>
                 When interview status becomes
               </DataTableTh>
@@ -442,10 +442,10 @@ export function OneWayPipelineSyncPanel() {
         />
 
         <div>
-          <p className="mb-1 text-sm font-semibold text-[#2D2061]">
+          <p className="mb-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
             Allowed stages
           </p>
-          <p className="mb-2 text-xs text-[#8B8B9E]">
+          <p className="mb-2 text-xs text-[var(--sx-neutral-500)]">
             The candidate must be in one of these
           </p>
           <div className="flex flex-wrap gap-2">
@@ -457,14 +457,14 @@ export function OneWayPipelineSyncPanel() {
               return (
                 <span
                   key={stageId}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6F3] bg-[#F3F0FF] px-2.5 py-1 text-xs font-medium text-[#4C3D8A]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-[var(--sx-primary-50)] px-2.5 py-1 text-xs font-medium text-[var(--sx-primary-600)]"
                 >
                   {option.label}
                   <button
                     type="button"
                     aria-label={`Remove ${option.label}`}
                     onClick={() => removeAllowedStage(stageId)}
-                    className="text-[#8B8B9E] hover:text-[#2D2061]"
+                    className="text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
                   >
                     <X className="size-3" strokeWidth={2.5} />
                   </button>
@@ -491,14 +491,14 @@ export function OneWayPipelineSyncPanel() {
               type="button"
               onClick={addAllowedStage}
               disabled={availableToAdd.length === 0}
-              className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52] disabled:!opacity-50"
+              className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:!opacity-50"
             >
               Add
             </Button>
             <button
               type="button"
               onClick={addEarlierStages}
-              className="text-sm font-semibold text-[#2D2061] underline underline-offset-2"
+              className="text-sm font-semibold text-[var(--sx-neutral-900)] underline underline-offset-2"
             >
               All earlier stages
             </button>
@@ -506,7 +506,7 @@ export function OneWayPipelineSyncPanel() {
         </div>
 
         <div className="mt-5">
-          <p className="mb-2 text-sm font-semibold text-[#2D2061]">Anyone else</p>
+          <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">Anyone else</p>
           <div
             className="flex flex-wrap items-center gap-5"
             role="radiogroup"
@@ -532,14 +532,14 @@ export function OneWayPipelineSyncPanel() {
               label="Allow with a reason"
             />
           </div>
-          <p className="mt-1.5 text-xs text-[#8B8B9E]">
+          <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">
             {anyoneElse === 'block'
               ? 'The button is disabled and says which stages qualify.'
               : 'Recruiters can continue after entering a reason.'}
           </p>
         </div>
 
-        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#2F5AA8]">
+        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[var(--sx-info-600)]">
           <CircleHelp
             className="mt-0.5 size-3.5 shrink-0"
             strokeWidth={1.75}
@@ -554,32 +554,32 @@ export function OneWayPipelineSyncPanel() {
 
       <section className={SECTION_CLASS}>
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#2D2061]">Checks</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Checks</h3>
           <span
             className={cn(
               'inline-flex min-w-6 items-center justify-center rounded-full px-2 py-0.5 text-[11px] font-bold',
               checks.length === 0
-                ? 'bg-[#E8E7EE] text-[#6B6B80]'
-                : 'bg-[#FEE2E2] text-[#B91C1C]',
+                ? 'bg-[var(--sx-neutral-200)] text-[var(--sx-neutral-600)]'
+                : 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
             )}
           >
             {checks.length}
           </span>
         </div>
         {checks.length === 0 ? (
-          <div className="flex items-center gap-2 text-sm text-[#15803D]">
+          <div className="flex items-center gap-2 text-sm text-[var(--sx-success-600)]">
             <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
             No problems found with these rules.
           </div>
         ) : (
-          <ul className="space-y-1.5 text-sm text-[#B91C1C]">
+          <ul className="space-y-1.5 text-sm text-[var(--sx-danger-600)]">
             {checks.map((check) => (
               <li key={check}>{check}</li>
             ))}
           </ul>
         )}
 
-        <ul className="mt-5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#8B8B9E]">
+        <ul className="mt-5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           <li>
             Saving applies to new interview events only. Candidates already in
             the pipeline stay where they are.
@@ -609,8 +609,8 @@ function SectionHeading({
 }) {
   return (
     <div className={cn('flex flex-wrap items-end justify-between gap-2', className)}>
-      <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
-      <p className="text-xs font-medium text-[#8B8B9E]">{trailing}</p>
+      <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
+      <p className="text-xs font-medium text-[var(--sx-neutral-500)]">{trailing}</p>
     </div>
   )
 }
@@ -648,8 +648,8 @@ function PolicyCheckbox({
       onChange={(event) => onChange(event.target.checked)}
       label={
         <span>
-          <span className="font-semibold text-[#2D2061]">{title}</span>
-          <span className="mt-0.5 block text-xs font-normal text-[#8B8B9E]">
+          <span className="font-semibold text-[var(--sx-neutral-900)]">{title}</span>
+          <span className="mt-0.5 block text-xs font-normal text-[var(--sx-neutral-500)]">
             {description}
           </span>
         </span>
@@ -668,7 +668,7 @@ function SyncRuleRow({
   onMoveTo: (moveTo: MoveTarget) => void
 }) {
   return (
-    <DataTableRow className="border-b border-[#EEEDF3]">
+    <DataTableRow className="border-b border-[var(--sx-neutral-100)]">
       <DataTableTd className="!py-3.5 pl-4 !whitespace-normal">
         <div className="flex items-start gap-3">
           <span
@@ -679,7 +679,7 @@ function SyncRuleRow({
           >
             {rule.code}
           </span>
-          <p className="text-sm text-[#6B6B80]">{rule.description}</p>
+          <p className="text-sm text-[var(--sx-neutral-600)]">{rule.description}</p>
         </div>
       </DataTableTd>
       <DataTableTd className="!py-3.5 text-center">
@@ -690,7 +690,7 @@ function SyncRuleRow({
             aria-label={`Move automatically for ${rule.code}`}
             className="!gap-0"
           />
-          <span className="text-xs font-medium text-[#8B8B9E]">
+          <span className="text-xs font-medium text-[var(--sx-neutral-500)]">
             {rule.moveOn ? 'On' : 'Off'}
           </span>
         </div>
@@ -711,7 +711,7 @@ function SyncRuleRow({
             />
           </div>
         ) : (
-          <span className="text-sm text-[#8B8B9E]">No pipeline change</span>
+          <span className="text-sm text-[var(--sx-neutral-500)]">No pipeline change</span>
         )}
       </DataTableTd>
     </DataTableRow>
@@ -730,7 +730,7 @@ function RadioOption({
   label: string
 }) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#2D2061]">
+    <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[var(--sx-neutral-900)]">
       <input
         type="radio"
         name={name}
@@ -742,8 +742,8 @@ function RadioOption({
         className={cn(
           'flex size-4 shrink-0 items-center justify-center rounded-full border',
           checked
-            ? 'border-[#2D2061] bg-[#2D2061]'
-            : 'border-[#C8C5D6] bg-white',
+            ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)]'
+            : 'border-[var(--sx-neutral-300)] bg-white',
         )}
         aria-hidden="true"
       >

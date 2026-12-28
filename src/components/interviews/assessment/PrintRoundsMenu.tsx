@@ -12,9 +12,9 @@ const STATUS_BADGE: Record<
   AssessmentRoundStatus,
   { icon: typeof Check; className: string }
 > = {
-  Completed: { icon: Check, className: 'bg-[#16A34A] text-white' },
-  Pending: { icon: Clock3, className: 'bg-[#F59E0B] text-white' },
-  Expired: { icon: X, className: 'bg-[#E11D48] text-white' },
+  Completed: { icon: Check, className: 'bg-[var(--sx-success-500)] text-white' },
+  Pending: { icon: Clock3, className: 'bg-[var(--sx-warning-500)] text-white' },
+  Expired: { icon: X, className: 'bg-[var(--sx-danger-500)] text-white' },
 }
 
 export type PrintRoundsMenuProps = {
@@ -115,7 +115,7 @@ export function PrintRoundsMenu({
         <div
           role="dialog"
           aria-label="Select rounds to print"
-          className="absolute right-0 top-full z-50 mt-3 w-[19rem] animate-scale-in rounded-xl bg-white py-2 shadow-[0_10px_32px_rgba(26,22,56,0.16)] ring-1 ring-black/5"
+          className="absolute right-0 top-full z-50 mt-3 w-[19rem] animate-scale-in rounded-xl bg-white py-2 shadow-[0_10px_32px_rgba(22,22,22,0.16)] ring-1 ring-black/5"
         >
           {/* Caret pointing up at the Print button */}
           <span
@@ -123,22 +123,22 @@ export function PrintRoundsMenu({
             className="pointer-events-none absolute -top-[7px] right-6 border-x-[7px] border-b-[8px] border-x-transparent border-b-white drop-shadow-sm"
           />
 
-          <p className="px-4 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+          <p className="px-4 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
             Select rounds to print
           </p>
 
-          <label className="flex cursor-pointer items-center gap-3 border-b border-[#F0EEF5] px-4 py-2.5 hover:bg-[#f6f5fa]">
+          <label className="flex cursor-pointer items-center gap-3 border-b border-[var(--sx-neutral-100)] px-4 py-2.5 hover:bg-[var(--sx-neutral-50)]">
             <input
               ref={allRef}
               type="checkbox"
               checked={allSelected}
               onChange={toggleAll}
-              className="size-4 shrink-0 accent-[#2D2061]"
+              className="size-4 shrink-0 accent-[var(--sx-neutral-900)]"
             />
-            <span className="text-sm font-semibold text-[#1F1D4F]">
+            <span className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               All Rounds
             </span>
-            <span className="ml-auto text-[12px] text-[#8B8B9E]">
+            <span className="ml-auto text-[12px] text-[var(--sx-neutral-500)]">
               {selected.size}/{rounds.length}
             </span>
           </label>
@@ -149,12 +149,12 @@ export function PrintRoundsMenu({
               const BadgeIcon = badge.icon
               return (
                 <li key={round.id}>
-                  <label className="flex cursor-pointer items-center gap-3 px-4 py-2 hover:bg-[#f6f5fa]">
+                  <label className="flex cursor-pointer items-center gap-3 px-4 py-2 hover:bg-[var(--sx-neutral-50)]">
                     <input
                       type="checkbox"
                       checked={selected.has(round.id)}
                       onChange={() => toggle(round.id)}
-                      className="size-4 shrink-0 accent-[#2D2061]"
+                      className="size-4 shrink-0 accent-[var(--sx-neutral-900)]"
                     />
                     <span
                       className={cn(
@@ -164,9 +164,9 @@ export function PrintRoundsMenu({
                     >
                       <BadgeIcon className="size-2.5" strokeWidth={3} />
                     </span>
-                    <span className="min-w-0 truncate text-sm text-[#3d3a4f]">
+                    <span className="min-w-0 truncate text-sm text-[var(--sx-neutral-700)]">
                       <span className="font-medium">{round.label}</span>
-                      <span className="text-[#8B8B9E]"> · {round.name}</span>
+                      <span className="text-[var(--sx-neutral-500)]"> · {round.name}</span>
                     </span>
                   </label>
                 </li>
@@ -174,11 +174,11 @@ export function PrintRoundsMenu({
             })}
           </ul>
 
-          <div className="flex items-center justify-end gap-2 border-t border-[#F0EEF5] px-4 pb-1 pt-2.5">
+          <div className="flex items-center justify-end gap-2 border-t border-[var(--sx-neutral-100)] px-4 pb-1 pt-2.5">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="h-8 rounded-md px-3 text-[13px] font-medium text-[#4B4A66] hover:bg-[#f6f5fa]"
+              className="h-8 rounded-md px-3 text-[13px] font-medium text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)]"
             >
               Cancel
             </button>
@@ -186,7 +186,7 @@ export function PrintRoundsMenu({
               type="button"
               onClick={handlePrint}
               disabled={selected.size === 0}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#2D2061] px-3 text-[13px] font-semibold text-white hover:bg-[#241A52] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--sx-action)] px-3 text-[13px] font-semibold text-white hover:bg-[var(--sx-action-hover)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Printer className="size-3.5" strokeWidth={1.75} />
               Print{selected.size > 0 ? ` (${selected.size})` : ''}
@@ -359,42 +359,42 @@ function buildPrintDocument(
 <title>${esc(title)}</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1F1D4F; margin: 0; padding: 32px; font-size: 12px; line-height: 1.5; }
-  h1 { font-size: 20px; margin: 0; color: #2D2061; }
-  h2 { font-size: 16px; margin: 0 0 12px; color: #2D2061; display: flex; align-items: center; gap: 8px; }
-  h3 { font-size: 13px; margin: 18px 0 8px; color: #2D2061; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #161616; margin: 0; padding: 32px; font-size: 12px; line-height: 1.5; }
+  h1 { font-size: 20px; margin: 0; color: #161616; }
+  h2 { font-size: 16px; margin: 0 0 12px; color: #161616; display: flex; align-items: center; gap: 8px; }
+  h3 { font-size: 13px; margin: 18px 0 8px; color: #161616; }
   p { margin: 4px 0; }
-  .muted { color: #8B8B9E; font-weight: 400; }
-  .doc-head { border-bottom: 2px solid #2D2061; padding-bottom: 12px; margin-bottom: 20px; }
+  .muted { color: #756d64; font-weight: 400; }
+  .doc-head { border-bottom: 2px solid #161616; padding-bottom: 12px; margin-bottom: 20px; }
   .doc-head .grid { margin-top: 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 20px; }
-  .field .label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #8B8B9E; }
+  .field .label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #756d64; }
   .field .value { font-weight: 500; }
-  .round { border: 1px solid #E8E6F0; border-radius: 10px; padding: 18px; margin-bottom: 20px; break-inside: auto; }
+  .round { border: 1px solid #ede4d3; border-radius: 10px; padding: 18px; margin-bottom: 20px; break-inside: auto; }
   .round + .round { break-before: page; }
   .status { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 8px; }
-  .status-completed { background: #E3F5EA; color: #1F8F57; }
-  .status-pending { background: #FEF3C7; color: #B45309; }
-  .status-expired { background: #FCE8EC; color: #BE123C; }
+  .status-completed { background: #e6f4ec; color: #2e9e6b; }
+  .status-pending { background: #fdf3dc; color: #8f5d00; }
+  .status-expired { background: #fcebee; color: #b42341; }
   .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .skill { border: 1px solid #E8E6F0; border-radius: 8px; padding: 8px; }
+  .skill { border: 1px solid #ede4d3; border-radius: 8px; padding: 8px; }
   .skill-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .tag { font-size: 10px; border-radius: 999px; padding: 1px 6px; }
-  .tag-match { background: #E3F5EA; color: #1F8F57; }
-  .tag-partial { background: #FFF1E8; color: #C2410C; }
-  .tag-miss { background: #FDF2F5; color: #C44B7A; }
-  .question { border-left: 3px solid #E8E6F0; padding: 4px 0 4px 10px; margin-bottom: 10px; break-inside: avoid; }
-  .meta { color: #8B8B9E; font-size: 11px; }
-  .label-inline { font-weight: 600; color: #4B4A66; }
+  .tag-match { background: #e6f4ec; color: #2e9e6b; }
+  .tag-partial { background: #fbf8f2; color: #8f5d00; }
+  .tag-miss { background: #fcebee; color: #e4472b; }
+  .question { border-left: 3px solid #ede4d3; padding: 4px 0 4px 10px; margin-bottom: 10px; break-inside: avoid; }
+  .meta { color: #756d64; font-size: 11px; }
+  .label-inline { font-weight: 600; color: #45403a; }
   .table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  .table th, .table td { border: 1px solid #E8E6F0; padding: 6px 8px; text-align: left; vertical-align: top; }
-  .table th { background: #F8FAFC; font-size: 11px; }
+  .table th, .table td { border: 1px solid #ede4d3; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .table th { background: #fbf8f2; font-size: 11px; }
   .nowrap { white-space: nowrap; }
   .proctor { width: 100%; border-collapse: collapse; }
-  .proctor td { border: 1px solid #E8E6F0; padding: 6px; text-align: center; }
+  .proctor td { border: 1px solid #ede4d3; padding: 6px; text-align: center; }
   .p-value { font-size: 16px; font-weight: 700; }
-  .p-label { font-size: 10px; color: #6B6B80; }
+  .p-label { font-size: 10px; color: #5e5850; }
   @page { margin: 14mm; }
   @media print { body { padding: 0; } }
 </style>

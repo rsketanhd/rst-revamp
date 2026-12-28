@@ -33,16 +33,16 @@ import {
 } from '../data/scheduledInterviews'
 
 const STATUS_PILL: Record<ScheduledInterviewStatus, StatusPillOption> = {
-  completed: { value: 'completed', label: 'Completed', className: 'bg-[#E6F6EC] text-[#15803D]', dotClassName: 'bg-[#15803D]' },
-  scheduled: { value: 'scheduled', label: 'Scheduled', className: 'bg-[#FDE7EF] text-[#C2185B]', dotClassName: 'bg-[#C2185B]' },
-  invited: { value: 'invited', label: 'Invited', className: 'bg-[#E8EEFC] text-[#2F5BD3]', dotClassName: 'bg-[#2F5BD3]' },
-  cancelled: { value: 'cancelled', label: 'Cancelled', className: 'bg-[#FDECEC] text-[#D92D20]', dotClassName: 'bg-[#D92D20]' },
+  completed: { value: 'completed', label: 'Completed', className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]', dotClassName: 'bg-[var(--sx-success-600)]' },
+  scheduled: { value: 'scheduled', label: 'Scheduled', className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]', dotClassName: 'bg-[var(--sx-danger-500)]' },
+  invited: { value: 'invited', label: 'Invited', className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]', dotClassName: 'bg-[var(--sx-info-600)]' },
+  cancelled: { value: 'cancelled', label: 'Cancelled', className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]', dotClassName: 'bg-[var(--sx-danger-500)]' },
 }
 
 const RESULT_PILL: Record<ScheduledInterviewResult, StatusPillOption> = {
-  selected: { value: 'selected', label: 'Selected', className: 'bg-[#E6F6EC] text-[#15803D]', dotClassName: 'bg-[#15803D]' },
-  awaiting: { value: 'awaiting', label: 'Awaiting', className: 'bg-[#FDF3D7] text-[#B7791F]', dotClassName: 'bg-[#B7791F]' },
-  rejected: { value: 'rejected', label: 'Rejected', className: 'bg-[#FDECEC] text-[#D92D20]', dotClassName: 'bg-[#D92D20]' },
+  selected: { value: 'selected', label: 'Selected', className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]', dotClassName: 'bg-[var(--sx-success-600)]' },
+  awaiting: { value: 'awaiting', label: 'Awaiting', className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]', dotClassName: 'bg-[var(--sx-warning-600)]' },
+  rejected: { value: 'rejected', label: 'Rejected', className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]', dotClassName: 'bg-[var(--sx-danger-500)]' },
 }
 
 type RowActionId = 'view' | 'reschedule' | 'remind' | 'cancel'
@@ -167,7 +167,7 @@ export function ScheduledInterviewsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -180,10 +180,10 @@ export function ScheduledInterviewsPage() {
             }}
             placeholder="Search by candidate or job"
             aria-label="Search by candidate or job"
-            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pr-12 pl-11 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pr-12 pl-11 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <span
-            className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[#5B8DEF]"
+            className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[var(--sx-info-500)]"
             aria-hidden="true"
           >
             <Send className="size-4" strokeWidth={1.75} />
@@ -236,14 +236,14 @@ export function ScheduledInterviewsPage() {
             <DataTableEmpty colSpan={7}>No interviews match your search.</DataTableEmpty>
           ) : (
             pageRows.map((row) => (
-              <DataTableRow key={row.id} className="border-b border-[#F0EEF5] align-top">
+              <DataTableRow key={row.id} className="border-b border-[var(--sx-neutral-100)] align-top">
                 <DataTableTd className="!align-top">
-                  <p className="font-semibold text-[#1A1A2E]">{row.candidate}</p>
-                  <p className="mt-0.5 text-xs text-[#8B8B9E]">{row.email}</p>
+                  <p className="font-semibold text-[var(--sx-neutral-900)]">{row.candidate}</p>
+                  <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">{row.email}</p>
                 </DataTableTd>
                 <DataTableTd className="!align-top">
-                  <p className="font-medium text-[#1A1A2E]">{row.job}</p>
-                  <p className="mt-0.5 text-xs text-[#6B6B80]">
+                  <p className="font-medium text-[var(--sx-neutral-900)]">{row.job}</p>
+                  <p className="mt-0.5 text-xs text-[var(--sx-neutral-600)]">
                     Round {row.round} of {row.totalRounds}: {row.roundName}
                   </p>
                   <RoundChips row={row} />
@@ -253,42 +253,42 @@ export function ScheduledInterviewsPage() {
                     className={cn(
                       'inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold',
                       row.type === 'twoWayAi'
-                        ? 'bg-[#FDE7EF] text-[#C2185B]'
-                        : 'bg-[#EEEDF5] text-[#4A4760]',
+                        ? 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]'
+                        : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-700)]',
                     )}
                   >
                     {row.type === 'twoWayAi' ? 'AI Assisted' : 'Human Led'}
                   </span>
-                  <p className="mt-1 text-xs text-[#6B6B80]">{row.platform}</p>
+                  <p className="mt-1 text-xs text-[var(--sx-neutral-600)]">{row.platform}</p>
                 </DataTableTd>
                 <DataTableTd className="!align-top">
                   {row.slot ? (
-                    <p className="text-[#1A1A2E]">{row.slot}</p>
+                    <p className="text-[var(--sx-neutral-900)]">{row.slot}</p>
                   ) : (
-                    <p className="text-[#8B8B9E]">Not booked</p>
+                    <p className="text-[var(--sx-neutral-500)]">Not booked</p>
                   )}
                   {row.rescheduleRequested ? (
-                    <p className="mt-0.5 text-xs font-medium text-[#C2610C]">Reschedule requested</p>
+                    <p className="mt-0.5 text-xs font-medium text-[var(--sx-warning-600)]">Reschedule requested</p>
                   ) : null}
                 </DataTableTd>
                 <DataTableTd className="!align-top">
                   <StatusPillBadge option={STATUS_PILL[row.status]} />
                   {row.statusNote ? (
-                    <p className="mt-1 text-xs text-[#6B6B80]">{row.statusNote}</p>
+                    <p className="mt-1 text-xs text-[var(--sx-neutral-600)]">{row.statusNote}</p>
                   ) : null}
                 </DataTableTd>
                 <DataTableTd className="!align-top">
                   {row.result ? (
                     <>
                       <StatusPillBadge option={RESULT_PILL[row.result]} />
-                      <p className="mt-1 text-xs text-[#6B6B80]">
+                      <p className="mt-1 text-xs text-[var(--sx-neutral-600)]">
                         {[row.ratedSummary, row.aiFit != null ? `AI fit ${row.aiFit}%` : null]
                           .filter(Boolean)
                           .join(' · ')}
                       </p>
                     </>
                   ) : (
-                    <span className="text-[#8B8B9E]">—</span>
+                    <span className="text-[var(--sx-neutral-500)]">—</span>
                   )}
                 </DataTableTd>
                 <DataTableTd className="!align-top text-center">
@@ -343,9 +343,9 @@ export function ScheduledInterviewsPage() {
         className="max-w-md"
         zClassName="z-[70]"
       >
-        <p className="text-sm leading-relaxed text-[#4A4A5A]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           Cancel the interview with{' '}
-          <span className="font-semibold text-[#2D2061]">{pendingCancel?.candidate}</span>
+          <span className="font-semibold text-[var(--sx-neutral-900)]">{pendingCancel?.candidate}</span>
           {pendingCancel?.slot ? (
             <>
               {' '}
@@ -359,14 +359,14 @@ export function ScheduledInterviewsPage() {
             type="button"
             variant="outline"
             onClick={() => setPendingCancel(null)}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Keep interview
           </Button>
           <Button
             type="button"
             onClick={confirmCancel}
-            className="!h-10 !rounded-md !bg-[#E53935] !px-5 text-sm font-semibold text-white hover:!bg-[#C62828]"
+            className="!h-10 !rounded-md !bg-[var(--sx-danger-500)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-danger-500)]"
           >
             Cancel interview
           </Button>
@@ -390,10 +390,10 @@ function RoundChips({ row }: { row: ScheduledInterview }) {
             className={cn(
               'inline-flex h-5 min-w-7 items-center justify-center rounded-full px-1.5 text-[10px] font-semibold',
               done
-                ? 'bg-[#E6F6EC] text-[#15803D]'
+                ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
                 : current
-                  ? 'bg-[#E8EEFC] text-[#2F5BD3]'
-                  : 'bg-[#F0EFF4] text-[#8B8B9E]',
+                  ? 'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]'
+                  : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-500)]',
             )}
           >
             R{n}

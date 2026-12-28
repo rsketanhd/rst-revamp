@@ -254,7 +254,7 @@ export function ApprovalsJobApprovalsPanel() {
     >
       <div
         role="status"
-        className="flex items-start gap-2.5 rounded-[8px] border border-[#C9D8F5] bg-[#EAF1FE] px-4 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+        className="flex items-start gap-2.5 rounded-[8px] border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-4 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
       >
         <CircleHelp
           className="mt-0.5 size-3.5 shrink-0"
@@ -277,15 +277,15 @@ export function ApprovalsJobApprovalsPanel() {
             return (
               <li
                 key={step.id}
-                className="flex items-start justify-between gap-4 border-b border-dashed border-[#E4E1EE] py-3.5 first:pt-0 last:border-b-0 last:pb-0"
+                className="flex items-start justify-between gap-4 border-b border-dashed border-[var(--sx-neutral-200)] py-3.5 first:pt-0 last:border-b-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#2D2061]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {step.title}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                     {step.description}{' '}
-                    <span className="font-medium text-[#6B6B80]">
+                    <span className="font-medium text-[var(--sx-neutral-600)]">
                       {ruleCount} rule(s) apply.
                     </span>
                   </p>
@@ -316,14 +316,14 @@ export function ApprovalsJobApprovalsPanel() {
       >
         <div className="overflow-x-auto">
           <div className="min-w-[32rem]">
-            <div className="grid grid-cols-[minmax(0,1.2fr)_6.5rem_minmax(0,1.4fr)] gap-3 border-b border-[#E4E1EE] pb-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+            <div className="grid grid-cols-[minmax(0,1.2fr)_6.5rem_minmax(0,1.4fr)] gap-3 border-b border-[var(--sx-neutral-200)] pb-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Recruiter action
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Approval
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Until it&apos;s approved
               </p>
             </div>
@@ -331,20 +331,20 @@ export function ApprovalsJobApprovalsPanel() {
               {recruiterRows.map((row) => (
                 <li
                   key={row.action}
-                  className="grid grid-cols-[minmax(0,1.2fr)_6.5rem_minmax(0,1.4fr)] gap-3 border-b border-dashed border-[#E4E1EE] py-3 last:border-b-0 last:pb-0"
+                  className="grid grid-cols-[minmax(0,1.2fr)_6.5rem_minmax(0,1.4fr)] gap-3 border-b border-dashed border-[var(--sx-neutral-200)] py-3 last:border-b-0 last:pb-0"
                 >
-                  <p className="text-sm text-[#2D2061]">{row.action}</p>
+                  <p className="text-sm text-[var(--sx-neutral-900)]">{row.action}</p>
                   <p
                     className={cn(
                       'text-sm font-semibold',
                       row.needsApproval
-                        ? 'text-[#2D2061]'
-                        : 'text-[#8B8B9E]',
+                        ? 'text-[var(--sx-neutral-900)]'
+                        : 'text-[var(--sx-neutral-500)]',
                     )}
                   >
                     {row.needsApproval ? 'APPROVAL' : '—'}
                   </p>
-                  <p className="text-sm leading-relaxed text-[#6B6B80]">
+                  <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
                     {row.untilApproved}
                   </p>
                 </li>
@@ -369,14 +369,14 @@ export function ApprovalsJobApprovalsPanel() {
             type="button"
             variant="outline"
             onClick={() => setEditor({ mode: 'add' })}
-            className="shrink-0 !h-9 !rounded-md !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="shrink-0 !h-9 !rounded-md !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             Add rule
           </Button>
         }
       >
         {rules.length === 0 ? (
-          <p className="rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-8 text-center text-sm text-[#8B8B9E]">
+          <p className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
             No rules yet — when a step is on and no rule matches, the job
             changes status straight away.
           </p>
@@ -385,10 +385,10 @@ export function ApprovalsJobApprovalsPanel() {
             {rules.map((rule) => (
               <li
                 key={rule.id}
-                className="rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-3.5 sm:px-5"
+                className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 sm:px-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm font-semibold text-[#2D2061]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {rule.form.name}
                   </p>
                   <div className="flex items-center gap-1.5">
@@ -402,7 +402,7 @@ export function ApprovalsJobApprovalsPanel() {
                           form: rule.form,
                         })
                       }
-                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[#6B6B80] transition-colors hover:bg-[#F5F4FA] hover:text-[#2D2061]"
+                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
                     >
                       <Pencil
                         className="size-4"
@@ -414,7 +414,7 @@ export function ApprovalsJobApprovalsPanel() {
                       type="button"
                       aria-label={`Delete ${rule.form.name}`}
                       onClick={() => setPendingDelete(rule)}
-                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[#6B6B80] transition-colors hover:bg-[#F5F4FA] hover:text-[#C44B4B]"
+                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                     >
                       <Trash2
                         className="size-4"
@@ -479,8 +479,8 @@ export function ApprovalsJobApprovalsPanel() {
 function RuleField({ label, value }: { label: string; value: string }) {
   return (
     <>
-      <dt className="text-xs font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="text-sm text-[#2D2061]">{value}</dd>
+      <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="text-sm text-[var(--sx-neutral-900)]">{value}</dd>
     </>
   )
 }

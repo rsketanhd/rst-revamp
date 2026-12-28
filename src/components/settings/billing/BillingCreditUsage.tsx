@@ -10,6 +10,7 @@ import {
   DataTableTh,
   Select,
   toast,
+  MetricCard,
 } from '../../ui'
 import {
   BILLING_TODAY,
@@ -143,7 +144,7 @@ export function BillingCreditUsage() {
           <div className="w-64 max-w-full">
             <Select
               aria-label="Period"
-              className="!h-10 !text-[#2D2061]"
+              className="!h-10 !text-[var(--sx-neutral-900)]"
               value={monthFilter}
               onChange={(event) => {
                 setMonthFilter(event.target.value)
@@ -164,7 +165,7 @@ export function BillingCreditUsage() {
         </>
       }
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <UsageStat label="Used" value={summary.used}>
           {isCurrent ? (
             <ProgressTrack
@@ -254,7 +255,7 @@ export function BillingCreditUsage() {
           footer={
             rows.length > 0 ? (
               <>
-                <p className="text-sm text-[#6B6B80]" aria-live="polite">
+                <p className="text-sm text-[var(--sx-neutral-600)]" aria-live="polite">
                   {rows.length > shown ? `Showing the latest ${shown} groups` : `Showing ${plural(rows.length, 'group')}`}
                 </p>
                 {rows.length > shown ? (
@@ -264,7 +265,7 @@ export function BillingCreditUsage() {
             ) : null
           }
         >
-          <DataTableHead className="bg-[#F7F6FA]">
+          <DataTableHead className="bg-[var(--sx-neutral-50)]">
             <DataTableTh className="w-[18%] !py-2.5">Date</DataTableTh>
             <DataTableTh className="!py-2.5">Activity</DataTableTh>
             <DataTableTh className="w-[22%] !py-2.5">Person</DataTableTh>
@@ -275,7 +276,7 @@ export function BillingCreditUsage() {
               <DataTableEmpty colSpan={4}>No activity matches these filters.</DataTableEmpty>
             ) : (
               rows.slice(0, shown).map((row) => (
-                <DataTableRow key={row.id} className="border-b border-[#EEEDF3] last:border-b-0">
+                <DataTableRow key={row.id} className="border-b border-[var(--sx-neutral-100)] last:border-b-0">
                   <DataTableTd className="!py-3">{formatBillingDay(row.date)}</DataTableTd>
                   <DataTableTd className="!py-3" strong>
                     {row.text}
@@ -284,7 +285,7 @@ export function BillingCreditUsage() {
                   <DataTableTd
                     className={cn(
                       '!py-3 text-right font-semibold tabular-nums',
-                      row.credits > 0 && '!text-[#15803D]',
+                      row.credits > 0 && '!text-[var(--sx-success-600)]',
                     )}
                   >
                     {row.credits > 0 ? '+' : '−'}
@@ -301,27 +302,21 @@ export function BillingCreditUsage() {
 }
 
 function UsageStat({ label, value, children }: { label: string; value: number; children: ReactNode }) {
-  return (
-    <div className="min-w-0 rounded-xl border border-[#E4E1EE] bg-white p-4">
-      <p className="text-[13px] text-[#6B6B80]">{label}</p>
-      <p className="mt-1.5 text-2xl font-bold leading-tight tabular-nums text-[#1A1A2E]">{formatNumber(value)}</p>
-      <div className="mt-2 text-[13px] leading-snug text-[#6B6B80]">{children}</div>
-    </div>
-  )
+  return <MetricCard label={label} value={formatNumber(value)} hint={children} />
 }
 
 function CreditBar({ label, hint, credits, scale }: { label: string; hint?: string; credits: number; scale: number }) {
   return (
     <li>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="min-w-0 font-medium text-[#1A1A2E]">
+        <span className="min-w-0 font-medium text-[var(--sx-neutral-900)]">
           {label}{' '}
-          {hint ? <span className="ml-1 text-xs font-normal text-[#6B6B80]">{hint}</span> : null}
+          {hint ? <span className="ml-1 text-xs font-normal text-[var(--sx-neutral-600)]">{hint}</span> : null}
         </span>
-        <span className="font-semibold tabular-nums text-[#1A1A2E]">{formatNumber(credits)}</span>
+        <span className="font-semibold tabular-nums text-[var(--sx-neutral-900)]">{formatNumber(credits)}</span>
       </div>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#E8E6F0]" aria-hidden="true">
-        <div className="h-full rounded-full bg-[#2D2061]" style={{ width: `${(credits / scale) * 100}%` }} />
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--sx-neutral-200)]" aria-hidden="true">
+        <div className="h-full rounded-full bg-[var(--sx-neutral-900)]" style={{ width: `${(credits / scale) * 100}%` }} />
       </div>
     </li>
   )
@@ -353,15 +348,15 @@ function DailyCredits({ month, entries }: { month: string; entries: CreditUsageE
             const value = credits.get(`${month}-${String(index + 1).padStart(2, '0')}`) ?? 0
             return (
               <li key={index} className="flex min-w-0 flex-1 flex-col items-center text-xs tabular-nums">
-                <span className="mb-1 font-semibold text-[#1A1A2E]">
+                <span className="mb-1 font-semibold text-[var(--sx-neutral-900)]">
                   {value > 0 ? value : <span className="sr-only">0</span>}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={cn('w-full', value > 0 ? 'rounded-t bg-[#2D2061]' : 'bg-[#D5D2E2]')}
+                  className={cn('w-full', value > 0 ? 'rounded-t bg-[var(--sx-neutral-900)]' : 'bg-[var(--sx-neutral-300)]')}
                   style={{ height: value > 0 ? Math.max(4, (value / busiest.credits) * 150) : 2 }}
                 />
-                <span className="mt-1.5 text-[#6B6B80]">
+                <span className="mt-1.5 text-[var(--sx-neutral-600)]">
                   <span className="sr-only">credits on day </span>
                   {index + 1}
                 </span>
@@ -370,7 +365,7 @@ function DailyCredits({ month, entries }: { month: string; entries: CreditUsageE
           })}
         </ol>
       </div>
-      <p className="mt-2 text-center text-xs text-[#6B6B80]">{formatBillingMonth(month)}</p>
+      <p className="mt-2 text-center text-xs text-[var(--sx-neutral-600)]">{formatBillingMonth(month)}</p>
     </Section>
   )
 }

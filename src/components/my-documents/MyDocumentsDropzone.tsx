@@ -169,13 +169,13 @@ export function MyDocumentsDropzone({
       {error ? (
         <div
           role="alert"
-          className="mt-2 flex items-start justify-between gap-3 rounded-xl bg-[#FEF2F2] px-4 py-2.5"
+          className="mt-2 flex items-start justify-between gap-3 rounded-xl bg-[var(--sx-danger-50)] px-4 py-2.5"
         >
-          <p className="min-w-0 text-sm text-[#DC2626]">{error}</p>
+          <p className="min-w-0 text-sm text-[var(--sx-danger-500)]">{error}</p>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="shrink-0 text-sm font-semibold text-[#DC2626] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/30"
+            className="shrink-0 text-sm font-semibold text-[var(--sx-danger-500)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-danger-500)]/30"
           >
             Dismiss
           </button>
@@ -254,7 +254,7 @@ function PromptContent({
             </>
           )}
         </p>
-        <p className="mt-0.5 text-xs leading-4 text-[#9A98A8]">{hint}</p>
+        <p className="mt-0.5 text-xs leading-4 text-[var(--sx-neutral-400)]">{hint}</p>
       </div>
 
       <Button
@@ -290,7 +290,7 @@ function UploadingContent({
           <p className="truncate text-sm font-semibold text-brand-800">
             Uploading {upload.name}
           </p>
-          <p className="shrink-0 text-xs tabular-nums text-[#8B8B9E]">
+          <p className="shrink-0 text-xs tabular-nums text-[var(--sx-neutral-500)]">
             {percent}% · {formatUploadBytes(upload.loaded)}
           </p>
         </div>
@@ -334,13 +334,13 @@ function resolveMode(
 function zoneClassName(mode: DropzoneMode): string {
   switch (mode) {
     case 'idle':
-      return 'border-dashed border-brand-800/25 bg-brand-100'
+      return 'border-dashed border-brand-800/25 bg-white'
     case 'dragover':
-      return 'border-solid border-brand-800 bg-[#E2E6F6]'
+      return 'border-solid border-brand-800 bg-[var(--sx-neutral-200)]'
     case 'uploading':
       return 'border-dashed border-brand-800/25 bg-white'
     case 'error':
-      return 'border-dashed border-[#F0B0B0] bg-brand-100'
+      return 'border-dashed border-[var(--sx-danger-200)] bg-brand-100'
     default: {
       const _exhaustive: never = mode
       return _exhaustive

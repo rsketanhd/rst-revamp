@@ -83,14 +83,14 @@ export function ConversationList({
   return (
     <aside
       className={cn(
-        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-none border-0 bg-white lg:rounded-xl lg:border lg:border-[#E8E6F0]',
+        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-none border-0 bg-white lg:rounded-xl lg:border lg:border-[var(--sx-neutral-200)]',
         className,
       )}
     >
-      <div className="shrink-0 space-y-3 border-b border-[#EEEAF5] p-3 sm:p-4">
+      <div className="shrink-0 space-y-3 border-b border-[var(--sx-neutral-100)] p-3 sm:p-4">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -100,7 +100,7 @@ export function ConversationList({
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Search candidates or topics…"
             aria-label="Search candidates or topics"
-            className="h-10 w-full rounded-lg border border-[#E0DDEA] bg-white py-2 pl-10 pr-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-10 w-full rounded-lg border border-[var(--sx-neutral-200)] bg-white py-2 pl-10 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
         </div>
 
@@ -119,8 +119,8 @@ export function ConversationList({
                 className={cn(
                   'inline-flex h-7 items-center rounded-full px-2.5 text-[11px] font-semibold transition-colors',
                   active
-                    ? 'bg-[#2D2061] text-white'
-                    : 'bg-[#F4F2F8] text-[#6B6B80] hover:bg-[#EBE8F3] hover:text-[#2D2061]',
+                    ? 'bg-[var(--sx-neutral-900)] text-white'
+                    : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-200)] hover:text-[var(--sx-neutral-900)]',
                 )}
               >
                 <span className="sm:hidden">{option.shortLabel}</span>
@@ -138,8 +138,8 @@ export function ConversationList({
             className={cn(
               'inline-flex h-8 items-center rounded-full px-3 text-[12px] font-semibold transition-colors',
               unassignedOnly
-                ? 'bg-[#FFF1E6] text-[#C2410C] ring-1 ring-[#FDBA74]'
-                : 'bg-[#FFF7ED] text-[#C2410C] hover:bg-[#FFEDD5]',
+                ? 'bg-[var(--sx-neutral-50)] text-[var(--sx-warning-600)] ring-1 ring-[var(--sx-warning-500)]'
+                : 'bg-[var(--sx-neutral-50)] text-[var(--sx-warning-600)] hover:bg-[var(--sx-warning-50)]',
             )}
           >
             Unassigned ({unassignedCount})
@@ -151,7 +151,7 @@ export function ConversationList({
               aria-expanded={tagsOpen}
               aria-controls={tagsMenuId}
               onClick={() => setTagsOpen((open) => !open)}
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E0DDEA] bg-white px-3 text-[12px] font-semibold text-[#5C5870] hover:border-[#2D2061]/30 hover:text-[#2D2061]"
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--sx-neutral-200)] bg-white px-3 text-[12px] font-semibold text-[var(--sx-neutral-600)] hover:border-[var(--sx-neutral-900)]/30 hover:text-[var(--sx-neutral-900)]"
             >
               {tagFilter ?? 'All Tags'}
               <ChevronDown className="size-3.5" strokeWidth={2} aria-hidden="true" />
@@ -161,7 +161,7 @@ export function ConversationList({
                 id={tagsMenuId}
                 role="listbox"
                 aria-label="Filter by tag"
-                className="absolute left-0 z-20 mt-1 min-w-[11rem] overflow-hidden rounded-lg border border-[#E8E6F0] bg-white py-1 shadow-[0_8px_24px_rgba(45,32,97,0.12)]"
+                className="absolute left-0 z-20 mt-1 min-w-[11rem] overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.12)]"
               >
                 {tagMenuOptions.map((option) => {
                   const selected = tagFilter === option.value
@@ -172,10 +172,10 @@ export function ConversationList({
                         role="option"
                         aria-selected={selected}
                         className={cn(
-                          'flex w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[#F5F3FB]',
+                          'flex w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[var(--sx-neutral-50)]',
                           selected || option.value === null
-                            ? 'text-[#2D2061]'
-                            : 'text-[#5C5870]',
+                            ? 'text-[var(--sx-neutral-900)]'
+                            : 'text-[var(--sx-neutral-600)]',
                         )}
                         onClick={() => selectTag(option.value)}
                       >
@@ -192,11 +192,11 @@ export function ConversationList({
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {conversations.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-[#8B8B9E]">
+          <p className="px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
             No conversations match your filters.
           </p>
         ) : (
-          <div className="divide-y divide-[#E8E6F0]">
+          <div className="divide-y divide-[var(--sx-neutral-200)]">
             {conversations.map((item) => (
               <ConversationListItem
                 key={item.id}

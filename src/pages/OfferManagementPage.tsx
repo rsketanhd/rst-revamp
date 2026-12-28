@@ -22,6 +22,7 @@ import {
   getVisibleTableColumns,
   type SortDirection,
   type TableColumnConfig,
+  MetricCard,
 } from '../components/ui'
 import { OfferStatusBadge } from '../components/offers/OfferStatusBadge'
 import { OffersFiltersPanel } from '../components/offers/OffersFiltersPanel'
@@ -323,14 +324,14 @@ export function OfferManagementPage() {
                   { title: 'Offer Letter Builder' },
                 )
               }
-              className="!h-10 !rounded-md border-[#2D2061] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-10 !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               Offer Letter Builder
             </Button>
             <Button
               type="button"
               onClick={openCreate}
-              className="!h-10 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Create Offer
             </Button>
@@ -338,26 +339,16 @@ export function OfferManagementPage() {
         }
       />
 
-      <div className="mb-5 grid grid-cols-1 gap-2.5 sm:mb-6 sm:grid-cols-2 sm:gap-3 xl:grid-cols-5">
+      <div className="mb-5 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-2 xl:grid-cols-5">
         {OFFER_STAT_CARDS.map((stat) => (
-          <div
-            key={stat.label}
-            className="flex items-center justify-between gap-3 rounded-lg bg-[#F7F7F9] px-3 py-3 shadow-[0_1px_3px_rgba(45,32,97,0.05)] sm:px-4 sm:py-3.5"
-          >
-            <p className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#626889] sm:text-[11px]">
-              {stat.label}
-            </p>
-            <p className="text-[1.25rem] font-bold leading-none tabular-nums text-[#706BB0] sm:text-[1.5rem]">
-              {formatOfferStat(metrics[stat.key])}
-            </p>
-          </div>
+          <MetricCard key={stat.label} label={stat.label} value={formatOfferStat(metrics[stat.key])} />
         ))}
       </div>
 
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             aria-hidden="true"
           />
           <input
@@ -368,7 +359,7 @@ export function OfferManagementPage() {
               setPage(1)
             }}
             placeholder="Search"
-            className="h-11 w-full rounded-lg border border-[#E0DDE8] bg-white py-2 pl-10 pr-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-lg border border-[var(--sx-neutral-200)] bg-white py-2 pl-10 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
         </div>
         <FilterCtaButton

@@ -31,7 +31,7 @@ export function DocumentFileRow({
   return (
     <div
       className={cn(
-        'flex items-center gap-3 rounded-xl border border-[#E8E6F0] bg-white px-3 py-2.5 sm:px-4',
+        'flex items-center gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 sm:px-4',
         className,
       )}
     >
@@ -45,7 +45,7 @@ export function DocumentFileRow({
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-[#2D2061]">
+        <p className="truncate text-sm font-semibold text-[var(--sx-neutral-900)]">
           {file.name}
         </p>
         <p className={cn('mt-0.5 truncate text-xs', tone.meta)}>
@@ -70,13 +70,13 @@ function fileRowTone(status: DocumentFileStatus): {
   switch (status) {
     case 'available':
       return {
-        iconWrap: 'bg-[#EEF0F6] text-[#6B6B80]',
-        meta: 'text-[#8B8B9E]',
+        iconWrap: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
+        meta: 'text-[var(--sx-neutral-500)]',
       }
     case 'needs-signature':
       return {
-        iconWrap: 'bg-[#FDECEC] text-[#E53935]',
-        meta: 'text-[#E53935]',
+        iconWrap: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
+        meta: 'text-[var(--sx-danger-500)]',
       }
     default: {
       const _exhaustive: never = status
@@ -115,7 +115,7 @@ function FileRowActions({
           type="button"
           size="sm"
           onClick={() => onSign(file)}
-          className="!h-8 shrink-0 !rounded-md !bg-[#E53935] px-3.5 text-xs font-semibold text-white hover:!bg-[#c62828]"
+          className="!h-8 shrink-0 !rounded-md !bg-[var(--sx-danger-500)] px-3.5 text-xs font-semibold text-white hover:!bg-[var(--sx-danger-500)]"
         >
           Sign Now
         </Button>
@@ -141,7 +141,7 @@ function IconActionButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-8 items-center justify-center rounded-full text-[#8B8B9E] transition-colors hover:bg-white hover:text-[#2D2061]"
+      className="inline-flex size-8 items-center justify-center rounded-full text-[var(--sx-neutral-500)] transition-colors hover:bg-white hover:text-[var(--sx-neutral-900)]"
     >
       {children}
     </button>

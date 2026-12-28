@@ -61,8 +61,8 @@ export function StepOfferReview({
 
       <ReviewSection title="Offer Letter" onEdit={onEditLetter}>
         <div className="min-w-0 sm:col-span-2">
-          <p className="text-xs text-[#8B8B9E]">Letter content</p>
-          <p className="mt-0.5 whitespace-pre-wrap text-sm font-semibold text-[#1a1a2e]">
+          <p className="text-xs text-[var(--sx-neutral-500)]">Letter content</p>
+          <p className="mt-0.5 whitespace-pre-wrap text-sm font-semibold text-[var(--sx-neutral-900)]">
             {value.letterContent || '—'}
           </p>
         </div>
@@ -85,13 +85,13 @@ function ReviewSection({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
         <button
           type="button"
           onClick={onEdit}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D2061] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
         >
           <Pencil className="size-3.5" strokeWidth={2} aria-hidden="true" />
           Edit

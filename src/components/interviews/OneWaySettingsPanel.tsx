@@ -93,12 +93,12 @@ export function OneWaySettingsPanel({
       title="1Way Settings"
       width="60vw"
       widthClassName="w-[60vw] max-w-none min-w-[20rem]"
-      bodyClassName="!p-0 bg-[#F5F5F8]"
+      bodyClassName="!p-0 bg-[var(--sx-neutral-50)]"
     >
       <div
         role="tablist"
         aria-label="1 Way settings sections"
-        className="sticky top-0 z-10 flex shrink-0 gap-6 border-b border-[#ECEAF3] bg-white px-5 sm:px-6"
+        className="sticky top-0 z-10 flex shrink-0 gap-6 border-b border-[var(--sx-neutral-100)] bg-white px-5 sm:px-6"
       >
         {TABS.map((item) => {
           const active = item.id === tab
@@ -112,14 +112,14 @@ export function OneWaySettingsPanel({
               className={cn(
                 'relative -mb-px py-3 text-xs font-bold uppercase tracking-[0.04em] transition-colors',
                 active
-                  ? 'text-[#C94B7C]'
-                  : 'text-[#8B8B9E] hover:text-[#2D2061]',
+                  ? 'text-[var(--sx-danger-500)]'
+                  : 'text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
               )}
             >
               {item.label}
               {active ? (
                 <span
-                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#C94B7C]"
+                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--sx-danger-500)]"
                   aria-hidden="true"
                 />
               ) : null}
@@ -242,13 +242,13 @@ function OneWayConfigTab() {
       </SectionCard>
 
       {/* Smart Time Nudge — exact layout from design */}
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 shadow-sm sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm sm:p-5">
         <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-2xl">
-            <h3 className="text-base font-bold text-[#2D2061]">
+            <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
               Smart Time Nudge
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-[#8B8B9E]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--sx-neutral-500)]">
               Help candidates manage their time with automated, real-time
               reminders during recordings.
             </p>
@@ -263,12 +263,12 @@ function OneWayConfigTab() {
           )}
         >
           {/* Default Warning Time row card */}
-          <div className="flex flex-col gap-3 rounded-xl border border-[#E8E6F0] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex flex-col gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-[#2D2061]">
+              <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Default Warning Time
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 Set the standard time remaining that triggers the first visual
                 and/or audio nudge.
               </p>
@@ -284,12 +284,12 @@ function OneWayConfigTab() {
           </div>
 
           {/* Auto Submit row card */}
-          <div className="flex flex-col gap-3 rounded-xl border border-[#E8E6F0] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex flex-col gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-[#2D2061]">
+              <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Auto Submit on Time End
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 Automatically stop and submit recordings when the allocated time
                 expires.
               </p>
@@ -298,14 +298,14 @@ function OneWayConfigTab() {
           </div>
 
           {/* Nudge Type Selection */}
-          <div className="rounded-xl border border-[#E8E6F0] bg-white p-4">
+          <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4">
             <div className="mb-3 flex items-center gap-2">
               <Bell
-                className="size-4 text-[#2D2061]"
+                className="size-4 text-[var(--sx-neutral-900)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <p className="text-sm font-bold text-[#2D2061]">
+              <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Nudge Type Selection
               </p>
             </div>
@@ -345,35 +345,35 @@ function OneWayConfigTab() {
           </div>
 
           {/* AI Nudges (Advanced Guidance) */}
-          <div className="rounded-xl border border-[#D4DFF0] bg-[#EEF2F9] p-4">
+          <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
               <div className="min-w-0 flex-1">
                 <div className="mb-2 flex items-center gap-2">
                   <Sparkles
-                    className="size-4 text-[#2D2061]"
+                    className="size-4 text-[var(--sx-neutral-900)]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
-                  <p className="text-sm font-bold text-[#2D2061]">
+                  <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                     AI Nudges (Advanced Guidance)
                   </p>
                 </div>
-                <p className="text-xs leading-relaxed text-[#5A6A80]">
+                <p className="text-xs leading-relaxed text-[var(--sx-info-600)]">
                   Leverage real-time AI to detect abnormal silence or early
                   completion. The avatar will automatically provide
                   context-aware prompts to keep candidates engaged and ensure
                   high-quality responses.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DCE8] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.05em] text-[#2D2061]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-900)]">
                     <ArrowDown className="size-3" strokeWidth={2} aria-hidden="true" />
                     Silence Detection
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DCE8] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.05em] text-[#2D2061]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-900)]">
                     <CheckCircle2 className="size-3" strokeWidth={2} aria-hidden="true" />
                     Completion Audit
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D5DCE8] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.05em] text-[#2D2061]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-900)]">
                     <Bell className="size-3" strokeWidth={2} aria-hidden="true" />
                     Audio Monitoring
                   </span>
@@ -383,14 +383,14 @@ function OneWayConfigTab() {
               <div
                 className={cn(
                   'inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border bg-white px-3 py-1.5 shadow-sm',
-                  aiNudges ? 'border-[#C8D4F0]' : 'border-[#E4E1EE]',
+                  aiNudges ? 'border-[var(--sx-info-200)]' : 'border-[var(--sx-neutral-200)]',
                 )}
               >
                 <Switch checked={aiNudges} onCheckedChange={setAiNudges} />
                 <span
                   className={cn(
                     'text-[11px] font-bold uppercase tracking-[0.06em]',
-                    aiNudges ? 'text-[#3B6FD4]' : 'text-[#8B8B9E]',
+                    aiNudges ? 'text-[var(--sx-info-500)]' : 'text-[var(--sx-neutral-500)]',
                   )}
                 >
                   {aiNudges ? 'AI Active' : 'AI Inactive'}
@@ -403,7 +403,7 @@ function OneWayConfigTab() {
             <Button
               type="button"
               onClick={() => save('Smart Time Nudge')}
-              className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Save Settings
             </Button>
@@ -412,13 +412,13 @@ function OneWayConfigTab() {
       </section>
 
       {/* Avatar Configuration — exact layout from design */}
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 shadow-sm sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm sm:p-5">
         <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-2xl">
-            <h3 className="text-base font-bold text-[#2D2061]">
+            <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
               Avatar Configuration
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-[#8B8B9E]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--sx-neutral-500)]">
               Manage virtual interviewers and their behavior.
             </p>
           </div>
@@ -436,15 +436,15 @@ function OneWayConfigTab() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <User
-                  className="size-4 text-[#2D2061]"
+                  className="size-4 text-[var(--sx-neutral-900)]"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <p className="text-sm font-bold text-[#2D2061]">Avatar Library</p>
+                <p className="text-sm font-bold text-[var(--sx-neutral-900)]">Avatar Library</p>
               </div>
               <button
                 type="button"
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#D5D2E0] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
               >
                 <Plus className="size-3.5" strokeWidth={2.25} />
                 Create Custom Avatar
@@ -466,10 +466,10 @@ function OneWayConfigTab() {
                     aria-label={avatar.name}
                     onClick={() => setAvatarId(avatar.id)}
                     className={cn(
-                      'relative h-[5.5rem] w-[4.25rem] shrink-0 overflow-hidden rounded-lg bg-[#F0EEF5] transition-all sm:h-[6rem] sm:w-[4.75rem]',
+                      'relative h-[5.5rem] w-[4.25rem] shrink-0 overflow-hidden rounded-lg bg-[var(--sx-neutral-100)] transition-all sm:h-[6rem] sm:w-[4.75rem]',
                       selected
-                        ? 'ring-2 ring-[#2D2061] ring-offset-1'
-                        : 'ring-1 ring-[#E4E1EE] hover:ring-[#C8C0E0]',
+                        ? 'ring-2 ring-[var(--sx-neutral-900)] ring-offset-1'
+                        : 'ring-1 ring-[var(--sx-neutral-200)] hover:ring-[var(--sx-neutral-300)]',
                     )}
                   >
                     <img
@@ -485,7 +485,7 @@ function OneWayConfigTab() {
                       {avatar.name}
                     </span>
                     {selected ? (
-                      <span className="absolute right-1 top-1 inline-flex size-4 items-center justify-center rounded-full bg-[#2D2061] text-white shadow-sm">
+                      <span className="absolute right-1 top-1 inline-flex size-4 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-white shadow-sm">
                         <Check className="size-2.5" strokeWidth={3} />
                       </span>
                     ) : null}
@@ -496,20 +496,20 @@ function OneWayConfigTab() {
           </div>
 
           {/* Global Voice Defaults */}
-          <div className="rounded-xl bg-[#EEF1F6] px-4 py-3.5">
+          <div className="rounded-xl bg-white px-4 py-3.5 border border-line">
             <div className="mb-3 flex items-center gap-2">
               <Volume2
-                className="size-4 text-[#2D2061]"
+                className="size-4 text-[var(--sx-neutral-900)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <p className="text-sm font-bold text-[#2D2061]">
+              <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Global Voice Defaults
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
               <div>
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.08em] text-[#9AA0B0]">
+                <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--sx-neutral-400)]">
                   Speaking Speed
                 </p>
                 <VoiceOptionGroup
@@ -524,7 +524,7 @@ function OneWayConfigTab() {
                 />
               </div>
               <div>
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.08em] text-[#9AA0B0]">
+                <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--sx-neutral-400)]">
                   Voice Tone
                 </p>
                 <VoiceOptionGroup
@@ -542,23 +542,23 @@ function OneWayConfigTab() {
 
           {/* Intro / Outro — two columns */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-[#E4E1EE] bg-white p-4">
+            <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4">
               <div className="mb-3 flex items-center gap-2">
                 <Monitor
-                  className="size-4 text-[#2D2061]"
+                  className="size-4 text-[var(--sx-neutral-900)]"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <p className="text-sm font-bold text-[#2D2061]">
+                <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                   Intro Experience
                 </p>
               </div>
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#2D2061]">
+                  <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                     Global Intro Enable
                   </p>
-                  <p className="mt-0.5 text-xs text-[#8B8B9E]">
+                  <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
                     Auto-enable avatar for all intros
                   </p>
                 </div>
@@ -567,7 +567,7 @@ function OneWayConfigTab() {
                   onCheckedChange={setIntroEnabled}
                 />
               </div>
-              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Default Greeting Script
               </p>
               <Textarea
@@ -579,23 +579,23 @@ function OneWayConfigTab() {
               />
             </div>
 
-            <div className="rounded-xl border border-[#E4E1EE] bg-white p-4">
+            <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4">
               <div className="mb-3 flex items-center gap-2">
                 <Play
-                  className="size-4 text-[#2D2061]"
+                  className="size-4 text-[var(--sx-neutral-900)]"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <p className="text-sm font-bold text-[#2D2061]">
+                <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                   Outro Experience
                 </p>
               </div>
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#2D2061]">
+                  <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                     Global Outro Enable
                   </p>
-                  <p className="mt-0.5 text-xs text-[#8B8B9E]">
+                  <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
                     Auto-enable avatar for all outcomes
                   </p>
                 </div>
@@ -604,7 +604,7 @@ function OneWayConfigTab() {
                   onCheckedChange={setOutroEnabled}
                 />
               </div>
-              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Default Closing Script
               </p>
               <Textarea
@@ -621,7 +621,7 @@ function OneWayConfigTab() {
             <Button
               type="button"
               onClick={() => save('Avatar Configuration')}
-              className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Save Settings
             </Button>
@@ -733,7 +733,7 @@ function AudioConfigTab() {
       <SectionCard
         title={
           <span className="inline-flex items-center gap-2">
-            <Bot className="size-4 text-[#2D2061]" strokeWidth={2} />
+            <Bot className="size-4 text-[var(--sx-neutral-900)]" strokeWidth={2} />
             Bot Identity &amp; Voice
           </span>
         }
@@ -777,10 +777,10 @@ function AudioConfigTab() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-[#2D2061]">
+            <p className="text-xs font-semibold text-[var(--sx-neutral-900)]">
               Default TTS Voices per Region / Language
             </p>
-            <p className="mt-0.5 text-xs text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
               Assign a specific text-to-speech voice or persona for different
               regions and languages.
             </p>
@@ -829,7 +829,7 @@ function AudioConfigTab() {
                     onClick={() =>
                       setPendingVoice({ id: row.id, region: row.region })
                     }
-                    className="inline-flex size-10 items-center justify-center rounded-md text-[#8B8B9E] hover:bg-[#F7F6FA] hover:text-[#E53935]"
+                    className="inline-flex size-10 items-center justify-center rounded-md text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                   >
                     <Trash2 className="size-4" />
                   </button>
@@ -848,7 +848,7 @@ function AudioConfigTab() {
                   },
                 ])
               }
-              className="mt-2 text-xs font-semibold text-[#2D2061] hover:underline"
+              className="mt-2 text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
             >
               + Add Region/Language Voice
             </button>
@@ -857,10 +857,10 @@ function AudioConfigTab() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <span className="text-xs font-medium text-[#2D2061]">
+                <span className="text-xs font-medium text-[var(--sx-neutral-900)]">
                   Speaking Speed of Bot
                 </span>
-                <span className="text-xs font-semibold tabular-nums text-[#2D2061]">
+                <span className="text-xs font-semibold tabular-nums text-[var(--sx-neutral-900)]">
                   {speed.toFixed(1)}x
                 </span>
               </div>
@@ -871,13 +871,13 @@ function AudioConfigTab() {
                 step={0.1}
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
-                className="w-full accent-[#2D2061]"
+                className="w-full accent-[var(--sx-neutral-900)]"
               />
             </div>
             <div>
-              <label className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium text-[#2D2061]">
+              <label className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--sx-neutral-900)]">
                 Silence Timeout
-                <Info className="size-3.5 text-[#8B8B9E]" aria-hidden="true" />
+                <Info className="size-3.5 text-[var(--sx-neutral-500)]" aria-hidden="true" />
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -888,7 +888,7 @@ function AudioConfigTab() {
                   onChange={(e) => setSilenceTimeout(e.target.value)}
                   className={cn(inputClass, 'max-w-[5rem]')}
                 />
-                <span className="text-sm text-[#6B6B80]">seconds</span>
+                <span className="text-sm text-[var(--sx-neutral-600)]">seconds</span>
               </div>
             </div>
           </div>
@@ -915,7 +915,7 @@ function AudioConfigTab() {
         }
       >
         <div className={cn('flex flex-col gap-4', !followUpOn && 'opacity-50 pointer-events-none')}>
-          <p className="text-xs text-[#6B6B80]">
+          <p className="text-xs text-[var(--sx-neutral-600)]">
             Configuration for when follow-ups will trigger:
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -968,7 +968,7 @@ function AudioConfigTab() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <span className="mb-1.5 block text-xs font-medium text-[#2D2061]">
+              <span className="mb-1.5 block text-xs font-medium text-[var(--sx-neutral-900)]">
                 Minimum answer length before probing
               </span>
               <div className="flex items-center gap-2">
@@ -978,11 +978,11 @@ function AudioConfigTab() {
                   onChange={(e) => setMinWords(e.target.value)}
                   className={cn(inputClass, 'max-w-[5rem]')}
                 />
-                <span className="text-sm text-[#6B6B80]">words</span>
+                <span className="text-sm text-[var(--sx-neutral-600)]">words</span>
               </div>
             </div>
             <div>
-              <span className="mb-1.5 block text-xs font-medium text-[#2D2061]">
+              <span className="mb-1.5 block text-xs font-medium text-[var(--sx-neutral-900)]">
                 Stop probing after
               </span>
               <div className="flex flex-col gap-1.5">
@@ -1023,7 +1023,7 @@ function AudioConfigTab() {
       </SectionCard>
 
       <SectionCard title="Conversation Behavior">
-        <ul className="divide-y divide-[#F0EEF5]">
+        <ul className="divide-y divide-[var(--sx-neutral-100)]">
           {(
             [
               ['abusive', 'Detect abusive language'] as const,
@@ -1039,14 +1039,14 @@ function AudioConfigTab() {
               key={key}
               className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
             >
-              <span className="text-sm text-[#2D2061]">{label}</span>
+              <span className="text-sm text-[var(--sx-neutral-900)]">{label}</span>
               <input
                 type="checkbox"
                 checked={behavior[key]}
                 onChange={(e) =>
                   setBehavior((c) => ({ ...c, [key]: e.target.checked }))
                 }
-                className="size-4 rounded border-[#C8C5D6] accent-[#2D2061]"
+                className="size-4 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 aria-label={label}
               />
             </li>
@@ -1055,13 +1055,13 @@ function AudioConfigTab() {
       </SectionCard>
 
       {/* Automation Workflow — exact layout from design */}
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 shadow-sm sm:p-5">
-        <h3 className="mb-4 text-base font-bold text-[#2D2061]">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm sm:p-5">
+        <h3 className="mb-4 text-base font-bold text-[var(--sx-neutral-900)]">
           Automation Workflow
         </h3>
 
         <div className="mb-4">
-          <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#2D2061]">
+          <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--sx-neutral-900)]">
             Action to Perform:
           </p>
           <Select
@@ -1076,11 +1076,11 @@ function AudioConfigTab() {
           />
         </div>
 
-        <div className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
           {/* Max attempts + Retry window */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8">
             <div>
-              <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+              <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
                 Max Call Attempts:
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -1090,13 +1090,13 @@ function AudioConfigTab() {
                   max={5}
                   value={maxAttempts}
                   onChange={(e) => setMaxAttempts(e.target.value)}
-                  className="h-10 w-16 rounded-md border border-[#ddd9e8] bg-white px-2.5 text-center text-sm font-medium text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-10 w-16 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 text-center text-sm font-medium text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
-                <span className="text-xs text-[#8B8B9E]">(Range: 1-5)</span>
+                <span className="text-xs text-[var(--sx-neutral-500)]">(Range: 1-5)</span>
               </div>
             </div>
             <div>
-              <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+              <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
                 Retry Window (Days):
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -1106,17 +1106,17 @@ function AudioConfigTab() {
                   max={5}
                   value={retryDays}
                   onChange={(e) => setRetryDays(e.target.value)}
-                  className="h-10 w-16 rounded-md border border-[#ddd9e8] bg-white px-2.5 text-center text-sm font-medium text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-10 w-16 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 text-center text-sm font-medium text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
-                <span className="text-xs text-[#8B8B9E]">(Range: 2-5)</span>
+                <span className="text-xs text-[var(--sx-neutral-500)]">(Range: 2-5)</span>
               </div>
             </div>
           </div>
 
           {/* Retry Rules */}
           <div className="mt-5">
-            <p className="mb-2.5 flex items-start gap-2 text-sm leading-snug text-[#2D2061]">
-              <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#F5A524]">
+            <p className="mb-2.5 flex items-start gap-2 text-sm leading-snug text-[var(--sx-neutral-900)]">
+              <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-warning-500)]">
                 <Info className="size-2.5 text-white" strokeWidth={3} />
               </span>
               <span>
@@ -1141,7 +1141,7 @@ function AudioConfigTab() {
               <button
                 type="button"
                 onClick={addRetryRule}
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
               >
                 <Plus className="size-3.5" strokeWidth={2.5} />
                 Add
@@ -1152,7 +1152,7 @@ function AudioConfigTab() {
                 {retryRules.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#E8EAF8] px-3 py-1 text-xs font-semibold text-[#3D3F8F]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sx-primary-50)] px-3 py-1 text-xs font-semibold text-[var(--sx-primary-600)]"
                   >
                     {tag}
                     <button
@@ -1161,7 +1161,7 @@ function AudioConfigTab() {
                       onClick={() =>
                         setRetryRules((c) => c.filter((t) => t !== tag))
                       }
-                      className="inline-flex size-4 items-center justify-center rounded-full bg-[#5B5FC7]/15 text-[#5B5FC7] hover:bg-[#5B5FC7]/25"
+                      className="inline-flex size-4 items-center justify-center rounded-full bg-[var(--sx-primary-600)]/15 text-[var(--sx-primary-600)] hover:bg-[var(--sx-primary-600)]/25"
                     >
                       <X className="size-2.5" strokeWidth={3} />
                     </button>
@@ -1173,8 +1173,8 @@ function AudioConfigTab() {
 
           {/* Exceptions */}
           <div className="mt-5">
-            <p className="mb-2.5 flex items-start gap-2 text-sm leading-snug text-[#2D2061]">
-              <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#12B76A]">
+            <p className="mb-2.5 flex items-start gap-2 text-sm leading-snug text-[var(--sx-neutral-900)]">
+              <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-success-500)]">
                 <Check className="size-2.5 text-white" strokeWidth={3} />
               </span>
               <span>
@@ -1197,7 +1197,7 @@ function AudioConfigTab() {
               <button
                 type="button"
                 onClick={addException}
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
               >
                 <Plus className="size-3.5" strokeWidth={2.5} />
                 Add
@@ -1208,7 +1208,7 @@ function AudioConfigTab() {
                 {exceptions.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FDE8EA] px-3 py-1 text-xs font-semibold text-[#C23B4A]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sx-danger-50)] px-3 py-1 text-xs font-semibold text-[var(--sx-danger-500)]"
                   >
                     {tag}
                     <button
@@ -1217,7 +1217,7 @@ function AudioConfigTab() {
                       onClick={() =>
                         setExceptions((c) => c.filter((t) => t !== tag))
                       }
-                      className="inline-flex size-4 items-center justify-center rounded-full bg-[#E45C6A]/15 text-[#E45C6A] hover:bg-[#E45C6A]/25"
+                      className="inline-flex size-4 items-center justify-center rounded-full bg-[var(--sx-danger-500)]/15 text-[var(--sx-danger-500)] hover:bg-[var(--sx-danger-500)]/25"
                     >
                       <X className="size-2.5" strokeWidth={3} />
                     </button>
@@ -1228,21 +1228,21 @@ function AudioConfigTab() {
           </div>
 
           {/* Calling Window & Schedule */}
-          <div className="mt-6 border-t border-[#EEEDF3] pt-5">
+          <div className="mt-6 border-t border-[var(--sx-neutral-100)] pt-5">
             <div className="mb-4 flex items-center gap-2">
               <Clock
-                className="size-4 text-[#2D2061]"
+                className="size-4 text-[var(--sx-neutral-900)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <p className="text-sm font-bold text-[#2D2061]">
+              <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Calling Window &amp; Schedule
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
               <div>
-                <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+                <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
                   Calling Window (Local Time):
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -1255,11 +1255,11 @@ function AudioConfigTab() {
                       aria-label="Calling window start"
                     />
                     <Clock
-                      className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#A0A0B2]"
+                      className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-400)]"
                       aria-hidden="true"
                     />
                   </div>
-                  <span className="text-sm text-[#8B8B9E]">to</span>
+                  <span className="text-sm text-[var(--sx-neutral-500)]">to</span>
                   <div className="relative min-w-[7.5rem] flex-1">
                     <input
                       type="time"
@@ -1269,18 +1269,18 @@ function AudioConfigTab() {
                       aria-label="Calling window end"
                     />
                     <Clock
-                      className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#A0A0B2]"
+                      className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-400)]"
                       aria-hidden="true"
                     />
                   </div>
                 </div>
-                <p className="mt-2 text-xs text-[#8B8B9E]">
+                <p className="mt-2 text-xs text-[var(--sx-neutral-500)]">
                   Calls will only be placed during this window.
                 </p>
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+                <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
                   Permitted Calling Days:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -1296,8 +1296,8 @@ function AudioConfigTab() {
                         className={cn(
                           'inline-flex h-9 min-w-[3.25rem] items-center justify-center rounded-full border px-2.5 text-xs font-semibold transition-colors',
                           on
-                            ? 'border-[#A8A3E0] bg-[#EDEAF8] text-[#5B4F9E]'
-                            : 'border-[#E0DDEA] bg-white text-[#A0A0B2]',
+                            ? 'border-[var(--sx-primary-300)] bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]'
+                            : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-400)]',
                         )}
                       >
                         {day}
@@ -1305,7 +1305,7 @@ function AudioConfigTab() {
                     )
                   })}
                 </div>
-                <p className="mt-2 text-xs text-[#8B8B9E]">
+                <p className="mt-2 text-xs text-[var(--sx-neutral-500)]">
                   Select which days of the week calls should be attempted.
                   Includes weekend configuration.
                 </p>
@@ -1318,7 +1318,7 @@ function AudioConfigTab() {
           <Button
             type="button"
             onClick={save}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save Audio Config
           </Button>
@@ -1425,40 +1425,40 @@ Preparation Tips
           </Field>
 
           <div>
-            <span className="mb-1.5 block text-xs font-medium text-[#2D2061]">
+            <span className="mb-1.5 block text-xs font-medium text-[var(--sx-neutral-900)]">
               Email Body
             </span>
-            <div className="overflow-hidden rounded-lg border border-[#E4E1EE] bg-white">
-              <div className="flex items-center gap-1.5 border-b border-[#F0EEF5] bg-[#FAFAFC] px-3 py-2">
-                <span className="size-2.5 rounded-full bg-[#FF5F57]" />
-                <span className="size-2.5 rounded-full bg-[#FEBC2E]" />
-                <span className="size-2.5 rounded-full bg-[#28C840]" />
+            <div className="overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white">
+              <div className="flex items-center gap-1.5 border-b border-[var(--sx-neutral-100)] bg-[var(--sx-neutral-50)] px-3 py-2">
+                <span className="size-2.5 rounded-full bg-[var(--sx-danger-500)]" />
+                <span className="size-2.5 rounded-full bg-[var(--sx-warning-500)]" />
+                <span className="size-2.5 rounded-full bg-[var(--sx-success-500)]" />
               </div>
               <textarea
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 rows={10}
-                className="w-full resize-y border-0 bg-white px-3 py-3 font-mono text-[13px] leading-relaxed text-[#2A2740] outline-none"
+                className="w-full resize-y border-0 bg-white px-3 py-3 font-mono text-[13px] leading-relaxed text-[var(--sx-neutral-900)] outline-none"
               />
-              <div className="border-t border-[#F0EEF5] bg-[#FAFAFC] px-3 py-1.5 text-[11px] text-[#8B8B9E]">
+              <div className="border-t border-[var(--sx-neutral-100)] bg-[var(--sx-neutral-50)] px-3 py-1.5 text-[11px] text-[var(--sx-neutral-500)]">
                 Body Editor (Variables Enabled)
               </div>
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-lg border border-[#F5D78E] bg-[#FFF8E8] px-3.5 py-3">
+          <div className="flex items-start gap-2.5 rounded-lg border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-3.5 py-3">
             <Settings2
-              className="mt-0.5 size-4 shrink-0 text-[#D97706]"
+              className="mt-0.5 size-4 shrink-0 text-[var(--sx-warning-500)]"
               strokeWidth={2}
               aria-hidden="true"
             />
-            <p className="text-xs leading-relaxed text-[#5C4B1F]">
-              <span className="font-bold uppercase tracking-[0.03em] text-[#B45309]">
+            <p className="text-xs leading-relaxed text-[var(--sx-warning-700)]">
+              <span className="font-bold uppercase tracking-[0.03em] text-[var(--sx-warning-600)]">
                 Variable Guide:
               </span>{' '}
               Keep variables like{' '}
-              <span className="font-semibold text-[#9A3412]">[JOB_TITLE]</span> and{' '}
-              <span className="font-semibold text-[#9A3412]">
+              <span className="font-semibold text-[var(--sx-warning-700)]">[JOB_TITLE]</span> and{' '}
+              <span className="font-semibold text-[var(--sx-warning-700)]">
                 [EXPIRATION_DAYS]
               </span>{' '}
               intact. They are replaced automatically with real values.
@@ -1473,7 +1473,7 @@ Preparation Tips
                   title: '1 Way Settings',
                 })
               }
-              className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Save Template Config
             </Button>
@@ -1500,14 +1500,14 @@ function SectionCard({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 shadow-sm sm:p-5">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm sm:p-5">
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-sm font-bold text-[#2D2061] sm:text-base">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)] sm:text-base">
             {title}
           </h3>
           {description ? (
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               {description}
             </p>
           ) : null}
@@ -1541,8 +1541,8 @@ function NudgeTypeCard({
       className={cn(
         'relative flex h-full min-h-[4.5rem] items-start gap-2.5 rounded-xl border p-3 text-left transition-all',
         active
-          ? 'border-2 border-[#2D2061] bg-white'
-          : 'border border-[#E4E1EE] bg-white opacity-70 hover:opacity-100 hover:border-[#C8C2DE]',
+          ? 'border-2 border-[var(--sx-neutral-900)] bg-white'
+          : 'border border-[var(--sx-neutral-200)] bg-white opacity-70 hover:opacity-100 hover:border-[var(--sx-neutral-300)]',
       )}
     >
       {/* Small square icon + text side by side (design) */}
@@ -1550,8 +1550,8 @@ function NudgeTypeCard({
         className={cn(
           'inline-flex size-7 shrink-0 items-center justify-center rounded-md',
           active
-            ? 'bg-[#2D2061] text-white'
-            : 'bg-[#D5D2E0] text-white',
+            ? 'bg-[var(--sx-neutral-900)] text-white'
+            : 'bg-[var(--sx-neutral-300)] text-white',
         )}
         aria-hidden="true"
       >
@@ -1561,7 +1561,7 @@ function NudgeTypeCard({
         <p
           className={cn(
             'text-sm font-bold leading-tight',
-            active ? 'text-[#2D2061]' : 'text-[#8B8B9E]',
+            active ? 'text-[var(--sx-neutral-900)]' : 'text-[var(--sx-neutral-500)]',
           )}
         >
           {title}
@@ -1569,7 +1569,7 @@ function NudgeTypeCard({
         <p
           className={cn(
             'mt-0.5 text-[11px] leading-snug',
-            active ? 'text-[#8B8B9E]' : 'text-[#A8A8B8]',
+            active ? 'text-[var(--sx-neutral-500)]' : 'text-[var(--sx-neutral-400)]',
           )}
         >
           {description}
@@ -1578,7 +1578,7 @@ function NudgeTypeCard({
       {/* Empty checkbox on unselected cards (design: Voice Prompt) */}
       {!active ? (
         <span
-          className="absolute right-2.5 top-2.5 size-3.5 rounded border border-[#C8C5D6] bg-white"
+          className="absolute right-2.5 top-2.5 size-3.5 rounded border border-[var(--sx-neutral-300)] bg-white"
           aria-hidden="true"
         />
       ) : null}
@@ -1602,7 +1602,7 @@ function VoiceOptionGroup<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="flex w-full overflow-hidden rounded-lg border border-[#D8DCE6] bg-white p-0.5"
+      className="flex w-full overflow-hidden rounded-lg border border-[var(--sx-neutral-300)] bg-white p-0.5"
     >
       {options.map((option) => {
         const active = option.value === value
@@ -1614,8 +1614,8 @@ function VoiceOptionGroup<T extends string>({
             className={cn(
               'min-w-0 flex-1 rounded-md px-2 py-2 text-center text-xs font-semibold transition-colors',
               active
-                ? 'bg-[#2D2061] text-white shadow-sm'
-                : 'bg-transparent text-[#8B8B9E] hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-neutral-900)] text-white shadow-sm'
+                : 'bg-transparent text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
             )}
           >
             {option.label}
@@ -1637,12 +1637,12 @@ function Field({
 }) {
   return (
     <label className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-xs font-medium text-[#2D2061]">{label}</span>
-      {hint ? <span className="text-[11px] text-[#8B8B9E]">{hint}</span> : null}
+      <span className="text-xs font-medium text-[var(--sx-neutral-900)]">{label}</span>
+      {hint ? <span className="text-[11px] text-[var(--sx-neutral-500)]">{hint}</span> : null}
       {children}
     </label>
   )
 }
 
 const inputClass =
-  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'

@@ -23,18 +23,18 @@ export function ReportSimpleTable({
   return (
     <div
       className={cn(
-        'overflow-x-auto rounded-lg border border-[#E4E1EE]',
+        'overflow-x-auto rounded-lg border border-[var(--sx-neutral-200)]',
         className,
       )}
     >
       <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
         <thead>
-          <tr className="border-b border-[#E8E6F0] bg-[#F7F6FA]">
+          <tr className="border-b border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]">
             {columns.map((column) => (
               <th
                 key={column.key}
                 className={cn(
-                  'px-3.5 py-2.5 text-xs font-semibold text-[#6B6B80]',
+                  'px-3.5 py-2.5 text-xs font-semibold text-[var(--sx-neutral-600)]',
                   column.align === 'right' && 'text-right',
                 )}
               >
@@ -48,7 +48,7 @@ export function ReportSimpleTable({
             <tr>
               <td
                 colSpan={columns.length}
-                className="px-3.5 py-8 text-center text-sm text-[#8B8B9E]"
+                className="px-3.5 py-8 text-center text-sm text-[var(--sx-neutral-500)]"
               >
                 No rows for the selected filters.
               </td>
@@ -57,13 +57,13 @@ export function ReportSimpleTable({
             rows.map((row, index) => (
               <tr
                 key={`row-${index}`}
-                className="border-b border-[#F0EEF5] last:border-b-0"
+                className="border-b border-[var(--sx-neutral-100)] last:border-b-0"
               >
                 {columns.map((column) => (
                   <td
                     key={column.key}
                     className={cn(
-                      'px-3.5 py-2.5 text-sm text-[#2D2061]',
+                      'px-3.5 py-2.5 text-sm text-[var(--sx-neutral-900)]',
                       column.align === 'right' &&
                         'text-right tabular-nums font-semibold',
                     )}

@@ -15,7 +15,6 @@ import { useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   BellRing,
-  Bot,
   CalendarCheck,
   CalendarClock,
   CalendarX,
@@ -26,18 +25,13 @@ import {
   ChevronRight,
   CircleAlert,
   Clock3,
-  EyeOff,
   FileText,
   Hourglass,
   Info,
   Layers,
-  MousePointer2,
-  Phone,
-  RefreshCw,
   Search,
   Send,
   Share2,
-  ShieldCheck,
   Sparkles,
   X,
   type LucideIcon,
@@ -54,10 +48,10 @@ import {
   StarRating,
   Textarea,
   toast,
+  MetricCard,
 } from '../components/ui'
 import {
   MATCH_BAR_CLASS,
-  PROCTOR_CARD_CLASS,
   SKILL_BAR_CLASS,
   SKILL_GROUP_PROMPT,
   SKILL_PERCENT_CLASS,
@@ -98,16 +92,6 @@ const SKILL_SORT_OPTIONS = [
 
 type SkillSortOption = (typeof SKILL_SORT_OPTIONS)[number]
 
-const PROCTOR_ICONS: Record<AssessmentProctorId, LucideIcon> = {
-  copy: MousePointer2,
-  refresh: RefreshCw,
-  edit: ShieldCheck,
-  focus: EyeOff,
-  eyes: EyeOff,
-  phone: Phone,
-  ai: Bot,
-}
-
 const PROCTOR_HELP: Record<AssessmentProctorId, string> = {
   copy: 'Times the candidate used copy/paste during the interview.',
   refresh: 'Times the candidate refreshed the interview page.',
@@ -128,10 +112,10 @@ async function copyText(value: string, successMessage: string, title: string) {
 }
 
 const CARD_ACTION_CLASS =
-  'mt-4 inline-flex h-10 w-full items-center justify-center rounded-lg border border-[#D5D2E2] text-[13px] font-semibold text-[#2D2061] hover:bg-[#F7F6FA]'
+  'mt-4 inline-flex h-10 w-full items-center justify-center rounded-lg border border-[var(--sx-neutral-300)] text-[13px] font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]'
 
 const CHIP_CLASS =
-  'rounded-full bg-[#F4F5F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#4B4A66]'
+  'rounded-full bg-[var(--sx-neutral-50)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-700)]'
 
 /** Collapsed Role-Based Assessment cards show this many tags before Show All. */
 
@@ -186,11 +170,11 @@ export function OneWayViewAssessmentPage() {
     return (
       <PageContainer contentClassName="gap-4">
         <BackLink onClick={() => navigate(backPath)} />
-        <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-white px-6 py-12 text-center">
-          <p className="text-sm font-semibold text-[#2D2061]">
+        <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
             Assessment not found
           </p>
-          <p className="mt-1 text-sm text-[#8B8B9E]">
+          <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
             This invite may not be completed yet.
           </p>
         </div>
@@ -301,20 +285,20 @@ export function OneWayViewAssessmentPage() {
   }
 
   return (
-    <PageContainer contentClassName="gap-4 !bg-white sm:gap-5">
+    <PageContainer contentClassName="gap-4 !bg-page sm:gap-5">
       {/* Top bar: back · candidate · round + status | candidate nav + actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E8E6F0] bg-white px-4 py-2.5 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-2.5 sm:px-5">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           <BackLink onClick={() => navigate(backPath)} />
-          <span aria-hidden className="h-6 w-px bg-[#E8E6F0]" />
+          <span aria-hidden className="h-6 w-px bg-[var(--sx-neutral-200)]" />
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ECE9F7] text-[13px] font-semibold text-[#2D2061]">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--sx-primary-50)] text-[13px] font-semibold text-[var(--sx-neutral-900)]">
               {assessment.invite.name.charAt(0).toUpperCase()}
             </span>
-            <p className="truncate text-[15px] font-bold text-[#2D2061]">
+            <p className="truncate text-[15px] font-bold text-[var(--sx-neutral-900)]">
               {assessment.invite.name}
             </p>
-            <span className="shrink-0 text-[13px] text-[#8B8B9E]">
+            <span className="shrink-0 text-[13px] text-[var(--sx-neutral-500)]">
               · {round.label}
             </span>
             <span
@@ -345,20 +329,20 @@ export function OneWayViewAssessmentPage() {
       </div>
 
       {/* Candidate card: identity, job, recruiter, round stepper */}
-      <header className="rounded-xl border border-[#E8E6F0] bg-white px-4 py-4 sm:px-5">
+      <header className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:px-5">
         <div className="flex flex-wrap items-start gap-x-10 gap-y-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-lg font-bold text-[#1F1D4F]">
+              <p className="text-lg font-bold text-[var(--sx-neutral-900)]">
                 {assessment.invite.name}
               </p>
-              <span className="rounded-full bg-[#EFEBFB] px-2.5 py-0.5 text-[12px] font-semibold text-[#5B4BB7]">
+              <span className="rounded-full bg-[var(--sx-primary-50)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--sx-primary-600)]">
                 {recruiterStatus}
               </span>
             </div>
             <a
               href={`mailto:${assessment.invite.email}`}
-              className="mt-0.5 block truncate text-[13px] text-[#4B4A66] hover:text-[#2D2061] hover:underline"
+              className="mt-0.5 block truncate text-[13px] text-[var(--sx-neutral-700)] hover:text-[var(--sx-neutral-900)] hover:underline"
             >
               {assessment.invite.email}
             </a>
@@ -367,7 +351,7 @@ export function OneWayViewAssessmentPage() {
           <HeaderField label="Job">{assessment.jobLabel}</HeaderField>
           <HeaderField label="Recruiter">
             {assessment.recruiterName}{' '}
-            <span className="text-[#6B6B80]">
+            <span className="text-[var(--sx-neutral-600)]">
               ({assessment.recruiterEmail})
             </span>
           </HeaderField>
@@ -383,7 +367,7 @@ export function OneWayViewAssessmentPage() {
                   'Share',
                 )
               }
-              className="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
+              className="!h-10 gap-2 !rounded-lg border-[var(--sx-neutral-300)] !bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
             >
               <Share2 className="size-4" strokeWidth={1.75} />
               Share
@@ -395,7 +379,7 @@ export function OneWayViewAssessmentPage() {
                 ONE_WAY_TYPE_META[assessment.interview.type]?.label ??
                 'One-way'
               }
-              triggerClassName="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
+              triggerClassName="!h-10 gap-2 !rounded-lg border-[var(--sx-neutral-300)] !bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
             />
           </div>
         </div>
@@ -414,10 +398,10 @@ export function OneWayViewAssessmentPage() {
           id="round-panel"
           role="tabpanel"
           aria-labelledby={`round-tab-${activeRound}`}
-          className="flex flex-col gap-4 rounded-b-xl border border-t-0 border-[#E8E6F0] bg-white p-4 sm:gap-5 sm:p-5"
+          className="flex flex-col gap-4 rounded-b-xl border border-t-0 border-[var(--sx-neutral-200)] bg-white p-4 sm:gap-5 sm:p-5"
         >
         {/* Round overview: what this round is + where the candidate stands */}
-        <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] px-4 py-4 sm:px-5">
+        <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:px-5">
           <dl className="flex min-w-0 flex-wrap gap-x-8 gap-y-3 text-[13px]">
             {ONE_WAY_TYPE_META[assessment.interview.type]?.label ? (
               <RoundMetaField icon={Layers} label="Interview Type">
@@ -452,7 +436,7 @@ export function OneWayViewAssessmentPage() {
 
           <dl className="flex flex-wrap items-stretch gap-x-5 gap-y-3">
             <div>
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
                 Round Status
               </dt>
               <dd
@@ -468,9 +452,9 @@ export function OneWayViewAssessmentPage() {
                 {activeRoundStatus}
               </dd>
             </div>
-            <span aria-hidden className="w-px bg-[#E0DDEA]" />
+            <span aria-hidden className="w-px bg-[var(--sx-neutral-200)]" />
             <div>
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
                 Current Status
               </dt>
               <dd className="mt-1.5">
@@ -508,31 +492,31 @@ export function OneWayViewAssessmentPage() {
           }}
         />
 
-        <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+        <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="text-base font-bold text-[#2D2061]">
+              <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">
                 Role-Based Assessment
               </h2>
-              <p className="mt-1 text-xs text-[#8B8B9E]">
+              <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">
                 Must have skills : {result.mustHaveMatched} · Good to have
                 skills : {result.goodToHaveMatched}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex h-9 items-center gap-2 rounded-md border border-[#E0DDEA] bg-white px-2.5">
-                <Search className="size-3.5 text-[#8B8B9E]" strokeWidth={1.75} />
+              <label className="inline-flex h-9 items-center gap-2 rounded-md border border-[var(--sx-neutral-200)] bg-white px-2.5">
+                <Search className="size-3.5 text-[var(--sx-neutral-500)]" strokeWidth={1.75} />
                 <input
                   value={skillQuery}
                   onChange={(e) => setSkillQuery(e.target.value)}
                   placeholder="Search"
-                  className="w-32 border-0 bg-transparent text-sm text-[#1F1D4F] outline-none placeholder:text-[#8B8B9E] sm:w-40"
+                  className="w-32 border-0 bg-transparent text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-500)] sm:w-40"
                 />
               </label>
               <button
                 type="button"
                 onClick={cycleSkillSort}
-                className="inline-flex h-9 items-center gap-1 rounded-md border border-[#E0DDEA] bg-white px-3 text-[12px] font-semibold text-[#4B4A66]"
+                className="inline-flex h-9 items-center gap-1 rounded-md border border-[var(--sx-neutral-200)] bg-white px-3 text-[12px] font-semibold text-[var(--sx-neutral-700)]"
               >
                 Sort By : {skillSort}
                 <ChevronDown className="size-3.5" strokeWidth={2} />
@@ -546,7 +530,7 @@ export function OneWayViewAssessmentPage() {
             ))}
           </div>
           {filteredGroups.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#8B8B9E]">
+            <p className="py-6 text-center text-sm text-[var(--sx-neutral-500)]">
               No assessment areas match “{skillQuery}”.
             </p>
           ) : null}
@@ -555,12 +539,12 @@ export function OneWayViewAssessmentPage() {
         {/* Interview Responses: recorded answers and the AI's read of them */}
         <section
           id="interview-responses"
-          className="scroll-mt-4 rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5"
+          className="scroll-mt-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5"
         >
-          <h2 className="text-base font-bold text-[#2D2061]">
+          <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">
             Interview Responses
           </h2>
-          <p className="mt-1 text-xs text-[#8B8B9E]">
+          <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">
             {result.questions.length} questions · {result.interviewDuration} ·
             Watch the recorded answers or review the AI evaluation
           </p>
@@ -568,7 +552,7 @@ export function OneWayViewAssessmentPage() {
           <div
             role="tablist"
             aria-label="Interview responses view"
-            className="mt-4 flex gap-5 border-b border-[#E8E6F0]"
+            className="mt-4 flex gap-5 border-b border-[var(--sx-neutral-200)]"
           >
             {CONTENT_TABS.map((tab) => (
               <button
@@ -580,8 +564,8 @@ export function OneWayViewAssessmentPage() {
                 className={cn(
                   '-mb-px border-b-2 px-0.5 pb-2.5 text-sm font-semibold transition-colors',
                   contentTab === tab.id
-                    ? 'border-[#2D2061] text-[#2D2061]'
-                    : 'border-transparent text-[#8B8B9E] hover:text-[#2D2061]',
+                    ? 'border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)]'
+                    : 'border-transparent text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
                 )}
               >
                 {tab.label}
@@ -591,7 +575,7 @@ export function OneWayViewAssessmentPage() {
 
           <div className="mt-4">
             {contentTab === 'video' ? (
-              <div className="rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+              <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
                 <VideoResponsesSection
                   key={round.id}
                   durationLabel={result.interviewDuration}
@@ -605,11 +589,11 @@ export function OneWayViewAssessmentPage() {
           </div>
         </section>
 
-            <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+            <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
               <ProctoringDetailsSection items={result.proctoring} />
             </section>
 
-            <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+            <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
               <ReviewAndRatingSection
                 recruiterRating={result.recruiterRating}
                 recruiterStatus={recruiterStatus}
@@ -683,18 +667,14 @@ function ProctoringDetailsSection({
 }) {
   return (
     <section>
-      <h2 className="text-base font-bold text-[#2D2061]">Proctoring Details</h2>
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
-        {items.map((item) => {
-          const Icon = PROCTOR_ICONS[item.id]
-          return (
-            <div
-              key={item.id}
-              className={cn(
-                'relative rounded-xl px-3 py-3',
-                PROCTOR_CARD_CLASS[item.tone],
-              )}
-            >
+      <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">Proctoring Details</h2>
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+        {items.map((item) => (
+          <MetricCard
+            key={item.id}
+            label={item.label}
+            value={item.value}
+            action={
               <button
                 type="button"
                 aria-label={`${item.label} info`}
@@ -703,18 +683,13 @@ function ProctoringDetailsSection({
                     title: item.label,
                   })
                 }
-                className="absolute right-2 top-2 rounded p-0.5 opacity-50 hover:opacity-100"
+                className="shrink-0 rounded p-0.5 text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
               >
-                <Info className="size-3" strokeWidth={1.75} />
+                <Info className="size-3.5" strokeWidth={1.75} />
               </button>
-              <Icon className="size-4" strokeWidth={1.75} />
-              <p className="mt-2 text-xl font-bold tabular-nums">{item.value}</p>
-              <p className="mt-0.5 text-[11px] font-semibold opacity-90">
-                {item.label}
-              </p>
-            </div>
-          )
-        })}
+            }
+          />
+        ))}
       </div>
     </section>
   )
@@ -745,33 +720,33 @@ function ReviewAndRatingSection({
 }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-base font-bold text-[#2D2061]">Review & Rating</h2>
+      <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">Review & Rating</h2>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.55fr)] lg:items-start">
-        <div className="rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
-          <h3 className="text-sm font-bold text-[#2D2061]">Recruiter Rating</h3>
+        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Recruiter Rating</h3>
           <div className="mt-4">
-            <p className="text-[11px] font-semibold text-[#8B8B9E]">Rating</p>
+            <p className="text-[11px] font-semibold text-[var(--sx-neutral-500)]">Rating</p>
             <StarRating
               value={recruiterRating}
               size="md"
               className="mt-1.5"
             />
-            <p className="mt-5 text-[11px] font-semibold text-[#8B8B9E]">
+            <p className="mt-5 text-[11px] font-semibold text-[var(--sx-neutral-500)]">
               Current Status
             </p>
-            <p className="mt-1 text-sm font-bold text-[#1F1D4F]">
+            <p className="mt-1 text-sm font-bold text-[var(--sx-neutral-900)]">
               {recruiterStatus}
             </p>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Hiring Manager Rating
           </h3>
           <div className="mt-4 space-y-4">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-[12px] font-semibold text-[#8B8B9E]">
+              <p className="text-[12px] font-semibold text-[var(--sx-neutral-500)]">
                 Give Rating
               </p>
               <StarRating
@@ -802,7 +777,7 @@ function ReviewAndRatingSection({
               <Button
                 type="button"
                 onClick={onSave}
-                className="!h-10 !rounded-md !bg-[#2D2061] px-5 text-white hover:!bg-[#241A52]"
+                className="!h-10 !rounded-md !bg-[var(--sx-action)] px-5 text-white hover:!bg-[var(--sx-action-hover)]"
               >
                 Save
               </Button>
@@ -810,7 +785,7 @@ function ReviewAndRatingSection({
                 type="button"
                 variant="outline"
                 onClick={onReset}
-                className="!h-10 !rounded-md border-[#2D2061] px-5 text-[#2D2061]"
+                className="!h-10 !rounded-md border-[var(--sx-neutral-900)] px-5 text-[var(--sx-neutral-900)]"
               >
                 Reset
               </Button>
@@ -835,12 +810,12 @@ function ResumeJdMatchSection({
 }) {
   return (
     <aside className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-1">
-      <article className="flex min-w-0 flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+      <article className="flex min-w-0 flex-col rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="text-base font-bold text-[#2D2061]">
+          <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">
             Resume & JD Match
           </h2>
-          <span className="text-xl font-bold tabular-nums text-[#1F8F57]">
+          <span className="text-xl font-bold tabular-nums text-[var(--sx-success-500)]">
             {assessment.resumeMatchPercent}%
           </span>
         </div>
@@ -858,8 +833,8 @@ function ResumeJdMatchSection({
         </button>
       </article>
 
-      <article className="flex min-w-0 flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
-        <h2 className="text-base font-bold text-[#2D2061]">CV Summary</h2>
+      <article className="flex min-w-0 flex-col rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+        <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">CV Summary</h2>
         <dl className="mt-4 flex-1 space-y-3 text-[13px]">
           <SummaryField
             label="Current Role"
@@ -882,8 +857,8 @@ function ResumeJdMatchSection({
         </button>
       </article>
 
-      <article className="flex min-w-0 flex-col rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
-        <h2 className="text-base font-bold text-[#2D2061]">Job Description</h2>
+      <article className="flex min-w-0 flex-col rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+        <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">Job Description</h2>
         <dl className="mt-4 flex-1 space-y-3 text-[13px]">
           <SummaryField
             label="Job Title"
@@ -918,7 +893,7 @@ function BackLink({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2D2061] hover:underline"
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-900)] hover:underline"
     >
       <ArrowLeft className="size-4" strokeWidth={2} />
       Go Back
@@ -927,24 +902,24 @@ function BackLink({ onClick }: { onClick: () => void }) {
 }
 
 const ROUND_STATUS_BADGE_CLASS: Record<AssessmentRoundStatus, string> = {
-  Completed: 'bg-[#E3F5EA] text-[#1F8F57]',
-  Pending: 'bg-[#FEF3C7] text-[#B45309]',
-  Expired: 'bg-[#FCE8EC] text-[#BE123C]',
+  Completed: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
+  Pending: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  Expired: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
 }
 
 const ROUND_STATUS_TEXT: Record<
   AssessmentRoundStatus,
   { icon: LucideIcon; className: string }
 > = {
-  Completed: { icon: CheckCircle2, className: 'text-[#15803D]' },
-  Pending: { icon: Clock3, className: 'text-[#B45309]' },
-  Expired: { icon: CircleAlert, className: 'text-[#BE123C]' },
+  Completed: { icon: CheckCircle2, className: 'text-[var(--sx-success-600)]' },
+  Pending: { icon: Clock3, className: 'text-[var(--sx-warning-600)]' },
+  Expired: { icon: CircleAlert, className: 'text-[var(--sx-danger-600)]' },
 }
 
 const CURRENT_STATUS_TAG_CLASS: Record<AssessmentRoundStatus, string> = {
-  Completed: 'border-[#DDD3FB] bg-[#F3EEFF] text-[#6D5BD0]',
-  Pending: 'border-[#FDE3A7] bg-[#FFF8E8] text-[#B45309]',
-  Expired: 'border-[#F8C9D3] bg-[#FDF2F5] text-[#BE123C]',
+  Completed: 'border-[var(--sx-neutral-300)] bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+  Pending: 'border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  Expired: 'border-[var(--sx-danger-200)] bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
 }
 
 /** Filled badge + colour per status so a tab reads its state at a glance. */
@@ -954,18 +929,18 @@ const ROUND_TAB_STATUS: Record<
 > = {
   Completed: {
     icon: Check,
-    badgeClass: 'bg-[#16A34A] text-white',
-    textClass: 'text-[#15803D]',
+    badgeClass: 'bg-[var(--sx-success-500)] text-white',
+    textClass: 'text-[var(--sx-success-600)]',
   },
   Pending: {
     icon: Clock3,
-    badgeClass: 'bg-[#F59E0B] text-white',
-    textClass: 'text-[#B45309]',
+    badgeClass: 'bg-[var(--sx-warning-500)] text-white',
+    textClass: 'text-[var(--sx-warning-600)]',
   },
   Expired: {
     icon: X,
-    badgeClass: 'bg-[#E11D48] text-white',
-    textClass: 'text-[#BE123C]',
+    badgeClass: 'bg-[var(--sx-danger-500)] text-white',
+    textClass: 'text-[var(--sx-danger-600)]',
   },
 }
 
@@ -1008,24 +983,24 @@ function RoundNotCompletedState({
       className={cn(
         'rounded-xl border border-dashed px-4 py-8 text-center sm:px-6',
         expired
-          ? 'border-[#F8C9D3] bg-[#FFF7F9]'
-          : 'border-[#FDE3A7] bg-[#FFFBF0]',
+          ? 'border-[var(--sx-danger-200)] bg-[var(--sx-neutral-50)]'
+          : 'border-[var(--sx-warning-200)] bg-[var(--sx-neutral-50)]',
       )}
     >
       <span
         className={cn(
           'mx-auto grid size-12 place-items-center rounded-full',
-          expired ? 'bg-[#FCE8EC] text-[#BE123C]' : 'bg-[#FEF3C7] text-[#B45309]',
+          expired ? 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]' : 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
         )}
       >
         <Icon className="size-6" strokeWidth={1.75} />
       </span>
-      <h2 className="mt-3 text-base font-bold text-[#2D2061]">
+      <h2 className="mt-3 text-base font-bold text-[var(--sx-neutral-900)]">
         {expired
           ? `${round.label} expired before ${candidateName} completed it`
           : `Waiting for ${candidateName} to complete ${round.label}`}
       </h2>
-      <p className="mx-auto mt-1 max-w-md text-[13px] text-[#6B6B80]">
+      <p className="mx-auto mt-1 max-w-md text-[13px] text-[var(--sx-neutral-600)]">
         {expired
           ? `The invite sent on ${round.invitedOn} expired on ${round.expiredOn}. No responses, proctoring data or ratings were recorded.`
           : `Invite sent on ${round.invitedOn} and due by ${round.dueOn}. Results will appear here once the candidate submits.`}
@@ -1041,7 +1016,7 @@ function RoundNotCompletedState({
                   title: 'Invite',
                 })
               }
-              className="!h-10 gap-2 !rounded-lg !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241A52]"
+              className="!h-10 gap-2 !rounded-lg !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               <Send className="size-4" strokeWidth={1.75} />
               Re-send Invite
@@ -1054,7 +1029,7 @@ function RoundNotCompletedState({
                   title: 'Invite',
                 })
               }
-              className="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
+              className="!h-10 gap-2 !rounded-lg border-[var(--sx-neutral-300)] !bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
             >
               <CalendarClock className="size-4" strokeWidth={1.75} />
               Extend Deadline
@@ -1069,7 +1044,7 @@ function RoundNotCompletedState({
                   title: 'Invite',
                 })
               }
-              className="!h-10 gap-2 !rounded-lg !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241A52]"
+              className="!h-10 gap-2 !rounded-lg !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               <BellRing className="size-4" strokeWidth={1.75} />
               Send Reminder
@@ -1082,7 +1057,7 @@ function RoundNotCompletedState({
                   title: 'Invite',
                 })
               }
-              className="!h-10 gap-2 !rounded-lg border-[#D5D2E2] !bg-white px-4 text-sm font-medium text-[#1F1D4F] hover:!bg-[#F7F6FA]"
+              className="!h-10 gap-2 !rounded-lg border-[var(--sx-neutral-300)] !bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
             >
               <CalendarClock className="size-4" strokeWidth={1.75} />
               Extend Deadline
@@ -1091,8 +1066,8 @@ function RoundNotCompletedState({
         )}
       </div>
 
-      <div className="mx-auto mt-6 max-w-xl border-t border-[#E8E6F0] pt-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+      <div className="mx-auto mt-6 max-w-xl border-t border-[var(--sx-neutral-200)] pt-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
           {expired ? 'Not recorded for this round' : 'Available after completion'}
         </p>
         <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
@@ -1105,7 +1080,7 @@ function RoundNotCompletedState({
           ].map((item) => (
             <li
               key={item}
-              className="rounded-full border border-[#E8E6F0] bg-white px-2.5 py-1 text-[12px] font-medium text-[#8B8B9E]"
+              className="rounded-full border border-[var(--sx-neutral-200)] bg-white px-2.5 py-1 text-[12px] font-medium text-[var(--sx-neutral-500)]"
             >
               {item}
             </li>
@@ -1211,7 +1186,7 @@ function RoundStepper({
               {index > 0 ? (
                 <span
                   aria-hidden
-                  className="w-1.5 shrink-0 border-b border-[#E8E6F0]"
+                  className="w-1.5 shrink-0 border-b border-[var(--sx-neutral-200)]"
                 />
               ) : null}
               <button
@@ -1223,10 +1198,10 @@ function RoundStepper({
                 tabIndex={active ? 0 : -1}
                 onClick={() => onSelect(round.id)}
                 className={cn(
-                  'flex min-w-[11rem] shrink-0 snap-start items-start gap-2.5 rounded-t-xl border border-[#E8E6F0] px-3.5 pb-2.5 pt-2.5 text-left transition-colors',
+                  'flex min-w-[11rem] shrink-0 snap-start items-start gap-2.5 rounded-t-xl border border-[var(--sx-neutral-200)] px-3.5 pb-2.5 pt-2.5 text-left transition-colors',
                   active
-                    ? 'border-b-transparent bg-white shadow-[inset_0_3px_0_#2D2061]'
-                    : 'bg-[#F4F3F8] hover:bg-[#ECEAF4]',
+                    ? 'border-b-transparent bg-white shadow-[inset_0_3px_0_#161616]'
+                    : 'bg-[var(--sx-neutral-50)] hover:bg-[var(--sx-neutral-100)]',
                 )}
               >
                 {/* Status badge: a filled check reads as "done" at a glance */}
@@ -1243,12 +1218,12 @@ function RoundStepper({
                     <span
                       className={cn(
                         'font-bold',
-                        active ? 'text-[#2D2061]' : 'text-[#4B4A66]',
+                        active ? 'text-[var(--sx-neutral-900)]' : 'text-[var(--sx-neutral-700)]',
                       )}
                     >
                       {round.label}
                     </span>
-                    <span className="font-medium text-[#8B8B9E]">
+                    <span className="font-medium text-[var(--sx-neutral-500)]">
                       {' '}
                       · {round.name}
                     </span>
@@ -1258,7 +1233,7 @@ function RoundStepper({
                       {roundTabMeta(round)}
                     </span>
                     {round.status === 'Completed' ? (
-                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[#F3EEFF] px-1.5 py-px text-[11px] font-semibold text-[#6D5BD0]">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[var(--sx-primary-50)] px-1.5 py-px text-[11px] font-semibold text-[var(--sx-primary-600)]">
                         <Sparkles className="size-3" strokeWidth={1.75} />
                         {round.result.aiScore}%
                       </span>
@@ -1272,7 +1247,7 @@ function RoundStepper({
       </div>
 
       {/* Fills the rest of the row with the card's top border */}
-      <span aria-hidden className="min-w-0 flex-1 border-b border-[#E8E6F0]" />
+      <span aria-hidden className="min-w-0 flex-1 border-b border-[var(--sx-neutral-200)]" />
 
       {/* Edge fades hint that more rounds are hidden on that side */}
       <span
@@ -1319,7 +1294,7 @@ function RoundScrollArrow({
   return (
     <div
       className={cn(
-        'flex shrink-0 items-center border-b border-[#E8E6F0]',
+        'flex shrink-0 items-center border-b border-[var(--sx-neutral-200)]',
         direction === 'left' ? 'pr-1.5' : 'pl-1.5',
       )}
     >
@@ -1330,7 +1305,7 @@ function RoundScrollArrow({
         tabIndex={visible ? 0 : -1}
         aria-hidden={!visible}
         className={cn(
-          'grid size-8 place-items-center rounded-full border border-[#E0DDEA] bg-white text-[#2D2061] shadow-sm transition-[opacity,background-color] hover:bg-[#F4F3F8]',
+          'grid size-8 place-items-center rounded-full border border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] shadow-sm transition-[opacity,background-color] hover:bg-[var(--sx-neutral-50)]',
           visible ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
@@ -1349,10 +1324,10 @@ function HeaderField({
 }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B6B80]">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-600)]">
         {label}
       </p>
-      <p className="mt-0.5 truncate text-sm text-[#1F1D4F]">{children}</p>
+      <p className="mt-0.5 truncate text-sm text-[var(--sx-neutral-900)]">{children}</p>
     </div>
   )
 }
@@ -1379,8 +1354,8 @@ function IconNavButton({
       className={cn(
         'grid size-8 shrink-0 place-items-center rounded-md disabled:cursor-not-allowed disabled:opacity-40',
         tone === 'solid'
-          ? 'border border-[#2D2061] bg-[#2D2061] text-white hover:bg-[#241A52]'
-          : 'border border-[#E0DDEA] bg-white text-[#2D2061] hover:bg-[#F0EEF5] disabled:hover:bg-white',
+          ? 'border border-[var(--sx-neutral-900)] bg-[var(--sx-action)] text-white hover:bg-[var(--sx-action-hover)]'
+          : 'border border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-100)] disabled:hover:bg-white',
       )}
     >
       {children}
@@ -1390,9 +1365,9 @@ function IconNavButton({
 
 function SkillGroupCard({ group }: { group: AssessmentSkillGroup }) {
   return (
-    <article className="flex flex-col rounded-xl border border-[#E8E6F0] bg-white p-4">
+    <article className="flex flex-col rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-[15px] font-semibold text-[#1F1D4F]">
+        <h3 className="text-[15px] font-semibold text-[var(--sx-neutral-900)]">
           {group.title}
         </h3>
         <p
@@ -1404,26 +1379,26 @@ function SkillGroupCard({ group }: { group: AssessmentSkillGroup }) {
           {group.percent}%
         </p>
       </div>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#EDEAF6]">
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--sx-neutral-100)]">
         <div
           className={cn('h-full rounded-full', SKILL_BAR_CLASS[group.tone])}
           style={{ width: `${group.percent}%` }}
         />
       </div>
-      <p className="mt-2.5 text-[12px] leading-snug text-[#8B8B9E]">
+      <p className="mt-2.5 text-[12px] leading-snug text-[var(--sx-neutral-500)]">
         {SKILL_GROUP_PROMPT[group.id]}
       </p>
 
-      <p className="mt-2.5 text-[12px] font-semibold text-[#2D2061]">
+      <p className="mt-2.5 text-[12px] font-semibold text-[var(--sx-neutral-900)]">
         AI Explanation
       </p>
-      <div className="mt-1.5 flex flex-1 gap-2.5 rounded-lg bg-[#F5F2FF] px-3 py-2.5">
+      <div className="mt-1.5 flex flex-1 gap-2.5 rounded-lg bg-white px-3 py-2.5 border border-line">
         <Sparkles
-          className="mt-0.5 size-4 shrink-0 text-[#7C5CE0]"
+          className="mt-0.5 size-4 shrink-0 text-[var(--sx-primary-600)]"
           strokeWidth={1.75}
           aria-hidden
         />
-        <p className="text-[13px] leading-relaxed text-[#4B4A66]">
+        <p className="text-[13px] leading-relaxed text-[var(--sx-neutral-700)]">
           {group.aiExplanation}
         </p>
       </div>
@@ -1434,17 +1409,17 @@ function SkillGroupCard({ group }: { group: AssessmentSkillGroup }) {
 function MatchBarRow({ row }: { row: AssessmentMatchRow }) {
   return (
     <li>
-      <p className="mb-1.5 text-[12px] font-semibold text-[#4B4A66]">
+      <p className="mb-1.5 text-[12px] font-semibold text-[var(--sx-neutral-700)]">
         {row.label}
       </p>
       <div className="flex items-center gap-2.5">
-        <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#EDEAF6]">
+        <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[var(--sx-neutral-100)]">
           <div
             className={cn('h-full rounded-full', MATCH_BAR_CLASS[row.tone])}
             style={{ width: `${row.percent}%` }}
           />
         </div>
-        <span className="w-9 shrink-0 text-right text-[12px] font-bold tabular-nums text-[#2D2061]">
+        <span className="w-9 shrink-0 text-right text-[12px] font-bold tabular-nums text-[var(--sx-neutral-900)]">
           {row.percent}%
         </span>
       </div>
@@ -1464,9 +1439,9 @@ function RoundMetaField({
 }) {
   return (
     <div>
-      <dt className="text-[12px] font-semibold text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-0.5 inline-flex items-center gap-1.5 font-medium text-[#1F1D4F]">
-        <Icon className="size-3.5 text-[#8B8B9E]" strokeWidth={1.75} />
+      <dt className="text-[12px] font-semibold text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-0.5 inline-flex items-center gap-1.5 font-medium text-[var(--sx-neutral-900)]">
+        <Icon className="size-3.5 text-[var(--sx-neutral-500)]" strokeWidth={1.75} />
         {children}
       </dd>
     </div>
@@ -1484,11 +1459,11 @@ function SummaryField({
 }) {
   return (
     <div>
-      <dt className="text-[12px] font-semibold text-[#8B8B9E]">{label}</dt>
+      <dt className="text-[12px] font-semibold text-[var(--sx-neutral-500)]">{label}</dt>
       {children ? (
         <dd className="mt-1.5">{children}</dd>
       ) : (
-        <dd className="mt-0.5 font-medium text-[#1F1D4F]">{value}</dd>
+        <dd className="mt-0.5 font-medium text-[var(--sx-neutral-900)]">{value}</dd>
       )}
     </div>
   )

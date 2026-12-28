@@ -8,9 +8,9 @@ import {
 } from './aiCreateJobData'
 
 const outlineBtnClass =
-  '!h-10 !rounded-md !border-[#2D2061]/40 !px-4 !text-[#2D2061] hover:!bg-[#F7F6FA]'
+  '!h-10 !rounded-md !border-[var(--sx-neutral-900)]/40 !px-4 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]'
 const primaryBtnClass =
-  '!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]'
+  '!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]'
 
 export type AiCreateJobPromptPanelProps = {
   open: boolean
@@ -72,7 +72,7 @@ export function AiCreateJobPromptPanel({
       onClose={onClose}
       title="Create Job"
       width="60%"
-      footerClassName="justify-between gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-between gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
@@ -113,10 +113,10 @@ export function AiCreateJobPromptPanel({
     >
       <div className="flex flex-col gap-5">
         <div>
-          <h2 className="text-lg font-bold text-[#1a1a2e]">
+          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
             Describe the Job Role
           </h2>
-          <p className="mt-1 text-sm text-[#6B6B80]">
+          <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
             SniperAI will extract requirements, responsibilities, and key
             criteria from your prompt.
           </p>
@@ -133,12 +133,12 @@ export function AiCreateJobPromptPanel({
         />
 
         {replacedText ? (
-          <p role="status" className="-mt-2 text-sm text-[#4A4760]">
+          <p role="status" className="-mt-2 text-sm text-[var(--sx-neutral-700)]">
             The suggested prompt replaced your text.{' '}
             <button
               type="button"
               onClick={() => handlePromptChange(replacedText)}
-              className="font-semibold text-[#2D2061] underline underline-offset-2"
+              className="font-semibold text-[var(--sx-neutral-900)] underline underline-offset-2"
             >
               Restore my text
             </button>
@@ -146,7 +146,7 @@ export function AiCreateJobPromptPanel({
         ) : null}
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-[#7B6BA8]">
+          <p className="mb-3 text-sm font-semibold text-[var(--sx-primary-600)]">
             AI Suggested Prompts
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -160,16 +160,16 @@ export function AiCreateJobPromptPanel({
                   className={cn(
                     'flex h-full flex-col gap-2 rounded-xl border p-3 text-left transition-colors',
                     selected
-                      ? 'border-[#9B8BC8] bg-[#F5F2FB]'
-                      : 'border-[#E4E1EE] bg-white hover:border-[#9B8BC8]/50 hover:bg-[#FAF9FC]',
+                      ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
+                      : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-primary-400)]/50 hover:bg-[var(--sx-neutral-50)]',
                   )}
                 >
                   <Sparkles
-                    className="size-4 shrink-0 text-[#7B6BA8]"
+                    className="size-4 shrink-0 text-[var(--sx-primary-600)]"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <span className="text-[12px] leading-snug text-[#3D3A52]">
+                  <span className="text-[12px] leading-snug text-[var(--sx-neutral-700)]">
                     {item.text}
                   </span>
                 </button>

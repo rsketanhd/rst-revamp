@@ -113,7 +113,7 @@ export function OfferManagementReportPage() {
       <div>
         <Link
           to="/reports#module-reports"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2D2061] transition-colors hover:text-[#241a52]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
         >
           <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
           Go Back to Reports
@@ -131,7 +131,7 @@ export function OfferManagementReportPage() {
                 title: 'Export All',
               })
             }
-            className="!h-10 !rounded-md !bg-[#2D2061] px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Export All
           </Button>
@@ -139,7 +139,7 @@ export function OfferManagementReportPage() {
       />
 
       {/* Filters — same strip styling as the other reports */}
-      <div className="rounded-xl bg-[#F2F1F6] px-4 py-4 sm:px-5">
+      <div className="rounded-xl bg-white px-4 py-4 sm:px-5 border border-line">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-5">
           <div className="min-w-0 flex-1">
             <ReportDateRangeField
@@ -172,7 +172,7 @@ export function OfferManagementReportPage() {
             label="Additional filters"
             count={additionalFilterCount}
             onClick={() => setFiltersOpen(true)}
-            className="!h-11 !rounded-md !border-[#2D2061] !font-semibold"
+            className="!h-11 !rounded-md !border-[var(--sx-neutral-900)] !font-semibold"
           />
         </div>
       </div>
@@ -195,7 +195,7 @@ export function OfferManagementReportPage() {
         title="Where offers ended up"
         toolbar={
           <>
-            <p className="text-[13px] text-[#6B6B80]">
+            <p className="text-[13px] text-[var(--sx-neutral-600)]">
               Each step shows how many offers got this far, and what happened
               to the ones that stopped.
             </p>
@@ -239,7 +239,7 @@ export function OfferManagementReportPage() {
       <ReportChartPanel
         title="Why offers didn't go through"
         toolbar={
-          <p className="text-[13px] text-[#6B6B80]">
+          <p className="text-[13px] text-[var(--sx-neutral-600)]">
             Every offer that stopped, with the reason recorded and when it
             happened.
           </p>
@@ -262,7 +262,7 @@ export function OfferManagementReportPage() {
                   <DataTableTd
                     className={cn(
                       'whitespace-normal',
-                      row.systemRecorded && '!text-[#8B8B9E]',
+                      row.systemRecorded && '!text-[var(--sx-neutral-500)]',
                     )}
                     strong={!row.systemRecorded}
                   >
@@ -292,7 +292,7 @@ export function OfferManagementReportPage() {
                 options={OFFER_SOURCE_GROUPING_OPTIONS}
                 onChange={setSourceGrouping}
               />
-              <p className="text-[13px] text-[#6B6B80]">
+              <p className="text-[13px] text-[var(--sx-neutral-600)]">
                 Bars show each row&apos;s share of all {sourceTotal}{' '}
                 {sourceTotal === 1 ? 'offer' : 'offers'}.
               </p>
@@ -312,7 +312,7 @@ export function OfferManagementReportPage() {
         }
       >
         {sourceRows.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-[#E0DDEA] px-4 py-8 text-center text-sm text-[#8B8B9E]">
+          <p className="rounded-lg border border-dashed border-[var(--sx-neutral-200)] px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
             No offers match the current filters.
           </p>
         ) : sourceDisplay === 'table' ? (
@@ -331,35 +331,35 @@ export function OfferManagementReportPage() {
             }))}
           />
         ) : (
-          <ol className="divide-y divide-[#F0EEF5]">
+          <ol className="divide-y divide-[var(--sx-neutral-100)]">
             {sourceRows.map((row, index) => (
               <li
                 key={row.id}
                 className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 py-2.5 sm:grid-cols-[1.5rem_minmax(0,14rem)_minmax(0,1fr)_2.5rem_3.5rem] sm:gap-x-4"
               >
-                <span className="text-[12px] tabular-nums text-[#8B8B9E]">
+                <span className="text-[12px] tabular-nums text-[var(--sx-neutral-500)]">
                   {index + 1}
                 </span>
-                <span className="truncate text-sm font-medium text-[#2D2061]" title={row.label}>
+                <span className="truncate text-sm font-medium text-[var(--sx-neutral-900)]" title={row.label}>
                   {row.label}
                 </span>
                 <div
-                  className="col-span-3 col-start-1 h-2 overflow-hidden rounded-full bg-[#EDEAF6] sm:col-span-1 sm:col-start-auto"
+                  className="col-span-3 col-start-1 h-2 overflow-hidden rounded-full bg-[var(--sx-neutral-100)] sm:col-span-1 sm:col-start-auto"
                   role="img"
                   aria-label={`${row.label}: ${row.share}% of offers`}
                 >
                   <div
-                    className="h-full rounded-full bg-[#6D5BD0] transition-[width] duration-300"
+                    className="h-full rounded-full bg-[var(--sx-primary-600)] transition-[width] duration-300"
                     style={{ width: `${row.share}%` }}
                   />
                 </div>
-                <span className="row-start-1 col-start-3 text-right text-sm font-bold tabular-nums text-[#2D2061] sm:row-start-auto sm:col-start-auto">
+                <span className="row-start-1 col-start-3 text-right text-sm font-bold tabular-nums text-[var(--sx-neutral-900)] sm:row-start-auto sm:col-start-auto">
                   {row.offers}
-                  <span className="ml-2 text-[12px] font-normal text-[#8B8B9E] sm:hidden">
+                  <span className="ml-2 text-[12px] font-normal text-[var(--sx-neutral-500)] sm:hidden">
                     {row.share}%
                   </span>
                 </span>
-                <span className="hidden text-right text-[12px] tabular-nums text-[#8B8B9E] sm:block">
+                <span className="hidden text-right text-[12px] tabular-nums text-[var(--sx-neutral-500)] sm:block">
                   {row.share}%
                 </span>
               </li>
@@ -390,15 +390,15 @@ function UnopenedOffersAlert({
   return (
     <section
       role="status"
-      className="flex flex-col gap-3 rounded-xl border border-[#FDE3A7] bg-[#FFF8E8] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+      className="flex flex-col gap-3 rounded-xl border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
     >
       <div className="flex min-w-0 items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-[#B45309]">
+        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-[var(--sx-warning-600)]">
           <Mail className="size-4" strokeWidth={1.75} aria-hidden="true" />
         </span>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <h2 className="text-sm font-bold text-[#2D2061]">
+            <h2 className="text-sm font-bold text-[var(--sx-neutral-900)]">
               {count} sent {offerWord} not opened
             </h2>
             <Tooltip
@@ -409,13 +409,13 @@ function UnopenedOffersAlert({
               <button
                 type="button"
                 aria-label="About unopened offers"
-                className="grid size-5 place-items-center rounded-full text-[#8B8B9E] transition-colors hover:text-[#2D2061]"
+                className="grid size-5 place-items-center rounded-full text-[var(--sx-neutral-500)] transition-colors hover:text-[var(--sx-neutral-900)]"
               >
                 <Info className="size-4" strokeWidth={1.75} aria-hidden="true" />
               </button>
             </Tooltip>
           </div>
-          <p className="mt-0.5 text-[13px] text-[#5C5878]">
+          <p className="mt-0.5 text-[13px] text-[var(--sx-neutral-600)]">
             {count} {offerWord} {count === 1 ? 'has' : 'have'} sat in Sent for
             more than {UNOPENED_OFFER_DAYS} days without being opened.
           </p>
@@ -425,7 +425,7 @@ function UnopenedOffersAlert({
         type="button"
         variant="outline"
         onClick={onView}
-        className="!h-10 shrink-0 !rounded-md !border-[#d5d2e2] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+        className="!h-10 shrink-0 !rounded-md !border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
       >
         View sent offers
         <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
@@ -447,21 +447,21 @@ function OfferFunnelCard({
   percentLabel: string
 }) {
   return (
-    <li className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#E8E6F0] bg-white">
+    <li className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white">
       <div className="flex-1 px-4 pb-4 pt-3.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-[13px] font-semibold text-[#2D2061]">
+          <h3 className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
             {position}. {step.title}
           </h3>
-          <span className="shrink-0 text-[12px] font-semibold tabular-nums text-[#6B6B80]">
+          <span className="shrink-0 text-[12px] font-semibold tabular-nums text-[var(--sx-neutral-600)]">
             {percent}%{percentLabel ? ` ${percentLabel}` : ''}
           </span>
         </div>
-        <p className="mt-1 text-3xl font-bold tabular-nums text-[#2D2061]">
+        <p className="mt-1 text-3xl font-bold tabular-nums text-[var(--sx-neutral-900)]">
           {step.count}
         </p>
         <div
-          className="mt-3 h-2 overflow-hidden rounded-full bg-[#EDEAF6]"
+          className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--sx-neutral-100)]"
           role="progressbar"
           aria-valuenow={percent}
           aria-valuemin={0}
@@ -469,13 +469,13 @@ function OfferFunnelCard({
           aria-label={`${step.title} ${percent}%`}
         >
           <div
-            className="h-full rounded-full bg-[#6D5BD0] transition-[width] duration-300"
+            className="h-full rounded-full bg-[var(--sx-primary-600)] transition-[width] duration-300"
             style={{ width: `${Math.min(100, percent)}%` }}
           />
         </div>
       </div>
-      <div className="border-t border-[#ECEAF3] bg-[#F7F6FA] px-4 py-3">
-        <p className="text-[12px] font-semibold text-[#5C5878]">
+      <div className="border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3">
+        <p className="text-[12px] font-semibold text-[var(--sx-neutral-600)]">
           {step.outcomeTitle}
         </p>
         <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -495,10 +495,10 @@ function OutcomeChip({ chip }: { chip: OfferFunnelChip }) {
       className={cn(
         'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px]',
         muted
-          ? 'bg-white text-[#8B8B9E] ring-1 ring-inset ring-[#E8E6F0]'
+          ? 'bg-white text-[var(--sx-neutral-500)] ring-1 ring-inset ring-[var(--sx-neutral-200)]'
           : chip.tone === 'warning'
-            ? 'bg-[#FFF4E0] text-[#B45309]'
-            : 'bg-[#EFEBFB] text-[#2D2061]',
+            ? 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]'
+            : 'bg-[var(--sx-primary-50)] text-[var(--sx-neutral-900)]',
       )}
     >
       <span className="font-bold tabular-nums">{chip.count}</span>
@@ -513,14 +513,14 @@ function StopOutcomeTag({ row }: { row: OfferStopReason }) {
     <span className="inline-flex items-center gap-2">
       {row.outcome === 'rescinded' ? (
         // Not an Offers list status, so styled to match its badges
-        <span className="inline-flex items-center rounded-full bg-[#FFF4E0] px-2.5 py-1 text-[11px] font-semibold leading-none tracking-[0.04em] text-[#B45309]">
+        <span className="inline-flex items-center rounded-full bg-[var(--sx-warning-50)] px-2.5 py-1 text-[11px] font-semibold leading-none tracking-[0.04em] text-[var(--sx-warning-600)]">
           RESCINDED
         </span>
       ) : (
         <OfferStatusBadge status={row.outcome} />
       )}
       {row.timing ? (
-        <span className="text-[12px] text-[#6B6B80]">{row.timing}</span>
+        <span className="text-[12px] text-[var(--sx-neutral-600)]">{row.timing}</span>
       ) : null}
     </span>
   )

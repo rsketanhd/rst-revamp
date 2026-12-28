@@ -13,7 +13,7 @@ export type SwitchProps = {
 }
 
 /**
- * Navy enable/disable switch (`#2D2061` when on). Shared across all settings pages.
+ * Navy enable/disable switch (`#161616` when on). Shared across all settings pages.
  */
 export function Switch({
   checked,
@@ -40,13 +40,13 @@ export function Switch({
           {label ? (
             <label
               htmlFor={switchId}
-              className="text-sm font-semibold text-[#2D2061]"
+              className="text-sm font-semibold text-[var(--sx-neutral-900)]"
             >
               {label}
             </label>
           ) : null}
           {description ? (
-            <p className="mt-0.5 text-xs leading-relaxed text-[#6B6B80]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
               {description}
             </p>
           ) : null}
@@ -63,8 +63,8 @@ export function Switch({
         onClick={() => onCheckedChange(!checked)}
         className={cn(
           'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/30 focus-visible:ring-offset-2',
-          checked ? '!bg-[#2D2061]' : '!bg-[#d5d2e2]',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30 focus-visible:ring-offset-2',
+          checked ? '!bg-[var(--sx-action)]' : '!bg-[var(--sx-neutral-400)]',
           disabled && 'cursor-not-allowed opacity-50',
         )}
       >

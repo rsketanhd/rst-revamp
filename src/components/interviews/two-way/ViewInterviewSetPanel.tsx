@@ -37,14 +37,14 @@ export function ViewInterviewSetPanel({
       onClose={onClose}
       title={set ? set.jobTitle : 'Interview set'}
       widthClassName="w-full max-w-[32rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Close
           </Button>
@@ -52,14 +52,14 @@ export function ViewInterviewSetPanel({
             type="button"
             variant="outline"
             onClick={onEdit}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Edit
           </Button>
           <Button
             type="button"
             onClick={onSchedule}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Schedule
           </Button>
@@ -78,11 +78,11 @@ export function ViewInterviewSetPanel({
               {statusMeta.label}
             </span>
             {aiBadge ? (
-              <span className="inline-flex h-6 items-center rounded-full bg-[#FDE7EF] px-2.5 text-[11px] font-semibold text-[#C2185B]">
+              <span className="inline-flex h-6 items-center rounded-full bg-[var(--sx-danger-50)] px-2.5 text-[11px] font-semibold text-[var(--sx-danger-500)]">
                 {aiBadge}
               </span>
             ) : null}
-            <span className="text-xs text-[#8B8B9E]">
+            <span className="text-xs text-[var(--sx-neutral-500)]">
               {set.jobReqId} · {set.location}
             </span>
           </div>
@@ -96,12 +96,12 @@ export function ViewInterviewSetPanel({
 
           <section className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-sm font-bold text-[#2D2061]">Rounds</h3>
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Rounds</h3>
               {set.scheduled > 0 ? (
                 <button
                   type="button"
                   onClick={onViewScheduled}
-                  className="text-[13px] font-medium text-[#2D2061] underline-offset-2 hover:underline"
+                  className="text-[13px] font-medium text-[var(--sx-neutral-900)] underline-offset-2 hover:underline"
                 >
                   View scheduled ({set.scheduled})
                 </button>
@@ -109,7 +109,7 @@ export function ViewInterviewSetPanel({
             </div>
 
             {rounds.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#E0DDEA] bg-[#FAFAFC] px-4 py-6 text-center text-sm text-[#8B8B9E]">
+              <p className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-6 text-center text-sm text-[var(--sx-neutral-500)]">
                 No rounds configured yet. Edit this set to add rounds.
               </p>
             ) : (
@@ -117,16 +117,16 @@ export function ViewInterviewSetPanel({
                 {rounds.map((round, index) => (
                   <li
                     key={round.id}
-                    className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#E4E1EE] bg-white px-3 py-2.5 text-sm"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 text-sm"
                   >
-                    <span className="font-semibold text-[#1A1A2E]">
+                    <span className="font-semibold text-[var(--sx-neutral-900)]">
                       {String(index + 1).padStart(2, '0')}. {round.name}
                     </span>
-                    <span className="text-[#6B6B80]">
+                    <span className="text-[var(--sx-neutral-600)]">
                       {round.meetingPlatform} · {round.durationMins} min
                     </span>
                     {round.aiJoins ? (
-                      <span className="inline-flex rounded-full bg-[#FDE7EF] px-2 py-0.5 text-[11px] font-semibold text-[#C2185B]">
+                      <span className="inline-flex rounded-full bg-[var(--sx-danger-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-danger-500)]">
                         Two-Way AI
                       </span>
                     ) : null}
@@ -134,8 +134,8 @@ export function ViewInterviewSetPanel({
                       className={cn(
                         'ml-auto inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold',
                         round.ready
-                          ? 'bg-[#E3F5EA] text-[#15803D]'
-                          : 'bg-[#EEEEF2] text-[#6B6B80]',
+                          ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
+                          : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
                       )}
                     >
                       {round.ready ? 'Ready' : 'Pending'}
@@ -146,7 +146,7 @@ export function ViewInterviewSetPanel({
             )}
           </section>
 
-          <p className="text-xs text-[#8B8B9E]">Updated {set.updatedOn}</p>
+          <p className="text-xs text-[var(--sx-neutral-500)]">Updated {set.updatedOn}</p>
         </div>
       ) : null}
     </SidePanel>
@@ -156,8 +156,8 @@ export function ViewInterviewSetPanel({
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-0.5 text-sm font-medium text-[#2D2061]">{value}</dd>
+      <dt className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-0.5 text-sm font-medium text-[var(--sx-neutral-900)]">{value}</dd>
     </div>
   )
 }

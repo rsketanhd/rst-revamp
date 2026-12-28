@@ -78,7 +78,7 @@ export function ClientsFiltersPanel({
             type="button"
             onClick={handleClearFilters}
             disabled={!hasDraftFilters}
-            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md px-3 text-sm font-medium text-[#2D2061] transition-colors hover:bg-[#f7f6fb] disabled:cursor-not-allowed disabled:text-[#A0A0B2] disabled:hover:bg-transparent"
+            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md px-3 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)] disabled:cursor-not-allowed disabled:text-[var(--sx-neutral-400)] disabled:hover:bg-transparent"
           >
             Clear filters
           </button>
@@ -88,7 +88,7 @@ export function ClientsFiltersPanel({
               variant="outline"
               size="md"
               onClick={handleCancel}
-              className="!h-10 !min-w-[5.5rem] !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               Cancel
             </Button>
@@ -97,7 +97,7 @@ export function ClientsFiltersPanel({
               variant="primary"
               size="md"
               onClick={handleApply}
-              className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Apply Now
             </Button>
@@ -106,7 +106,7 @@ export function ClientsFiltersPanel({
       }
     >
       <div className="flex flex-col gap-5">
-        <h3 className="text-sm font-bold text-[#2D2061]">Filter By</h3>
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Filter By</h3>
 
         <div className="flex flex-col gap-4">
           <FieldLabel label="Client ID">
@@ -147,7 +147,7 @@ export function ClientsFiltersPanel({
                 className={cn(panelInputClass, 'pr-10')}
               />
               <CalendarDays
-                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
                 aria-hidden="true"
               />
             </div>
@@ -167,11 +167,11 @@ function FieldLabel({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-xs font-medium text-[#2D2061]">{label}</span>
+      <span className="text-xs font-medium text-[var(--sx-neutral-900)]">{label}</span>
       {children}
     </div>
   )
 }
 
 const panelInputClass =
-  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'

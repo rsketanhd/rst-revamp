@@ -54,7 +54,7 @@ export function StepsWizard({
         aria-expanded={expanded}
         aria-controls={listId}
         onClick={() => setExpanded((current) => !current)}
-        className="flex w-full items-center justify-between gap-3 rounded-md bg-[#2D2061] px-3.5 py-2.5 text-left text-[13px] text-white sm:hidden"
+        className="flex w-full items-center justify-between gap-3 rounded-md bg-[var(--sx-neutral-900)] px-3.5 py-2.5 text-left text-[13px] text-white sm:hidden"
       >
         <span className="min-w-0 truncate">
           Step {currentStep + 1} of {steps.length}
@@ -88,7 +88,7 @@ export function StepsWizard({
               key={step.id}
               className={cn(
                 'relative min-w-0',
-                !isActive && !isLast && 'border-b border-[#E4E3EC]',
+                !isActive && !isLast && 'border-b border-[var(--sx-neutral-200)]',
               )}
             >
               <button
@@ -98,22 +98,22 @@ export function StepsWizard({
                 aria-current={isActive ? 'step' : undefined}
                 className={cn(
                   'relative flex w-full min-w-0 items-center gap-2.5 py-3 pl-3 pr-2.5 text-left sm:pl-3.5',
-                  isActive && 'bg-[#2D2061] text-white',
-                  !isActive && 'bg-white text-[#6B6B80]',
-                  !isActive && isClickable && 'hover:bg-[#f8f7fb]',
+                  isActive && 'bg-[var(--sx-neutral-900)] text-white',
+                  !isActive && 'bg-white text-[var(--sx-neutral-600)]',
+                  !isActive && isClickable && 'hover:bg-[var(--sx-neutral-50)]',
                   !isClickable && !isActive && 'cursor-default',
                 )}
               >
                 {isActive ? (
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold leading-none text-[#2D2061]">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold leading-none text-[var(--sx-neutral-900)]">
                     {stepNumber}
                   </span>
                 ) : showCompleted ? (
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#1B9E4B] text-white">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--sx-success-500)] text-white">
                     <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
                   </span>
                 ) : (
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#EBECF2] text-[11px] font-semibold leading-none text-[#5C5878]">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[11px] font-semibold leading-none text-[var(--sx-neutral-600)]">
                     {stepNumber}
                   </span>
                 )}
@@ -122,8 +122,8 @@ export function StepsWizard({
                   className={cn(
                     'min-w-0 truncate text-[13px] leading-none',
                     isActive && 'font-semibold text-white',
-                    !isActive && showCompleted && 'font-medium text-[#1B9E4B]',
-                    !isActive && !showCompleted && 'font-medium text-[#6B6B80]',
+                    !isActive && showCompleted && 'font-medium text-[var(--sx-success-500)]',
+                    !isActive && !showCompleted && 'font-medium text-[var(--sx-neutral-600)]',
                   )}
                 >
                   {step.label}
@@ -135,7 +135,7 @@ export function StepsWizard({
                 */}
                 {isActive ? (
                   <span
-                    className="pointer-events-none absolute top-1/2 right-0 z-30 size-0 translate-x-full -translate-y-1/2 border-y-[7px] border-l-[8px] border-y-transparent border-l-[#2D2061]"
+                    className="pointer-events-none absolute top-1/2 right-0 z-30 size-0 translate-x-full -translate-y-1/2 border-y-[7px] border-l-[8px] border-y-transparent border-l-[var(--sx-neutral-900)]"
                     aria-hidden="true"
                   />
                 ) : null}

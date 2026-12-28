@@ -102,14 +102,14 @@ export function NewConversationPanel({
             type="button"
             variant="outline"
             onClick={handleClose}
-            className="!h-10 !rounded-md border-[#2D2061] px-5 text-[13px] font-semibold text-[#2D2061]"
+            className="!h-10 !rounded-md border-[var(--sx-neutral-900)] px-5 text-[13px] font-semibold text-[var(--sx-neutral-900)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleCreate}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-[13px] font-semibold text-white hover:bg-[#241a4e]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-[13px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Create
           </Button>
@@ -221,7 +221,7 @@ function CandidateSearchField({
       {selected ? (
         <div className="flex h-11 items-center gap-2 rounded-control border border-line bg-surface px-3">
           <Search
-            className="size-4 shrink-0 text-[#8B8B9E]"
+            className="size-4 shrink-0 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -237,7 +237,7 @@ function CandidateSearchField({
               setQuery('')
               setOpen(true)
             }}
-            className="inline-flex size-7 items-center justify-center rounded-md text-[#8B8B9E] hover:bg-[#F4F2F8] hover:text-[#2D2061]"
+            className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
           >
             <X className="size-3.5" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -250,7 +250,7 @@ function CandidateSearchField({
           )}
         >
           <Search
-            className="size-4 shrink-0 text-[#8B8B9E]"
+            className="size-4 shrink-0 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -273,27 +273,27 @@ function CandidateSearchField({
       {open && !selected ? (
         <ul
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+4px)] z-20 max-h-56 overflow-y-auto rounded-lg border border-[#E8E6F0] bg-white py-1 shadow-[0_8px_24px_rgba(45,32,97,0.12)]"
+          className="absolute left-0 right-0 top-[calc(100%+4px)] z-20 max-h-56 overflow-y-auto rounded-lg border border-[var(--sx-neutral-200)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.12)]"
         >
           {filtered.length === 0 ? (
-            <li className="px-3 py-2.5 text-sm text-[#8B8B9E]">No candidates found</li>
+            <li className="px-3 py-2.5 text-sm text-[var(--sx-neutral-500)]">No candidates found</li>
           ) : (
             filtered.map((item) => (
               <li key={item.id}>
                 <button
                   type="button"
                   role="option"
-                  className="flex w-full flex-col px-3 py-2 text-left hover:bg-[#F5F3FB]"
+                  className="flex w-full flex-col px-3 py-2 text-left hover:bg-[var(--sx-neutral-50)]"
                   onClick={() => {
                     onChange(item.id)
                     setQuery('')
                     setOpen(false)
                   }}
                 >
-                  <span className="text-sm font-medium text-[#1A1A2E]">
+                  <span className="text-sm font-medium text-[var(--sx-neutral-900)]">
                     {item.name}
                   </span>
-                  <span className="text-[12px] text-[#8B8B9E]">{item.email}</span>
+                  <span className="text-[12px] text-[var(--sx-neutral-500)]">{item.email}</span>
                 </button>
               </li>
             ))

@@ -8,9 +8,9 @@ import {
 } from './aiCreateJobData'
 
 const outlineBtnClass =
-  '!h-10 !rounded-md !border-[#2D2061]/40 !px-4 !text-[#2D2061] hover:!bg-[#F7F6FA]'
+  '!h-10 !rounded-md !border-[var(--sx-neutral-900)]/40 !px-4 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]'
 const primaryBtnClass =
-  '!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]'
+  '!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]'
 
 export type AiCreateJobDuplicatePanelProps = {
   open: boolean
@@ -53,7 +53,7 @@ export function AiCreateJobDuplicatePanel({
       onClose={onClose}
       title="Create Job"
       width="60%"
-      footerClassName="justify-between gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-between gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
@@ -93,22 +93,22 @@ export function AiCreateJobDuplicatePanel({
       }
     >
       <div className="flex flex-col gap-5">
-        <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#F0ECF8] px-3 py-1.5">
+        <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--sx-neutral-100)] px-3 py-1.5">
           <Info
-            className="size-3.5 text-[#6B5A9E]"
+            className="size-3.5 text-[var(--sx-primary-600)]"
             strokeWidth={2}
             aria-hidden="true"
           />
-          <span className="text-xs font-semibold text-[#6B5A9E]">
+          <span className="text-xs font-semibold text-[var(--sx-primary-600)]">
             Similar Jobs Detected
           </span>
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-[#1a1a2e]">
+          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
             Avoid duplicate listings
           </h2>
-          <p className="mt-1 text-sm text-[#6B6B80]">
+          <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
             We found active roles that are highly similar to your description.
             Duplicate listings may confuse candidates.
           </p>
@@ -129,11 +129,11 @@ export function AiCreateJobDuplicatePanel({
                 className={cn(
                   'flex items-start gap-3 rounded-xl border p-4 text-left transition-colors',
                   active
-                    ? 'border-[#9B8BC8] bg-[#F5F2FB]'
-                    : 'border-[#E4E1EE] bg-white hover:border-[#9B8BC8]/50 hover:bg-[#FAF9FC]',
+                    ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
+                    : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-primary-400)]/50 hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#D8D3E8] bg-white text-[#6B5A9E]">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-[var(--sx-neutral-300)] bg-white text-[var(--sx-primary-600)]">
                   <Briefcase
                     className="size-4"
                     strokeWidth={1.75}
@@ -141,12 +141,12 @@ export function AiCreateJobDuplicatePanel({
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#1a1a2e]">
+                  <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {job.title}
                   </span>
-                  <span className="mt-1 block text-xs text-[#6B6B80]">
+                  <span className="mt-1 block text-xs text-[var(--sx-neutral-600)]">
                     {job.department}{' '}
-                    <span className="font-semibold text-[#22A45A]">
+                    <span className="font-semibold text-[var(--sx-success-500)]">
                       • {job.matchPercent}% match
                     </span>
                   </span>

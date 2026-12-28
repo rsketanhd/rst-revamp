@@ -88,7 +88,7 @@ const CODE_RULES: Array<{
   },
 ]
 
-const SUBHEAD = 'mb-2.5 text-sm font-semibold text-[#1A1A2E]'
+const SUBHEAD = 'mb-2.5 text-sm font-semibold text-[var(--sx-neutral-900)]'
 
 /** Platform Administration → Candidate Sign-in. */
 export function CandidateSignInPanel() {
@@ -100,16 +100,16 @@ export function CandidateSignInPanel() {
 
   return (
     <SettingsPanel title="Candidate sign-in" description="How candidates sign in to your careers portal.">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D9D3F2] bg-[#F6F4FD] px-4 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--sx-neutral-300)] bg-white px-4 py-3.5">
         <div className="flex min-w-0 flex-1 basis-60 items-center gap-3.5 text-sm">
-          <Info className="size-5 shrink-0 text-[#2D2061]" strokeWidth={1.75} aria-hidden="true" />
+          <Info className="size-5 shrink-0 text-[var(--sx-neutral-900)]" strokeWidth={1.75} aria-hidden="true" />
           <div className="min-w-0">
-            <p className="font-semibold text-[#2D2061]">This is only for candidates</p>
-            <p className="mt-0.5 text-[#1A1A2E]">Your own team’s sign-in is in Single Sign-On.</p>
+            <p className="font-semibold text-[var(--sx-neutral-900)]">This is only for candidates</p>
+            <p className="mt-0.5 text-[var(--sx-neutral-900)]">Your own team’s sign-in is in Single Sign-On.</p>
           </div>
         </div>
         <OutlineButton
-          className="!border-[#D5D2E2] !bg-white"
+          className="!border-[var(--sx-neutral-300)] !bg-white"
           onClick={() => navigate(getSettingsSectionPath('single-sign-on'))}
         >
           Go to Single Sign-On
@@ -157,20 +157,20 @@ export function CandidateSignInPanel() {
 
             <div>
               <p className={SUBHEAD}>How we send the code</p>
-              <ul className="divide-y divide-[#EEEDF3] rounded-xl border border-[#E4E1EE]">
+              <ul className="divide-y divide-[var(--sx-neutral-100)] rounded-xl border border-[var(--sx-neutral-200)]">
                 <li className="flex items-center gap-3 p-4 text-sm">
-                  <Mail className="size-5 shrink-0 text-[#6B6B80]" strokeWidth={1.75} aria-hidden="true" />
+                  <Mail className="size-5 shrink-0 text-[var(--sx-neutral-600)]" strokeWidth={1.75} aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#1A1A2E]">Email</p>
-                    <p className="text-[13px] text-[#6B6B80]">To the address they sign in with</p>
+                    <p className="font-semibold text-[var(--sx-neutral-900)]">Email</p>
+                    <p className="text-[13px] text-[var(--sx-neutral-600)]">To the address they sign in with</p>
                   </div>
                   <Tag>Always on</Tag>
                 </li>
                 <li className="flex items-center gap-3 p-4 text-sm">
-                  <MessageSquare className="size-5 shrink-0 text-[#6B6B80]" strokeWidth={1.75} aria-hidden="true" />
+                  <MessageSquare className="size-5 shrink-0 text-[var(--sx-neutral-600)]" strokeWidth={1.75} aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#1A1A2E]">Text message</p>
-                    <p className="text-[13px] text-[#6B6B80]">Candidates can choose this instead</p>
+                    <p className="font-semibold text-[var(--sx-neutral-900)]">Text message</p>
+                    <p className="text-[13px] text-[var(--sx-neutral-600)]">Candidates can choose this instead</p>
                   </div>
                   <Switch
                     aria-label="Candidates can get the code by text message"
@@ -180,7 +180,7 @@ export function CandidateSignInPanel() {
                   />
                 </li>
               </ul>
-              <p className="mt-3 text-sm text-[#6B6B80]">
+              <p className="mt-3 text-sm text-[var(--sx-neutral-600)]">
                 Each text uses 1 message credit.{' '}
                 <BillingLink underline to="talent-crm-campaign">
                   Open SMS Sender
@@ -192,7 +192,7 @@ export function CandidateSignInPanel() {
           <div className="min-w-0">
             <p className={SUBHEAD}>What candidates see</p>
             <CandidatePreview settings={draft} />
-            <p className="mt-3 text-sm text-[#6B6B80]" aria-live="polite">
+            <p className="mt-3 text-sm text-[var(--sx-neutral-600)]" aria-live="polite">
               {TWO_STEP[draft.twoStep].preview}
             </p>
           </div>
@@ -207,7 +207,7 @@ export function CandidateSignInPanel() {
         description={twoStepOff ? 'Not in use while nobody needs a code.' : undefined}
         aside={
           <OutlineButton
-            className="!border-[#D5D2E2]"
+            className="!border-[var(--sx-neutral-300)]"
             disabled={twoStepOff || atDefaults}
             onClick={() => edit(CODE_DEFAULTS)}
           >
@@ -241,7 +241,7 @@ export function CandidateSignInPanel() {
           toast.success('Candidate sign-in settings saved.', { title: 'Candidate sign-in' })
         }}
       />
-      <p className="text-sm text-[#6B6B80]">
+      <p className="text-sm text-[var(--sx-neutral-600)]">
         Last changed on {candidateChanged.at} by {candidateChanged.by}.
       </p>
     </SettingsPanel>
@@ -261,19 +261,19 @@ function CandidatePreview({ settings }: { settings: CandidateSettings }) {
   }
   return (
     <PreviewFrame title="Enter your code">
-      <p className="text-[#6B6B80]">
+      <p className="text-[var(--sx-neutral-600)]">
         We sent a code to ella@example.com. It works for {settings.codeMinutes} minutes.
       </p>
       <PreviewField>Your code</PreviewField>
       {settings.rememberDays === '0' ? null : (
-        <p className="flex items-center gap-2 text-[13px] text-[#1A1A2E]">
-          <span className="size-4 shrink-0 rounded border border-[#B9B5CC]" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-[13px] text-[var(--sx-neutral-900)]">
+          <span className="size-4 shrink-0 rounded border border-[var(--sx-neutral-400)]" aria-hidden="true" />
           Don’t ask on this device for {settings.rememberDays} days
         </p>
       )}
       <PreviewButton>Continue</PreviewButton>
       {settings.textMessage ? (
-        <p className="pt-1 text-center font-semibold text-[#2D2061]">Send it by text instead</p>
+        <p className="pt-1 text-center font-semibold text-[var(--sx-neutral-900)]">Send it by text instead</p>
       ) : null}
     </PreviewFrame>
   )

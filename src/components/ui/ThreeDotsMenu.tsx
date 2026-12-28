@@ -239,7 +239,7 @@ export function ThreeDotsMenu({
             }
             className={cn(
               'fixed z-[100] min-w-[15.5rem] animate-scale-in rounded-xl bg-white py-2.5',
-              'shadow-[0_10px_32px_rgba(26,22,56,0.16)] ring-1 ring-black/5',
+              'shadow-[0_10px_32px_rgba(22,22,22,0.16)] ring-1 ring-black/5',
               menuClassName,
             )}
           >
@@ -258,7 +258,7 @@ export function ThreeDotsMenu({
                   key={item.id}
                   role="none"
                   className={cn(
-                    item.dividerBefore && 'mt-1 border-t border-[#E8E6F0] pt-1',
+                    item.dividerBefore && 'mt-1 border-t border-[var(--sx-neutral-200)] pt-1',
                   )}
                 >
                   <button
@@ -268,8 +268,8 @@ export function ThreeDotsMenu({
                     className={cn(
                       'flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium transition-colors',
                       item.destructive
-                        ? 'text-[#c62828] hover:bg-[#fdecea]'
-                        : 'text-[#3d3a4f] hover:bg-[#f6f5fa] hover:text-[#2D2061]',
+                        ? 'text-[var(--sx-danger-500)] hover:bg-[var(--sx-danger-50)]'
+                        : 'text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]',
                       'disabled:cursor-not-allowed disabled:opacity-45',
                     )}
                     onClick={() => handleItemClick(item)}
@@ -279,8 +279,8 @@ export function ThreeDotsMenu({
                         className={cn(
                           'inline-flex size-5 shrink-0 items-center justify-center [&>svg]:size-[1.125rem]',
                           item.destructive
-                            ? 'text-[#c62828]'
-                            : 'text-[#4a4760]',
+                            ? 'text-[var(--sx-danger-500)]'
+                            : 'text-[var(--sx-neutral-700)]',
                         )}
                       >
                         {item.icon}
@@ -306,7 +306,7 @@ export function ThreeDotsMenu({
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         className={cn(
-          'inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-[#2D2061] transition-colors hover:bg-[#f4f3f9]',
+          'inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]',
           triggerClassName,
         )}
         onClick={() => setOpen(!open)}

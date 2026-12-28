@@ -30,29 +30,29 @@ export type RecentActivityListProps = {
 export function RecentActivityList({ items }: RecentActivityListProps) {
   return (
     <section>
-      <h2 className="mb-3 text-base font-bold text-[#2D2061]">Recent Activity</h2>
-      <div className="rounded-xl border border-[#E8E6F0] bg-white px-4 py-2 sm:px-5">
+      <h2 className="mb-3 text-base font-bold text-[var(--sx-neutral-900)]">Recent Activity</h2>
+      <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-2 sm:px-5">
         <ul>
           {items.map((item) => {
             const Icon = activityIcon(item.kind)
             return (
               <li
                 key={item.id}
-                className="flex items-start gap-3 border-b border-[#F0EEF5] py-3 last:border-b-0"
+                className="flex items-start gap-3 border-b border-[var(--sx-neutral-100)] py-3 last:border-b-0"
               >
-                <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#F4F5F8] text-[#2D2061]">
+                <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-900)]">
                   <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <p
                     className={cn(
-                      'text-sm font-semibold text-[#2D2061]',
-                      item.kind === 'rejected' && 'text-[#6B6B80]',
+                      'text-sm font-semibold text-[var(--sx-neutral-900)]',
+                      item.kind === 'rejected' && 'text-[var(--sx-neutral-600)]',
                     )}
                   >
                     {item.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#8B8B9E]">
+                  <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
                     {item.detail
                       ? `${item.timeLabel} • ${item.detail}`
                       : item.timeLabel}

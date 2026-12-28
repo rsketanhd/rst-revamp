@@ -46,6 +46,7 @@ import {
   type FilterSortValues,
   type JobCardActionId,
   type ChangeableJobStatus,
+  MetricCard,
 } from '../components/ui'
 import { JobViewEditPanel } from '../components/jobs/JobViewEditPanel'
 import { AiCreateJobFlow } from '../components/jobs/create/AiCreateJobFlow'
@@ -516,10 +517,10 @@ export function JobsPage() {
   ]
 
   return (
-    <div className="flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-white">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-page">
       <AppTopBar />
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-white p-3 sm:p-5 lg:p-8">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-page p-3 sm:p-5 lg:p-8">
         <PageHeader
           className="mb-5 sm:mb-6"
           title="Job Management"
@@ -528,7 +529,7 @@ export function JobsPage() {
             <button
               type="button"
               onClick={() => setAiCreateOpen(true)}
-              className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#241a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/30 sm:w-auto"
+              className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--sx-action-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30 sm:w-auto"
             >
               <Sparkles className="size-4" aria-hidden="true" />
               Create New Job
@@ -536,7 +537,7 @@ export function JobsPage() {
           }
         />
 
-        <section className="mb-5 grid grid-cols-1 gap-2.5 sm:mb-6 sm:grid-cols-2 sm:gap-3 xl:grid-cols-4">
+        <section className="mb-5 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-2 xl:grid-cols-4">
           {statCards.map((stat) => (
             <JobStatCard
               key={stat.id}
@@ -551,7 +552,7 @@ export function JobsPage() {
         <div className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+              className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -561,10 +562,10 @@ export function JobsPage() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Type here to search"
               aria-label="Search jobs"
-              className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pl-11 pr-12 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
             />
             <span
-              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sx-info-500)]"
               aria-hidden="true"
             >
               <Send className="size-4" strokeWidth={1.75} />
@@ -578,13 +579,13 @@ export function JobsPage() {
         </div>
 
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <p className="text-sm italic text-[#2D2061]/80">
+          <p className="text-sm italic text-[var(--sx-neutral-900)]/80">
             <span className="font-semibold not-italic tabular-nums">
               {totalFound}
             </span>{' '}
             {totalFound === 1 ? 'Job' : 'Jobs'} found
             {hasMore || loadingMore ? (
-              <span className="not-italic text-[#8B8B9E]">
+              <span className="not-italic text-[var(--sx-neutral-500)]">
                 {' '}
                 · showing {visibleJobs.length}
               </span>
@@ -632,7 +633,7 @@ export function JobsPage() {
           {visibleJobs.map((job) => (
             <article
               key={job.id}
-              className="rounded-xl border border-line bg-surface p-3 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:p-4"
+              className="rounded-xl border border-line bg-surface p-3 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:p-4"
             >
               <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
                 <div className="flex min-w-0 flex-1 gap-2.5 sm:gap-3">
@@ -640,12 +641,12 @@ export function JobsPage() {
                     type="checkbox"
                     checked={Boolean(selected[job.id])}
                     onChange={() => toggleSelect(job.id)}
-                    className="mt-1 size-4 shrink-0 rounded border-line accent-[#2D2061]"
+                    className="mt-1 size-4 shrink-0 rounded border-line accent-[var(--sx-neutral-900)]"
                     aria-label={`Select ${job.code}`}
                   />
 
                   <div
-                    className="min-w-0 flex-1 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
+                    className="min-w-0 flex-1 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25"
                     role="button"
                     tabIndex={0}
                     onClick={() => openJobDetail(job)}
@@ -657,7 +658,7 @@ export function JobsPage() {
                     }}
                   >
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
-                      <h2 className="min-w-0 text-sm font-bold text-[#2D2061] transition-colors hover:text-[#241a52] hover:underline sm:truncate sm:text-base">
+                      <h2 className="min-w-0 text-sm font-bold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] hover:underline sm:truncate sm:text-base">
                         {job.code} - {job.title}
                       </h2>
                       <StatusPillBadge
@@ -708,9 +709,9 @@ export function JobsPage() {
                             if (isApplications) openApplications(job.code)
                           }}
                           className={cn(
-                            'min-w-0 rounded-lg border border-line bg-surface-soft px-2 py-2 text-center transition-colors sm:min-w-[4.5rem]',
+                            'min-w-0 rounded-lg border border-line bg-white px-2 py-2 text-center transition-colors sm:min-w-[4.5rem]',
                             isApplications
-                              ? 'cursor-pointer hover:border-[#2D2061]/40 hover:bg-[#f5f3fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25'
+                              ? 'cursor-pointer hover:border-[var(--sx-neutral-900)]/40 hover:bg-[var(--sx-neutral-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25'
                               : 'cursor-default',
                           )}
                           aria-label={
@@ -719,7 +720,7 @@ export function JobsPage() {
                               : undefined
                           }
                         >
-                          <p className="text-sm font-bold leading-none tabular-nums text-[#2D2061] sm:text-base">
+                          <p className="text-sm font-bold leading-none tabular-nums text-[var(--sx-neutral-900)] sm:text-base">
                             {metric.value}
                           </p>
                           <p className="mt-1 text-[10px] leading-tight text-muted">
@@ -746,9 +747,9 @@ export function JobsPage() {
           ))}
 
           {totalFound === 0 ? (
-            <div className="rounded-xl border border-dashed border-line bg-surface-soft px-6 py-12 text-center">
+            <div className="rounded-xl border border-dashed border-line bg-white px-6 py-12 text-center">
               <Briefcase className="mx-auto size-8 text-muted" />
-              <p className="mt-3 text-sm font-medium text-[#2D2061]">
+              <p className="mt-3 text-sm font-medium text-[var(--sx-neutral-900)]">
                 No jobs found for this filter.
               </p>
             </div>
@@ -763,17 +764,17 @@ export function JobsPage() {
               {loadingMore ? (
                 <>
                   <Loader2
-                    className="size-5 animate-spin text-[#2D2061]"
+                    className="size-5 animate-spin text-[var(--sx-neutral-900)]"
                     aria-hidden="true"
                   />
-                  <p className="text-xs text-[#8B8B9E]">Loading more jobs…</p>
+                  <p className="text-xs text-[var(--sx-neutral-500)]">Loading more jobs…</p>
                 </>
               ) : (
-                <p className="text-xs text-[#8B8B9E]">Scroll for more jobs</p>
+                <p className="text-xs text-[var(--sx-neutral-500)]">Scroll for more jobs</p>
               )}
             </div>
           ) : totalFound > 0 ? (
-            <p className="py-4 text-center text-xs text-[#8B8B9E]">
+            <p className="py-4 text-center text-xs text-[var(--sx-neutral-500)]">
               All {totalFound} jobs loaded
             </p>
           ) : null}
@@ -838,17 +839,11 @@ function JobStatCard({
   footerValue: number
 }) {
   return (
-    <article className="flex min-w-0 flex-col gap-1.5 rounded-lg border border-[#E8EAF0] bg-[#F8FAFC] px-3.5 py-3 sm:px-4 sm:py-3.5">
-      <p className="text-[14px] font-medium uppercase tracking-[0.02em] text-[#626889]">
-        {label}
-      </p>
-      <p className="text-[1.5rem] font-bold leading-none tabular-nums text-[#2D2061] sm:text-[1.625rem]">
-        {formatStat(value)}
-      </p>
-      <p className="text-[14px] font-medium text-[#666666]">
-        {footerLabel} ({formatStat(footerValue)})
-      </p>
-    </article>
+    <MetricCard
+      label={label}
+      value={formatStat(value)}
+      hint={`${footerLabel} (${formatStat(footerValue)})`}
+    />
   )
 }
 
@@ -867,7 +862,7 @@ function MetaItem({
         tabIndex={0}
         className="inline-flex cursor-default items-center gap-1.5 outline-none"
       >
-        <span className="text-[#2D2061]/55">{icon}</span>
+        <span className="text-[var(--sx-neutral-900)]/55">{icon}</span>
         {children}
       </span>
     </Tooltip>
@@ -877,8 +872,8 @@ function MetaItem({
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <p className="text-muted">
-      <span className="font-medium text-[#2D2061]/65">{label}: </span>
-      <span className="font-semibold text-[#2D2061]">{value}</span>
+      <span className="font-medium text-[var(--sx-neutral-900)]/65">{label}: </span>
+      <span className="font-semibold text-[var(--sx-neutral-900)]">{value}</span>
     </p>
   )
 }

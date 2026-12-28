@@ -47,32 +47,32 @@ export const JOB_CHANGE_STATUS_OPTIONS: JobChangeStatusOption[] = [
   {
     value: 'new',
     label: jobChangeStatusLabel('new'),
-    className: 'bg-[#E3F0FF] text-[#1A6FD0]',
-    dotClassName: 'bg-[#1A6FD0]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
+    dotClassName: 'bg-[var(--sx-info-500)]',
   },
   {
     value: 'sendMail',
     label: jobChangeStatusLabel('sendMail'),
-    className: 'bg-[#FFF0E0] text-[#D97706]',
-    dotClassName: 'bg-[#D97706]',
+    className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-500)]',
+    dotClassName: 'bg-[var(--sx-warning-500)]',
   },
   {
     value: 'interviewReady',
     label: jobChangeStatusLabel('interviewReady'),
-    className: 'bg-[#E7F8ED] text-[#15803D]',
-    dotClassName: 'bg-[#15803D]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+    dotClassName: 'bg-[var(--sx-success-600)]',
   },
   {
     value: 'videoInterview',
     label: jobChangeStatusLabel('videoInterview'),
-    className: 'bg-[#E0F7F5] text-[#0D9488]',
-    dotClassName: 'bg-[#0D9488]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
+    dotClassName: 'bg-[var(--sx-success-500)]',
   },
   {
     value: 'clientEndorsement',
     label: jobChangeStatusLabel('clientEndorsement'),
-    className: 'bg-[#EDE8F8] text-[#5B4B9E]',
-    dotClassName: 'bg-[#5B4B9E]',
+    className: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+    dotClassName: 'bg-[var(--sx-primary-700)]',
   },
 ]
 
@@ -206,8 +206,8 @@ export function ChangeStatusPopover({
           : { top: -9999, left: -9999, visibility: 'hidden' as const }
       }
       className={cn(
-        'fixed z-[110] w-[min(17.5rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-[#E8E6F0] bg-white',
-        'shadow-[0_12px_40px_rgba(26,26,46,0.16)]',
+        'fixed z-[110] w-[min(17.5rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white',
+        'shadow-[0_12px_40px_rgba(22,22,22,0.16)]',
         className,
       )}
     >

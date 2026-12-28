@@ -37,7 +37,7 @@ export function SchedulerFiltersBar({
   return (
     <div
       className={cn(
-        'rounded-xl bg-[#F2F1F6] px-3 py-3.5 sm:px-5 sm:py-4',
+        'rounded-xl bg-white px-3 py-3.5 sm:px-5 sm:py-4 border border-line',
         className,
       )}
     >
@@ -79,7 +79,7 @@ export function SchedulerFiltersBar({
           label="More Filters"
           count={moreFilterCount}
           onClick={onMoreFilters}
-          className="!h-11 w-full !rounded-md !border-[#2D2061] !font-semibold sm:w-auto"
+          className="!h-11 w-full !rounded-md !border-[var(--sx-neutral-900)] !font-semibold sm:w-auto"
         />
       </div>
     </div>

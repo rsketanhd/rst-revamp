@@ -34,7 +34,7 @@ export function CampaignDetailPage() {
       <div className="flex flex-col gap-3">
         <Link
           to={LIST_PATH}
-          className="inline-flex w-fit items-center gap-1 text-[13px] font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+          className="inline-flex w-fit items-center gap-1 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           <ArrowLeft
             className="size-3.5 shrink-0"
@@ -63,14 +63,14 @@ export function CampaignDetailPage() {
                 className={cn(
                   'relative inline-flex h-10 min-w-[7.5rem] items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors',
                   active
-                    ? 'bg-[#2D2061] text-white'
-                    : 'border border-[#D5D2E2] bg-white text-[#2D2061] hover:bg-[#F7F6FB]',
+                    ? 'bg-[var(--sx-neutral-900)] text-white'
+                    : 'border border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
                 {option.label}
                 {active ? (
                   <span
-                    className="absolute -bottom-1.5 left-1/2 size-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#2D2061]"
+                    className="absolute -bottom-1.5 left-1/2 size-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[var(--sx-neutral-900)]"
                     aria-hidden="true"
                   />
                 ) : null}

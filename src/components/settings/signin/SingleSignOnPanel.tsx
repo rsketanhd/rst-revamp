@@ -13,6 +13,7 @@ import {
   SegmentedControl,
   Switch,
   toast,
+  MetricCard,
 } from '../../ui'
 import {
   MAX_PROVIDERS,
@@ -142,7 +143,7 @@ export function SingleSignOnPanel() {
       description="Let your team sign in with their work account."
       actions={<Tag tone={saved.mode === 'password' ? 'grey' : 'green'}>{MODE_STATUS[saved.mode]}</Tag>}
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="SSO sign-ins" value={RECENT_SSO_SIGN_INS.length}>
           In the last 30 days
         </Stat>
@@ -172,7 +173,7 @@ export function SingleSignOnPanel() {
             <ProviderCard key={provider.id} provider={provider} onEdit={() => openPanel(provider)} />
           ))}
           {providers.length === 0 ? (
-            <li className="rounded-xl border border-dashed border-[#D5D2E2] p-6 text-center text-sm text-[#6B6B80]">
+            <li className="rounded-xl border border-dashed border-[var(--sx-neutral-300)] p-6 text-center text-sm text-[var(--sx-neutral-600)]">
               No provider connected. Add one to turn on single sign-on.
             </li>
           ) : null}
@@ -220,7 +221,7 @@ export function SingleSignOnPanel() {
           <ResultNote title={sameAccess ? 'This is your setting today' : 'When you save this'}>{result}</ResultNote>
         </div>
 
-        <p className="mb-2.5 mt-5 text-sm font-semibold text-[#1A1A2E]">Where each email address goes</p>
+        <p className="mb-2.5 mt-5 text-sm font-semibold text-[var(--sx-neutral-900)]">Where each email address goes</p>
         <ul className="grid grid-cols-1 gap-3 xl:grid-cols-2">
           {draft.mode === 'password'
             ? null
@@ -300,7 +301,7 @@ export function SingleSignOnPanel() {
         onClose={() => setConfirming(false)}
         onConfirm={save}
       >
-        <p className="text-sm leading-relaxed text-[#6B6B80]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
           {peopleLabel(mustUseSso)} won’t be able to sign in with a password anymore.{' '}
           {keepPassword > 0
             ? `${keepPassword} will keep one, so someone can still get in if your provider is down.`
@@ -313,40 +314,38 @@ export function SingleSignOnPanel() {
 
 function Stat({ label, value, of, children }: { label: string; value: number; of?: number; children: ReactNode }) {
   return (
-    <div className="min-w-0 rounded-xl border border-[#E4E1EE] bg-white p-4">
-      <p className="text-[13px] text-[#6B6B80]">{label}</p>
-      <p className="mt-1.5 text-2xl font-bold leading-tight tabular-nums text-[#1A1A2E]">
-        {value}
-        {of === undefined ? null : <span className="text-sm font-normal text-[#6B6B80]"> of {of}</span>}
-      </p>
-      <p className="mt-2 text-[13px] leading-snug text-[#6B6B80]">{children}</p>
-    </div>
+    <MetricCard
+      label={label}
+      value={value}
+      suffix={of === undefined ? undefined : `of ${of}`}
+      hint={children}
+    />
   )
 }
 
 function ProviderCard({ provider, onEdit }: { provider: IdentityProvider; onEdit: () => void }) {
   const type = PROVIDER_TYPES[provider.type]
   return (
-    <li className="rounded-xl border border-[#E4E1EE] p-4">
+    <li className="rounded-xl border border-[var(--sx-neutral-200)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3.5">
           <span
-            className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#2D2061] text-sm font-bold text-white"
+            className="grid size-10 shrink-0 place-items-center rounded-lg bg-[var(--sx-neutral-900)] text-sm font-bold text-white"
             aria-hidden="true"
           >
             {type.label.charAt(0)}
           </span>
           <div className="min-w-0 text-sm">
-            <p className="flex flex-wrap items-center gap-2 font-semibold text-[#1A1A2E]">
+            <p className="flex flex-wrap items-center gap-2 font-semibold text-[var(--sx-neutral-900)]">
               {type.label} {provider.verified ? <Tag tone="green">Working</Tag> : <Tag tone="amber">Not in use yet</Tag>}
             </p>
-            <p className="mt-0.5 text-[#6B6B80]">{type.protocol}</p>
+            <p className="mt-0.5 text-[var(--sx-neutral-600)]">{type.protocol}</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2.5">
           {provider.verified ? (
             <OutlineButton
-              className="!border-[#D5D2E2]"
+              className="!border-[var(--sx-neutral-300)]"
               aria-label={`Test ${type.label}`}
               onClick={() => toast.success('The connection works.', { title: type.label })}
             >
@@ -363,26 +362,26 @@ function ProviderCard({ provider, onEdit }: { provider: IdentityProvider; onEdit
               Verify domain
             </OutlineButton>
           )}
-          <OutlineButton className="!border-[#D5D2E2]" aria-label={`Edit connection to ${type.label}`} onClick={onEdit}>
+          <OutlineButton className="!border-[var(--sx-neutral-300)]" aria-label={`Edit connection to ${type.label}`} onClick={onEdit}>
             Edit connection
           </OutlineButton>
         </div>
       </div>
-      <dl className="mt-4 grid grid-cols-1 gap-4 border-t border-[#EEEDF3] pt-4 text-sm sm:grid-cols-3">
+      <dl className="mt-4 grid grid-cols-1 gap-4 border-t border-[var(--sx-neutral-100)] pt-4 text-sm sm:grid-cols-3">
         <div className="min-w-0">
-          <dt className="text-[13px] text-[#6B6B80]">Domain</dt>
-          <dd className="mt-1 flex flex-wrap items-center gap-2 font-semibold text-[#1A1A2E] [overflow-wrap:anywhere]">
+          <dt className="text-[13px] text-[var(--sx-neutral-600)]">Domain</dt>
+          <dd className="mt-1 flex flex-wrap items-center gap-2 font-semibold text-[var(--sx-neutral-900)] [overflow-wrap:anywhere]">
             {provider.domain}{' '}
             {provider.verified ? <Tag tone="green">Verified</Tag> : <Tag tone="amber">Not verified</Tag>}
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-[13px] text-[#6B6B80]">People on this domain</dt>
-          <dd className="mt-1 font-semibold tabular-nums text-[#1A1A2E]">{peopleOnDomain(provider.domain)}</dd>
+          <dt className="text-[13px] text-[var(--sx-neutral-600)]">People on this domain</dt>
+          <dd className="mt-1 font-semibold tabular-nums text-[var(--sx-neutral-900)]">{peopleOnDomain(provider.domain)}</dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-[13px] text-[#6B6B80]">Last sign-in</dt>
-          <dd className="mt-1 font-semibold text-[#1A1A2E]">{provider.lastSignIn}</dd>
+          <dt className="text-[13px] text-[var(--sx-neutral-600)]">Last sign-in</dt>
+          <dd className="mt-1 font-semibold text-[var(--sx-neutral-900)]">{provider.lastSignIn}</dd>
         </div>
       </dl>
     </li>
@@ -392,18 +391,18 @@ function ProviderCard({ provider, onEdit }: { provider: IdentityProvider; onEdit
 function SeveralProviders() {
   const [open, setOpen] = useState(false)
   return (
-    <div className="mt-3 rounded-xl border border-[#E4E1EE]">
+    <div className="mt-3 rounded-xl border border-[var(--sx-neutral-200)]">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className="flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#2D2061] hover:bg-[#F7F6FA]"
+        className="flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
       >
         How do several providers work together?
         <ChevronDown className={cn('size-4 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </button>
       <Collapse open={open}>
-        <ul className="list-disc space-y-1.5 pb-4 pl-9 pr-4 text-sm text-[#6B6B80]">
+        <ul className="list-disc space-y-1.5 pb-4 pl-9 pr-4 text-sm text-[var(--sx-neutral-600)]">
           <li>Each email domain goes to one provider, so people never have to pick.</li>
           <li>A provider is used only after you verify its domain.</li>
           <li>People on any other domain sign in with a password.</li>
@@ -416,10 +415,10 @@ function SeveralProviders() {
 
 function Route({ from, to }: { from: string; to: string }) {
   return (
-    <li className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg border border-[#E4E1EE] px-4 py-3 text-sm">
-      <span className="min-w-0 text-[#1A1A2E] [overflow-wrap:anywhere]">{from}</span>
-      <ChevronRight className="size-4 shrink-0 text-[#6B6B80]" role="img" aria-label="goes to" />
-      <span className="font-semibold text-[#1A1A2E]">{to}</span>
+    <li className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg border border-[var(--sx-neutral-200)] px-4 py-3 text-sm">
+      <span className="min-w-0 text-[var(--sx-neutral-900)] [overflow-wrap:anywhere]">{from}</span>
+      <ChevronRight className="size-4 shrink-0 text-[var(--sx-neutral-600)]" role="img" aria-label="goes to" />
+      <span className="font-semibold text-[var(--sx-neutral-900)]">{to}</span>
     </li>
   )
 }
@@ -469,18 +468,15 @@ function WhoSignsIn({ onDomain, others }: { onDomain: number; others: number }) 
         </BillingLink>
       }
     >
-      <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           { label: 'Password or SSO', value: count('either') },
           { label: 'SSO only', value: count('sso') },
           { label: 'Password only', value: count('password') },
         ].map((item) => (
-          <div key={item.label} className="flex flex-col-reverse rounded-lg bg-[#F7F6FA] px-4 py-3">
-            <dt className="text-[13px] text-[#6B6B80]">{item.label}</dt>
-            <dd className="text-xl font-bold tabular-nums text-[#1A1A2E]">{item.value}</dd>
-          </div>
+          <MetricCard key={item.label} label={item.label} value={item.value} />
         ))}
-      </dl>
+      </div>
 
       <div className="my-4 flex flex-wrap items-center justify-between gap-3">
         <SegmentedControl
@@ -498,7 +494,7 @@ function WhoSignsIn({ onDomain, others }: { onDomain: number; others: number }) 
         />
         <div className="relative w-full sm:w-60">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]"
             aria-hidden="true"
           />
           <input
@@ -510,7 +506,7 @@ function WhoSignsIn({ onDomain, others }: { onDomain: number; others: number }) 
               setSearch(event.target.value)
               setPage(1)
             }}
-            className="h-10 w-full rounded-md border border-[#ddd9e8] bg-white pl-9 pr-3 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white pl-9 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
         </div>
       </div>
@@ -519,7 +515,7 @@ function WhoSignsIn({ onDomain, others }: { onDomain: number; others: number }) 
         minWidthClassName="min-w-[46rem]"
         footer={
           <>
-            <p className="text-sm text-[#6B6B80]" aria-live="polite">
+            <p className="text-sm text-[var(--sx-neutral-600)]" aria-live="polite">
               {rows.length === 0
                 ? '0 people'
                 : `${start + 1} to ${Math.min(start + PAGE_SIZE, rows.length)} of ${peopleLabel(rows.length)}`}
@@ -528,7 +524,7 @@ function WhoSignsIn({ onDomain, others }: { onDomain: number; others: number }) 
           </>
         }
       >
-        <DataTableHead className="bg-[#F7F6FA]">
+        <DataTableHead className="bg-[var(--sx-neutral-50)]">
           <DataTableTh className="w-[36%] !py-2.5">Person</DataTableTh>
           <DataTableTh className="w-[16%] !py-2.5">Role</DataTableTh>
           <DataTableTh className="w-[18%] !py-2.5">Signs in with</DataTableTh>
@@ -539,16 +535,16 @@ function WhoSignsIn({ onDomain, others }: { onDomain: number; others: number }) 
             <DataTableEmpty colSpan={4}>No people match your search.</DataTableEmpty>
           ) : (
             rows.slice(start, start + PAGE_SIZE).map((item) => (
-              <DataTableRow key={item.email} className="border-b border-[#EEEDF3] last:border-b-0">
+              <DataTableRow key={item.email} className="border-b border-[var(--sx-neutral-100)] last:border-b-0">
                 <DataTableTd className="!py-3">
-                  <span className="block font-semibold text-[#1A1A2E]">{item.name}</span>
-                  <span className="block text-xs text-[#6B6B80]">{item.email}</span>
+                  <span className="block font-semibold text-[var(--sx-neutral-900)]">{item.name}</span>
+                  <span className="block text-xs text-[var(--sx-neutral-600)]">{item.email}</span>
                 </DataTableTd>
                 <DataTableTd className="!py-3">{item.role}</DataTableTd>
                 <DataTableTd className="!py-3">
                   <Tag tone={METHOD_TAG[item.method].tone}>{METHOD_TAG[item.method].label}</Tag>
                 </DataTableTd>
-                <DataTableTd className="!py-3 !text-[#6B6B80]">
+                <DataTableTd className="!py-3 !text-[var(--sx-neutral-600)]">
                   {item.change}
                   {draft.mode === 'required' && item.hasProvider ? (
                     <button
@@ -557,7 +553,7 @@ function WhoSignsIn({ onDomain, others }: { onDomain: number; others: number }) 
                         item.method === 'sso' ? `Let ${item.name} keep a password` : `Require SSO for ${item.name}`
                       }
                       onClick={() => toggleAllowed(item.email)}
-                      className="block text-[13px] font-semibold text-[#2D2061] underline underline-offset-2"
+                      className="block text-[13px] font-semibold text-[var(--sx-neutral-900)] underline underline-offset-2"
                     >
                       {item.method === 'sso' ? 'Let them keep a password' : 'Require SSO'}
                     </button>

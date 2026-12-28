@@ -68,7 +68,7 @@ export function CandidatesMoreFiltersPanel({
             variant="outline"
             size="md"
             onClick={handleCancel}
-            className="!h-10 !min-w-[5.5rem] !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
@@ -77,7 +77,7 @@ export function CandidatesMoreFiltersPanel({
             variant="primary"
             size="md"
             onClick={handleApply}
-            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Apply Now
           </Button>
@@ -121,7 +121,7 @@ export function CandidatesMoreFiltersPanel({
         />
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-[#2D2061]">Companies</span>
+            <span className="text-xs font-medium text-[var(--sx-neutral-900)]">Companies</span>
             <TenureToggle
               current={draft.companyCurrent}
               past={draft.companyPast}
@@ -145,7 +145,7 @@ export function CandidatesMoreFiltersPanel({
         <div className="flex flex-col gap-1.5">
           <span
             id="cand-filter-tags-label"
-            className="text-xs font-medium text-[#2D2061]"
+            className="text-xs font-medium text-[var(--sx-neutral-900)]"
           >
             Tags
           </span>
@@ -159,7 +159,7 @@ export function CandidatesMoreFiltersPanel({
         </div>
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-[#2D2061]">Job</span>
+            <span className="text-xs font-medium text-[var(--sx-neutral-900)]">Job</span>
             <TenureToggle
               current={draft.jobCurrent}
               past={draft.jobPast}
@@ -209,14 +209,14 @@ function TenureToggle({
   onPastChange: (checked: boolean) => void
 }) {
   return (
-    <div className="flex items-center gap-3 text-sm text-[#2D2061]">
+    <div className="flex items-center gap-3 text-sm text-[var(--sx-neutral-900)]">
       <label htmlFor={currentId} className="inline-flex items-center gap-1.5">
         <input
           id={currentId}
           type="checkbox"
           checked={current}
           onChange={(event) => onCurrentChange(event.target.checked)}
-          className="size-4 rounded border-[#C8C5D6] accent-[#2D2061]"
+          className="size-4 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
         />
         Current
       </label>
@@ -226,7 +226,7 @@ function TenureToggle({
           type="checkbox"
           checked={past}
           onChange={(event) => onPastChange(event.target.checked)}
-          className="size-4 rounded border-[#C8C5D6] accent-[#2D2061]"
+          className="size-4 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
         />
         Past
       </label>

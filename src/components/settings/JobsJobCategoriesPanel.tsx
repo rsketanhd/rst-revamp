@@ -37,8 +37,8 @@ type PendingDelete =
   | { kind: 'sub'; categoryId: string; subCategory: SubCategory }
 
 const CONTROL_CLASS = cn(
-  'h-11 rounded-lg border border-[#D5D2E2] bg-white text-sm text-[#2D2061]',
-  'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+  'h-11 rounded-lg border border-[var(--sx-neutral-300)] bg-white text-sm text-[var(--sx-neutral-900)]',
+  'outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
 )
 
 function sub(
@@ -147,8 +147,8 @@ function IconButton({
       title={label}
       onClick={onClick}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-[#F5F4FA]',
-        danger ? 'hover:text-[#E53935]' : 'hover:text-[#2D2061]',
+        'inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-[var(--sx-neutral-50)]',
+        danger ? 'hover:text-[var(--sx-danger-500)]' : 'hover:text-[var(--sx-neutral-900)]',
       )}
     >
       {children}
@@ -176,13 +176,13 @@ function RowActions({
   return (
     <div className="flex shrink-0 flex-wrap items-center justify-end gap-3 sm:gap-4">
       {masterList ? (
-        <span className="inline-flex rounded-full bg-[#E8E4F8] px-2.5 py-0.5 text-[11px] font-medium text-[#4C3D9A]">
+        <span className="inline-flex rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sx-primary-600)]">
           Master list
         </span>
       ) : (
         <span className="w-[4.75rem]" aria-hidden="true" />
       )}
-      <span className="min-w-[3.5rem] text-right text-sm text-[#8B8B9E]">
+      <span className="min-w-[3.5rem] text-right text-sm text-[var(--sx-neutral-500)]">
         {jobsLabel(jobsCount)}
       </span>
       <Switch
@@ -233,7 +233,7 @@ function ExpandToggle({
       aria-expanded={expanded}
       aria-label={`${expanded ? 'Collapse' : 'Expand'} ${label}`}
       onClick={onToggle}
-      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
     >
       <ChevronDown
         className={cn(
@@ -269,10 +269,10 @@ function CategoryRow({
         <button
           type="button"
           onClick={onToggle}
-          className="min-w-0 flex-1 text-left text-sm font-semibold text-[#2A2740]"
+          className="min-w-0 flex-1 text-left text-sm font-semibold text-[var(--sx-neutral-900)]"
         >
           {item.name}{' '}
-          <span className="font-normal text-[#8B8B9E]">({subCount})</span>
+          <span className="font-normal text-[var(--sx-neutral-500)]">({subCount})</span>
         </button>
 
         <RowActions
@@ -293,14 +293,14 @@ function CategoryRow({
       </div>
 
       {expanded ? (
-        <div className="border-t border-[#F0EEF5] bg-white">
+        <div className="border-t border-[var(--sx-neutral-100)] bg-white">
           <ul>
             {item.subCategories.map((subCategory) => (
               <li
                 key={subCategory.id}
-                className="flex flex-wrap items-center gap-3 border-b border-[#F0EEF5] px-4 py-3.5 sm:flex-nowrap sm:gap-4 sm:px-5 sm:py-3 sm:pl-8"
+                className="flex flex-wrap items-center gap-3 border-b border-[var(--sx-neutral-100)] px-4 py-3.5 sm:flex-nowrap sm:gap-4 sm:px-5 sm:py-3 sm:pl-8"
               >
-                <span className="min-w-0 flex-1 text-sm font-medium text-[#2A2740]">
+                <span className="min-w-0 flex-1 text-sm font-medium text-[var(--sx-neutral-900)]">
                   {subCategory.name}
                 </span>
                 <RowActions
@@ -333,13 +333,13 @@ function CategoryRow({
               aria-label={`Add a sub category to ${item.name}`}
               className={cn(
                 CONTROL_CLASS,
-                'min-w-0 flex-1 px-3.5 placeholder:text-[#A0A0B2]',
+                'min-w-0 flex-1 px-3.5 placeholder:text-[var(--sx-neutral-400)]',
               )}
             />
             <Button
               type="button"
               onClick={onAddSub}
-              className="!h-11 shrink-0 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-11 shrink-0 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Add
             </Button>
@@ -504,19 +504,19 @@ export function JobsJobCategoriesPanel() {
         title="Categories"
         description="Select an industry and manage the categories and sub-categories used on jobs."
       >
-        <section className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+        <section className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
           <button
             type="button"
             aria-expanded={industryExpanded}
             onClick={() => setIndustryExpanded((open) => !open)}
             className="flex w-full items-center gap-3 text-left"
           >
-            <h3 className="min-w-0 flex-1 text-sm font-bold text-[#1F1F2E]">
+            <h3 className="min-w-0 flex-1 text-sm font-bold text-[var(--sx-neutral-900)]">
               Industry
             </h3>
             <ChevronDown
               className={cn(
-                'size-4 shrink-0 text-[#6B6B80] transition-transform duration-200',
+                'size-4 shrink-0 text-[var(--sx-neutral-600)] transition-transform duration-200',
                 industryExpanded && 'rotate-180',
               )}
               strokeWidth={2}
@@ -547,7 +547,7 @@ export function JobsJobCategoriesPanel() {
                     ))}
                   </select>
                   <ChevronDown
-                    className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+                    className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -567,22 +567,22 @@ export function JobsJobCategoriesPanel() {
                   placeholder="Add a category to this industry"
                   className={cn(
                     CONTROL_CLASS,
-                    'min-w-0 flex-[1.2] px-3.5 placeholder:text-[#A0A0B2]',
+                    'min-w-0 flex-[1.2] px-3.5 placeholder:text-[var(--sx-neutral-400)]',
                   )}
                 />
 
                 <Button
                   type="button"
                   onClick={handleAddCategory}
-                  className="!h-11 shrink-0 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+                  className="!h-11 shrink-0 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
                 >
                   Add
                 </Button>
               </div>
 
-              <div className="mt-4 overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+              <div className="mt-4 overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
                 {categories.length > 0 ? (
-                  <ul className="divide-y divide-[#ECEAF3]">
+                  <ul className="divide-y divide-[var(--sx-neutral-100)]">
                     {categories.map((item) => (
                       <CategoryRow
                         key={item.id}
@@ -631,7 +631,7 @@ export function JobsJobCategoriesPanel() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="px-5 py-10 text-center text-sm text-[#8B8B9E]">
+                  <p className="px-5 py-10 text-center text-sm text-[var(--sx-neutral-500)]">
                     No categories in this industry yet. Add one above.
                   </p>
                 )}

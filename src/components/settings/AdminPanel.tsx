@@ -417,21 +417,21 @@ export function AdminPanel() {
     <SettingsPanel
       title="Admin Panel"
       description="Configure your portal and sourcing channel preferences"
-      className="bg-[#F7F6FA]"
+      className="bg-[var(--sx-neutral-50)]"
     >
       {/* Administrative warning */}
       <div
         role="alert"
-        className="flex items-start gap-3 rounded-lg border border-[#F5D78E] bg-[#FFF8E8] px-3.5 py-3 sm:px-4"
+        className="flex items-start gap-3 rounded-lg border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-3.5 py-3 sm:px-4"
       >
-        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center text-[#D97706]">
+        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center text-[var(--sx-warning-500)]">
           <AlertTriangle className="size-4" strokeWidth={2.25} aria-hidden="true" />
         </span>
-        <p className="text-sm leading-relaxed text-[#5C4B1F]">
-          <span className="font-bold uppercase tracking-[0.02em] text-[#B45309]">
+        <p className="text-sm leading-relaxed text-[var(--sx-warning-700)]">
+          <span className="font-bold uppercase tracking-[0.02em] text-[var(--sx-warning-600)]">
             Administrative Warning
           </span>
-          <span className="text-[#6B5A2E]">
+          <span className="text-[var(--sx-warning-700)]">
             {' '}
             – Modifying these settings will immediately change the system
             architecture and available modules.
@@ -460,11 +460,11 @@ export function AdminPanel() {
 
       {/* Disabled modules — hidden for the account; toggle on to restore */}
       {disabledModules.length > 0 ? (
-        <div className="mt-2 border-t border-[#ECEAF3] pt-5">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.04em] text-[#8B8B9E]">
+        <div className="mt-2 border-t border-[var(--sx-neutral-100)] pt-5">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-500)]">
             Disabled modules ({disabledModules.length})
           </p>
-          <p className="mb-3 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mb-3 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             These modules and their sub-features are not visible for this
             account. Re-enable a module to restore access.
           </p>
@@ -472,16 +472,16 @@ export function AdminPanel() {
             {disabledModules.map((module) => (
               <li
                 key={module.id}
-                className="flex flex-wrap items-center gap-3 rounded-[8px] border border-dashed border-[#E0DDEA] bg-white px-4 py-4 sm:flex-nowrap sm:gap-4 sm:px-5"
+                className="flex flex-wrap items-center gap-3 rounded-[8px] border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:flex-nowrap sm:gap-4 sm:px-5"
               >
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#2D2061]/45 text-white">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-neutral-900)]/45 text-white">
                   {module.icon}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[15px] font-bold text-[#6B6B80]">
+                  <p className="text-[15px] font-bold text-[var(--sx-neutral-600)]">
                     {module.name}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#A0A0B2]">
+                  <p className="mt-0.5 text-xs text-[var(--sx-neutral-400)]">
                     Hidden for this account
                     {module.subFeatures?.length
                       ? ` · ${module.subFeatures.length} sub-features hidden`
@@ -539,7 +539,7 @@ function ModuleCard({
   const showSubFeatures = module.enabled && isExpanded && hasSubFeatures
 
   return (
-    <li className="overflow-hidden rounded-[8px] border border-[#E8E6F0] bg-white shadow-[0_1px_3px_rgba(45,32,97,0.04)]">
+    <li className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white shadow-[0_1px_3px_rgba(22,22,22,0.04)]">
       {/* Main feature header — pure white */}
       <div className="flex flex-wrap items-center gap-3 bg-white px-4 py-4 sm:flex-nowrap sm:gap-4 sm:px-5">
         <button
@@ -549,9 +549,9 @@ function ModuleCard({
             if (hasSubFeatures) onToggleExpanded()
           }}
           className={cn(
-            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#2D2061] text-white',
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-neutral-900)] text-white',
             hasSubFeatures &&
-              'cursor-pointer transition-colors hover:bg-[#241a52]',
+              'cursor-pointer transition-colors hover:bg-[var(--sx-neutral-800)]',
             !hasSubFeatures && 'cursor-default',
           )}
           aria-label={
@@ -564,10 +564,10 @@ function ModuleCard({
         </button>
 
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold leading-snug text-[#2D2061]">
+          <p className="text-[15px] font-bold leading-snug text-[var(--sx-neutral-900)]">
             {module.name}
           </p>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             {module.description}
           </p>
         </div>
@@ -579,7 +579,7 @@ function ModuleCard({
               variant="outline"
               size="sm"
               onClick={onConfigure}
-              className="!h-9 !rounded-md border-[#D5D2E2] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#FAFAFC]"
+              className="!h-9 !rounded-md border-[var(--sx-neutral-300)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               Configure &gt;
             </Button>
@@ -594,12 +594,12 @@ function ModuleCard({
 
       {/* Sub-features — light recessed section inside pure-white card */}
       {showSubFeatures && module.subFeatures ? (
-        <div className="border-t border-[#ECEAF3] bg-[#F5F5F8] px-4 py-4 sm:px-5">
-          <p className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-[#4A4760]">
+        <div className="border-t border-[var(--sx-neutral-100)] bg-white px-4 py-4 sm:px-5">
+          <p className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-700)]">
             {isRsPlus ? (
               <>
                 <Rocket
-                  className="size-3.5 text-[#2D2061]"
+                  className="size-3.5 text-[var(--sx-neutral-900)]"
                   strokeWidth={2}
                   aria-hidden="true"
                 />
@@ -614,10 +614,10 @@ function ModuleCard({
             {module.subFeatures.map((sub) => (
               <div
                 key={sub.id}
-                className="rounded-lg border border-[#E8E6F0] bg-white p-3.5 shadow-[0_1px_2px_rgba(45,32,97,0.03)] sm:p-4"
+                className="rounded-lg border border-[var(--sx-neutral-200)] bg-white p-3.5 shadow-[0_1px_2px_rgba(22,22,22,0.03)] sm:p-4"
               >
                 <div className="mb-2 flex items-start justify-between gap-2">
-                  <p className="min-w-0 text-sm font-bold leading-snug text-[#2D2061]">
+                  <p className="min-w-0 text-sm font-bold leading-snug text-[var(--sx-neutral-900)]">
                     {sub.title}
                   </p>
                   <Switch
@@ -628,7 +628,7 @@ function ModuleCard({
                     id={`admin-sub-${module.id}-${sub.id}`}
                   />
                 </div>
-                <p className="text-xs leading-relaxed text-[#8B8B9E]">
+                <p className="text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                   {sub.description}
                 </p>
               </div>
@@ -686,12 +686,12 @@ function RsPlusUpgradePlanSection() {
   }
 
   return (
-    <div className="mt-5 rounded-[8px] border border-[#E8E6F0] bg-white p-4 shadow-[0_1px_2px_rgba(45,32,97,0.03)] sm:p-5">
+    <div className="mt-5 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4 shadow-[0_1px_2px_rgba(22,22,22,0.03)] sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-1.5">
-          <h4 className="text-sm font-bold text-[#2D2061]">Upgrade Plan</h4>
+          <h4 className="text-sm font-bold text-[var(--sx-neutral-900)]">Upgrade Plan</h4>
           <span
-            className="inline-flex size-4 items-center justify-center rounded-full text-[#5B8DEF]"
+            className="inline-flex size-4 items-center justify-center rounded-full text-[var(--sx-info-500)]"
             title="Manage license tier parameters and premium search credits"
           >
             <Info className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
@@ -700,7 +700,7 @@ function RsPlusUpgradePlanSection() {
         <Button
           type="button"
           onClick={handleDeactivate}
-          className="!h-9 !rounded-md bg-[#2D2061] px-3.5 text-xs font-semibold text-white hover:bg-[#241a52]"
+          className="!h-9 !rounded-md bg-[var(--sx-action)] px-3.5 text-xs font-semibold text-white hover:bg-[var(--sx-action-hover)]"
         >
           Deactivate Plan
         </Button>
@@ -758,7 +758,7 @@ function RsPlusUpgradePlanSection() {
         <Button
           type="button"
           onClick={handleUpgrade}
-          className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+          className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
         >
           Upgrade Plan
         </Button>
@@ -768,7 +768,7 @@ function RsPlusUpgradePlanSection() {
 }
 
 const fieldInputClass =
-  'h-10 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10 disabled:cursor-not-allowed disabled:bg-[#F5F5F8] disabled:text-[#8B8B9E]'
+  'h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10 disabled:cursor-not-allowed disabled:bg-[var(--sx-neutral-50)] disabled:text-[var(--sx-neutral-500)]'
 
 function FieldLabel({
   label,
@@ -781,10 +781,10 @@ function FieldLabel({
 }) {
   return (
     <label className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+      <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
         {label}
         {required ? (
-          <span className="text-[#E53935]" aria-hidden="true">
+          <span className="text-[var(--sx-danger-500)]" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -809,11 +809,11 @@ function CreditCreditField({
   const unlimitedId = `unlimited-${label.replace(/\s+/g, '-').toLowerCase()}`
 
   return (
-    <div className="rounded-lg border border-[#E8E6F0] bg-[#FAFAFC] p-3.5">
+    <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white p-3.5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+        <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
           {label}
-          <span className="text-[#E53935]" aria-hidden="true">
+          <span className="text-[var(--sx-danger-500)]" aria-hidden="true">
             *
           </span>
         </span>
@@ -836,12 +836,12 @@ function CreditCreditField({
                     : state.availableLabel,
               })
             }
-            className="size-3.5 rounded border-[#C8C5D6] accent-[#2D2061]"
+            className="size-3.5 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
           />
-          <span className="text-xs font-medium text-[#2D2061]">Unlimited</span>
+          <span className="text-xs font-medium text-[var(--sx-neutral-900)]">Unlimited</span>
         </label>
       </div>
-      <p className="mb-2 text-xs font-semibold text-[#E67E22]">
+      <p className="mb-2 text-xs font-semibold text-[var(--sx-warning-500)]">
         Total Available Credits : {available}
       </p>
       <input

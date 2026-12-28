@@ -94,7 +94,7 @@ export function BillingSeatsLimits() {
         </SeatCard>
       </div>
 
-      <p className="rounded-xl bg-[#F7F6FA] px-4 py-3.5 text-sm leading-relaxed text-[#1A1A2E]">
+      <p className="rounded-xl bg-white px-4 py-3.5 text-sm leading-relaxed text-[var(--sx-neutral-900)] border border-line">
         <strong className="font-semibold">How allowances work:</strong> monthly allowances reset on{' '}
         {formatBillingDate(ALLOWANCE_RESET_DATE)}. If you use one up, extra use is paid with credits where a price is
         shown.
@@ -128,15 +128,15 @@ function SeatCard({
   return (
     <Section>
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-base font-bold text-[#1A1A2E]">{title}</h3>
+        <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">{title}</h3>
         <Tag tone={left < 0 ? 'red' : 'green'}>{left < 0 ? `${-left} over` : `${formatNumber(left)} left`}</Tag>
       </div>
-      <p className="mt-2 text-sm text-[#6B6B80]">
-        <span className="text-2xl font-bold tabular-nums text-[#1A1A2E]">{used} in use</span>{' '}
+      <p className="mt-2 text-sm text-[var(--sx-neutral-600)]">
+        <span className="text-2xl font-bold tabular-nums text-[var(--sx-neutral-900)]">{used} in use</span>{' '}
         {suffix}
       </p>
       <ProgressTrack className="mt-3" label={title} value={used} total={total} />
-      <p className="mt-3 text-sm text-[#6B6B80]">{children}</p>
+      <p className="mt-3 text-sm text-[var(--sx-neutral-600)]">{children}</p>
     </Section>
   )
 }
@@ -146,7 +146,7 @@ function AllowanceTable({ allowances }: { allowances: Allowance[] }) {
     <div className="mt-4">
       {/* Fixed columns line up across the three tables */}
       <DataTable minWidthClassName="min-w-[44rem] table-fixed">
-        <DataTableHead className="bg-[#F7F6FA]">
+        <DataTableHead className="bg-[var(--sx-neutral-50)]">
           <DataTableTh className="w-[36%] !py-2.5">Feature</DataTableTh>
           <DataTableTh className="w-[26%] !py-2.5">Used this month</DataTableTh>
           <DataTableTh className="w-[16%] !py-2.5">Left</DataTableTh>
@@ -154,10 +154,10 @@ function AllowanceTable({ allowances }: { allowances: Allowance[] }) {
         </DataTableHead>
         <DataTableBody>
           {allowances.map(({ id, label, hint, used, limit, beyond }) => (
-            <DataTableRow key={id} className="border-b border-[#EEEDF3] last:border-b-0">
+            <DataTableRow key={id} className="border-b border-[var(--sx-neutral-100)] last:border-b-0">
               <DataTableTd className="!whitespace-normal !py-3">
-                <span className="block font-semibold text-[#1A1A2E]">{label}</span>
-                <span className="block text-xs text-[#6B6B80]">{hint}</span>
+                <span className="block font-semibold text-[var(--sx-neutral-900)]">{label}</span>
+                <span className="block text-xs text-[var(--sx-neutral-600)]">{hint}</span>
               </DataTableTd>
               <DataTableTd className="!py-3 tabular-nums">
                 {limit == null ? (

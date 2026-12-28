@@ -36,26 +36,26 @@ const PORTAL_ROWS = [
   {
     id: 'not-registered',
     label: 'Not Registered/Not Invited',
-    pillClass: 'bg-[#FFF4D6] text-[#B45309]',
+    pillClass: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
     action: 'Invite' as const,
     note: '',
-    borderClass: 'border-[#E6E3EF]',
+    borderClass: 'border-[var(--sx-neutral-200)]',
   },
   {
     id: 'invited',
     label: 'Invited (15 Sep 2026)',
-    pillClass: 'bg-[#F3EEFF] text-[#6941C6]',
+    pillClass: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
     action: 'Resend' as const,
     note: '',
-    borderClass: 'border-[#E6E3EF]',
+    borderClass: 'border-[var(--sx-neutral-200)]',
   },
   {
     id: 'registered',
     label: 'Registered & Active',
-    pillClass: 'bg-[#E7F8EF] text-[#027A48]',
+    pillClass: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
     action: null,
     note: 'Last Login Activity : Today, 8:30 AM',
-    borderClass: 'border-[#86D7A8]',
+    borderClass: 'border-[var(--sx-success-200)]',
   },
 ]
 
@@ -102,7 +102,7 @@ export function CandidateSummaryPanel() {
           className={`flex flex-col gap-3 rounded-lg border bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${row.borderClass}`}
         >
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold leading-5 text-[#1A1A2E]">
+            <p className="text-[13px] font-semibold leading-5 text-[var(--sx-neutral-900)]">
               Candidate Portal
               <br />
               Login Access & Management
@@ -115,7 +115,7 @@ export function CandidateSummaryPanel() {
               {row.label}
             </span>
             {row.note ? (
-              <span className="rounded-md bg-[#F4F4F6] px-2.5 py-1 text-[12px] text-[#6B6B80]">
+              <span className="rounded-md bg-[var(--sx-neutral-50)] px-2.5 py-1 text-[12px] text-[var(--sx-neutral-600)]">
                 {row.note}
               </span>
             ) : null}
@@ -123,7 +123,7 @@ export function CandidateSummaryPanel() {
               <Button
                 type="button"
                 size="sm"
-                className="!h-8 !rounded-md bg-[#2D2061] px-4 text-[12px] font-semibold hover:bg-[#241a52]"
+                className="!h-8 !rounded-md bg-[var(--sx-action)] px-4 text-[12px] font-semibold hover:bg-[var(--sx-action-hover)]"
               >
                 {row.action}
               </Button>
@@ -151,14 +151,14 @@ export function CandidateSummaryPanel() {
         <div className="flex flex-col gap-4">
           <div>
             <div className="flex items-center justify-between gap-3">
-              <h4 className="text-[13px] font-semibold text-[#3D3A52]">
+              <h4 className="text-[13px] font-semibold text-[var(--sx-neutral-700)]">
                 Employment History
               </h4>
               <button
                 type="button"
                 aria-label="Add employment"
                 onClick={() => setEmploymentPanel({ mode: 'create' })}
-                className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061]"
+                className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
               >
                 <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
               </button>
@@ -167,22 +167,22 @@ export function CandidateSummaryPanel() {
               {employment.map((job) => (
                 <article
                   key={job.id}
-                  className="rounded-lg border border-[#E8E6F0] bg-white px-3.5 py-3"
+                  className="rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[14px] font-semibold text-[#1A1A2E]">
+                      <p className="text-[14px] font-semibold text-[var(--sx-neutral-900)]">
                         {job.title}
                       </p>
-                      <p className="text-[13px] text-[#5C5870]">{job.company}</p>
-                      <p className="mt-0.5 text-[12px] text-[#8B8B9E]">
+                      <p className="text-[13px] text-[var(--sx-neutral-600)]">{job.company}</p>
+                      <p className="mt-0.5 text-[12px] text-[var(--sx-neutral-500)]">
                         {employmentDateLabel(job)}
                         {job.duration ? ` · ${job.duration}` : ''}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       {job.current ? (
-                        <span className="rounded-full bg-[#F3EEFF] px-2 py-0.5 text-[11px] font-medium text-[#6941C6]">
+                        <span className="rounded-full bg-[var(--sx-primary-50)] px-2 py-0.5 text-[11px] font-medium text-[var(--sx-primary-600)]">
                           Currently Working
                         </span>
                       ) : null}
@@ -209,18 +209,18 @@ export function CandidateSummaryPanel() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 border-t border-[#F0EEF5] pt-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 border-t border-[var(--sx-neutral-100)] pt-4 sm:grid-cols-2">
             <InfoField label="Notice Period (In Days)" value="90" />
             <InfoField label="Employment Preference" value="Remote" />
           </div>
 
           <div>
-            <h4 className="text-[13px] font-semibold text-[#3D3A52]">Skills</h4>
+            <h4 className="text-[13px] font-semibold text-[var(--sx-neutral-700)]">Skills</h4>
             <div className="mt-2 flex flex-wrap gap-2">
               {skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#E4E1EC] bg-[#F7F6FB] px-2 py-1 text-[12px] font-medium text-[#3D3A52]"
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-2 py-1 text-[12px] font-medium text-[var(--sx-neutral-700)]"
                 >
                   {skill}
                   <button
@@ -229,7 +229,7 @@ export function CandidateSummaryPanel() {
                     onClick={() =>
                       setSkills((current) => current.filter((item) => item !== skill))
                     }
-                    className="text-[#8B8B9E] hover:text-[#2D2061]"
+                    className="text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
                   >
                     <X className="size-3" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -248,12 +248,12 @@ export function CandidateSummaryPanel() {
                 onChange={(event) => setSkillDraft(event.target.value)}
                 placeholder="Add Skills"
                 aria-label="Add Skills"
-                className="h-9 min-w-0 flex-1 rounded-md border border-[#E4E1EC] px-3 text-[13px] text-[#2A2740] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061]"
+                className="h-9 min-w-0 flex-1 rounded-md border border-[var(--sx-neutral-200)] px-3 text-[13px] text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)]"
               />
               <Button
                 type="submit"
                 size="sm"
-                className="!h-9 !rounded-md bg-[#2D2061] px-4 text-[13px] font-semibold hover:bg-[#241a52]"
+                className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-[13px] font-semibold hover:bg-[var(--sx-action-hover)]"
               >
                 Add
               </Button>
@@ -264,14 +264,14 @@ export function CandidateSummaryPanel() {
 
       <ProfileSection title="Education">
         <div className="flex items-center justify-between gap-3">
-          <h4 className="text-[13px] font-semibold text-[#3D3A52]">
+          <h4 className="text-[13px] font-semibold text-[var(--sx-neutral-700)]">
             Education History
           </h4>
           <button
             type="button"
             aria-label="Add education"
             onClick={() => setEducationPanel({ mode: 'create' })}
-            className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061]"
+            className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
           >
             <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -280,14 +280,14 @@ export function CandidateSummaryPanel() {
           {education.map((item) => (
             <article
               key={item.id}
-              className="flex items-start justify-between gap-3 rounded-lg border border-[#E8E6F0] bg-white px-3.5 py-3"
+              className="flex items-start justify-between gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3"
             >
               <div>
-                <p className="text-[14px] font-semibold text-[#1A1A2E]">
+                <p className="text-[14px] font-semibold text-[var(--sx-neutral-900)]">
                   {item.school}
                 </p>
-                <p className="text-[13px] text-[#5C5870]">{item.degree}</p>
-                <p className="mt-0.5 text-[12px] text-[#8B8B9E]">{item.dates}</p>
+                <p className="text-[13px] text-[var(--sx-neutral-600)]">{item.degree}</p>
+                <p className="mt-0.5 text-[12px] text-[var(--sx-neutral-500)]">{item.dates}</p>
               </div>
               <IconButton
                 label={`Edit ${item.school}`}
@@ -387,8 +387,8 @@ export function CandidateSummaryPanel() {
 function InfoField({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[12px] text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-0.5 text-[13px] font-medium text-[#1A1A2E]">{value}</dd>
+      <dt className="text-[12px] text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-0.5 text-[13px] font-medium text-[var(--sx-neutral-900)]">{value}</dd>
     </div>
   )
 }
@@ -407,7 +407,7 @@ function IconButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-7 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061]"
+      className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
     >
       {children}
     </button>

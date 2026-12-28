@@ -364,14 +364,14 @@ export function JobsPipelinePanel() {
           variant="outline"
           onClick={handleDiscard}
           disabled={!dirty}
-          className="!h-10 !rounded-md border-[#2D2061] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb] disabled:opacity-50"
+          className="!h-10 !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] disabled:opacity-50"
         >
           Discard changes
         </Button>
         <Button
           type="button"
           onClick={handleSave}
-          className="!h-10 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Save Workflow
         </Button>
@@ -385,7 +385,7 @@ export function JobsPipelinePanel() {
 /* -------------------------------------------------------------------------- */
 
 const INPUT =
-  'h-10 w-full min-w-0 rounded-md border border-[#ddd9e8] bg-white px-3.5 text-sm text-[#1A1A2E] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-10 w-full min-w-0 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3.5 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'
 
 function ItemListCard({
   title,
@@ -415,9 +415,9 @@ function ItemListCard({
   }
 
   return (
-    <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-5 sm:p-6">
-      <h3 className="text-base font-semibold text-[#1A1A2E]">{title}</h3>
-      <p className="mt-0.5 text-[13px] text-[#6B6B80]">{description}</p>
+    <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-5 sm:p-6">
+      <h3 className="text-base font-semibold text-[var(--sx-neutral-900)]">{title}</h3>
+      <p className="mt-0.5 text-[13px] text-[var(--sx-neutral-600)]">{description}</p>
 
       <ol className="mt-5 flex flex-col gap-3">
         {items.map((it, index) => (
@@ -426,11 +426,11 @@ function ItemListCard({
               value={it.name}
               onChange={(e) => onRename(it.id, e.target.value)}
               aria-label={`${title.slice(0, -1)} ${index + 1} name`}
-              className={cn(INPUT, 'flex-1', !it.active && 'text-[#A0A0B2]')}
+              className={cn(INPUT, 'flex-1', !it.active && 'text-[var(--sx-neutral-400)]')}
             />
             <Checkbox
               id={`${title}-${it.id}-active`}
-              label={<span className="text-sm text-[#6B6B80]">Active</span>}
+              label={<span className="text-sm text-[var(--sx-neutral-600)]">Active</span>}
               checked={it.active}
               onChange={(e) => onToggleActive(it.id, e.target.checked)}
               className="shrink-0 [&>label]:items-center [&_input]:mt-0"
@@ -454,7 +454,7 @@ function ItemListCard({
                 <button
                   type="button"
                   onClick={() => onDelete(it.id)}
-                  className="inline-flex h-8 w-full items-center justify-center rounded-md border border-[#ECEAF3] bg-white text-xs font-semibold text-[#E53935] transition-colors hover:bg-[#FEF3F2]"
+                  className="inline-flex h-8 w-full items-center justify-center rounded-md border border-[var(--sx-neutral-100)] bg-white text-xs font-semibold text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                 >
                   Delete
                 </button>
@@ -482,7 +482,7 @@ function ItemListCard({
           type="submit"
           variant="outline"
           disabled={!newName.trim()}
-          className="!h-10 !rounded-md border-[#ECEAF3] bg-white px-4 text-sm font-semibold text-[#1A1A2E] hover:bg-[#f7f6fb] disabled:opacity-60"
+          className="!h-10 !rounded-md border-[var(--sx-neutral-100)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] disabled:opacity-60"
         >
           Add
         </Button>
@@ -508,7 +508,7 @@ function OrderButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[#ECEAF3] bg-white text-[#1A1A2E] transition-colors hover:bg-[#F5F4FA] disabled:cursor-default disabled:text-[#D5D2E2] disabled:hover:bg-white"
+      className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[var(--sx-neutral-100)] bg-white text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)] disabled:cursor-default disabled:text-[var(--sx-neutral-300)] disabled:hover:bg-white"
     >
       {children}
     </button>
@@ -565,18 +565,18 @@ function StageMovesCard({
   }
 
   return (
-    <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-5 sm:p-6">
+    <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold text-[#1A1A2E]">Stage moves</h3>
-          <p className="mt-0.5 text-[13px] text-[#6B6B80]">
+          <h3 className="text-base font-semibold text-[var(--sx-neutral-900)]">Stage moves</h3>
+          <p className="mt-0.5 text-[13px] text-[var(--sx-neutral-600)]">
             Read across. A candidate in the row stage can move to the green
             stages. Click to block a move.
           </p>
         </div>
         <Checkbox
           id="strict-pipeline-mode"
-          label={<span className="text-[13px] text-[#4A4760]">Strict pipeline mode</span>}
+          label={<span className="text-[13px] text-[var(--sx-neutral-700)]">Strict pipeline mode</span>}
           checked={workflow.strictStageMoves}
           onChange={(e) => onStrictChange(e.target.checked)}
           title="Only allow moves forward to later stages"
@@ -584,7 +584,7 @@ function StageMovesCard({
         />
       </div>
       {workflow.strictStageMoves ? (
-        <p className="-mt-2 mb-4 text-xs text-[#6B6B80]">
+        <p className="-mt-2 mb-4 text-xs text-[var(--sx-neutral-600)]">
           Strict pipeline mode is on: candidates can only move forward to later
           stages. Backward moves are blocked.
         </p>
@@ -611,18 +611,18 @@ function StageMovesCard({
               return (
                 <DataTableRow
                   key={from.id}
-                  className="border-b border-[#F0EEF5] hover:!bg-white"
+                  className="border-b border-[var(--sx-neutral-100)] hover:!bg-white"
                 >
                   <DataTableTd className="sticky left-0 z-10 bg-white !py-2.5">
-                    <p className="text-sm font-semibold text-[#1A1A2E]">{from.name}</p>
-                    <p className="text-[11px] text-[#8B8B9E]">
+                    <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{from.name}</p>
+                    <p className="text-[11px] text-[var(--sx-neutral-500)]">
                       {count} of {others.length} allowed
                     </p>
                   </DataTableTd>
                   {stages.map((to) => (
                     <DataTableTd key={to.id} className="!px-1.5 !py-2.5 text-center">
                       {to.id === from.id ? (
-                        <span className="text-[#C5C2D3]" aria-hidden="true">
+                        <span className="text-[var(--sx-neutral-300)]" aria-hidden="true">
                           —
                         </span>
                       ) : (
@@ -653,9 +653,9 @@ function StageMovesCard({
           <ScrollArrow label="Scroll left" disabled={!scroll.canLeft} onClick={() => scrollBy(-1)}>
             <ChevronLeft className="size-3.5" strokeWidth={2.25} />
           </ScrollArrow>
-          <div className="relative h-1.5 flex-1 rounded-full bg-[#EEEDF3]" aria-hidden="true">
+          <div className="relative h-1.5 flex-1 rounded-full bg-[var(--sx-neutral-100)]" aria-hidden="true">
             <div
-              className="absolute top-0 h-full rounded-full bg-[#B8B5C9] transition-[left]"
+              className="absolute top-0 h-full rounded-full bg-[var(--sx-neutral-400)] transition-[left]"
               style={{ left: `${scroll.start * 100}%`, width: `${scroll.size * 100}%` }}
             />
           </div>
@@ -685,7 +685,7 @@ function ScrollArrow({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-[#E4E1EE] bg-white text-[#2D2061] transition-colors hover:bg-[#F5F4FA] disabled:text-[#D5D2E2] disabled:hover:bg-white"
+      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)] disabled:text-[var(--sx-neutral-300)] disabled:hover:bg-white"
     >
       {children}
     </button>
@@ -711,9 +711,9 @@ function StatusesPerStageCard({
   onReset: (stageId: string) => void
 }) {
   return (
-    <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-5 sm:p-6">
-      <h3 className="text-base font-semibold text-[#1A1A2E]">Statuses per stage</h3>
-      <p className="mt-0.5 mb-5 text-[13px] text-[#6B6B80]">
+    <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-5 sm:p-6">
+      <h3 className="text-base font-semibold text-[var(--sx-neutral-900)]">Statuses per stage</h3>
+      <p className="mt-0.5 mb-5 text-[13px] text-[var(--sx-neutral-600)]">
         Green: the status can be used in that stage. Click to hide it there.
       </p>
       <DataTable minWidthClassName="min-w-[52rem]">
@@ -738,11 +738,11 @@ function StatusesPerStageCard({
             return (
               <DataTableRow
                 key={stage.id}
-                className="border-b border-[#F0EEF5] hover:!bg-white"
+                className="border-b border-[var(--sx-neutral-100)] hover:!bg-white"
               >
                 <DataTableTd className="!py-2.5">
-                  <p className="text-sm font-semibold text-[#1A1A2E]">{stage.name}</p>
-                  <p className="text-[11px] text-[#8B8B9E]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{stage.name}</p>
+                  <p className="text-[11px] text-[var(--sx-neutral-500)]">
                     {count} of {statuses.length} allowed
                   </p>
                 </DataTableTd>
@@ -763,7 +763,7 @@ function StatusesPerStageCard({
                     <button
                       type="button"
                       onClick={() => onReset(stage.id)}
-                      className="inline-flex h-8 items-center justify-center rounded-md border border-[#2D2061] bg-white px-3 text-xs font-medium text-[#2D2061] transition-colors hover:bg-[#F7F6FA]"
+                      className="inline-flex h-8 items-center justify-center rounded-md border border-[var(--sx-neutral-900)] bg-white px-3 text-xs font-medium text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                     >
                       Reset
                     </button>
@@ -795,9 +795,9 @@ function StatusMovesCard({
   onReset: (fromId: string) => void
 }) {
   return (
-    <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-5 sm:p-6">
-      <h3 className="text-base font-semibold text-[#1A1A2E]">Status moves</h3>
-      <p className="mt-0.5 mb-5 text-[13px] text-[#6B6B80]">
+    <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-5 sm:p-6">
+      <h3 className="text-base font-semibold text-[var(--sx-neutral-900)]">Status moves</h3>
+      <p className="mt-0.5 mb-5 text-[13px] text-[var(--sx-neutral-600)]">
         Read across. A candidate with the row status can change to the green
         statuses.
       </p>
@@ -823,18 +823,18 @@ function StatusMovesCard({
             return (
               <DataTableRow
                 key={from.id}
-                className="border-b border-[#F0EEF5] hover:!bg-white"
+                className="border-b border-[var(--sx-neutral-100)] hover:!bg-white"
               >
                 <DataTableTd className="!py-2.5">
-                  <p className="text-sm font-semibold text-[#1A1A2E]">{from.name}</p>
-                  <p className="text-[11px] text-[#8B8B9E]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{from.name}</p>
+                  <p className="text-[11px] text-[var(--sx-neutral-500)]">
                     {count} of {others.length} allowed
                   </p>
                 </DataTableTd>
                 {statuses.map((to) => (
                   <DataTableTd key={to.id} className="!px-1.5 !py-2.5 text-center">
                     {to.id === from.id ? (
-                      <span className="text-[#C5C2D3]" aria-hidden="true">
+                      <span className="text-[var(--sx-neutral-300)]" aria-hidden="true">
                         —
                       </span>
                     ) : (
@@ -853,7 +853,7 @@ function StatusMovesCard({
                     <button
                       type="button"
                       onClick={() => onReset(from.id)}
-                      className="inline-flex h-8 items-center justify-center rounded-md border border-[#2D2061] bg-white px-3 text-xs font-medium text-[#2D2061] transition-colors hover:bg-[#F7F6FA]"
+                      className="inline-flex h-8 items-center justify-center rounded-md border border-[var(--sx-neutral-900)] bg-white px-3 text-xs font-medium text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                     >
                       Reset
                     </button>
@@ -915,9 +915,9 @@ function RecruiterDropdownPreview({ workflow }: { workflow: Workflow }) {
   }
 
   return (
-    <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-5 shadow-[0_2px_8px_rgba(45,32,97,0.06)] sm:p-6">
-      <h3 className="text-base font-semibold text-[#1A1A2E]">Recruiter dropdown</h3>
-      <p className="mt-1 text-[13px] leading-relaxed text-[#6B6B80]">
+    <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-5 shadow-[0_2px_8px_rgba(22,22,22,0.06)] sm:p-6">
+      <h3 className="text-base font-semibold text-[var(--sx-neutral-900)]">Recruiter dropdown</h3>
+      <p className="mt-1 text-[13px] leading-relaxed text-[var(--sx-neutral-600)]">
         One list sets stage and status together. Try it: it only shows the moves
         you allow.
       </p>
@@ -931,7 +931,7 @@ function RecruiterDropdownPreview({ workflow }: { workflow: Workflow }) {
           placeholder="No moves available"
         />
       </div>
-      <p className="mt-4 rounded-md bg-[#F1F0F8] px-3.5 py-2.5 text-xs text-[#2D2061]">
+      <p className="mt-4 rounded-md bg-[var(--sx-neutral-100)] px-3.5 py-2.5 text-xs text-[var(--sx-neutral-900)]">
         <span className="font-medium">Stage:</span> {stage?.name ?? '—'},{' '}
         <span className="font-medium">Status:</span> {status?.name ?? '—'}
       </p>

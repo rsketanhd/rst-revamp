@@ -78,17 +78,17 @@ export function CardPanel({
       onClose={onClose}
       title={mode === 'replace' ? 'Replace card' : 'Add card'}
       titleAside={
-        <span className="shrink-0 rounded-full border border-[#FDE3A7] bg-[#FFF8E8] px-2.5 py-1 text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-[#92400E]">
+        <span className="shrink-0 rounded-full border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-2.5 py-1 text-[10px] font-bold uppercase leading-none tracking-[0.06em] text-[var(--sx-warning-700)]">
           Test mode
         </span>
       }
       widthClassName="w-full max-w-[28rem]"
-      headerClassName="border-b border-[#ECEAF3] bg-white"
-      titleClassName="!text-lg !font-bold text-[#2D2061]"
-      closeButtonClassName="text-[#6B6B80] hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+      headerClassName="border-b border-[var(--sx-neutral-100)] bg-white"
+      titleClassName="!text-lg !font-bold text-[var(--sx-neutral-900)]"
+      closeButtonClassName="text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
       footer={
         <>
-          <OutlineButton className="flex-1 !border-[#D5D2E2]" onClick={onClose}>
+          <OutlineButton className="flex-1 !border-[var(--sx-neutral-300)]" onClick={onClose}>
             Cancel
           </OutlineButton>
           <PrimaryButton className="flex-[2]" type="submit" form="card-form" disabled={!complete}>
@@ -99,7 +99,7 @@ export function CardPanel({
     >
       <form id="card-form" noValidate autoComplete="off" onSubmit={submit} className="flex flex-col gap-5">
         <CardPreview name={values.name} number={values.number} expires={values.expires} />
-        <p className="text-sm leading-relaxed text-[#6B6B80]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
           {mode === 'replace' ? `This card replaces ${replacing}. ` : null}
           Nothing is charged now. Your bank may ask you to confirm the card.
         </p>
@@ -146,15 +146,15 @@ export function CardPanel({
         </div>
         {mode === 'add' ? (
           <Switch
-            className="!items-center rounded-xl bg-[#F7F6FA] px-4 py-3.5"
+            className="!items-center rounded-xl bg-white px-4 py-3.5 border border-line"
             label="Make this my default card"
             description="Used for plan renewals and credit top-ups"
             checked={makeDefault}
             onCheckedChange={setMakeDefault}
           />
         ) : null}
-        <p className="flex items-start gap-2 text-xs leading-relaxed text-[#6B6B80]">
-          <ShieldCheck className="mt-px size-4 shrink-0 text-[#6D5BD0]" strokeWidth={1.75} aria-hidden="true" />
+        <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
+          <ShieldCheck className="mt-px size-4 shrink-0 text-[var(--sx-primary-600)]" strokeWidth={1.75} aria-hidden="true" />
           Card details go straight to Stripe and are never seen by Recruitment Smart.
         </p>
       </form>
@@ -171,11 +171,11 @@ function CardPreview({ name, number, expires }: { name: string; number: string; 
   return (
     <div
       aria-hidden="true"
-      className="relative flex aspect-[1.75] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#2D2061] to-[#6D5BD0] p-5 text-white shadow-[0_10px_24px_rgba(45,32,97,0.22)] sm:p-6"
+      className="relative flex aspect-[1.75] flex-col justify-between overflow-hidden rounded-2xl bg-[var(--sx-bg-inverse)] p-5 text-white shadow-[0_10px_24px_rgba(22,22,22,0.22)] sm:p-6"
     >
       <span className="absolute -right-12 -top-16 size-52 rounded-full bg-white/10" />
       <div className="relative flex items-start justify-between">
-        <span className="h-8 w-11 rounded-md bg-gradient-to-br from-[#F6DC8C] to-[#D9AE45]" />
+        <span className="h-8 w-11 rounded-md bg-gradient-to-br from-[var(--sx-warning-200)] to-[var(--sx-warning-500)]" />
         <span className="text-lg font-bold uppercase italic leading-none">{brand}</span>
       </div>
       <p className="relative flex flex-wrap gap-x-4 text-lg font-semibold tabular-nums tracking-[0.12em] sm:text-xl">

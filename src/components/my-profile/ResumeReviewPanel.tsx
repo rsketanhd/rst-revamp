@@ -103,13 +103,13 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
       onClose={onClose}
       title="Review changes from your new resume"
       widthClassName="w-full max-w-[62.5rem]"
-      headerClassName="!h-16 bg-[#454A75]"
+      headerClassName="!h-16 bg-[var(--sx-primary-800)]"
       titleClassName="text-xl font-semibold text-white"
       bodyClassName="!px-6 sm:!px-8 !py-8"
       footerClassName="flex-wrap items-center justify-between !px-6 sm:!px-8 !py-5"
       footer={
         <>
-          <p className="text-[15px] text-[#1F1B4D]">
+          <p className="text-[15px] text-[var(--sx-neutral-800)]">
             <span className="font-bold">
               {selectedKeys.length} {selectedKeys.length === 1 ? 'field' : 'fields'}
             </span>{' '}
@@ -123,7 +123,7 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-10 items-center justify-center rounded-md border border-[#2D2061] bg-white px-4 text-[15px] font-semibold text-[#2D2061] transition-colors hover:bg-[#F7F6FA]"
+              className="inline-flex h-10 items-center justify-center rounded-md border border-[var(--sx-neutral-900)] bg-white px-4 text-[15px] font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
             >
               Cancel - Keep resume as document only
             </button>
@@ -131,7 +131,7 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
               type="button"
               onClick={() => setConfirmOpen(true)}
               disabled={nothingSelected}
-              className="inline-flex h-10 items-center justify-center rounded-md bg-[#2D2061] px-4 text-[15px] font-semibold text-white transition-colors hover:bg-[#241a52] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-10 items-center justify-center rounded-md bg-[var(--sx-action)] px-4 text-[15px] font-semibold text-white transition-colors hover:bg-[var(--sx-action-hover)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Apply Selected to Profile
             </button>
@@ -142,15 +142,15 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
       <div className="overflow-x-auto">
         <div className="min-w-[52rem]">
           {/* Summary + bulk actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E6F0] bg-[#F5F6FA] px-4 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--sx-neutral-200)] bg-white px-4 py-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-[#E3F5EA] px-3 py-1.5 text-[13px] font-medium text-[#15803D]">
+              <span className="rounded-full bg-[var(--sx-success-50)] px-3 py-1.5 text-[13px] font-medium text-[var(--sx-success-600)]">
                 {emptyCount} empty fields to fill
               </span>
-              <span className="rounded-full bg-[#FDEFDF] px-3 py-1.5 text-[13px] font-medium text-[#E0752B]">
+              <span className="rounded-full bg-[var(--sx-warning-50)] px-3 py-1.5 text-[13px] font-medium text-[var(--sx-warning-500)]">
                 {conflictCount} conflicts
               </span>
-              <span className="rounded-full bg-[#EFEFF3] px-3 py-1.5 text-[13px] font-medium text-[#8B8B9E]">
+              <span className="rounded-full bg-[var(--sx-neutral-100)] px-3 py-1.5 text-[13px] font-medium text-[var(--sx-neutral-500)]">
                 {sameCount} unchanged
               </span>
             </div>
@@ -158,14 +158,14 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
               <button
                 type="button"
                 onClick={() => setAll(true)}
-                className="text-sm font-semibold text-[#1F1B4D] hover:underline"
+                className="text-sm font-semibold text-[var(--sx-neutral-800)] hover:underline"
               >
                 Use resume for all
               </button>
               <button
                 type="button"
                 onClick={() => setAll(false)}
-                className="text-sm font-semibold text-[#1F1B4D] hover:underline"
+                className="text-sm font-semibold text-[var(--sx-neutral-800)] hover:underline"
               >
                 Keep all mine
               </button>
@@ -176,7 +176,7 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
           <div
             className={cn(
               GRID,
-              'border-b border-[#E8E6F0] py-4 text-xs font-semibold uppercase tracking-[0.02em] text-[#8B8B9E]',
+              'border-b border-[var(--sx-neutral-200)] py-4 text-xs font-semibold uppercase tracking-[0.02em] text-[var(--sx-neutral-500)]',
             )}
           >
             <span>Field</span>
@@ -204,12 +204,12 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
           {newSkills.length > 0 ? (
             <section className="mt-6">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="text-base font-semibold text-[#2D2061]">Skills</h3>
-                <p className="text-[13px] text-[#6B6B80]">
+                <h3 className="text-base font-semibold text-[var(--sx-neutral-900)]">Skills</h3>
+                <p className="text-[13px] text-[var(--sx-neutral-600)]">
                   New skills found in your resume — click to include or skip
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2 rounded-xl bg-[#F7F7FA] p-4">
+              <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4 border border-line">
                 {newSkills.map((skill) => {
                   const on = skillPicks.includes(skill)
                   return (
@@ -221,8 +221,8 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
                       className={cn(
                         'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors',
                         on
-                          ? 'border-[#2D2061] bg-white text-[#2D2061]'
-                          : 'border-[#E4E3EA] bg-[#EFEFF3] text-[#8B8B9E] hover:text-[#6B6B80]',
+                          ? 'border-[var(--sx-neutral-900)] bg-white text-[var(--sx-neutral-900)]'
+                          : 'border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-600)]',
                       )}
                     >
                       {on ? (
@@ -245,7 +245,7 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
         className="max-w-lg"
         zClassName="z-[70]"
       >
-        <p className="text-sm leading-relaxed text-[#4A4A5A]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           These values from your resume will replace what&apos;s on your
           profile. Everything else stays as it is.
         </p>
@@ -256,15 +256,15 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
             return (
               <li
                 key={key}
-                className="rounded-lg bg-[#F7F7FA] px-3 py-2 text-sm"
+                className="rounded-lg bg-white px-3 py-2 text-sm border border-line"
               >
-                <p className="font-semibold text-[#1F1B4D]">{field.label}</p>
+                <p className="font-semibold text-[var(--sx-neutral-800)]">{field.label}</p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[13px]">
-                  <span className="text-[#8B8B9E] line-through">
+                  <span className="text-[var(--sx-neutral-500)] line-through">
                     {field.current || 'Not set'}
                   </span>
-                  <ArrowRight className="size-3.5 text-[#A0A0B2]" aria-hidden="true" />
-                  <span className="font-medium text-[#2D2061]">
+                  <ArrowRight className="size-3.5 text-[var(--sx-neutral-400)]" aria-hidden="true" />
+                  <span className="font-medium text-[var(--sx-neutral-900)]">
                     {choices[key]?.value.trim() || '—'}
                   </span>
                 </p>
@@ -272,12 +272,12 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
             )
           })}
           {pickedSkills.length > 0 ? (
-            <li className="rounded-lg bg-[#F7F7FA] px-3 py-2 text-sm">
-              <p className="font-semibold text-[#1F1B4D]">
+            <li className="rounded-lg bg-white px-3 py-2 text-sm border border-line">
+              <p className="font-semibold text-[var(--sx-neutral-800)]">
                 Add {pickedSkills.length}{' '}
                 {pickedSkills.length === 1 ? 'skill' : 'skills'}
               </p>
-              <p className="mt-0.5 text-[13px] text-[#2D2061]">
+              <p className="mt-0.5 text-[13px] text-[var(--sx-neutral-900)]">
                 {pickedSkills.join(', ')}
               </p>
             </li>
@@ -288,14 +288,14 @@ export function ResumeReviewPanel({ open, onClose, onApply }: ResumeReviewPanelP
             type="button"
             variant="outline"
             onClick={() => setConfirmOpen(false)}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Go Back
           </Button>
           <Button
             type="button"
             onClick={handleApply}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Yes, Apply Changes
           </Button>
@@ -323,31 +323,31 @@ function FieldSection({
   return (
     <section className="mt-6">
       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h3 className="text-base font-semibold text-[#2D2061]">{title}</h3>
-        <p className="text-[13px] text-[#6B6B80]">{note}</p>
+        <h3 className="text-base font-semibold text-[var(--sx-neutral-900)]">{title}</h3>
+        <p className="text-[13px] text-[var(--sx-neutral-600)]">{note}</p>
       </div>
-      <div className="rounded-xl bg-[#F7F7FA] px-4">
+      <div className="rounded-xl bg-white px-4 border border-line">
         {fields.map((field) => {
           const choice = choices[field.key]
           const editable = field.status !== 'same'
           return (
             <div
               key={field.key}
-              className={cn(GRID, 'border-b border-[#E8E6F0] py-4 last:border-b-0')}
+              className={cn(GRID, 'border-b border-[var(--sx-neutral-200)] py-4 last:border-b-0')}
             >
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#1F1B4D]">{field.label}</p>
-                {hint ? <p className="text-xs text-[#8B8B9E]">{hint}</p> : null}
+                <p className="text-sm font-semibold text-[var(--sx-neutral-800)]">{field.label}</p>
+                {hint ? <p className="text-xs text-[var(--sx-neutral-500)]">{hint}</p> : null}
                 {field.status === 'empty' ? (
-                  <FieldStatus className="bg-[#E3F5EA] text-[#15803D]">
+                  <FieldStatus className="bg-[var(--sx-success-50)] text-[var(--sx-success-600)]">
                     Empty field to fill
                   </FieldStatus>
                 ) : field.status === 'conflict' ? (
-                  <FieldStatus className="bg-[#FDEFDF] text-[#E0752B]">
+                  <FieldStatus className="bg-[var(--sx-warning-50)] text-[var(--sx-warning-500)]">
                     Conflict
                   </FieldStatus>
                 ) : (
-                  <FieldStatus className="bg-[#EFEFF3] text-[#8B8B9E]">
+                  <FieldStatus className="bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-500)]">
                     No change
                   </FieldStatus>
                 )}
@@ -358,7 +358,7 @@ function FieldSection({
                   value={choice.value}
                   onChange={(e) => onChoice(field.key, { value: e.target.value })}
                   aria-label={`${field.label} from new resume`}
-                  className="h-10 w-full rounded-md border border-[#D5D2E2] bg-white px-3 text-sm text-[#2A2740] outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
               ) : (
                 <ValueBox value={field.resume} />
@@ -371,9 +371,9 @@ function FieldSection({
                     onChange={(useResume) => onChoice(field.key, { useResume })}
                   />
                 ) : (
-                  <span className="inline-flex items-center gap-2 text-[13px] text-[#A0A0B2]">
+                  <span className="inline-flex items-center gap-2 text-[13px] text-[var(--sx-neutral-400)]">
                     <CircleCheck
-                      className="size-4 fill-[#22A45A] text-white"
+                      className="size-4 fill-[var(--sx-success-500)] text-white"
                       strokeWidth={2.25}
                       aria-hidden="true"
                     />
@@ -412,8 +412,8 @@ function ValueBox({ value, placeholder = '—' }: { value: string; placeholder?:
   return (
     <div
       className={cn(
-        'flex h-10 min-w-0 items-center truncate rounded-md border border-[#E4E3EA] bg-[#EDEDF0] px-3 text-sm',
-        value ? 'text-[#6B6B80]' : 'italic text-[#A0A0B2]',
+        'flex h-10 min-w-0 items-center truncate rounded-md border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-100)] px-3 text-sm',
+        value ? 'text-[var(--sx-neutral-600)]' : 'italic text-[var(--sx-neutral-400)]',
       )}
     >
       {value || placeholder}
@@ -438,8 +438,8 @@ function ChoiceToggle({
       className={cn(
         'inline-flex h-7 items-center whitespace-nowrap rounded px-2 text-xs font-medium transition-colors',
         active
-          ? 'bg-white text-[#1F1B4D] shadow-[0_1px_2px_rgba(26,22,56,0.12)]'
-          : 'text-[#4A4760] hover:text-[#1F1B4D]',
+          ? 'bg-white text-[var(--sx-neutral-800)] shadow-[0_1px_2px_rgba(22,22,22,0.12)]'
+          : 'text-[var(--sx-neutral-700)] hover:text-[var(--sx-neutral-800)]',
       )}
     >
       {text}
@@ -449,7 +449,7 @@ function ChoiceToggle({
     <div
       role="group"
       aria-label={`${label}: keep mine or use resume`}
-      className="inline-flex shrink-0 flex-nowrap rounded-md bg-[#E4E3EA] p-1"
+      className="inline-flex shrink-0 flex-nowrap rounded-md bg-[var(--sx-neutral-200)] p-1"
     >
       {option(!useResume, 'Keep mine', false)}
       {option(useResume, 'Use resume', true)}

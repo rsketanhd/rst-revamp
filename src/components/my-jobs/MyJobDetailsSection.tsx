@@ -51,14 +51,14 @@ export function MyJobDetailsSection({
   return (
     <section
       className={cn(
-        'flex min-h-0 min-w-0 flex-col rounded-xl border border-[#E8E6F0] bg-white',
+        'flex min-h-0 min-w-0 flex-col rounded-xl border border-[var(--sx-neutral-200)] bg-white',
         className,
       )}
     >
       {!job ? (
         <div className="flex flex-1 items-center justify-center p-6">
-          <div className="max-w-sm rounded-lg border border-dashed border-[#E0DDEA] bg-[#FAFAFC] px-6 py-12 text-center">
-            <p className="text-sm text-[#8B8B9E]">
+          <div className="max-w-sm rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+            <p className="text-sm text-[var(--sx-neutral-500)]">
               Select a job from the list to view details.
             </p>
           </div>
@@ -69,12 +69,12 @@ export function MyJobDetailsSection({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg font-bold text-[#2D2061] sm:text-xl">
+                  <h2 className="text-lg font-bold text-[var(--sx-neutral-900)] sm:text-xl">
                     {job.title}
                   </h2>
                   {applied ? <AppliedStatusBadge /> : null}
                 </div>
-                <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">
                   {job.company}
                 </p>
               </div>
@@ -95,19 +95,19 @@ export function MyJobDetailsSection({
                 />
               </div>
             </div>
-            <div className="mt-4 border-t border-[#ECEAF3]" />
+            <div className="mt-4 border-t border-[var(--sx-neutral-100)]" />
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6 sm:px-6">
-            <h3 className="text-sm font-bold text-[#2D2061]">Job Descriptions</h3>
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Job Descriptions</h3>
 
             <div className="mt-4 flex flex-col gap-5">
               {job.descriptionSections.map((section) => (
                 <div key={section.id}>
-                  <h4 className="text-sm font-semibold text-[#1A9B8A]">
+                  <h4 className="text-sm font-semibold text-[var(--sx-success-500)]">
                     {section.title}
                   </h4>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#5c5878]">
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--sx-neutral-600)]">
                     {section.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -124,7 +124,7 @@ export function MyJobDetailsSection({
 
 function AppliedStatusBadge() {
   return (
-    <span className="inline-flex items-center rounded-full bg-[#E7F6EC] px-2.5 py-1 text-[11px] font-semibold leading-none text-[#1B7A3D]">
+    <span className="inline-flex items-center rounded-full bg-[var(--sx-success-50)] px-2.5 py-1 text-[11px] font-semibold leading-none text-[var(--sx-success-600)]">
       Applied
     </span>
   )
@@ -147,7 +147,7 @@ function ApplyActionButton({
           variant="primary"
           size="sm"
           onClick={onApply}
-          className="!rounded-md bg-[#2D2061] px-4 font-semibold hover:bg-[#241a52]"
+          className="!rounded-md bg-[var(--sx-action)] px-4 font-semibold hover:bg-[var(--sx-action-hover)]"
         >
           Apply Now
         </Button>

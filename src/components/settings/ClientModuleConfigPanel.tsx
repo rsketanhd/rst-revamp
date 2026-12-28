@@ -88,7 +88,7 @@ const INITIAL_FIELDS: FormFieldConfig[] = [
 ]
 
 const checkboxClass =
-  'size-4 cursor-pointer rounded border-[#C8C5D6] accent-[#2563EB]'
+  'size-4 cursor-pointer rounded border-[var(--sx-neutral-300)] accent-[var(--sx-info-500)]'
 
 /**
  * Admin Panel → Client Module → Configure side panel.
@@ -143,12 +143,12 @@ export function ClientModuleConfigPanel({
       onClose={onClose}
       title="Client Module Configuration"
       widthClassName="w-full max-w-[44rem]"
-      bodyClassName="bg-[#F0F0F4] px-4 py-4 sm:px-5"
+      bodyClassName="bg-[var(--sx-neutral-100)] px-4 py-4 sm:px-5"
     >
       <div className="flex flex-col gap-4">
         {/* Module configuration card */}
-        <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-4 shadow-sm sm:p-5">
-          <h3 className="mb-4 text-sm font-bold text-[#2A2740]">
+        <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm sm:p-5">
+          <h3 className="mb-4 text-sm font-bold text-[var(--sx-neutral-900)]">
             Client Module Configuration
           </h3>
 
@@ -179,7 +179,7 @@ export function ClientModuleConfigPanel({
               <span className={cn(labelClass, 'inline-flex items-center gap-1')}>
                 Client Subdomain Prefix
                 <HelpCircle
-                  className="size-3.5 text-[#8B8B9E]"
+                  className="size-3.5 text-[var(--sx-neutral-500)]"
                   strokeWidth={2}
                   aria-hidden="true"
                 />
@@ -200,7 +200,7 @@ export function ClientModuleConfigPanel({
 
           <div className="mt-5">
             <span className={labelClass}>Field Visibility Configuration</span>
-            <div className="mt-2 rounded-lg border border-[#E4E1EE] bg-[#FAFAFC] px-3.5 py-3">
+            <div className="mt-2 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3">
               <label className="inline-flex cursor-pointer items-center gap-2.5">
                 <input
                   type="checkbox"
@@ -208,7 +208,7 @@ export function ClientModuleConfigPanel({
                   onChange={(e) => setShowEndClientTab(e.target.checked)}
                   className={checkboxClass}
                 />
-                <span className="text-sm font-medium text-[#2A2740]">
+                <span className="text-sm font-medium text-[var(--sx-neutral-900)]">
                   Show End Client Details Tab
                 </span>
               </label>
@@ -219,7 +219,7 @@ export function ClientModuleConfigPanel({
             <Button
               type="button"
               onClick={onClose}
-              className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Save
             </Button>
@@ -227,38 +227,38 @@ export function ClientModuleConfigPanel({
         </section>
 
         {/* Form fields configuration card */}
-        <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-4 shadow-sm sm:p-5">
-          <h3 className="mb-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#2A2740]">
+        <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm sm:p-5">
+          <h3 className="mb-1 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sx-neutral-900)]">
             Submission Form Fields Configuration
             <HelpCircle
-              className="size-3.5 text-[#8B8B9E]"
+              className="size-3.5 text-[var(--sx-neutral-500)]"
               strokeWidth={2}
               aria-hidden="true"
             />
           </h3>
 
-          <div className="mt-4 overflow-hidden rounded-lg border border-[#E8E6F0]">
-            <div className="grid grid-cols-[minmax(0,1fr)_5rem_5.5rem] gap-2 border-b border-[#E8E6F0] bg-[#F7F6FA] px-3 py-2.5 sm:grid-cols-[minmax(0,1fr)_6rem_6.5rem]">
-              <span className="text-xs font-semibold text-[#6B6B80]">
+          <div className="mt-4 overflow-hidden rounded-lg border border-[var(--sx-neutral-200)]">
+            <div className="grid grid-cols-[minmax(0,1fr)_5rem_5.5rem] gap-2 border-b border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-3 py-2.5 sm:grid-cols-[minmax(0,1fr)_6rem_6.5rem]">
+              <span className="text-xs font-semibold text-[var(--sx-neutral-600)]">
                 Field Name
               </span>
-              <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#6B6B80]">
+              <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[var(--sx-neutral-600)]">
                 Display
-                <HelpCircle className="size-3 text-[#A0A0B2]" aria-hidden="true" />
+                <HelpCircle className="size-3 text-[var(--sx-neutral-400)]" aria-hidden="true" />
               </span>
-              <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#6B6B80]">
+              <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[var(--sx-neutral-600)]">
                 Mandatory
-                <HelpCircle className="size-3 text-[#A0A0B2]" aria-hidden="true" />
+                <HelpCircle className="size-3 text-[var(--sx-neutral-400)]" aria-hidden="true" />
               </span>
             </div>
 
-            <ul className="divide-y divide-[#F0EEF5]">
+            <ul className="divide-y divide-[var(--sx-neutral-100)]">
               {fields.map((field) => (
                 <li
                   key={field.id}
                   className="grid grid-cols-[minmax(0,1fr)_5rem_5.5rem] items-center gap-2 px-3 py-2.5 sm:grid-cols-[minmax(0,1fr)_6rem_6.5rem]"
                 >
-                  <span className="truncate text-sm text-[#2A2740]">
+                  <span className="truncate text-sm text-[var(--sx-neutral-900)]">
                     {field.name}
                   </span>
                   <span className="flex justify-center">
@@ -292,7 +292,7 @@ export function ClientModuleConfigPanel({
             <Button
               type="button"
               onClick={onClose}
-              className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Save
             </Button>
@@ -304,7 +304,7 @@ export function ClientModuleConfigPanel({
 }
 
 const labelClass =
-  'text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]'
+  'text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]'
 
 const inputClass =
-  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'

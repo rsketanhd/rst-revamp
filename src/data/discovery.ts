@@ -753,12 +753,12 @@ export function saveDiscoverySource(source: DiscoverySource) {
 }
 
 export const AVATAR_TONES = [
-  'bg-[#E8E4F8] text-[#2D2061]',
-  'bg-[#DCEBFA] text-[#1E4B8A]',
-  'bg-[#E4F4EC] text-[#1F6B45]',
-  'bg-[#FCE8E0] text-[#A8472A]',
-  'bg-[#F5E8F7] text-[#7A2B8A]',
-  'bg-[#E8F3F5] text-[#1F5F6B]',
+  'bg-[var(--sx-neutral-200)] text-[var(--sx-neutral-900)]',
+  'bg-[var(--sx-info-50)] text-[var(--sx-info-700)]',
+  'bg-[var(--sx-success-50)] text-[var(--sx-success-700)]',
+  'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+  'bg-[var(--sx-neutral-100)] text-[var(--sx-success-700)]',
 ]
 
 export function candidateInitials(name: string): string {

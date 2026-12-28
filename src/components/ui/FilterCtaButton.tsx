@@ -13,7 +13,7 @@ export type FilterCtaButtonProps = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>
 
 const COUNT_BADGE =
-  'inline-flex min-w-5 items-center justify-center rounded-full bg-[#2D2061] px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white'
+  'inline-flex min-w-5 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white'
 
 /**
  * Shared Filter / Filter By / More Filters CTA.
@@ -45,9 +45,9 @@ export function FilterCtaButton({
       aria-label={resolvedAriaLabel}
       className={cn(
         'relative inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-medium transition-colors',
-        'border-[#2D2061]/25 bg-white text-[#2D2061] shadow-[0_1px_2px_rgba(45,32,97,0.04)] hover:bg-[#faf9fd]',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25',
-        active && 'border-[#2D2061]/40',
+        'border-[var(--sx-neutral-900)]/25 bg-white text-[var(--sx-neutral-900)] shadow-[0_1px_2px_rgba(22,22,22,0.04)] hover:bg-[var(--sx-neutral-50)]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25',
+        active && 'border-[var(--sx-neutral-900)]/40',
         className,
       )}
       {...rest}

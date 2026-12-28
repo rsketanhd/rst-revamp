@@ -25,18 +25,18 @@ export function MyJobsListPanel({
   return (
     <aside
       className={cn(
-        'flex min-h-0 min-w-0 flex-col rounded-xl bg-[#F4F5F8] p-3',
+        'flex min-h-0 min-w-0 flex-col rounded-xl bg-white p-3',
         className,
       )}
     >
-      <p className="shrink-0 px-1 pb-2.5 text-xs font-semibold text-[#8B8B9E]">
+      <p className="shrink-0 px-1 pb-2.5 text-xs font-semibold text-[var(--sx-neutral-500)]">
         Total {totalCount} Jobs
       </p>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {jobs.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E0DDEA] bg-white px-4 py-10 text-center">
-            <p className="text-sm text-[#8B8B9E]">
+          <div className="rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-10 text-center">
+            <p className="text-sm text-[var(--sx-neutral-500)]">
               No jobs match your search or filters.
             </p>
           </div>

@@ -22,6 +22,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2",
+    "sparxs-ui": "file:vendor/sparxs-ui-1.0.0.tgz",
     "tailwindcss": "^4.3.3"
   }
 }

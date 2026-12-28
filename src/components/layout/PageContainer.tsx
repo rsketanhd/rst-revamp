@@ -4,21 +4,21 @@ import { AppTopBar } from '../ui/AppTopBar'
 
 export type PageContainerProps = {
   children: ReactNode
-  /** Extra classes on the outer page shell (always white). */
+  /** Extra classes on the outer page shell (SparXs page colour). */
   className?: string
   /**
    * Classes for the scrollable content area under the top bar.
    * Default provides standard page padding.
    */
   contentClassName?: string
-  /** When false, only the white shell is rendered (no AppTopBar). */
+  /** When false, only the page shell is rendered (no AppTopBar). */
   showTopBar?: boolean
 }
 
 /**
  * Standard authenticated page shell.
  *
- * Always uses a **white** page background so every screen (and future pages)
+ * Always uses the SparXs page background so every screen (and future pages)
  * stays consistent with Dashboard / Create Job. Prefer this wrapper for all
  * new routes under `AppShell`.
  *
@@ -33,14 +33,14 @@ export function PageContainer({
   return (
     <div
       className={cn(
-        'flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-white',
+        'flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-page',
         className,
       )}
     >
       {showTopBar ? <AppTopBar /> : null}
       <div
         className={cn(
-          'flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-white p-3 sm:p-5 lg:p-8',
+          'flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-page p-3 sm:p-5 lg:p-8',
           contentClassName,
         )}
       >

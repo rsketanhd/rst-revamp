@@ -47,7 +47,7 @@ export function DiscoveryFiltersPanel({
             type="button"
             variant="outline"
             onClick={onReset}
-            className="!h-10 !rounded-md border-[#d5d2e2] px-4 text-sm font-medium text-[#2D2061]"
+            className="!h-10 !rounded-md border-[var(--sx-neutral-300)] px-4 text-sm font-medium text-[var(--sx-neutral-900)]"
           >
             Reset
           </Button>
@@ -57,7 +57,7 @@ export function DiscoveryFiltersPanel({
               onApply()
               onClose()
             }}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Apply Filters
           </Button>
@@ -65,13 +65,13 @@ export function DiscoveryFiltersPanel({
       }
     >
       <div className="flex flex-col gap-5">
-        <p className="text-sm leading-relaxed text-[#6B6B80]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
           Refine the candidate list. Changes apply when you click Apply Filters.
         </p>
 
         <div className="grid grid-cols-2 gap-3">
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
               Min Experience (yrs)
             </span>
             <input
@@ -86,7 +86,7 @@ export function DiscoveryFiltersPanel({
             />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
               Max Experience (yrs)
             </span>
             <input
@@ -103,7 +103,7 @@ export function DiscoveryFiltersPanel({
         </div>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
             Location
           </span>
           <input
@@ -116,7 +116,7 @@ export function DiscoveryFiltersPanel({
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
             Skills
           </span>
           <input
@@ -149,7 +149,7 @@ export function DiscoveryFiltersPanel({
         />
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
             Min Match Score ({filters.minScore})
           </span>
           <input
@@ -158,7 +158,7 @@ export function DiscoveryFiltersPanel({
             max={100}
             value={filters.minScore}
             onChange={(e) => patch({ minScore: Number(e.target.value) })}
-            className="w-full accent-[#2D2061]"
+            className="w-full accent-[var(--sx-neutral-900)]"
           />
         </label>
       </div>
@@ -167,4 +167,4 @@ export function DiscoveryFiltersPanel({
 }
 
 const inputClass =
-  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'

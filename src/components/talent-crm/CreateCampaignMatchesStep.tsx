@@ -47,8 +47,8 @@ function cardClass(active: boolean): string {
   return cn(
     'rounded-xl border p-4 text-left transition-colors',
     active
-      ? 'border-[#9B8BC8] bg-[#F5F2FB]'
-      : 'border-[#E4E1EE] bg-white hover:border-[#9B8BC8]/50 hover:bg-[#FAF9FC]',
+      ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
+      : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-primary-400)]/50 hover:bg-[var(--sx-neutral-50)]',
   )
 }
 
@@ -72,22 +72,22 @@ export function CreateCampaignMatchesStep({
 }: CreateCampaignMatchesStepProps) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#F0ECF8] px-3 py-1.5">
+      <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--sx-neutral-100)] px-3 py-1.5">
         <Info
-          className="size-3.5 text-[#6B5A9E]"
+          className="size-3.5 text-[var(--sx-primary-600)]"
           strokeWidth={2}
           aria-hidden="true"
         />
-        <span className="text-xs font-semibold text-[#6B5A9E]">
+        <span className="text-xs font-semibold text-[var(--sx-primary-600)]">
           Similar Campaigns Detected
         </span>
       </div>
 
       <div>
-        <h2 className="text-lg font-bold text-[#1a1a2e]">
+        <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
           We found existing Campaigns that match your description
         </h2>
-        <p className="mt-1 text-sm text-[#8B8B9E]">
+        <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
           Would you like to use one of these as a template or continue creating a
           new one?
         </p>
@@ -102,12 +102,12 @@ export function CreateCampaignMatchesStep({
                 onClick={() => onToggleCampaign(campaign.id)}
                 className={cardClass(active)}
               >
-                <span className="block text-sm font-semibold text-[#1a1a2e]">
+                <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
                   {campaign.name}
                 </span>
-                <span className="mt-1.5 block text-xs text-[#6B6B80]">
+                <span className="mt-1.5 block text-xs text-[var(--sx-neutral-600)]">
                   Match Score:{' '}
-                  <span className="font-semibold text-[#22A45A]">
+                  <span className="font-semibold text-[var(--sx-success-500)]">
                     {campaign.matchPercent}%
                   </span>
                 </span>
@@ -118,7 +118,7 @@ export function CreateCampaignMatchesStep({
       </div>
 
       <div>
-        <h3 className="text-base font-bold text-[#1a1a2e]">
+        <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
           Refine Campaign Criteria
         </h3>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">

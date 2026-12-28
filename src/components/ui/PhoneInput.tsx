@@ -153,7 +153,7 @@ export function PhoneInput({
       </div>
 
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs text-[#C2334A]">
+        <p id={`${inputId}-error`} className="text-xs text-[var(--sx-danger-500)]">
           {error}
         </p>
       ) : null}

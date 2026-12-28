@@ -65,7 +65,7 @@ const CATEGORIES: KnowledgeCategory[] = [
     id: 'getting-started',
     title: 'Getting Started',
     icon: Lightbulb,
-    iconClassName: 'bg-[#E8F1FE] text-[#2F6FD6]',
+    iconClassName: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
     totalCount: 10,
     articles: [
       'Welcome to Recruitment SMART',
@@ -79,7 +79,7 @@ const CATEGORIES: KnowledgeCategory[] = [
     id: 'candidates-jobs',
     title: 'Candidates & Jobs',
     icon: Users,
-    iconClassName: 'bg-[#FEE8E8] text-[#C44B4B]',
+    iconClassName: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
     totalCount: 12,
     articles: [
       'Import Candidates',
@@ -93,7 +93,7 @@ const CATEGORIES: KnowledgeCategory[] = [
     id: 'interviews-ai',
     title: 'Interviews & AI',
     icon: Sparkles,
-    iconClassName: 'bg-[#E6F6EC] text-[#15803D]',
+    iconClassName: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
     totalCount: 9,
     articles: [
       'Build a Jeeves AI chat prescreen',
@@ -107,7 +107,7 @@ const CATEGORIES: KnowledgeCategory[] = [
     id: 'offers-reports',
     title: 'Offers & Reports',
     icon: Briefcase,
-    iconClassName: 'bg-[#FEF3C7] text-[#B45309]',
+    iconClassName: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
     totalCount: 8,
     articles: [
       'Offer Management: list and Create Offer',
@@ -149,12 +149,12 @@ export function KnowledgebasePage() {
 
   return (
     <PageContainer contentClassName="!gap-0 !p-0">
-      <header className="border-b border-[#ECEAF3] bg-white px-4 pt-5 sm:px-6 lg:px-8">
+      <header className="border-b border-[var(--sx-neutral-100)] bg-white px-4 pt-5 sm:px-6 lg:px-8">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold tracking-tight text-[#1A1A2E] sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-[var(--sx-neutral-900)] sm:text-2xl">
             Knowledge Base
           </h1>
-          <p className="mt-1 text-sm text-[#6B6B80]">
+          <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
             Guides for every module and what&apos;s new in Recruitment Smart.
           </p>
         </div>
@@ -208,13 +208,13 @@ function TabButton({
       onClick={onClick}
       className={cn(
         'relative inline-flex items-center gap-1.5 pb-3 text-sm font-semibold transition-colors',
-        active ? 'text-[#2D2061]' : 'text-[#8B8B9E] hover:text-[#2D2061]',
+        active ? 'text-[var(--sx-neutral-900)]' : 'text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
       )}
     >
       {icon}
       {label}
       {active ? (
-        <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#2D2061]" />
+        <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--sx-neutral-900)]" />
       ) : null}
     </button>
   )
@@ -286,12 +286,12 @@ function GuidesTab() {
 
   return (
     <>
-      <div className="border-b border-[#DDE5F5] bg-[#EEF4FC]">
+      <div className="border-b border-[var(--sx-neutral-200)] bg-[var(--sx-info-50)]">
         <div className="mx-auto flex max-w-3xl flex-col items-center px-4 py-8 text-center sm:px-6 sm:py-10">
-          <h2 className="text-xl font-bold tracking-tight text-[#1A1A2E] sm:text-2xl">
+          <h2 className="text-xl font-bold tracking-tight text-[var(--sx-neutral-900)] sm:text-2xl">
             You have questions? We have Answers!
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#6B6B80]">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--sx-neutral-600)]">
             Search guides, FAQs, and videos to get the most from Recruitment
             SMART.
           </p>
@@ -305,7 +305,7 @@ function GuidesTab() {
             </label>
             <div className="relative min-w-0 flex-1">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#A0A0B2]"
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-400)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -320,23 +320,23 @@ function GuidesTab() {
                   setViewAllCategoryId(null)
                 }}
                 className={cn(
-                  'h-12 w-full border border-[#D5D2E2] bg-white pl-10 pr-3.5 text-sm text-[#2D2061]',
+                  'h-12 w-full border border-[var(--sx-neutral-300)] bg-white pl-10 pr-3.5 text-sm text-[var(--sx-neutral-900)]',
                   'rounded-[8px] sm:rounded-r-none sm:border-r-0',
-                  'outline-none transition-colors placeholder:text-[#A0A0B2]',
-                  'focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10 sm:focus:ring-0',
+                  'outline-none transition-colors placeholder:text-[var(--sx-neutral-400)]',
+                  'focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10 sm:focus:ring-0',
                 )}
               />
             </div>
             <Button
               type="submit"
-              className="!h-12 !rounded-[8px] !bg-[#2D2061] !px-6 text-sm font-semibold text-white hover:!bg-[#241a52] sm:!rounded-l-none"
+              className="!h-12 !rounded-[8px] !bg-[var(--sx-action)] !px-6 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] sm:!rounded-l-none"
             >
               Search
             </Button>
           </form>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs font-medium text-[#6B6B80]">Popular:</span>
+            <span className="text-xs font-medium text-[var(--sx-neutral-600)]">Popular:</span>
             {POPULAR_TAGS.map((tag) => {
               const selected = activeTag === tag || query === tag
               return (
@@ -347,8 +347,8 @@ function GuidesTab() {
                   className={cn(
                     'rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
                     selected
-                      ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                      : 'border-[#C5CDDE] bg-white/70 text-[#2D2061] hover:border-[#2D2061] hover:bg-white',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                      : 'border-[var(--sx-neutral-300)] bg-white/70 text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-900)] hover:bg-white',
                   )}
                 >
                   {tag}
@@ -370,13 +370,13 @@ function GuidesTab() {
             />
           ) : (
             <>
-              <h2 className="mb-4 text-lg font-bold text-[#2D2061]">
+              <h2 className="mb-4 text-lg font-bold text-[var(--sx-neutral-900)]">
                 Browse By Module
               </h2>
               {filteredCategories.every(
                 (category) => category.articles.length === 0,
               ) ? (
-                <p className="rounded-[8px] border border-[#E4E1EE] bg-[#F8F9FB] px-4 py-8 text-center text-sm text-[#8B8B9E]">
+                <p className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
                   No articles match “{query.trim()}”. Try another search.
                 </p>
               ) : (
@@ -407,8 +407,8 @@ function GuidesTab() {
 
 function PopularArticlesCard() {
   return (
-    <section className="rounded-[10px] border border-[#E8E6F0] bg-white p-4 shadow-[0_4px_18px_rgba(45,32,97,0.05)] sm:p-5">
-      <h2 className="mb-3 text-[15px] font-bold text-[#2D2061]">
+    <section className="rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-4 shadow-[0_4px_18px_rgba(22,22,22,0.05)] sm:p-5">
+      <h2 className="mb-3 text-[15px] font-bold text-[var(--sx-neutral-900)]">
         Popular articles
       </h2>
       <ul className="flex flex-col gap-1">
@@ -416,16 +416,16 @@ function PopularArticlesCard() {
           <li key={article.id}>
             <Link
               to={`/knowledgebase/${article.id}`}
-              className="flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[#F7F8FB]"
+              className="flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[var(--sx-neutral-50)]"
             >
-              <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[#E8F1FE] text-[#2F6FD6]">
+              <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--sx-info-50)] text-[var(--sx-info-500)]">
                 <BookOpen className="size-3.5" strokeWidth={2} aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block text-sm font-medium leading-snug text-[#1A1A2E]">
+                <span className="block text-sm font-medium leading-snug text-[var(--sx-neutral-900)]">
                   {article.title}
                 </span>
-                <span className="mt-0.5 block text-xs text-[#8B8B9E]">
+                <span className="mt-0.5 block text-xs text-[var(--sx-neutral-500)]">
                   {article.readMins} min read
                 </span>
               </span>
@@ -439,24 +439,24 @@ function PopularArticlesCard() {
 
 function TrainingManualsCard() {
   return (
-    <section className="rounded-[10px] border border-[#E8E6F0] bg-white p-4 shadow-[0_4px_18px_rgba(45,32,97,0.05)] sm:p-5">
+    <section className="rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-4 shadow-[0_4px_18px_rgba(22,22,22,0.05)] sm:p-5">
       <div className="mb-2 flex items-center gap-2.5">
-        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-[#E8F1FE] text-[#2F6FD6]">
+        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-[var(--sx-info-50)] text-[var(--sx-info-500)]">
           <BookOpen className="size-4" strokeWidth={2} aria-hidden="true" />
         </span>
-        <h2 className="text-[15px] font-bold text-[#2D2061]">Training manuals</h2>
+        <h2 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">Training manuals</h2>
       </div>
-      <p className="mb-4 text-xs leading-relaxed text-[#8B8B9E]">
+      <p className="mb-4 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
         Every article comes from these manuals. Read them from the start or
         download the PDF. 50 articles.
       </p>
-      <ul className="divide-y divide-[#EEEDF3] border-t border-[#EEEDF3]">
+      <ul className="divide-y divide-[var(--sx-neutral-100)] border-t border-[var(--sx-neutral-100)]">
         {TRAINING_MANUALS.map((manual) => (
           <li
             key={manual.id}
             className="flex flex-wrap items-center justify-between gap-2 py-3"
           >
-            <span className="text-sm font-semibold text-[#2D2061]">
+            <span className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               {manual.title}
             </span>
             <button
@@ -466,7 +466,7 @@ function TrainingManualsCard() {
                   title: 'Training manuals',
                 })
               }
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D5D2E2] bg-white px-3 text-xs font-semibold text-[#2D2061] transition-colors hover:border-[#2D2061] hover:bg-[#F7F8FB]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               <Download className="size-3.5" strokeWidth={2} aria-hidden="true" />
               Download PDF ({manual.sizeMb} MB)
@@ -497,7 +497,7 @@ function CategoryCard({
   )
 
   return (
-    <article className="flex flex-col rounded-[10px] border border-[#E8E6F0] bg-white p-5 shadow-[0_4px_18px_rgba(45,32,97,0.06)]">
+    <article className="flex flex-col rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-5 shadow-[0_4px_18px_rgba(22,22,22,0.06)]">
       <div className="mb-4 flex items-center gap-2.5">
         <span
           className={cn(
@@ -507,10 +507,10 @@ function CategoryCard({
         >
           <Icon className="size-[1.125rem]" strokeWidth={2} aria-hidden="true" />
         </span>
-        <h2 className="min-w-0 flex-1 truncate text-[15px] font-bold text-[#1A1A2E]">
+        <h2 className="min-w-0 flex-1 truncate text-[15px] font-bold text-[var(--sx-neutral-900)]">
           {category.title}
         </h2>
-        <span className="shrink-0 text-sm text-[#A0A0B2]">({displayCount})</span>
+        <span className="shrink-0 text-sm text-[var(--sx-neutral-400)]">({displayCount})</span>
       </div>
 
       <ul className="flex flex-1 flex-col gap-2.5">
@@ -531,8 +531,8 @@ function CategoryCard({
         className={cn(
           'mt-5 inline-flex items-center gap-1.5 text-sm font-semibold transition-colors',
           activeArticle && category.articles.includes(activeArticle)
-            ? 'text-[#2F9BB5] hover:text-[#2489A1]'
-            : 'text-[#2D2061] hover:text-[#241a52]',
+            ? 'text-[var(--sx-success-500)] hover:text-[var(--sx-success-500)]'
+            : 'text-[var(--sx-neutral-900)] hover:text-[var(--sx-neutral-800)]',
         )}
       >
         View All
@@ -559,11 +559,11 @@ function CategoryArticlesView({
   const articles = source.articles
 
   return (
-    <section className="rounded-[10px] border border-[#E8E6F0] bg-white p-5 shadow-[0_4px_18px_rgba(45,32,97,0.06)] sm:p-6">
+    <section className="rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-5 shadow-[0_4px_18px_rgba(22,22,22,0.06)] sm:p-6">
       <button
         type="button"
         onClick={onBack}
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
       >
         <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
         Back to Browse By Module
@@ -579,14 +579,14 @@ function CategoryArticlesView({
           <Icon className="size-[1.125rem]" strokeWidth={2} aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h2 className="text-lg font-bold text-[#1A1A2E]">{category.title}</h2>
-          <p className="text-xs text-[#8B8B9E]">
+          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">{category.title}</h2>
+          <p className="text-xs text-[var(--sx-neutral-500)]">
             {articles.length} article{articles.length === 1 ? '' : 's'}
           </p>
         </div>
       </div>
 
-      <ul className="divide-y divide-[#EEEDF3] border-t border-[#EEEDF3]">
+      <ul className="divide-y divide-[var(--sx-neutral-100)] border-t border-[var(--sx-neutral-100)]">
         {articles.map((title) => (
           <li key={title} className="py-3 first:pt-3">
             <ArticleTitleButton
@@ -620,16 +620,16 @@ function ArticleTitleButton({
       className={cn(
         'group flex w-full items-start gap-2.5 text-left text-sm leading-snug transition-colors',
         active
-          ? 'font-medium text-[#2F9BB5]'
-          : 'text-[#5A5A72] hover:text-[#2D2061]',
+          ? 'font-medium text-[var(--sx-success-500)]'
+          : 'text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
       )}
     >
       <FileText
         className={cn(
           'mt-0.5 size-3.5 shrink-0',
           active
-            ? 'text-[#2F9BB5]'
-            : 'text-[#B8B5C9] group-hover:text-[#8B8B9E]',
+            ? 'text-[var(--sx-success-500)]'
+            : 'text-[var(--sx-neutral-400)] group-hover:text-[var(--sx-neutral-500)]',
         )}
         strokeWidth={1.75}
         aria-hidden="true"
@@ -637,7 +637,7 @@ function ArticleTitleButton({
       <span className="min-w-0 flex-1">{title}</span>
       {showArrow ? (
         <ArrowRight
-          className="mt-0.5 size-3.5 shrink-0 text-[#B8B5C9] group-hover:text-[#2D2061]"
+          className="mt-0.5 size-3.5 shrink-0 text-[var(--sx-neutral-400)] group-hover:text-[var(--sx-neutral-900)]"
           strokeWidth={2}
           aria-hidden="true"
         />

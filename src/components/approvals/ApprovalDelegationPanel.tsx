@@ -100,7 +100,7 @@ export function ApprovalDelegationPanel({
       }
     >
       <div className="flex flex-col gap-5">
-        <p className="text-sm leading-relaxed text-[#6B6B80]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
           Your delegate sees the job and offer approvals meant for you in
           “Waiting for me” and decides on your behalf. The history shows both
           names.

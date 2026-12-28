@@ -37,23 +37,23 @@ export const SCHEDULER_STATUS_META: Record<
 > = {
   new: {
     label: 'New',
-    className: 'bg-[#EEE8FA] text-[#5B4B9E]',
+    className: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
   },
   pending: {
     label: 'Pending',
-    className: 'bg-[#E8EDF5] text-[#5A6A8A]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]',
   },
   interviewReady: {
     label: 'Interview Ready',
-    className: 'bg-[#E3F0FF] text-[#1A6FD0]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
   },
   scheduled: {
     label: 'Scheduled',
-    className: 'bg-[#DFF0FC] text-[#0B7DB8]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
   },
   submittedToClient: {
     label: 'Submitted to Client',
-    className: 'bg-[#EEE8FA] text-[#5B4B9E]',
+    className: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
   },
 }
 

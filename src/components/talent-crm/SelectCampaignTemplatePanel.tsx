@@ -53,7 +53,7 @@ export function SelectCampaignTemplatePanel({
       onClose={onClose}
       title="Select Template"
       widthClassName="w-full max-w-[28rem]"
-      footerClassName="justify-stretch border-t border-[#ECEAF3]"
+      footerClassName="justify-stretch border-t border-[var(--sx-neutral-100)]"
       footer={
         <Button
           type="button"
@@ -61,18 +61,18 @@ export function SelectCampaignTemplatePanel({
             onClose()
             onCreateNew()
           }}
-          className="!h-11 w-full !rounded-md !bg-[#2D2061] text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-11 w-full !rounded-md !bg-[var(--sx-action)] text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Create New Template
         </Button>
       }
     >
       <div className="flex flex-col gap-4">
-        <p className="text-sm text-[#8B8B9E]">
+        <p className="text-sm text-[var(--sx-neutral-500)]">
           Choose an existing template or Create new one
         </p>
 
-        <div className="flex flex-col gap-3 rounded-xl bg-[#F5F5F8] p-3 sm:p-3.5">
+        <div className="flex flex-col gap-3 rounded-xl bg-white p-3 sm:p-3.5 border border-line">
           <label className="relative block">
             <span className="sr-only">Search and Select Template</span>
             <input
@@ -80,10 +80,10 @@ export function SelectCampaignTemplatePanel({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search and Select Template"
-              className="h-11 w-full rounded-lg border border-[#E4E1EE] bg-white py-2.5 pr-10 pl-3.5 text-sm text-[#1A1A2E] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061]/40 focus:ring-2 focus:ring-[#2D2061]/15"
+              className="h-11 w-full rounded-lg border border-[var(--sx-neutral-200)] bg-white py-2.5 pr-10 pl-3.5 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)]/40 focus:ring-2 focus:ring-[var(--sx-neutral-900)]/15"
             />
             <Search
-              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-[#A0A0B2]"
+              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-[var(--sx-neutral-400)]"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -91,7 +91,7 @@ export function SelectCampaignTemplatePanel({
 
           <ul className="flex flex-col gap-2.5" role="listbox" aria-label="Templates">
             {filtered.length === 0 ? (
-              <li className="rounded-lg border border-dashed border-[#DAD6E6] bg-white px-4 py-8 text-center text-sm text-[#8B8B9E]">
+              <li className="rounded-lg border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
                 No templates match your search.
               </li>
             ) : (
@@ -110,14 +110,14 @@ export function SelectCampaignTemplatePanel({
                       className={cn(
                         'flex w-full flex-col gap-1.5 rounded-lg border bg-white px-4 py-3.5 text-left transition-colors',
                         selected
-                          ? 'border-[#2D2061] ring-1 ring-[#2D2061]/20'
-                          : 'border-[#E4E1EE] hover:border-[#C9C4D8]',
+                          ? 'border-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-900)]/20'
+                          : 'border-[var(--sx-neutral-200)] hover:border-[var(--sx-neutral-300)]',
                       )}
                     >
-                      <span className="text-sm font-semibold text-[#1A1A2E]">
+                      <span className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                         {template.name}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs text-[#8B8B9E]">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-[var(--sx-neutral-500)]">
                         <Clock
                           className="size-3.5 shrink-0"
                           strokeWidth={1.75}

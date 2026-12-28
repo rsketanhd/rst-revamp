@@ -113,10 +113,10 @@ export function MaskingSettingsPanel() {
       title="Masking"
       description="Hide candidate details inside jobs. Only Super Users can change these settings."
     >
-      <div className="rounded-[8px] bg-[#F8F9FB] px-5 py-4 sm:px-6 sm:py-5">
+      <div className="rounded-[8px] bg-white px-5 py-4 sm:px-6 sm:py-5 border border-line">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-sm font-bold text-[#2D2061]">Hide Candidate Details</h3>
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Hide Candidate Details</h3>
           </div>
           <Switch
             checked={maskingOn}
@@ -133,10 +133,10 @@ export function MaskingSettingsPanel() {
         )}
         aria-disabled={!maskingOn}
       >
-        <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+        <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
           <div className="flex flex-col gap-5">
             <fieldset>
-              <legend className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2A2740]">
+              <legend className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sx-neutral-900)]">
                 Apply to
                 <InfoHint label="Choose which candidates and jobs masking applies to." />
               </legend>
@@ -163,18 +163,18 @@ export function MaskingSettingsPanel() {
                   onChange={setApplyTo}
                 />
               </div>
-              <p className="mt-2 text-xs text-[#8B8B9E]">
+              <p className="mt-2 text-xs text-[var(--sx-neutral-500)]">
                 Jobs created from now on. Existing jobs are not changed.
               </p>
             </fieldset>
 
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2A2740]">
+                <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sx-neutral-900)]">
                   Let recruiters switch it off for a job
                   <InfoHint label="Allow recruiters to turn masking off on individual jobs." />
                 </p>
-                <p className="mt-0.5 text-xs text-[#8B8B9E]">
+                <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
                   Useful when only some roles need blind hiring.
                 </p>
               </div>
@@ -210,7 +210,7 @@ export function MaskingSettingsPanel() {
                 type="button"
                 onClick={() => setAllHidden(true)}
                 disabled={!maskingOn}
-                className="h-8 rounded-md border border-[#D5D2E2] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#F7F6FB] disabled:opacity-50"
+                className="h-8 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] disabled:opacity-50"
               >
                 Hide all
               </button>
@@ -218,7 +218,7 @@ export function MaskingSettingsPanel() {
                 type="button"
                 onClick={() => setAllHidden(false)}
                 disabled={!maskingOn}
-                className="h-8 rounded-md border border-[#D5D2E2] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#F7F6FB] disabled:opacity-50"
+                className="h-8 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] disabled:opacity-50"
               >
                 Show all
               </button>
@@ -228,7 +228,7 @@ export function MaskingSettingsPanel() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E8E6F0] text-[11px] font-semibold tracking-wide text-[#8B8B9E] uppercase">
+                <tr className="border-b border-[var(--sx-neutral-200)] text-[11px] font-semibold tracking-wide text-[var(--sx-neutral-500)] uppercase">
                   <th className="w-16 px-2 pb-2.5 font-semibold">Hide</th>
                   <th className="px-2 pb-2.5 font-semibold">Field</th>
                   <th className="px-2 pb-2.5 font-semibold">How to hide</th>
@@ -239,7 +239,7 @@ export function MaskingSettingsPanel() {
                 {fields.map((field) => (
                   <tr
                     key={field.id}
-                    className="border-b border-[#F0EEF5] last:border-0"
+                    className="border-b border-[var(--sx-neutral-100)] last:border-0"
                   >
                     <td className="px-2 py-3 align-middle">
                       <Switch
@@ -249,7 +249,7 @@ export function MaskingSettingsPanel() {
                         className="!gap-0"
                       />
                     </td>
-                    <td className="px-2 py-3 align-middle font-semibold text-[#2A2740]">
+                    <td className="px-2 py-3 align-middle font-semibold text-[var(--sx-neutral-900)]">
                       {field.label}
                     </td>
                     <td className="px-2 py-3 align-middle">
@@ -262,7 +262,7 @@ export function MaskingSettingsPanel() {
                             mode: event.target.value as HideMode,
                           })
                         }
-                        className="h-9 w-full max-w-[14rem] rounded-md border border-[#ddd9e8] bg-white px-2.5 text-[13px] text-[#2D2061] outline-none focus:border-[#2D2061] disabled:opacity-50"
+                        className="h-9 w-full max-w-[14rem] rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 text-[13px] text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] disabled:opacity-50"
                       >
                         <option value="hide-all">Hide all</option>
                         {field.id === 'email' ? (
@@ -272,7 +272,7 @@ export function MaskingSettingsPanel() {
                         ) : null}
                       </select>
                     </td>
-                    <td className="px-2 py-3 align-middle font-mono text-[13px] text-[#6B6B80]">
+                    <td className="px-2 py-3 align-middle font-mono text-[13px] text-[var(--sx-neutral-600)]">
                       {field.hidden
                         ? maskPreview(field, maskChar)
                         : field.sample}
@@ -290,11 +290,11 @@ export function MaskingSettingsPanel() {
         >
           <div className="flex flex-col gap-5">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2A2740]">
+            <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sx-neutral-900)]">
               Always unmasked
               <InfoHint label="These roles always see real candidate details." />
             </p>
-            <p className="mt-0.5 text-xs text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
               These roles see real details in every job.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
@@ -320,7 +320,7 @@ export function MaskingSettingsPanel() {
           </div>
 
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2A2740]">
+            <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sx-neutral-900)]">
               Reveal details for a candidate
               <InfoHint label="Lift masking when a candidate reaches a chosen pipeline stage." />
             </p>
@@ -348,7 +348,7 @@ export function MaskingSettingsPanel() {
                 </div>
               ) : null}
             </div>
-            <p className="mt-1.5 text-xs text-[#8B8B9E]">
+            <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">
               Real details show once a candidate reaches interview.
             </p>
           </div>
@@ -389,14 +389,14 @@ function ApplyRadio({
   onChange: (value: ApplyScope) => void
 }) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-[#2A2740]">
+    <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-[var(--sx-neutral-900)]">
       <input
         type="radio"
         name={name}
         value={value}
         checked={checked}
         onChange={() => onChange(value)}
-        className="size-4 accent-[#2D2061]"
+        className="size-4 accent-[var(--sx-neutral-900)]"
       />
       {label}
     </label>
@@ -419,11 +419,11 @@ function ToggleSettingRow({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2A2740]">
+        <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sx-neutral-900)]">
           {label}
           <InfoHint label={hint} />
         </p>
-        <p className="mt-0.5 text-xs text-[#8B8B9E]">{description}</p>
+        <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">{description}</p>
       </div>
       <Switch
         checked={checked}

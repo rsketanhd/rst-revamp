@@ -103,7 +103,7 @@ export function CandidateNotesPanel() {
         <button
           type="button"
           onClick={() => setAdding(true)}
-          className="h-9 rounded-md bg-[#2D2061] px-3 text-[13px] font-semibold text-white hover:bg-[#241a4e]"
+          className="h-9 rounded-md bg-[var(--sx-action)] px-3 text-[13px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
         >
           Add Note
         </button>
@@ -133,24 +133,24 @@ export function CandidateNotesPanel() {
       ) : null}
 
       {visible.length === 0 ? (
-        <p className="mt-4 text-[13px] text-[#8B8B9E]">
+        <p className="mt-4 text-[13px] text-[var(--sx-neutral-500)]">
           {filter === 'job' ? 'No notes for this job.' : 'No notes in this view.'}
         </p>
       ) : (
-      <ol className="relative mt-4 ml-3 border-l border-[#E4E0F2]">
+      <ol className="relative mt-4 ml-3 border-l border-[var(--sx-neutral-200)]">
         {visible.map((note) => (
           <li key={note.id} className="relative pb-4 pl-6 last:pb-0">
             <span
-              className="absolute top-4 -left-[5px] size-2.5 rounded-full border-2 border-[#D5D2E2] bg-white"
+              className="absolute top-4 -left-[5px] size-2.5 rounded-full border-2 border-[var(--sx-neutral-300)] bg-white"
               aria-hidden="true"
             />
-            <article className="rounded-xl border border-[#E8E6F0] bg-white px-3.5 py-3">
+            <article className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3">
               <div className="flex items-start justify-between gap-3">
-                <p className="text-[13px] text-[#1A1A2E]">
+                <p className="text-[13px] text-[var(--sx-neutral-900)]">
                   <span className="font-semibold">{note.author}</span>
-                  <span className="text-[#8B8B9E]"> {note.role}</span>
-                  <span className="text-[#C5C2D2]"> · </span>
-                  <span className="text-[#8B8B9E]">{note.at}</span>
+                  <span className="text-[var(--sx-neutral-500)]"> {note.role}</span>
+                  <span className="text-[var(--sx-neutral-300)]"> · </span>
+                  <span className="text-[var(--sx-neutral-500)]">{note.at}</span>
                 </p>
                 <div className="flex shrink-0 items-center gap-1">
                   {note.canEdit ? (
@@ -161,7 +161,7 @@ export function CandidateNotesPanel() {
                         setEditingId(note.id)
                         setDraft(note.body)
                       }}
-                      className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F4F2F8]"
+                      className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-100)]"
                     >
                       <Pencil className="size-3.5" strokeWidth={2} aria-hidden="true" />
                     </button>
@@ -171,7 +171,7 @@ export function CandidateNotesPanel() {
                       type="button"
                       aria-label={`Delete note by ${note.author}`}
                       onClick={() => setPendingDelete(note)}
-                      className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#FDECEC] hover:text-[#D14343]"
+                      className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-danger-50)] hover:text-[var(--sx-danger-500)]"
                     >
                       <Trash2 className="size-3.5" strokeWidth={2} aria-hidden="true" />
                     </button>
@@ -196,19 +196,19 @@ export function CandidateNotesPanel() {
                     onChange={(event) => setDraft(event.target.value)}
                     aria-label="Edit note"
                     rows={3}
-                    className="w-full resize-none rounded-md border border-[#E4E1EC] px-3 py-2 text-[13px] outline-none focus:border-[#2D2061]"
+                    className="w-full resize-none rounded-md border border-[var(--sx-neutral-200)] px-3 py-2 text-[13px] outline-none focus:border-[var(--sx-neutral-900)]"
                   />
                   <div className="mt-2 flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setEditingId(null)}
-                      className="h-8 px-3 text-[12px] font-semibold text-[#5C5870]"
+                      className="h-8 px-3 text-[12px] font-semibold text-[var(--sx-neutral-600)]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="h-8 rounded-md bg-[#2D2061] px-3 text-[12px] font-semibold text-white"
+                      className="h-8 rounded-md bg-[var(--sx-neutral-900)] px-3 text-[12px] font-semibold text-white"
                     >
                       Save
                     </button>
@@ -217,15 +217,15 @@ export function CandidateNotesPanel() {
               ) : (
                 <div className="mt-2">
                   {note.title ? (
-                    <p className="text-[13px] font-semibold text-[#1A1A2E]">{note.title}</p>
+                    <p className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">{note.title}</p>
                   ) : null}
-                  <p className={cn('text-[13px] leading-relaxed text-[#3D3A52]', note.title && 'mt-1')}>
+                  <p className={cn('text-[13px] leading-relaxed text-[var(--sx-neutral-700)]', note.title && 'mt-1')}>
                     {note.body}
                   </p>
                 </div>
               )}
               {note.jobLabel ? (
-                <span className="mt-2 inline-flex rounded-full bg-[#2D2061] px-2.5 py-1 text-[11px] font-semibold text-white">
+                <span className="mt-2 inline-flex rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-1 text-[11px] font-semibold text-white">
                   {note.jobLabel}
                 </span>
               ) : null}
@@ -284,7 +284,7 @@ function AddNotePanel({
             variant="outline"
             size="md"
             onClick={close}
-            className="!h-10 !min-w-[5.5rem] !rounded-md border-[#D5D2E2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
@@ -293,7 +293,7 @@ function AddNotePanel({
             variant="primary"
             size="md"
             onClick={submit}
-            className="!h-10 !min-w-[5.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !min-w-[5.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Add
           </Button>
@@ -365,14 +365,14 @@ function FilterChip({
       onClick={onClick}
       className={cn(
         'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold',
-        selected ? 'bg-[#2D2061] text-white' : 'bg-[#F4F2F8] text-[#5C5870]',
+        selected ? 'bg-[var(--sx-neutral-900)] text-white' : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
       )}
     >
       {label}
       <span
         className={cn(
           'inline-flex size-4 items-center justify-center rounded-full text-[10px] leading-none font-semibold',
-          selected ? 'bg-white text-[#2D2061]' : 'bg-[#E6E3EF] text-[#6B6B80]',
+          selected ? 'bg-white text-[var(--sx-neutral-900)]' : 'bg-[var(--sx-neutral-200)] text-[var(--sx-neutral-600)]',
         )}
       >
         {count}

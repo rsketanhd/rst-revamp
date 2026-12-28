@@ -185,25 +185,25 @@ const VARIANT_STYLES: Record<
   }
 > = {
   success: {
-    shell: 'border-[#B7E4C7] bg-white shadow-[0_8px_24px_rgba(22,101,52,0.12)]',
-    iconWrap: 'bg-[#E7F8ED] text-[#15803D]',
-    title: 'text-[#14532D]',
-    message: 'text-[#166534]',
-    close: 'text-[#15803D]/70 hover:bg-[#E7F8ED] hover:text-[#14532D]',
+    shell: 'border-[var(--sx-success-200)] bg-white shadow-[0_8px_24px_rgba(22,101,52,0.12)]',
+    iconWrap: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+    title: 'text-[var(--sx-success-700)]',
+    message: 'text-[var(--sx-success-700)]',
+    close: 'text-[var(--sx-success-600)]/70 hover:bg-[var(--sx-success-50)] hover:text-[var(--sx-success-700)]',
   },
   error: {
-    shell: 'border-[#FECACA] bg-white shadow-[0_8px_24px_rgba(185,28,28,0.12)]',
-    iconWrap: 'bg-[#FEE2E2] text-[#DC2626]',
-    title: 'text-[#7F1D1D]',
-    message: 'text-[#B91C1C]',
-    close: 'text-[#DC2626]/70 hover:bg-[#FEE2E2] hover:text-[#7F1D1D]',
+    shell: 'border-[var(--sx-danger-200)] bg-white shadow-[0_8px_24px_rgba(185,28,28,0.12)]',
+    iconWrap: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
+    title: 'text-[var(--sx-danger-700)]',
+    message: 'text-[var(--sx-danger-600)]',
+    close: 'text-[var(--sx-danger-500)]/70 hover:bg-[var(--sx-danger-50)] hover:text-[var(--sx-danger-700)]',
   },
   warning: {
-    shell: 'border-[#FDE68A] bg-white shadow-[0_8px_24px_rgba(180,83,9,0.12)]',
-    iconWrap: 'bg-[#FEF3C7] text-[#D97706]',
-    title: 'text-[#78350F]',
-    message: 'text-[#B45309]',
-    close: 'text-[#D97706]/80 hover:bg-[#FEF3C7] hover:text-[#78350F]',
+    shell: 'border-[var(--sx-warning-200)] bg-white shadow-[0_8px_24px_rgba(180,83,9,0.12)]',
+    iconWrap: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-500)]',
+    title: 'text-[var(--sx-warning-700)]',
+    message: 'text-[var(--sx-warning-600)]',
+    close: 'text-[var(--sx-warning-500)]/80 hover:bg-[var(--sx-warning-50)] hover:text-[var(--sx-warning-700)]',
   },
 }
 
@@ -251,7 +251,7 @@ export function Toast({ item, onDismiss, className }: ToastProps) {
         <p
           className={cn(
             'text-sm leading-snug',
-            item.title ? 'mt-0.5 text-[#4B5563]' : styles.message,
+            item.title ? 'mt-0.5 text-[var(--sx-neutral-700)]' : styles.message,
             item.title && 'font-medium',
             !item.title && 'font-medium',
           )}
@@ -259,7 +259,7 @@ export function Toast({ item, onDismiss, className }: ToastProps) {
           {item.message}
         </p>
         {item.description ? (
-          <p className="mt-0.5 text-xs leading-relaxed text-[#6B7280]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
             {item.description}
           </p>
         ) : null}

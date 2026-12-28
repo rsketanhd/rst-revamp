@@ -24,9 +24,9 @@ const PRIVACY_OPTIONS: Array<{ value: TalentPoolPrivacy; label: string }> = [
 
 function RequiredFieldLabel({ children }: { children: string }) {
   return (
-    <p className="text-sm font-medium text-[#2D2061]">
+    <p className="text-sm font-medium text-[var(--sx-neutral-900)]">
       {children}
-      <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+      <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
         *
       </span>
     </p>
@@ -87,8 +87,8 @@ export function StepPoolDetails({ value, onChange }: StepPoolDetailsProps) {
 
         <div className="flex flex-col gap-2">
           <RequiredFieldLabel>Auto update</RequiredFieldLabel>
-          <div className="flex items-center justify-between gap-4 rounded-lg bg-[#F5F4F8] px-4 py-3">
-            <p className="min-w-0 flex-1 text-sm leading-relaxed text-[#6B6B80]">
+          <div className="flex items-center justify-between gap-4 rounded-lg bg-white px-4 py-3 border border-line">
+            <p className="min-w-0 flex-1 text-sm leading-relaxed text-[var(--sx-neutral-600)]">
               Keep adding candidates who match your criteria — from the database,
               resume uploads, Discovery and the career site.
             </p>

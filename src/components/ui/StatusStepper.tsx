@@ -28,18 +28,18 @@ function stepClasses(tone: StepTone): { circle: string; label: string } {
   switch (tone) {
     case 'active':
       return {
-        circle: 'bg-[#2D2061] text-white',
-        label: 'font-semibold text-[#2D2061]',
+        circle: 'bg-[var(--sx-neutral-900)] text-white',
+        label: 'font-semibold text-[var(--sx-neutral-900)]',
       }
     case 'completed':
       return {
-        circle: 'bg-[#1B9E4B] text-white',
-        label: 'font-medium text-[#1B9E4B]',
+        circle: 'bg-[var(--sx-success-500)] text-white',
+        label: 'font-medium text-[var(--sx-success-500)]',
       }
     case 'upcoming':
       return {
-        circle: 'bg-[#EBECF2] text-[#6B6B80]',
-        label: 'font-medium text-[#6B6B80]',
+        circle: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
+        label: 'font-medium text-[var(--sx-neutral-600)]',
       }
     default: {
       const _exhaustive: never = tone
@@ -128,7 +128,7 @@ function StatusStepItem({
             <span
               className={cn(
                 'mx-2 h-px min-w-[1.5rem] flex-1',
-                tone === 'completed' ? 'bg-[#1B9E4B]' : 'bg-[#E4E3EC]',
+                tone === 'completed' ? 'bg-[var(--sx-success-500)]' : 'bg-[var(--sx-neutral-200)]',
               )}
               aria-hidden="true"
             />

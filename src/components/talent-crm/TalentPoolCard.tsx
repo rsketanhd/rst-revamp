@@ -46,7 +46,7 @@ export function TalentPoolCard({
   return (
     <article
       className={cn(
-        'rounded-xl border border-[#E8E6F0] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:px-5',
+        'rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:px-5',
         className,
       )}
     >
@@ -56,7 +56,7 @@ export function TalentPoolCard({
             <button
               type="button"
               onClick={() => onOpen?.(pool)}
-              className="truncate text-left text-[15px] font-bold text-[#2D2061] hover:underline"
+              className="truncate text-left text-[15px] font-bold text-[var(--sx-neutral-900)] hover:underline"
             >
               {pool.name}
             </button>
@@ -91,14 +91,14 @@ function VisibilityMark({ visibility }: { visibility: TalentPoolVisibility }) {
   switch (visibility) {
     case 'public':
       return (
-        <span className="inline-flex items-center rounded-full bg-[#E8F1FE] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F6FD6]">
+        <span className="inline-flex items-center rounded-full bg-[var(--sx-info-50)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sx-info-500)]">
           Public
         </span>
       )
     case 'shared':
       return (
         <span
-          className="inline-flex size-6 items-center justify-center rounded-full bg-[#E8F1FE] text-[#2F6FD6]"
+          className="inline-flex size-6 items-center justify-center rounded-full bg-[var(--sx-info-50)] text-[var(--sx-info-500)]"
           title="Shared"
           aria-label="Shared pool"
         >
@@ -117,8 +117,8 @@ function VisibilityMark({ visibility }: { visibility: TalentPoolVisibility }) {
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 truncate text-[13px] font-semibold text-[#2D2061]">
+      <p className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}</p>
+      <p className="mt-0.5 truncate text-[13px] font-semibold text-[var(--sx-neutral-900)]">
         {value}
       </p>
     </div>

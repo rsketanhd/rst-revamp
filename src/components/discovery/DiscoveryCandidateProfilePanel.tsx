@@ -71,16 +71,16 @@ export function DiscoveryCandidateProfilePanel({
 
   if (!navigation) {
     return (
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#FAFAFC] p-5">
+      <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-white p-5">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-[#5C5870] hover:text-[#2D2061]"
+          className="inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]"
         >
           <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
           Back to results
         </button>
-        <p className="mt-6 text-sm text-[#5C5870]">
+        <p className="mt-6 text-sm text-[var(--sx-neutral-600)]">
           This candidate profile could not be found.
         </p>
       </section>
@@ -98,12 +98,12 @@ export function DiscoveryCandidateProfilePanel({
     : (visibleTabs[0]?.id ?? '')
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#FAFAFC]">
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#ECEAF3] bg-white px-4 py-3 sm:px-5">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-white">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:px-5">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5C5870] transition-colors hover:text-[#2D2061]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
           Back to results
@@ -117,7 +117,7 @@ export function DiscoveryCandidateProfilePanel({
             onClick={() => {
               if (previousId) onSelectCandidate(previousId)
             }}
-            className="!h-9 !rounded-md border-[#D5D2E2] px-3 text-[13px] font-semibold text-[#2D2061]"
+            className="!h-9 !rounded-md border-[var(--sx-neutral-300)] px-3 text-[13px] font-semibold text-[var(--sx-neutral-900)]"
           >
             <ChevronLeft className="size-4" strokeWidth={2} aria-hidden="true" />
             Previous
@@ -130,7 +130,7 @@ export function DiscoveryCandidateProfilePanel({
             onClick={() => {
               if (nextId) onSelectCandidate(nextId)
             }}
-            className="!h-9 !rounded-md border-[#D5D2E2] px-3 text-[13px] font-semibold text-[#2D2061]"
+            className="!h-9 !rounded-md border-[var(--sx-neutral-300)] px-3 text-[13px] font-semibold text-[var(--sx-neutral-900)]"
           >
             Next
             <ChevronRight className="size-4" strokeWidth={2} aria-hidden="true" />
@@ -200,8 +200,8 @@ function ProfileBody({
 
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(16rem,0.85fr)_minmax(18rem,1.15fr)]">
         <ResumePreview />
-        <section className="min-w-0 rounded-xl border border-[#E8E6F0] bg-white px-3 pb-4 pt-1 sm:px-4">
-          <div className="flex items-center gap-1 border-b border-[#E8E6F0]">
+        <section className="min-w-0 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-3 pb-4 pt-1 sm:px-4">
+          <div className="flex items-center gap-1 border-b border-[var(--sx-neutral-200)]">
             <button
               type="button"
               aria-label="Previous tab"
@@ -213,7 +213,7 @@ function ProfileBody({
               onClick={() =>
                 moveProfileTab(tabListRef.current, activeTab, -1, onTabChange)
               }
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061] disabled:pointer-events-none disabled:opacity-35"
+              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)] disabled:pointer-events-none disabled:opacity-35"
             >
               <ChevronLeft className="size-4" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -247,8 +247,8 @@ function ProfileBody({
                     className={cn(
                       'inline-flex shrink-0 items-center border-b-2 px-2.5 py-2.5 text-[12px] font-medium whitespace-nowrap transition-colors sm:px-3 sm:text-[13px]',
                       selected
-                        ? 'border-[#2D2061] text-[#2D2061]'
-                        : 'border-transparent text-[#6B6B80] hover:text-[#2D2061]',
+                        ? 'border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)]'
+                        : 'border-transparent text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
                     )}
                   >
                     {item.label}
@@ -268,7 +268,7 @@ function ProfileBody({
               onClick={() =>
                 moveProfileTab(tabListRef.current, activeTab, 1, onTabChange)
               }
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061] disabled:pointer-events-none disabled:opacity-35"
+              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)] disabled:pointer-events-none disabled:opacity-35"
             >
               <ChevronRight className="size-4" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -327,8 +327,8 @@ function renderProfileTab(tabId: string) {
       return <CandidateNotesPanel />
     default:
       return (
-        <div className="rounded-lg border border-dashed border-[#E6E3EF] bg-white px-6 py-16 text-center">
-          <p className="text-sm font-semibold text-[#2D2061]">No records yet</p>
+        <div className="rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-16 text-center">
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">No records yet</p>
         </div>
       )
   }

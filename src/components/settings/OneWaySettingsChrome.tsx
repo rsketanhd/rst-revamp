@@ -12,13 +12,13 @@ export function OneWaySettingsShell({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-5 sm:p-6">
-      <header className="mb-5 border-b border-[#ECEAF3] pb-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9A98A8]">
+    <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-5 sm:p-6">
+      <header className="mb-5 border-b border-[var(--sx-neutral-100)] pb-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-400)]">
           1 Way Interview
         </p>
-        <h2 className="mt-1 text-lg font-bold text-[#1A1A2E]">{title}</h2>
-        <p className="mt-1 whitespace-nowrap text-sm text-[#8B8B9E]">
+        <h2 className="mt-1 text-lg font-bold text-[var(--sx-neutral-900)]">{title}</h2>
+        <p className="mt-1 whitespace-nowrap text-sm text-[var(--sx-neutral-500)]">
           {description}
         </p>
       </header>
@@ -41,12 +41,12 @@ export function OneWayCard({
   className?: string
 }) {
   return (
-    <div className={cn('rounded-[8px] bg-[#F7F8FB] px-4 py-4 sm:px-5', className)}>
+    <div className={cn('rounded-[8px] bg-white px-4 py-4 sm:px-5 border border-line', className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-bold text-[#1A1A2E]">{title}</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
           {description ? (
-            <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               {description}
             </p>
           ) : null}
@@ -64,7 +64,7 @@ export function InfoHint({ label }: { label: string }) {
       <button
         type="button"
         aria-label={label}
-        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#E6E4EE] text-[10px] font-bold leading-none text-[#6B6B80]"
+        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-200)] text-[10px] font-bold leading-none text-[var(--sx-neutral-600)]"
       >
         i
       </button>
@@ -80,7 +80,7 @@ export function FieldLabel({
   hint: string
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2A2740]">
+    <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sx-neutral-900)]">
       {label}
       <InfoHint label={hint} />
     </span>

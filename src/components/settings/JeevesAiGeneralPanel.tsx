@@ -65,7 +65,7 @@ const INITIAL_FAIRNESS: FairnessDetail[] = [
 const QUESTIONS_PER_SET = '30'
 
 const TH =
-  '!h-auto !py-2.5 !text-[11px] !font-bold !tracking-[0.04em] !text-[#6B6B80] uppercase'
+  '!h-auto !py-2.5 !text-[11px] !font-bold !tracking-[0.04em] !text-[var(--sx-neutral-600)] uppercase'
 
 /**
  * Settings → Module Configuration → Jeeves AI → General.
@@ -215,22 +215,22 @@ export function JeevesAiGeneralPanel() {
         <Button
           type="button"
           onClick={handleSave}
-          className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Save
         </Button>
       </div>
 
       <SettingsBlock title="Emails">
-        <p className="text-sm leading-relaxed text-[#6B6B80]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
           Two emails carry the chat link:{' '}
-          <span className="font-semibold text-[#2D2061]">Applicants</span>{' '}
+          <span className="font-semibold text-[var(--sx-neutral-900)]">Applicants</span>{' '}
           (already on the job) and{' '}
-          <span className="font-semibold text-[#2D2061]">Recommendations</span>{' '}
+          <span className="font-semibold text-[var(--sx-neutral-900)]">Recommendations</span>{' '}
           (not on the job yet). Edit their wording in{' '}
           <Link
             to={getSettingsSectionPath('templates')}
-            className="font-semibold text-[#2F5AA8] underline underline-offset-2 hover:text-[#1E3F85]"
+            className="font-semibold text-[var(--sx-info-600)] underline underline-offset-2 hover:text-[var(--sx-info-700)]"
           >
             Email Templates — Jeeves AI
           </Link>
@@ -242,9 +242,9 @@ export function JeevesAiGeneralPanel() {
         title="Fairness & compliance"
         description="Which sensitive details can be filters or columns in Jeeves AI. Set by Recruitment Smart for your country during onboarding; contact your account manager to change it."
       >
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[28rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'pl-4')}>Detail</DataTableTh>
               <DataTableTh className={cn(TH, 'w-36 text-center')}>
                 As a filter
@@ -257,9 +257,9 @@ export function JeevesAiGeneralPanel() {
               {fairness.map((row) => (
                 <DataTableRow
                   key={row.id}
-                  className="border-b border-[#EEEDF3]"
+                  className="border-b border-[var(--sx-neutral-100)]"
                 >
-                  <DataTableTd className="!py-3.5 pl-4 text-sm font-medium text-[#2D2061]">
+                  <DataTableTd className="!py-3.5 pl-4 text-sm font-medium text-[var(--sx-neutral-900)]">
                     {row.label}
                   </DataTableTd>
                   <DataTableTd className="!py-3.5 text-center">
@@ -288,7 +288,7 @@ export function JeevesAiGeneralPanel() {
           {fairnessUnset ? (
             <div
               role="note"
-              className="border-t border-[#D6E4F7] bg-[#EEF5FC] px-4 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+              className="border-t border-[var(--sx-neutral-200)] bg-white px-4 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
             >
               Not set up yet: all three stay off.
             </div>
@@ -316,7 +316,7 @@ function FairnessToggle({
         aria-label={ariaLabel}
         className="!gap-0"
       />
-      <span className="text-xs font-medium text-[#8B8B9E]">
+      <span className="text-xs font-medium text-[var(--sx-neutral-500)]">
         {checked ? 'On' : 'Off'}
       </span>
     </div>

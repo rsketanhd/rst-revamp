@@ -48,8 +48,8 @@ export function ProfileLeftSection({
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
-      <div className="bg-gradient-to-br from-[#F06B5E] to-[#C84E89] px-5 pb-5 pt-5">
+    <section className="overflow-hidden rounded-2xl border border-[var(--sx-neutral-200)] bg-white">
+      <div className="bg-[image:var(--sx-gradient-brand)] px-5 pb-5 pt-5">
         <input
           ref={inputRef}
           id={inputId}
@@ -79,7 +79,7 @@ export function ProfileLeftSection({
               type="button"
               aria-label="Change profile photo"
               onClick={() => inputRef.current?.click()}
-              className="absolute -bottom-0.5 -right-0.5 inline-flex size-7 items-center justify-center rounded-full border-2 border-white bg-[#F06B5E] text-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] transition-transform hover:scale-105"
+              className="absolute -bottom-0.5 -right-0.5 inline-flex size-7 items-center justify-center rounded-full border-2 border-white bg-[var(--sx-primary-500)] text-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] transition-transform hover:scale-105"
             >
               <Camera className="size-3.5" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -107,7 +107,7 @@ export function ProfileLeftSection({
           </div>
         </div>
 
-        <div className="mt-5 rounded-xl bg-[#2D2061] px-4 py-4">
+        <div className="mt-5 rounded-xl bg-[var(--sx-neutral-900)] px-4 py-4">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-semibold text-white">Your Profile</span>
             <span className="text-sm font-medium text-white/75">
@@ -116,7 +116,7 @@ export function ProfileLeftSection({
           </div>
 
           <div
-            className="mt-3 h-2 overflow-hidden rounded-full bg-[#E8E6F0]"
+            className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--sx-neutral-200)]"
             role="progressbar"
             aria-valuenow={completion}
             aria-valuemin={0}
@@ -124,7 +124,7 @@ export function ProfileLeftSection({
             aria-label="Profile completion"
           >
             <div
-              className="h-full rounded-full bg-[#22C55E] transition-all duration-300"
+              className="h-full rounded-full bg-[var(--sx-success-500)] transition-all duration-300"
               style={{ width: `${completion}%` }}
             />
           </div>
@@ -137,10 +137,10 @@ export function ProfileLeftSection({
       </div>
 
       <div className="bg-white px-5 py-5">
-        <h3 className="text-base font-bold text-[#2D2061]">Pending Items</h3>
+        <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">Pending Items</h3>
 
         {pendingItems.length === 0 ? (
-          <p className="mt-4 rounded-lg border border-[#E5E7EB] bg-[#FAFAFC] px-4 py-3.5 text-sm text-[#8B8B9E]">
+          <p className="mt-4 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 text-sm text-[var(--sx-neutral-500)]">
             You&apos;re all caught up. Your profile looks great.
           </p>
         ) : (
@@ -148,13 +148,13 @@ export function ProfileLeftSection({
             {pendingItems.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white px-4 py-3.5"
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5"
               >
-                <span className="text-sm font-medium text-[#2D2061]">{item.label}</span>
+                <span className="text-sm font-medium text-[var(--sx-neutral-900)]">{item.label}</span>
                 <button
                   type="button"
                   onClick={() => onPendingAdd(item.id)}
-                  className="text-sm font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+                  className="text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
                 >
                   Add
                 </button>

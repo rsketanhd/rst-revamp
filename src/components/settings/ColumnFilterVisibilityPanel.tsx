@@ -267,12 +267,12 @@ export function ColumnFilterVisibilityPanel() {
         }
       />
 
-      <div className="overflow-hidden rounded-lg border border-[#E8E6F0]">
-        <div className="flex items-center justify-between gap-3 border-b border-[#E8E6F0] bg-white px-4 py-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+      <div className="overflow-hidden rounded-lg border border-[var(--sx-neutral-200)]">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--sx-neutral-200)] bg-white px-4 py-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
             Field Name
           </span>
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#6B6B80]">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--sx-neutral-600)]">
             {visibilityLabel}
             <input
               type="checkbox"
@@ -282,12 +282,12 @@ export function ColumnFilterVisibilityPanel() {
               }}
               onChange={(e) => toggleAll(e.target.checked)}
               aria-label={`Toggle all fields for ${visibilityLabel.toLowerCase()}`}
-              className="size-4 rounded border-[#C8C5D6] accent-[#2D2061]"
+              className="size-4 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
             />
           </label>
         </div>
 
-        <ul className="divide-y divide-[#ECEAF3] bg-white">
+        <ul className="divide-y divide-[var(--sx-neutral-100)] bg-white">
           {fields.map((field, index) => {
             const checked =
               activeMode === 'column'
@@ -306,18 +306,18 @@ export function ColumnFilterVisibilityPanel() {
                 onDragEnd={handleDragEnd}
                 className={cn(
                   'flex items-center gap-3 px-3 py-3.5 transition-shadow sm:px-4',
-                  index % 2 === 1 && 'bg-[#F7F7F9]',
+                  index % 2 === 1 && 'bg-[var(--sx-neutral-50)]',
                   isDragging &&
-                    'bg-[#F0EEF5] opacity-80 ring-2 ring-inset ring-[#2D2061]/15',
+                    'bg-[var(--sx-neutral-100)] opacity-80 ring-2 ring-inset ring-[var(--sx-neutral-900)]/15',
                 )}
               >
                 <span
-                  className="inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[#B0ACC4] active:cursor-grabbing"
+                  className="inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[var(--sx-neutral-400)] active:cursor-grabbing"
                   aria-hidden="true"
                 >
                   <GripVertical className="size-4" strokeWidth={1.75} />
                 </span>
-                <span className="min-w-0 flex-1 text-sm font-medium text-[#2D2061]">
+                <span className="min-w-0 flex-1 text-sm font-medium text-[var(--sx-neutral-900)]">
                   {field.name}
                 </span>
                 <input
@@ -325,7 +325,7 @@ export function ColumnFilterVisibilityPanel() {
                   checked={checked}
                   onChange={(e) => toggleField(field.id, e.target.checked)}
                   aria-label={`${checked ? 'Hide' : 'Show'} ${field.name} in ${activeMode}`}
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 />
               </li>
             )
@@ -337,7 +337,7 @@ export function ColumnFilterVisibilityPanel() {
         <Button
           type="button"
           onClick={handleSave}
-          className="!h-10 min-w-[5.5rem] !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 min-w-[5.5rem] !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Save
         </Button>

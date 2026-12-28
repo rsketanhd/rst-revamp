@@ -10,16 +10,16 @@ export function StepHeader({
 }) {
   return (
     <div className="mb-6">
-      <h2 className="text-lg font-bold text-[#2D2061]">{title}</h2>
-      <p className="mt-0.5 text-sm text-[#6B6B80]">{description}</p>
+      <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">{title}</h2>
+      <p className="mt-0.5 text-sm text-[var(--sx-neutral-600)]">{description}</p>
     </div>
   )
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-4 border-b border-[#eceaf3] pb-2">
-      <h3 className="text-sm font-bold text-[#2D2061]">{children}</h3>
+    <div className="mb-4 border-b border-[var(--sx-neutral-100)] pb-2">
+      <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{children}</h3>
     </div>
   )
 }
@@ -70,11 +70,11 @@ export function FieldInput({
       {label ? (
         <label
           htmlFor={inputId}
-          className="text-xs font-medium text-[#2D2061]"
+          className="text-xs font-medium text-[var(--sx-neutral-900)]"
         >
           {label}
           {requiredMark ? (
-            <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+            <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
               *
             </span>
           ) : null}
@@ -91,20 +91,20 @@ export function FieldInput({
               : undefined
         }
         className={cn(
-          'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061]',
-          'placeholder:text-[#6B6B80] outline-none transition-colors',
-          'focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
-          error && '!border-[#E53935] focus:ring-[#E53935]/15',
+          'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)]',
+          'placeholder:text-[var(--sx-neutral-600)] outline-none transition-colors',
+          'focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
+          error && '!border-[var(--sx-danger-500)] focus:ring-[var(--sx-danger-500)]/15',
           className,
         )}
         {...props}
       />
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs text-[#C62828]">
+        <p id={`${inputId}-error`} className="text-xs text-[var(--sx-danger-500)]">
           {error}
         </p>
       ) : helperText ? (
-        <p id={`${inputId}-help`} className="text-xs text-[#6B6B80]">
+        <p id={`${inputId}-help`} className="text-xs text-[var(--sx-neutral-600)]">
           {helperText}
         </p>
       ) : null}
@@ -121,8 +121,8 @@ export function ReviewField({
 }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs text-[#6B6B80]">{label}</p>
-      <p className="mt-0.5 text-sm font-semibold text-[#1a1a2e]">{value || '—'}</p>
+      <p className="text-xs text-[var(--sx-neutral-600)]">{label}</p>
+      <p className="mt-0.5 text-sm font-semibold text-[var(--sx-neutral-900)]">{value || '—'}</p>
     </div>
   )
 }

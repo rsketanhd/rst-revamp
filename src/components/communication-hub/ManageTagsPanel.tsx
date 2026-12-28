@@ -66,35 +66,35 @@ export function ManageTagsPanel({
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Create a new tag"
             aria-label="Create a new tag"
-            className="h-11 min-w-0 flex-1 rounded-md border border-[#E0DDEA] bg-white px-3.5 text-sm text-[#1A1A2E] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 min-w-0 flex-1 rounded-md border border-[var(--sx-neutral-200)] bg-white px-3.5 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <Button
             type="submit"
-            className="!h-11 shrink-0 !rounded-md bg-[#2D2061] px-5 text-[13px] font-semibold text-white hover:bg-[#241a4e]"
+            className="!h-11 shrink-0 !rounded-md bg-[var(--sx-action)] px-5 text-[13px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Add
           </Button>
         </form>
 
-        <ul className="overflow-hidden rounded-md border border-[#E8E6F0] bg-white">
+        <ul className="overflow-hidden rounded-md border border-[var(--sx-neutral-200)] bg-white">
           {tags.length === 0 ? (
-            <li className="px-4 py-8 text-center text-sm text-[#8B8B9E]">
+            <li className="px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
               No tags yet. Create a new tag above.
             </li>
           ) : (
             tags.map((tag) => (
               <li
                 key={tag}
-                className="flex items-center justify-between gap-3 border-b border-[#F0EEF5] px-4 py-3.5 last:border-b-0"
+                className="flex items-center justify-between gap-3 border-b border-[var(--sx-neutral-100)] px-4 py-3.5 last:border-b-0"
               >
-                <span className="min-w-0 truncate text-[14px] text-[#1A1A2E]">
+                <span className="min-w-0 truncate text-[14px] text-[var(--sx-neutral-900)]">
                   {tag}
                 </span>
                 <button
                   type="button"
                   aria-label={`Remove ${tag}`}
                   onClick={() => removeTag(tag)}
-                  className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F4F2F8]"
+                  className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-100)]"
                 >
                   <X className="size-4" strokeWidth={2} aria-hidden="true" />
                 </button>

@@ -74,7 +74,7 @@ export function GetPublicLinkPanel({
         <div className="flex flex-col gap-2">
           <label
             htmlFor="public-link-input"
-            className="text-xs font-medium text-[#6B6B80]"
+            className="text-xs font-medium text-[var(--sx-neutral-600)]"
           >
             Copy Link
           </label>
@@ -85,15 +85,15 @@ export function GetPublicLinkPanel({
             value={link}
             onFocus={(e) => e.currentTarget.select()}
             className={cn(
-              'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061]',
-              'outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+              'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)]',
+              'outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
             )}
           />
           <div className="flex justify-end">
             <Button
               type="button"
               onClick={() => void handleCopy()}
-              className="!h-10 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Copy Link
             </Button>
@@ -101,10 +101,10 @@ export function GetPublicLinkPanel({
         </div>
 
         <div className="flex flex-col gap-2">
-          <p className="text-xs font-medium text-[#6B6B80]">
+          <p className="text-xs font-medium text-[var(--sx-neutral-600)]">
             Share this link via
           </p>
-          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[#E4E1EE] bg-white px-3 py-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-3">
             <ShareIconButton
               label="Facebook"
               onClick={() => handleShare('facebook')}
@@ -136,7 +136,7 @@ export function GetPublicLinkPanel({
               <BrandIcon kind="linkedin" />
             </ShareIconButton>
             <ShareIconButton label="Web" onClick={() => handleShare('web')}>
-              <span className="inline-flex size-8 items-center justify-center rounded-full bg-[#5B9BC6] text-white">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-[var(--sx-info-500)] text-white">
                 <Globe className="size-4" strokeWidth={2} aria-hidden="true" />
               </span>
             </ShareIconButton>
@@ -161,7 +161,7 @@ function ShareIconButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-9 items-center justify-center outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-[#2D2061]/30"
+      className="inline-flex size-9 items-center justify-center outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30"
     >
       {children}
     </button>
@@ -190,7 +190,7 @@ function BrandIcon({ kind }: { kind: BrandKind }) {
     case 'twitter':
       return (
         <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
-          <circle cx="16" cy="16" r="16" fill="#0F1419" />
+          <circle cx="16" cy="16" r="16" fill="#161616" />
           <path
             fill="#fff"
             d="M18.9 14.3 25.2 7h-1.5l-5.5 6.3L13.8 7H8l6.6 9.6L8 25h1.5l5.8-6.6L19.2 25H25l-6.1-10.7zm-2 2.3-.7-1L10 8.1h2.3l4.3 6.1.7 1 5.7 8.1h-2.3l-4.8-6.7z"

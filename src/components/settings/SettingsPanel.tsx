@@ -29,23 +29,23 @@ export function SettingsPanel({
   return (
     <section
       className={cn(
-        'rounded-[8px] border border-[#E4E1EE] bg-white p-5 sm:p-6',
+        'rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-5 sm:p-6',
         className,
       )}
     >
-      <header className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#ECEAF3] pb-4">
+      <header className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--sx-neutral-100)] pb-4">
         <div className="min-w-0">
           {eyebrow ? (
-            <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9A98A8]">
+            <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-400)]">
               {eyebrow}
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-lg font-bold text-[#2D2061]">{title}</h2>
+            <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">{title}</h2>
             {titleAside}
           </div>
           {description ? (
-            <p className="mt-1 text-sm leading-relaxed text-[#8B8B9E]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--sx-neutral-500)]">
               {description}
             </p>
           ) : null}
@@ -72,7 +72,7 @@ export type SettingsBlockProps = {
 
 /**
  * Sub-section inside a settings panel.
- * Soft gray card surface (`#F8F9FB`) matching Recruiter Credentials design.
+ * Soft gray card surface (`#fbf8f2`) matching Recruiter Credentials design.
  */
 export function SettingsBlock({
   title,
@@ -85,15 +85,15 @@ export function SettingsBlock({
   return (
     <div
       className={cn(
-        'rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6',
+        'rounded-[8px] bg-white p-5 sm:p-6 border border-line',
         className,
       )}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
           {description ? (
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               {description}
             </p>
           ) : null}

@@ -24,7 +24,7 @@ export function VerticalBarChart({
   items,
   yMax,
   yLabel = 'Numbers',
-  barColor = '#2D2061',
+  barColor = '#161616',
   barThickness = 9,
   className,
 }: VerticalBarChartProps) {
@@ -72,7 +72,7 @@ export function VerticalBarChart({
           y={pad.top + innerH / 2}
           textAnchor="middle"
           transform={`rotate(-90 10 ${pad.top + innerH / 2})`}
-          fill="#9B97AE"
+          fill="#9a9388"
           style={{ fontSize: axisFont }}
         >
           {yLabel}
@@ -87,14 +87,14 @@ export function VerticalBarChart({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#E8E6F0"
+                stroke="#ede4d3"
                 strokeWidth={1}
               />
               <text
                 x={pad.left - 5}
                 y={y + 2}
                 textAnchor="end"
-                fill="#9B97AE"
+                fill="#9a9388"
                 style={{ fontSize: axisFont }}
               >
                 {tick}
@@ -123,7 +123,7 @@ export function VerticalBarChart({
                 x={cx}
                 y={y - 4}
                 textAnchor="middle"
-                fill="#6B6B80"
+                fill="#5e5850"
                 style={{ fontSize: valueFont }}
               >
                 {item.value}
@@ -134,7 +134,7 @@ export function VerticalBarChart({
                   x={cx}
                   y={height - 26 + lineIndex * 8}
                   textAnchor="middle"
-                  fill="#5C5878"
+                  fill="#5e5850"
                   style={{ fontSize: labelFont }}
                 >
                   {line}

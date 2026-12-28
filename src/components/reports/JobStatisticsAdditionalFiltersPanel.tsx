@@ -61,21 +61,21 @@ export function JobStatisticsAdditionalFiltersPanel({
       onClose={onClose}
       title="Additional filters"
       widthClassName="w-full max-w-[28rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={handleClear}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)]"
           >
             Clear
           </Button>
           <Button
             type="button"
             onClick={handleApply}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Apply filters
           </Button>

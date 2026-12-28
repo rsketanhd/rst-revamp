@@ -55,7 +55,7 @@ export function DataTableHead({
 }) {
   return (
     <thead>
-      <tr className={cn('border-b border-[#E8E6F0]', className)}>{children}</tr>
+      <tr className={cn('border-b border-[var(--sx-neutral-200)]', className)}>{children}</tr>
     </thead>
   )
 }
@@ -74,7 +74,7 @@ export function DataTableRow({
   return (
     <tr
       className={cn(
-        'bg-white transition-colors hover:bg-[#FAFAFC]',
+        'bg-white transition-colors hover:bg-[var(--sx-neutral-50)]',
         className,
       )}
     >
@@ -98,7 +98,7 @@ export function DataTableTh({
     <th
       aria-sort={ariaSort}
       className={cn(
-        'whitespace-nowrap text-left align-middle text-[12px] font-medium text-[#6B6B80]',
+        'whitespace-nowrap text-left align-middle text-[12px] font-medium text-[var(--sx-neutral-600)]',
         checkbox
           ? DATA_TABLE_CHECKBOX_CELL
           : 'px-3 pb-3 pt-1',
@@ -165,13 +165,13 @@ export function DataTableSortHeader({
       <button
         type="button"
         onClick={onSort}
-        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+        className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
       >
         {label}
         <SortIcon
           className={cn(
             'size-3.5 shrink-0',
-            direction ? 'text-[#2D2061]' : 'text-[#B0ACC4]',
+            direction ? 'text-[var(--sx-neutral-900)]' : 'text-[var(--sx-neutral-400)]',
           )}
           strokeWidth={2}
           aria-hidden="true"
@@ -193,20 +193,20 @@ export function DataTableActionsHeader({
 }) {
   return (
     <DataTableTh className="pr-1">
-      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#6B6B80]">
+      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--sx-neutral-600)]">
         {label}
         {onSettingsClick ? (
           <button
             type="button"
             onClick={onSettingsClick}
             aria-label={ariaLabel}
-            className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F2F1F6] hover:text-[#2D2061] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
+            className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25"
           >
             <Settings className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
           </button>
         ) : (
           <Settings
-            className="size-3.5 text-[#6B6B80]"
+            className="size-3.5 text-[var(--sx-neutral-600)]"
             strokeWidth={1.75}
             aria-label={ariaLabel}
           />
@@ -233,13 +233,13 @@ export function DataTableTd({
   return (
     <td
       className={cn(
-        'whitespace-nowrap align-middle text-[13px] text-[#2A2740]',
+        'whitespace-nowrap align-middle text-[13px] text-[var(--sx-neutral-900)]',
         checkbox
           ? DATA_TABLE_CHECKBOX_CELL
           : 'px-3 py-4',
         checkbox && 'py-4',
-        muted && 'font-normal text-[#3D3A52]',
-        strong && 'font-semibold text-[#1A1A2E]',
+        muted && 'font-normal text-[var(--sx-neutral-700)]',
+        strong && 'font-semibold text-[var(--sx-neutral-900)]',
         className,
       )}
     >
@@ -265,7 +265,7 @@ export function DataTableEmpty({
     <tr>
       <td
         colSpan={colSpan}
-        className="bg-white px-4 py-12 text-center text-sm text-[#6B6B80]"
+        className="bg-white px-4 py-12 text-center text-sm text-[var(--sx-neutral-600)]"
       >
         {children}
       </td>
@@ -296,14 +296,14 @@ export function DataTablePaginationBar({
   return (
     <>
       <div className="flex items-center gap-2.5">
-        <span className="text-[13px] font-normal text-[#6B6B80]">
+        <span className="text-[13px] font-normal text-[var(--sx-neutral-600)]">
           Items per page
         </span>
         <div className="relative">
           <select
             value={String(rowsPerPage)}
             onChange={(e) => onRowsPerPageChange(Number(e.target.value))}
-            className="h-9 appearance-none rounded-md border border-[#D5D2E2] bg-white py-0 pl-3 pr-8 text-[13px] font-medium text-[#2A2740] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-9 appearance-none rounded-md border border-[var(--sx-neutral-300)] bg-white py-0 pl-3 pr-8 text-[13px] font-medium text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           >
             {rowsPerPageOptions.map((n) => (
               <option key={n} value={n}>
@@ -312,7 +312,7 @@ export function DataTablePaginationBar({
             ))}
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-2 top-1/2 size-3.5 -translate-y-1/2 text-[#6B6B80]"
+            className="pointer-events-none absolute right-2 top-1/2 size-3.5 -translate-y-1/2 text-[var(--sx-neutral-600)]"
             aria-hidden="true"
           />
         </div>

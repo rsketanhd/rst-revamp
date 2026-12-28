@@ -27,8 +27,8 @@ export function RecruiterDashboardPage() {
 
   return (
     <PageContainer
-      className="bg-[#F7F7FA]"
-      contentClassName="!bg-[#F7F7FA] !gap-0"
+      className="bg-page"
+      contentClassName="!bg-page !gap-0"
     >
       <div className="flex w-full min-w-0 shrink-0 flex-col gap-5 pb-6 sm:gap-6">
         <PageHeader
@@ -38,7 +38,7 @@ export function RecruiterDashboardPage() {
             <Button
               type="button"
               onClick={() => setCreateJobOpen(true)}
-              className="!h-10 !rounded-md !bg-[#2D2061] !px-4 text-sm font-semibold hover:!bg-[#241a52]"
+              className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-4 text-sm font-semibold hover:!bg-[var(--sx-action-hover)]"
             >
               <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
               Create New Job

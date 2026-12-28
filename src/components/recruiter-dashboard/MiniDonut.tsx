@@ -78,7 +78,7 @@ export function MiniDonut({
           x={cx}
           y={cy - 2}
           textAnchor="middle"
-          fill="#2D2061"
+          fill="#161616"
           style={{ fontSize: 22, fontWeight: 700 }}
         >
           {centerValue}
@@ -87,7 +87,7 @@ export function MiniDonut({
           x={cx}
           y={cy + 14}
           textAnchor="middle"
-          fill="#8B8B9E"
+          fill="#756d64"
           style={{ fontSize: 9, fontWeight: 600 }}
         >
           {centerLabel}
@@ -98,7 +98,7 @@ export function MiniDonut({
           {slices.map((slice) => (
             <li
               key={slice.id}
-              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5C5878]"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--sx-neutral-600)]"
             >
               <span
                 className="size-2 rounded-full"
@@ -106,7 +106,7 @@ export function MiniDonut({
                 aria-hidden="true"
               />
               {slice.label}
-              <span className="tabular-nums text-[#2D2061]">{slice.value}</span>
+              <span className="tabular-nums text-[var(--sx-neutral-900)]">{slice.value}</span>
             </li>
           ))}
         </ul>

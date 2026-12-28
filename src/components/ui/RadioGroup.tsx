@@ -25,7 +25,7 @@ export function RadioGroup({
   return (
     <fieldset className={cn('flex min-w-0 flex-col gap-2', className)}>
       {label ? (
-        <legend className="text-sm font-medium text-[#2D2061]">{label}</legend>
+        <legend className="text-sm font-medium text-[var(--sx-neutral-900)]">{label}</legend>
       ) : null}
       <div className="flex flex-wrap items-center gap-6">
         {options.map((option) => {
@@ -44,9 +44,9 @@ export function RadioGroup({
                 value={item.value}
                 checked={checked}
                 onChange={() => onChange(item.value)}
-                className="size-4 accent-[#2D2061]"
+                className="size-4 accent-[var(--sx-neutral-900)]"
               />
-              <span className="text-sm font-medium text-[#2D2061]">{item.label}</span>
+              <span className="text-sm font-medium text-[var(--sx-neutral-900)]">{item.label}</span>
             </label>
           )
         })}

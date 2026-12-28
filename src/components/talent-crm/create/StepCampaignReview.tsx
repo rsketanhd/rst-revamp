@@ -44,9 +44,9 @@ function channelLabel(channel: CampaignChannel): string {
 }
 
 const cardClass =
-  'rounded-xl border border-[#E4E1EE] bg-white p-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:p-5'
-const labelClass = 'text-[11px] font-medium text-[#8B8B9E]'
-const valueClass = 'mt-0.5 text-sm font-semibold text-[#2D2061]'
+  'rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:p-5'
+const labelClass = 'text-[11px] font-medium text-[var(--sx-neutral-500)]'
+const valueClass = 'mt-0.5 text-sm font-semibold text-[var(--sx-neutral-900)]'
 
 /**
  * Create Campaign — Review: summary cards + message preview.
@@ -82,9 +82,9 @@ export function StepCampaignReview({
 
   return (
     <div className="flex w-full flex-col gap-4 pb-8">
-      <header className="border-b border-[#ECEAF3] pb-3">
-        <h2 className="text-lg font-bold text-[#2D2061]">Review</h2>
-        <p className="mt-0.5 text-sm text-[#8B8B9E]">
+      <header className="border-b border-[var(--sx-neutral-100)] pb-3">
+        <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Review</h2>
+        <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
           Confirm details and launch your campaign.
         </p>
       </header>
@@ -93,7 +93,7 @@ export function StepCampaignReview({
         <div className="flex min-w-0 flex-col gap-3">
           <section className={cardClass}>
             <div className="mb-3 flex items-start justify-between gap-2">
-              <h3 className="text-sm font-bold text-[#2D2061]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Campaign Details
               </h3>
               <EditIconButton label="Edit campaign details" onClick={onEditDetails} />
@@ -106,8 +106,8 @@ export function StepCampaignReview({
               />
               <ReviewRow label="Channel" value={channelLabel(value.channel)} />
             </dl>
-            <div className="mt-4 border-t border-[#ECEAF3] pt-3">
-              <p className="text-xs font-semibold text-[#2D2061]">
+            <div className="mt-4 border-t border-[var(--sx-neutral-100)] pt-3">
+              <p className="text-xs font-semibold text-[var(--sx-neutral-900)]">
                 Sender Configuration Details
               </p>
               <dl className="mt-2.5 flex flex-col gap-3">
@@ -122,7 +122,7 @@ export function StepCampaignReview({
           </section>
 
           <section className={cardClass}>
-            <h3 className="mb-3 text-sm font-bold text-[#2D2061]">Audience</h3>
+            <h3 className="mb-3 text-sm font-bold text-[var(--sx-neutral-900)]">Audience</h3>
             <dl className="flex flex-col gap-3">
               <ReviewRow label="Talent Pool" value={value.talentPool || '—'} />
               <ReviewRow
@@ -134,10 +134,10 @@ export function StepCampaignReview({
 
           <section className={cardClass}>
             <div className="mb-3 flex items-start justify-between gap-2">
-              <h3 className="text-sm font-bold text-[#2D2061]">Settings</h3>
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Settings</h3>
               <EditIconButton label="Edit settings" onClick={onEditSettings} />
             </div>
-            <p className="text-sm leading-relaxed text-[#5B6178]">
+            <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
               {settingsSummary}
             </p>
           </section>
@@ -145,19 +145,19 @@ export function StepCampaignReview({
 
         <section className={cn(cardClass, 'flex min-w-0 flex-col')}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[#2D2061]">Message Preview</h3>
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Message Preview</h3>
             <div className="relative flex items-center gap-1.5">
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setPickerOpen((open) => !open)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D5D2E2] bg-white px-2.5 text-sm font-semibold text-[#2D2061]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-2.5 text-sm font-semibold text-[var(--sx-neutral-900)]"
                   aria-haspopup="listbox"
                   aria-expanded={pickerOpen}
                 >
                   Message {selectedIndex + 1}
                   <ChevronDown
-                    className="size-3.5 text-[#8B8B9E]"
+                    className="size-3.5 text-[var(--sx-neutral-500)]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -165,7 +165,7 @@ export function StepCampaignReview({
                 {pickerOpen ? (
                   <ul
                     role="listbox"
-                    className="absolute right-0 z-20 mt-1 min-w-[8.5rem] overflow-hidden rounded-lg border border-[#E4E1EE] bg-white py-1 shadow-lg"
+                    className="absolute right-0 z-20 mt-1 min-w-[8.5rem] overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white py-1 shadow-lg"
                   >
                     {messages.map((message, index) => (
                       <li key={message.id}>
@@ -176,8 +176,8 @@ export function StepCampaignReview({
                           className={cn(
                             'flex w-full px-3 py-2 text-left text-sm font-medium',
                             message.id === selected?.id
-                              ? 'bg-[#F3F0FF] text-[#2D2061]'
-                              : 'text-[#5B6178] hover:bg-[#F7F6FB]',
+                              ? 'bg-[var(--sx-primary-50)] text-[var(--sx-neutral-900)]'
+                              : 'text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)]',
                           )}
                           onClick={() => {
                             setSelectedMessageId(message.id)
@@ -231,7 +231,7 @@ function EditIconButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="inline-flex size-8 items-center justify-center rounded-lg text-[#8B8B9E] transition-colors hover:bg-[#F7F6FB] hover:text-[#2D2061]"
+      className="inline-flex size-8 items-center justify-center rounded-lg text-[var(--sx-neutral-500)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
     >
       <Pencil className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
     </button>
@@ -255,11 +255,11 @@ function MessagePreviewBody({
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-3">
       <div className="flex flex-col gap-1.5">
-        <p className="text-xs text-[#5B6178]">
-          <span className="font-semibold text-[#2D2061]">Rule:</span> {ruleText}
+        <p className="text-xs text-[var(--sx-neutral-600)]">
+          <span className="font-semibold text-[var(--sx-neutral-900)]">Rule:</span> {ruleText}
         </p>
-        <p className="text-xs text-[#5B6178]">
-          <span className="font-semibold text-[#2D2061]">Template:</span>{' '}
+        <p className="text-xs text-[var(--sx-neutral-600)]">
+          <span className="font-semibold text-[var(--sx-neutral-900)]">Template:</span>{' '}
           {template?.name || 'No template selected'}
         </p>
       </div>
@@ -285,8 +285,8 @@ function MessagePreviewBody({
             className={cn(
               'inline-flex size-8 items-center justify-center rounded-md transition-colors',
               device === id
-                ? 'bg-[#F3F0FF] text-[#2D2061]'
-                : 'text-[#A0A0B2] hover:bg-[#F7F6FB] hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-primary-50)] text-[var(--sx-neutral-900)]'
+                : 'text-[var(--sx-neutral-400)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]',
             )}
           >
             <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
@@ -294,10 +294,10 @@ function MessagePreviewBody({
         ))}
       </div>
 
-      <div className="flex justify-center rounded-xl border border-[#E4E1EE] bg-[#F7F6FB] p-4 sm:p-5">
+      <div className="flex justify-center rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <div
           className={cn(
-            'w-full overflow-hidden rounded-lg border border-[#E4E1EE] bg-white shadow-sm transition-[max-width]',
+            'w-full overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white shadow-sm transition-[max-width]',
             device === 'desktop' && 'max-w-full',
             device === 'tablet' && 'max-w-[28rem]',
             device === 'mobile' && 'max-w-[20rem]',
@@ -305,33 +305,33 @@ function MessagePreviewBody({
         >
           {template ? (
             <article className="px-5 py-6 sm:px-7">
-              <div className="mb-5 flex items-center gap-2 border-b border-[#ECEAF3] pb-4">
-                <span className="inline-flex size-8 items-center justify-center rounded-md bg-[#2D2061] text-[10px] font-bold tracking-wide text-white">
+              <div className="mb-5 flex items-center gap-2 border-b border-[var(--sx-neutral-100)] pb-4">
+                <span className="inline-flex size-8 items-center justify-center rounded-md bg-[var(--sx-neutral-900)] text-[10px] font-bold tracking-wide text-white">
                   AI
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-[#2D2061]">
+                  <p className="text-xs font-bold text-[var(--sx-neutral-900)]">
                     Recruitment SMART
                   </p>
-                  <p className="text-[10px] text-[#8B8B9E]">Talent outreach</p>
+                  <p className="text-[10px] text-[var(--sx-neutral-500)]">Talent outreach</p>
                 </div>
               </div>
-              <p className="text-sm font-semibold text-[#1A1A2E]">
+              <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                 {template.subject}
               </p>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#4A4A5C]">
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[var(--sx-neutral-700)]">
                 {template.body.map((paragraph, index) => (
                   <p key={`${template.id}-p-${index}`}>{paragraph}</p>
                 ))}
               </div>
-              <p className="mt-5 text-sm text-[#4A4A5C]">
+              <p className="mt-5 text-sm text-[var(--sx-neutral-700)]">
                 Best regards,
                 <br />
                 Talent Acquisition Team
               </p>
             </article>
           ) : (
-            <div className="px-5 py-10 text-center text-sm text-[#8B8B9E]">
+            <div className="px-5 py-10 text-center text-sm text-[var(--sx-neutral-500)]">
               Select a template in Messages to preview it here.
             </div>
           )}

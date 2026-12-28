@@ -142,14 +142,14 @@ export function InviteCandidatesPanel({
       onClose={onClose}
       title="Invite Candidates"
       widthClassName="w-full max-w-[32rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md border-[#d5d2e2] bg-white px-5 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="!h-10 !rounded-md border-[var(--sx-neutral-300)] bg-white px-5 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
@@ -157,7 +157,7 @@ export function InviteCandidatesPanel({
             type="button"
             onClick={handleSend}
             disabled={!canSend}
-            className="!h-10 !rounded-md !bg-[#2D2061] px-5 text-sm font-semibold text-white hover:!bg-[#241a52] disabled:opacity-50"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:opacity-50"
           >
             Send invites
           </Button>
@@ -186,7 +186,7 @@ export function InviteCandidatesPanel({
                 placeholder="None"
                 className="w-full"
               />
-              <p className="text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 Optional. It starts straight after the chat, in the same link,
                 for candidates who pass the chat.
               </p>
@@ -201,9 +201,9 @@ export function InviteCandidatesPanel({
             className="w-full"
           />
 
-          <p className="text-sm leading-relaxed text-[#6B6B80]">
+          <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
             Candidates get{' '}
-            <span className="font-semibold text-[#2D2061]">{set.name}</span> (
+            <span className="font-semibold text-[var(--sx-neutral-900)]">{set.name}</span> (
             {kindLabel(set.kind).toLowerCase()}, version {set.version}). Links
             expire {LINK_EXPIRY_DAYS} days after sending. Anyone who already has
             a pre-interview for this job is skipped, so nobody appears twice.
@@ -239,7 +239,7 @@ export function InviteCandidatesPanel({
                         type="button"
                         onClick={() => removeRow(row.id)}
                         aria-label={`Remove candidate ${index + 1}`}
-                        className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[#A0A0B2] transition-colors hover:bg-[#F5F4FA] hover:text-[#E53935]"
+                        className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-400)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                       >
                         <Minus
                           className="size-4"
@@ -249,7 +249,7 @@ export function InviteCandidatesPanel({
                       </button>
                     </div>
                     {error ? (
-                      <p className="text-xs text-[#E53935]">{error}</p>
+                      <p className="text-xs text-[var(--sx-danger-500)]">{error}</p>
                     ) : null}
                   </li>
                 )
@@ -259,14 +259,14 @@ export function InviteCandidatesPanel({
             <button
               type="button"
               onClick={() => setRows((current) => [...current, newRow()])}
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
             >
               <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
               Add another candidate
             </button>
 
             {showErrors && filledRows.length === 0 ? (
-              <p className="text-xs text-[#E53935]">
+              <p className="text-xs text-[var(--sx-danger-500)]">
                 Add at least one candidate.
               </p>
             ) : null}

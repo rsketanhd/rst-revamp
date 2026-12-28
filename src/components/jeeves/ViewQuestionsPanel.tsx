@@ -34,12 +34,12 @@ export function ViewQuestionsPanel({
       onClose={onClose}
       title={set?.name ?? 'Questions'}
       widthClassName="w-full max-w-[36rem]"
-      footerClassName="justify-end border-t border-[#ECEAF3]"
+      footerClassName="justify-end border-t border-[var(--sx-neutral-100)]"
       footer={
         <Button
           type="button"
           onClick={onClose}
-          className="!h-10 !rounded-md !bg-[#2D2061] px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 !rounded-md !bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Close
         </Button>
@@ -47,13 +47,13 @@ export function ViewQuestionsPanel({
     >
       {set ? (
         <div className="flex flex-col gap-5">
-          <div className="flex items-start gap-2.5 rounded-lg border border-[#D4DCF0] bg-[#EEF2FA] px-3.5 py-3">
+          <div className="flex items-start gap-2.5 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3.5 py-3">
             <Info
-              className="mt-0.5 size-4 shrink-0 text-[#3B6BC4]"
+              className="mt-0.5 size-4 shrink-0 text-[var(--sx-info-500)]"
               strokeWidth={2}
               aria-hidden="true"
             />
-            <p className="text-sm leading-relaxed text-[#3A4A6B]">
+            <p className="text-sm leading-relaxed text-[var(--sx-info-700)]">
               View only. To change questions, use{' '}
               <span className="font-semibold">Edit Set</span>. Saving creates a
               new version; chats already sent keep theirs.
@@ -75,7 +75,7 @@ export function ViewQuestionsPanel({
 
           {content ? (
             <>
-              <p className="text-sm leading-relaxed text-[#2D2061]">
+              <p className="text-sm leading-relaxed text-[var(--sx-neutral-900)]">
                 <span className="font-semibold">Intro:</span> {content.intro}
               </p>
 
@@ -87,13 +87,13 @@ export function ViewQuestionsPanel({
                 ))}
               </ul>
 
-              <p className="text-sm leading-relaxed text-[#2D2061]">
+              <p className="text-sm leading-relaxed text-[var(--sx-neutral-900)]">
                 <span className="font-semibold">Closing:</span>{' '}
                 {content.closing}
               </p>
             </>
           ) : (
-            <p className="rounded-lg border border-dashed border-[#DAD6E6] px-4 py-8 text-center text-sm text-[#8B8B9E]">
+            <p className="rounded-lg border border-dashed border-[var(--sx-neutral-300)] px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
               No questions saved for this set yet.
             </p>
           )}
@@ -106,8 +106,8 @@ export function ViewQuestionsPanel({
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-0.5 text-sm font-semibold text-[#2D2061]">{value}</dd>
+      <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-0.5 text-sm font-semibold text-[var(--sx-neutral-900)]">{value}</dd>
     </div>
   )
 }
@@ -120,11 +120,11 @@ function QuestionCard({
   index: number
 }) {
   return (
-    <div className="rounded-lg border border-[#E4E1EE] bg-white px-4 py-3.5">
-      <p className="text-sm font-semibold text-[#2D2061]">
+    <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5">
+      <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
         {index}. {question.text}
       </p>
-      <p className="mt-1 text-sm text-[#8B8B9E]">
+      <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
         {viewQuestionSummary(question)}
       </p>
     </div>

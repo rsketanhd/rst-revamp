@@ -21,7 +21,7 @@ export function LabeledLineChart({
   points,
   yMax,
   yLabel = 'Average days',
-  lineColor = '#2D2061',
+  lineColor = '#161616',
   className,
 }: LabeledLineChartProps) {
   const maxValue = yMax ?? Math.max(...points.map((p) => p.value), 1)
@@ -68,7 +68,7 @@ export function LabeledLineChart({
           y={pad.top + innerH / 2}
           textAnchor="middle"
           transform={`rotate(-90 10 ${pad.top + innerH / 2})`}
-          fill="#9B97AE"
+          fill="#9a9388"
           style={{ fontSize: axisFont }}
         >
           {yLabel}
@@ -83,14 +83,14 @@ export function LabeledLineChart({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#E8E6F0"
+                stroke="#ede4d3"
                 strokeWidth={1}
               />
               <text
                 x={pad.left - 5}
                 y={y + 2}
                 textAnchor="end"
-                fill="#9B97AE"
+                fill="#9a9388"
                 style={{ fontSize: axisFont }}
               >
                 {tick}
@@ -144,7 +144,7 @@ export function LabeledLineChart({
                 x={x}
                 y={height - 8}
                 textAnchor="middle"
-                fill="#9B97AE"
+                fill="#9a9388"
                 style={{ fontSize: axisFont }}
               >
                 {point.label.slice(0, 3)}

@@ -44,7 +44,7 @@ export function StepTelephonicDetails({
             aria-invalid={nameError ? true : undefined}
             className={cn(
               nameError &&
-                'border-[#E53935] focus:border-[#E53935] focus:ring-[#E53935]/15',
+                'border-[var(--sx-danger-500)] focus:border-[var(--sx-danger-500)] focus:ring-[var(--sx-danger-500)]/15',
             )}
             helperText={
               nameError
@@ -53,7 +53,7 @@ export function StepTelephonicDetails({
             }
           />
           {nameError ? (
-            <p className="mt-1.5 text-xs text-[#E53935]">{nameError}</p>
+            <p className="mt-1.5 text-xs text-[var(--sx-danger-500)]">{nameError}</p>
           ) : null}
         </div>
 
@@ -71,7 +71,7 @@ export function StepTelephonicDetails({
       </div>
 
       <fieldset className="mb-5 min-w-0">
-        <legend className="mb-2 text-xs font-medium text-[#2D2061]">
+        <legend className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">
           Set Type
         </legend>
         <div
@@ -87,8 +87,8 @@ export function StepTelephonicDetails({
                 className={cn(
                   'flex cursor-pointer items-start gap-3 rounded-lg border bg-white px-4 py-3.5 transition-colors',
                   checked
-                    ? 'border-[#2D2061] ring-1 ring-[#2D2061]'
-                    : 'border-[#ddd9e8] hover:border-[#2D2061]/40',
+                    ? 'border-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-900)]'
+                    : 'border-[var(--sx-neutral-300)] hover:border-[var(--sx-neutral-900)]/40',
                 )}
               >
                 <input
@@ -97,13 +97,13 @@ export function StepTelephonicDetails({
                   value={option.value}
                   checked={checked}
                   onChange={() => onChange({ kind: option.value })}
-                  className="mt-0.5 size-4 shrink-0 accent-[#2D2061]"
+                  className="mt-0.5 size-4 shrink-0 accent-[var(--sx-neutral-900)]"
                 />
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#2D2061]">
+                  <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {option.label}
                   </span>
-                  <span className="mt-0.5 block text-xs leading-snug text-[#6B6B80]">
+                  <span className="mt-0.5 block text-xs leading-snug text-[var(--sx-neutral-600)]">
                     {option.description}
                   </span>
                 </span>
@@ -119,10 +119,10 @@ export function StepTelephonicDetails({
         onChange={(e) => onChange({ isDefault: e.target.checked })}
         label={
           <span className="block">
-            <span className="block text-sm font-medium text-[#2D2061]">
+            <span className="block text-sm font-medium text-[var(--sx-neutral-900)]">
               Make this the Default set
             </span>
-            <span className="mt-0.5 block text-xs text-[#8B8B9E]">
+            <span className="mt-0.5 block text-xs text-[var(--sx-neutral-500)]">
               The Default set is used when none is chosen.
               {currentDefaultName
                 ? ` Currently "${currentDefaultName}".`

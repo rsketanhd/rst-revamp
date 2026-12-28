@@ -55,11 +55,11 @@ export function StepClientUserDetails({ value, onChange }: Props) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[40rem] border-collapse text-left">
           <thead>
-            <tr className="border-b border-[#E8E6F0]">
+            <tr className="border-b border-[var(--sx-neutral-200)]">
               {['First Name', 'Last Name', 'Email', 'Role', ''].map((label) => (
                 <th
                   key={label || 'actions'}
-                  className="px-2 pb-3 text-[12px] font-semibold uppercase tracking-wide text-[#6B6B80]"
+                  className="px-2 pb-3 text-[12px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]"
                 >
                   {label}
                 </th>
@@ -68,22 +68,22 @@ export function StepClientUserDetails({ value, onChange }: Props) {
           </thead>
           <tbody>
             {value.users.map((user) => (
-              <tr key={user.id} className="border-b border-[#F0EEF5]">
-                <td className="px-2 py-3 text-sm text-[#2A2740]">
+              <tr key={user.id} className="border-b border-[var(--sx-neutral-100)]">
+                <td className="px-2 py-3 text-sm text-[var(--sx-neutral-900)]">
                   {user.firstName}
                 </td>
-                <td className="px-2 py-3 text-sm text-[#2A2740]">
+                <td className="px-2 py-3 text-sm text-[var(--sx-neutral-900)]">
                   {user.lastName}
                 </td>
-                <td className="px-2 py-3 text-sm text-[#2A2740]">{user.email}</td>
-                <td className="px-2 py-3 text-sm text-[#2A2740]">{user.role}</td>
+                <td className="px-2 py-3 text-sm text-[var(--sx-neutral-900)]">{user.email}</td>
+                <td className="px-2 py-3 text-sm text-[var(--sx-neutral-900)]">{user.role}</td>
                 <td className="px-2 py-3">
                   <div className="flex items-center justify-end gap-1.5">
                     <button
                       type="button"
                       onClick={() => removeUser(user.id)}
                       aria-label={`Remove ${user.firstName} ${user.lastName}`}
-                      className="inline-flex size-8 items-center justify-center rounded-md bg-[#2D2061] text-white transition-colors hover:bg-[#241a52]"
+                      className="inline-flex size-8 items-center justify-center rounded-md bg-[var(--sx-action)] text-white transition-colors hover:bg-[var(--sx-action-hover)]"
                     >
                       <Minus className="size-3.5" strokeWidth={2.5} />
                     </button>
@@ -95,7 +95,7 @@ export function StepClientUserDetails({ value, onChange }: Props) {
                           ? `Unlock ${user.firstName}`
                           : `Lock ${user.firstName}`
                       }
-                      className="inline-flex size-8 items-center justify-center rounded-md bg-[#2D2061] text-white transition-colors hover:bg-[#241a52]"
+                      className="inline-flex size-8 items-center justify-center rounded-md bg-[var(--sx-action)] text-white transition-colors hover:bg-[var(--sx-action-hover)]"
                     >
                       <Lock className="size-3.5" strokeWidth={2} />
                     </button>
@@ -111,7 +111,7 @@ export function StepClientUserDetails({ value, onChange }: Props) {
                   placeholder="First Name"
                   value={value.draftUser.firstName}
                   onChange={(e) => updateDraft({ firstName: e.target.value })}
-                  className="h-10 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
               </td>
               <td className="px-2 py-3">
@@ -120,7 +120,7 @@ export function StepClientUserDetails({ value, onChange }: Props) {
                   placeholder="Last Name"
                   value={value.draftUser.lastName}
                   onChange={(e) => updateDraft({ lastName: e.target.value })}
-                  className="h-10 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
               </td>
               <td className="px-2 py-3">
@@ -129,7 +129,7 @@ export function StepClientUserDetails({ value, onChange }: Props) {
                   placeholder="Email"
                   value={value.draftUser.email}
                   onChange={(e) => updateDraft({ email: e.target.value })}
-                  className="h-10 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
               </td>
               <td className="px-2 py-3">
@@ -146,7 +146,7 @@ export function StepClientUserDetails({ value, onChange }: Props) {
                     type="button"
                     onClick={addUser}
                     aria-label="Add client user"
-                    className="inline-flex size-8 items-center justify-center rounded-md bg-[#2D2061] text-white transition-colors hover:bg-[#241a52]"
+                    className="inline-flex size-8 items-center justify-center rounded-md bg-[var(--sx-action)] text-white transition-colors hover:bg-[var(--sx-action-hover)]"
                   >
                     <Plus className="size-3.5" strokeWidth={2.5} />
                   </button>

@@ -32,10 +32,10 @@ export function CreateCampaignPromptStep({
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h2 className="text-lg font-bold text-[#1a1a2e]">
+        <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
           How would you describe your Campaign?
         </h2>
-        <p className="mt-1 text-sm text-[#8B8B9E]">
+        <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
           SniperAI will automatically fill all steps — campaign details,
           candidate criteria, and outreach flow — from your description
         </p>
@@ -64,7 +64,7 @@ export function CreateCampaignPromptStep({
                 aria-current={enabled ? 'true' : undefined}
                 className={cn(
                   'inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors',
-                  enabled ? 'text-[#2D2061]' : 'text-[#A0A0B2]',
+                  enabled ? 'text-[var(--sx-neutral-900)]' : 'text-[var(--sx-neutral-400)]',
                 )}
               >
                 <CriterionMark selected={enabled} />
@@ -76,17 +76,17 @@ export function CreateCampaignPromptStep({
       </div>
 
       <div>
-        <p className="mb-3 text-sm font-semibold text-[#8B8B9E]">Recent Search</p>
+        <p className="mb-3 text-sm font-semibold text-[var(--sx-neutral-500)]">Recent Search</p>
         <div className="flex flex-wrap gap-2">
           {CAMPAIGN_RECENT_SEARCHES.map((item) => (
             <button
               key={item}
               type="button"
               onClick={() => onSelectRecent(item)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E1EE] bg-white px-3 py-1.5 text-[12px] font-medium text-[#2D2061] transition-colors hover:border-[#9B8BC8]/50 hover:bg-[#FAF9FC]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-neutral-200)] bg-white px-3 py-1.5 text-[12px] font-medium text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-primary-400)]/50 hover:bg-[var(--sx-neutral-50)]"
             >
               <Search
-                className="size-3.5 shrink-0 text-[#8B8B9E]"
+                className="size-3.5 shrink-0 text-[var(--sx-neutral-500)]"
                 strokeWidth={1.75}
               />
               {item}
@@ -96,7 +96,7 @@ export function CreateCampaignPromptStep({
       </div>
 
       <div>
-        <p className="mb-3 text-sm font-semibold text-[#7B6BA8]">
+        <p className="mb-3 text-sm font-semibold text-[var(--sx-primary-600)]">
           Suggested tailored just for you
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -110,16 +110,16 @@ export function CreateCampaignPromptStep({
                 className={cn(
                   'flex h-full flex-col gap-2 rounded-xl border p-3 text-left transition-colors',
                   selected
-                    ? 'border-[#9B8BC8] bg-[#F5F2FB]'
-                    : 'border-[#E4E1EE] bg-white hover:border-[#9B8BC8]/50 hover:bg-[#FAF9FC]',
+                    ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
+                    : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-primary-400)]/50 hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
                 <Sparkles
-                  className="size-4 shrink-0 text-[#7B6BA8]"
+                  className="size-4 shrink-0 text-[var(--sx-primary-600)]"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <span className="text-[12px] leading-snug text-[#3D3A52]">
+                <span className="text-[12px] leading-snug text-[var(--sx-neutral-700)]">
                   {item.text}
                 </span>
               </button>
@@ -135,7 +135,7 @@ function CriterionMark({ selected }: { selected: boolean }) {
   if (selected) {
     return (
       <span
-        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#2F9E6B] text-white"
+        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-success-500)] text-white"
         aria-hidden="true"
       >
         <Check className="size-2.5" strokeWidth={3} />
@@ -145,7 +145,7 @@ function CriterionMark({ selected }: { selected: boolean }) {
 
   return (
     <Circle
-      className="size-4 shrink-0 text-[#C8C5D6]"
+      className="size-4 shrink-0 text-[var(--sx-neutral-300)]"
       strokeWidth={1.75}
       aria-hidden="true"
     />

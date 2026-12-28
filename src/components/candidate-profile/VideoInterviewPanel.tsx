@@ -10,13 +10,13 @@ import { cn } from '../../lib/cn'
 import { ProfileFold } from './ProfileFold'
 
 const BADGE_CLASS: Record<InterviewBadge, string> = {
-  priority: 'bg-[#5B4DC7] text-white',
-  scheduled: 'bg-[#F3EEFF] text-[#6D5BD0]',
+  priority: 'bg-[var(--sx-primary-700)] text-white',
+  scheduled: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
 }
 
 const STATUS_CLASS: Record<InterviewStatus, string> = {
-  COMPLETED: 'text-[#1F9D55]',
-  PENDING: 'text-[#E39B2B]',
+  COMPLETED: 'text-[var(--sx-success-500)]',
+  PENDING: 'text-[var(--sx-warning-500)]',
 }
 
 export function VideoInterviewPanel() {
@@ -30,7 +30,7 @@ export function VideoInterviewPanel() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <span className="text-[13px] font-medium text-[#5C5870]">Jobs</span>
+        <span className="text-[13px] font-medium text-[var(--sx-neutral-600)]">Jobs</span>
         <SegmentedToggle
           aria-label="Interview jobs"
           value={activity}
@@ -48,13 +48,13 @@ export function VideoInterviewPanel() {
         onToggle={() => setOneWayOpen((open) => !open)}
       >
         {oneWay.length === 0 ? (
-          <p className="text-[13px] text-[#8B8B9E]">No one way interviews.</p>
+          <p className="text-[13px] text-[var(--sx-neutral-500)]">No one way interviews.</p>
         ) : (
           <div className="flex flex-col gap-3">
             {oneWay.map((item) => (
-              <article key={item.id} className="rounded-lg border border-[#E8E6F0] px-3.5 py-3">
+              <article key={item.id} className="rounded-lg border border-[var(--sx-neutral-200)] px-3.5 py-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="text-[14px] font-semibold text-[#1A1A2E]">{item.job}</h4>
+                  <h4 className="text-[14px] font-semibold text-[var(--sx-neutral-900)]">{item.job}</h4>
                   <span
                     className={cn(
                       'rounded-full px-2 py-0.5 text-[11px] font-semibold',
@@ -74,10 +74,10 @@ export function VideoInterviewPanel() {
                       valueClassName={STATUS_CLASS[item.status]}
                     />
                     <div>
-                      <p className="text-[#8B8B9E]">Interview Rating</p>
+                      <p className="text-[var(--sx-neutral-500)]">Interview Rating</p>
                       <div className="mt-1">
                         {item.rating === null ? (
-                          <span className="font-medium text-[#8B8B9E]">Not Available</span>
+                          <span className="font-medium text-[var(--sx-neutral-500)]">Not Available</span>
                         ) : (
                           <StarRating value={item.rating} aria-label={`${item.rating} of 5 stars`} />
                         )}
@@ -98,7 +98,7 @@ export function VideoInterviewPanel() {
         onToggle={() => setTwoWayOpen((open) => !open)}
       >
         {twoWay.length === 0 ? (
-          <p className="text-[13px] text-[#8B8B9E]">No two way interviews.</p>
+          <p className="text-[13px] text-[var(--sx-neutral-500)]">No two way interviews.</p>
         ) : null}
       </ProfileFold>
     </div>
@@ -116,8 +116,8 @@ function Meta({
 }) {
   return (
     <div>
-      <p className="text-[#8B8B9E]">{label}</p>
-      <p className={cn('mt-1 font-semibold text-[#1A1A2E]', valueClassName)}>{value}</p>
+      <p className="text-[var(--sx-neutral-500)]">{label}</p>
+      <p className={cn('mt-1 font-semibold text-[var(--sx-neutral-900)]', valueClassName)}>{value}</p>
     </div>
   )
 }
@@ -139,7 +139,7 @@ function InterviewAction({
               description: 'The completed interview assessment is ready to review.',
             })
           }
-          className="h-8 rounded-md bg-[#2D2061] px-3 text-[12px] font-semibold whitespace-nowrap text-white hover:bg-[#241a4e]"
+          className="h-8 rounded-md bg-[var(--sx-action)] px-3 text-[12px] font-semibold whitespace-nowrap text-white hover:bg-[var(--sx-action-hover)]"
         >
           View Assessment
         </button>
@@ -153,7 +153,7 @@ function InterviewAction({
             void navigator.clipboard?.writeText(link)
             toast.success('Interview link copied')
           }}
-          className="h-8 rounded-md border border-[#D5D2E2] bg-white px-3 text-[12px] font-semibold whitespace-nowrap text-[#2D2061] hover:bg-[#F7F6FB]"
+          className="h-8 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-[12px] font-semibold whitespace-nowrap text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
         >
           Copy Interview link
         </button>

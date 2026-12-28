@@ -132,10 +132,10 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
     <div>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#2D2061]">
+          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
             Candidate Scoring
           </h2>
-          <p className="mt-0.5 text-sm text-[#6B6B80]">
+          <p className="mt-0.5 text-sm text-[var(--sx-neutral-600)]">
             Set the criteria and weights used to score candidates for this job.
           </p>
         </div>
@@ -143,14 +143,14 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
           <Button
             type="button"
             variant="outline"
-            className="h-9 border-[#2D2061]/30 text-[#2D2061]"
+            className="h-9 border-[var(--sx-neutral-900)]/30 text-[var(--sx-neutral-900)]"
           >
             Check New Criteria
           </Button>
           <Button
             type="button"
             onClick={addCriteria}
-            className="h-9 !bg-[#2D2061] hover:!bg-[#241a52]"
+            className="h-9 !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
           >
             <Plus className="size-4" aria-hidden="true" />
             Add New
@@ -163,20 +163,20 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         onBalance={(criteria) => onChange({ criteria })}
       />
 
-      <div className="rounded-xl border border-[#E4E3EC] bg-[#F5F5F5]">
+      <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]">
         <button
           type="button"
           onClick={() => setGeneralOpen((v) => !v)}
           className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left"
         >
-          <span className="text-[15px] font-bold text-[#2D2061]">
+          <span className="text-[15px] font-bold text-[var(--sx-neutral-900)]">
             General Criteria
           </span>
           <div className="flex items-center gap-2">
             <CriteriaWeightPill criteria={value.criteria} />
             <ChevronDown
               className={cn(
-                'size-5 text-[#6B6B80] transition-transform',
+                'size-5 text-[var(--sx-neutral-600)] transition-transform',
                 !generalOpen && '-rotate-90',
               )}
               strokeWidth={1.75}
@@ -186,7 +186,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         </button>
 
         {generalOpen ? (
-          <div className="flex flex-col gap-3 border-t border-[#EEEDF3] px-5 pb-5 pt-4">
+          <div className="flex flex-col gap-3 border-t border-[var(--sx-neutral-100)] px-5 pb-5 pt-4">
             {value.criteria.map((row) => (
               <CriteriaRow
                 key={row.id}
@@ -199,32 +199,32 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         ) : null}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-[#F0C7C3] bg-[#FDF2F2]">
+      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--sx-danger-200)] bg-[var(--sx-neutral-50)]">
         <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-3.5">
           <button
             type="button"
             onClick={() => setPenaltyOpen((v) => !v)}
             className="flex min-w-0 flex-1 items-start gap-3 text-left"
           >
-            <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#FDECEC]">
+            <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--sx-danger-50)]">
               <AlertTriangle
-                className="size-4 text-[#D92D20]"
+                className="size-4 text-[var(--sx-danger-500)]"
                 strokeWidth={2}
                 aria-hidden="true"
               />
             </span>
             <span className="min-w-0">
               <span className="inline-flex flex-wrap items-center gap-2">
-                <span className="text-[15px] font-bold text-[#D92D20]">
+                <span className="text-[15px] font-bold text-[var(--sx-danger-500)]">
                   Penalty Criteria
                 </span>
                 {value.penaltyCriteria.length > 0 ? (
-                  <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#D92D20] text-[11px] font-bold text-white">
+                  <span className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--sx-danger-500)] text-[11px] font-bold text-white">
                     {value.penaltyCriteria.length}
                   </span>
                 ) : null}
               </span>
-              <span className="mt-0.5 block text-sm text-[#6B6B80]">
+              <span className="mt-0.5 block text-sm text-[var(--sx-neutral-600)]">
                 Criteria that count against a candidate.
               </span>
             </span>
@@ -235,7 +235,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
               type="button"
               variant="outline"
               onClick={addPenalty}
-              className="!h-9 !rounded-md !border-[#D92D20] !bg-white !px-3 !text-[#D92D20] hover:!bg-[#FDECEC]"
+              className="!h-9 !rounded-md !border-[var(--sx-danger-500)] !bg-white !px-3 !text-[var(--sx-danger-500)] hover:!bg-[var(--sx-danger-50)]"
             >
               <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
               Add Penalty
@@ -244,7 +244,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
               type="button"
               onClick={() => setPenaltyOpen((v) => !v)}
               aria-label={penaltyOpen ? 'Collapse penalty criteria' : 'Expand penalty criteria'}
-              className="inline-flex size-8 items-center justify-center rounded-md text-[#D92D20] transition-colors hover:bg-[#FDECEC]"
+              className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
             >
               <ChevronDown
                 className={cn(
@@ -259,10 +259,10 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         </div>
 
         {penaltyOpen ? (
-          <div className="border-t border-[#F0C7C3] bg-white px-5 py-4">
+          <div className="border-t border-[var(--sx-danger-200)] bg-white px-5 py-4">
             {value.penaltyCriteria.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#F0C7C3] bg-[#FFF8F8] px-4 py-8 text-center">
-                <p className="text-sm text-[#6B6B80]">
+              <div className="rounded-xl border border-dashed border-[var(--sx-danger-200)] bg-white px-4 py-8 text-center">
+                <p className="text-sm text-[var(--sx-neutral-600)]">
                   No penalty criteria yet — add one for anything that should
                   lower a candidate&apos;s score.
                 </p>
@@ -270,7 +270,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
                   type="button"
                   variant="outline"
                   onClick={addPenalty}
-                  className="mt-4 !h-9 !border-[#D92D20] !text-[#D92D20] hover:!bg-[#FDECEC]"
+                  className="mt-4 !h-9 !border-[var(--sx-danger-500)] !text-[var(--sx-danger-500)] hover:!bg-[var(--sx-danger-50)]"
                 >
                   <Plus className="size-4" aria-hidden="true" />
                   Add Penalty
@@ -354,7 +354,7 @@ function PenaltyCriteriaForm({
   }
 
   return (
-    <div className="rounded-xl border border-[#F0C7C3] border-l-4 border-l-[#D92D20] bg-white p-4 sm:p-5">
+    <div className="rounded-xl border border-[var(--sx-danger-200)] border-l-4 border-l-[var(--sx-danger-500)] bg-white p-4 sm:p-5">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:gap-5">
         <div className="min-w-0 flex-1 space-y-3">
           <FieldInput
@@ -365,19 +365,19 @@ function PenaltyCriteriaForm({
           />
 
           <div className="flex min-w-0 flex-col gap-1.5">
-            <label className="text-xs font-medium text-[#2D2061]">Value</label>
-            <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border border-[#ddd9e8] bg-white px-2.5 py-1.5 focus-within:border-[#D92D20] focus-within:ring-2 focus-within:ring-[#D92D20]/10">
+            <label className="text-xs font-medium text-[var(--sx-neutral-900)]">Value</label>
+            <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1.5 focus-within:border-[var(--sx-danger-500)] focus-within:ring-2 focus-within:ring-[var(--sx-danger-500)]/10">
               {(row.tags ?? []).map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-md bg-[#FDECEC] px-2 py-1 text-xs font-medium text-[#D92D20]"
+                  className="inline-flex items-center gap-1 rounded-md bg-[var(--sx-danger-50)] px-2 py-1 text-xs font-medium text-[var(--sx-danger-500)]"
                 >
                   {tag}
                   <button
                     type="button"
                     aria-label={`Remove ${tag}`}
                     onClick={() => onRemoveValue(tag)}
-                    className="inline-flex text-[#D92D20]/80 hover:text-[#B42318]"
+                    className="inline-flex text-[var(--sx-danger-500)]/80 hover:text-[var(--sx-danger-600)]"
                   >
                     <X className="size-3" strokeWidth={2.25} aria-hidden="true" />
                   </button>
@@ -396,10 +396,10 @@ function PenaltyCriteriaForm({
                     ? 'Add another value'
                     : 'Add what to look for — e.g. “No work permit for the UK”'
                 }
-                className="min-w-[12rem] flex-1 border-0 bg-transparent py-1 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
+                className="min-w-[12rem] flex-1 border-0 bg-transparent py-1 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)]"
               />
             </div>
-            <p className="text-xs text-[#6B6B80]">
+            <p className="text-xs text-[var(--sx-neutral-600)]">
               Press Enter or a comma to add each value
             </p>
           </div>
@@ -407,7 +407,7 @@ function PenaltyCriteriaForm({
 
         <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
           <div className="w-full sm:w-[11rem]">
-            <p className="mb-1 text-xs font-medium text-[#2D2061]">Weight</p>
+            <p className="mb-1 text-xs font-medium text-[var(--sx-neutral-900)]">Weight</p>
             <PercentSlider
               value={row.weight}
               onChange={(weight) => onChange({ weight })}
@@ -421,7 +421,7 @@ function PenaltyCriteriaForm({
             <Button
               type="button"
               onClick={onSave}
-              className="!h-10 !rounded-full !bg-[#D92D20] !px-5 text-sm font-semibold text-white hover:!bg-[#B42318]"
+              className="!h-10 !rounded-full !bg-[var(--sx-danger-500)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-danger-600)]"
             >
               <Check className="size-4" strokeWidth={2.25} aria-hidden="true" />
               Save
@@ -430,7 +430,7 @@ function PenaltyCriteriaForm({
               type="button"
               aria-label={`Delete ${row.label}`}
               onClick={onRemove}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-[#F0C7C3] bg-white text-[#D92D20] transition-colors hover:bg-[#FDECEC]"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-[var(--sx-danger-200)] bg-white text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
             >
               <Trash2 className="size-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -447,7 +447,7 @@ function CriteriaInfoIcon({ content }: { content: string }) {
       <button
         type="button"
         aria-label="More information"
-        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#E8E6F0] text-[10px] font-bold leading-none text-[#6B6B80] outline-none transition-colors hover:bg-[#DCD9E8] hover:text-[#2D2061] focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
+        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-200)] text-[10px] font-bold leading-none text-[var(--sx-neutral-600)] outline-none transition-colors hover:bg-[var(--sx-neutral-300)] hover:text-[var(--sx-neutral-900)] focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25"
       >
         <span aria-hidden="true" className="translate-y-px">
           i
@@ -474,7 +474,7 @@ function CriteriaRow({
         : []
 
   return (
-    <div className="rounded-xl border border-[#E4E3EC] bg-white px-4 py-4 sm:px-5">
+    <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
         <div className="min-w-0 flex-1">
           <SegmentedToggle
@@ -488,7 +488,7 @@ function CriteriaRow({
           />
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-[13px] font-semibold text-[#6B6B80]">
+            <span className="text-[13px] font-semibold text-[var(--sx-neutral-600)]">
               {row.label}
             </span>
             <CriteriaInfoIcon
@@ -498,7 +498,7 @@ function CriteriaRow({
               }
             />
             {row.badge ? (
-              <span className="inline-flex items-center rounded-full bg-[#2D2061] px-2 py-0.5 text-[10px] font-semibold leading-none text-white">
+              <span className="inline-flex items-center rounded-full bg-[var(--sx-neutral-900)] px-2 py-0.5 text-[10px] font-semibold leading-none text-white">
                 {row.badge}
               </span>
             ) : null}
@@ -518,7 +518,7 @@ function CriteriaRow({
             <button
               type="button"
               aria-label={`Edit ${row.label}`}
-              className="inline-flex size-9 items-center justify-center rounded-full bg-[#F0EFF4] text-[#2D2061] transition-colors hover:bg-[#E4E1EE]"
+              className="inline-flex size-9 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-200)]"
             >
               <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -526,7 +526,7 @@ function CriteriaRow({
               type="button"
               aria-label={`Delete ${row.label}`}
               onClick={onRemove}
-              className="inline-flex size-9 items-center justify-center rounded-full bg-[#FDECEC] text-[#E04B4B] transition-colors hover:bg-[#fadada]"
+              className="inline-flex size-9 items-center justify-center rounded-full bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
             >
               <Trash2 className="size-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -539,14 +539,14 @@ function CriteriaRow({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex rounded-md bg-[#F0EFF4] px-2.5 py-1.5 text-xs font-medium text-[#4A4A60]"
+              className="inline-flex rounded-md bg-[var(--sx-neutral-100)] px-2.5 py-1.5 text-xs font-medium text-[var(--sx-neutral-700)]"
             >
               {tag}
             </span>
           ))}
         </div>
       ) : (
-        <p className="mt-3 text-sm leading-snug text-[#2A2A3A]">
+        <p className="mt-3 text-sm leading-snug text-[var(--sx-neutral-900)]">
           {row.value || '—'}
         </p>
       )}

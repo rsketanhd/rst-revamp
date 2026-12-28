@@ -80,12 +80,12 @@ export function StepAttachments({ value, onChange }: Props) {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-[#2D2061]">Client Attachments</h2>
+        <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Client Attachments</h2>
         <Button
           type="button"
           variant="outline"
           onClick={() => setAddOpen(true)}
-          className="shrink-0 !h-10 border-[#2D2061]/35 text-[#2D2061] hover:bg-[#f7f6fb]"
+          className="shrink-0 !h-10 border-[var(--sx-neutral-900)]/35 text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
         >
           <Plus className="size-4" aria-hidden="true" />
           Add Attachment
@@ -100,7 +100,7 @@ export function StepAttachments({ value, onChange }: Props) {
               checked={allSelected}
               onChange={(e) => toggleAll(e.target.checked)}
               aria-label="Select all attachments"
-              className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+              className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
             />
           </DataTableTh>
           <DataTableSortHeader label="Document Name" />
@@ -121,7 +121,7 @@ export function StepAttachments({ value, onChange }: Props) {
                     }))
                   }
                   aria-label={`Select ${item.documentName}`}
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 />
               </DataTableTd>
               <DataTableTd strong>{item.documentName}</DataTableTd>

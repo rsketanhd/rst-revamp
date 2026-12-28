@@ -143,7 +143,7 @@ export function BillingDetailsForm() {
                 placeholder={taxType.example}
                 helperText={
                   taxIdFound ? (
-                    <span className="font-medium text-[#15803D]">Number found. It will appear on your next invoice.</span>
+                    <span className="font-medium text-[var(--sx-success-600)]">Number found. It will appear on your next invoice.</span>
                   ) : undefined
                 }
                 {...bind('taxId')}
@@ -153,7 +153,7 @@ export function BillingDetailsForm() {
         </Section>
 
         <Section title="How it looks on your invoices">
-          <dl className="mt-4 rounded-lg border border-dashed border-[#C9C3E3] bg-[#F9F8FD] px-4 py-2">
+          <dl className="mt-4 rounded-lg border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 py-2">
             <SummaryRow label="Bill to">
               {[values.company, ...addressLines].filter(Boolean).map((line, index) => (
                 <span key={index} className="block">
@@ -167,7 +167,7 @@ export function BillingDetailsForm() {
         </Section>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-[#6B6B80]">Changes apply to future invoices only.</p>
+          <p className="text-sm text-[var(--sx-neutral-600)]">Changes apply to future invoices only.</p>
           <div className="flex flex-wrap gap-3">
             <OutlineButton
               disabled={!edited}

@@ -52,7 +52,7 @@ import {
   type CopilotFormField,
   type CopilotScenarioState,
 } from '../../data/copilotScenarios'
-import { Modal, ThreeDotsMenu, Tooltip, toast } from '../ui'
+import { MetricCard, Modal, ThreeDotsMenu, Tooltip, toast } from '../ui'
 
 export type CopilotChatPanelProps = {
   open: boolean
@@ -74,7 +74,7 @@ type ThreadSnapshot = {
 }
 
 const headerIconClass =
-  'inline-flex size-8 items-center justify-center rounded-md text-[#4B4A66] transition-colors hover:bg-[#F4F4FB]'
+  'inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-700)] transition-colors hover:bg-[var(--sx-neutral-50)]'
 
 function showCopilotToast(message: string) {
   toast.success(message, { title: 'AI Copilot' })
@@ -488,7 +488,7 @@ export function CopilotChatPanel({
     <aside
       className={cn(
         'fixed right-0 bottom-0 top-shell-header z-40 flex overflow-hidden bg-white',
-        'border-l border-[#E6E5F2] shadow-[-10px_0_30px_rgba(31,29,79,0.12)]',
+        'border-l border-[var(--sx-neutral-200)] shadow-[-10px_0_30px_rgba(22,22,22,0.12)]',
         'transition-[width] duration-200 ease-out',
         maximized
           ? 'left-0 w-full border-l-0 shadow-none lg:left-[4.75rem] lg:w-auto'
@@ -508,15 +508,15 @@ export function CopilotChatPanel({
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-2.5 border-b border-[#E6E5F2] px-3.5 py-3">
-          <div className="grid size-9 place-items-center rounded-full bg-[#2D2061] text-white">
+        <header className="flex items-center gap-2.5 border-b border-[var(--sx-neutral-200)] px-3.5 py-3">
+          <div className="grid size-9 place-items-center rounded-full bg-[var(--sx-neutral-900)] text-white">
             <CircleDot className="size-4" strokeWidth={2} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-[#1F1D4F]">AI Copilot</p>
-            <p className="flex items-center gap-1.5 text-xs text-[#2F8F5B]">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">AI Copilot</p>
+            <p className="flex items-center gap-1.5 text-xs text-[var(--sx-success-500)]">
               <span
-                className="size-1.5 rounded-full bg-[#2F8F5B]"
+                className="size-1.5 rounded-full bg-[var(--sx-success-500)]"
                 aria-hidden="true"
               />
               Watching your matches
@@ -558,7 +558,7 @@ export function CopilotChatPanel({
               message.role === 'me' ? (
                 <div
                   key={message.id}
-                  className="max-w-[85%] self-end rounded-xl rounded-br-sm bg-[#2D2061] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-white"
+                  className="max-w-[85%] self-end rounded-xl rounded-br-sm bg-[var(--sx-neutral-900)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-white"
                 >
                   {message.text}
                 </div>
@@ -589,7 +589,7 @@ export function CopilotChatPanel({
               ),
             )}
             {typing ? (
-              <div className="rounded-xl bg-[#F4F4FB] px-3.5 py-3 text-sm text-[#8A89A3]">
+              <div className="rounded-xl bg-white px-3.5 py-3 text-sm text-[var(--sx-neutral-500)] border border-line">
                 Copilot is typing…
               </div>
             ) : null}
@@ -622,7 +622,7 @@ export function CopilotChatPanel({
             }
             onAddFiles={addFiles}
           />
-          <p className="mt-2 text-center text-[11.5px] text-[#8A89A3]">
+          <p className="mt-2 text-center text-[11.5px] text-[var(--sx-neutral-500)]">
             {userRole === 'recruiter'
               ? 'Copilot can look up and take confirmed actions in SniperAI. High-impact steps always ask first.'
               : 'Copilot can update your profile and alerts. It never applies to jobs for you.'}
@@ -654,19 +654,19 @@ function ChatHistorySidebar({
   const recents = filtered.filter((thread) => !thread.pinned)
 
   return (
-    <div className="flex w-[min(22.75rem,54.6vw)] shrink-0 flex-col border-r border-[#E6E5F2] bg-[#F7F7FA]">
+    <div className="flex w-[min(22.75rem,54.6vw)] shrink-0 flex-col border-r border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]">
       <div className="space-y-2 p-3">
         <button
           type="button"
           onClick={onNewChat}
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#CFCDE3] bg-white text-sm font-semibold text-[#1F1D4F] transition-colors hover:bg-[#ECEAF7]"
+          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[var(--sx-neutral-300)] bg-white text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-100)]"
         >
           <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
           New chat
         </button>
-        <label className="flex h-10 items-center gap-2 rounded-lg border border-[#CFCDE3] bg-white px-2.5">
+        <label className="flex h-10 items-center gap-2 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-2.5">
           <Search
-            className="size-4 shrink-0 text-[#8A89A3]"
+            className="size-4 shrink-0 text-[var(--sx-neutral-500)]"
             strokeWidth={1.9}
             aria-hidden="true"
           />
@@ -676,7 +676,7 @@ function ChatHistorySidebar({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chats…"
             aria-label="Search chat history"
-            className="min-w-0 flex-1 border-0 bg-transparent text-sm text-[#1F1D4F] outline-none placeholder:text-[#8A89A3]"
+            className="min-w-0 flex-1 border-0 bg-transparent text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-500)]"
           />
         </label>
       </div>
@@ -728,11 +728,11 @@ function HistoryGroup({
 }) {
   return (
     <div className="mb-2">
-      <p className="px-2 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A89A3]">
+      <p className="px-2 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
         {label}
       </p>
       {threads.length === 0 ? (
-        <p className="px-2.5 py-2 text-xs text-[#8A89A3]">{emptyLabel}</p>
+        <p className="px-2.5 py-2 text-xs text-[var(--sx-neutral-500)]">{emptyLabel}</p>
       ) : (
         <ul className="flex flex-col gap-0.5">
           {threads.map((thread) => {
@@ -743,7 +743,7 @@ function HistoryGroup({
                   className={cn(
                     'group flex items-start gap-1 rounded-lg px-1.5 py-1.5 transition-colors',
                     active
-                      ? 'bg-white shadow-sm ring-1 ring-[#E6E5F2]'
+                      ? 'bg-white shadow-sm ring-1 ring-[var(--sx-neutral-200)]'
                       : 'hover:bg-white/70',
                   )}
                 >
@@ -755,19 +755,19 @@ function HistoryGroup({
                     <span className="flex items-center gap-1.5">
                       {thread.pinned ? (
                         <Pin
-                          className="size-3 shrink-0 text-[#2D2061]"
+                          className="size-3 shrink-0 text-[var(--sx-neutral-900)]"
                           strokeWidth={2.2}
                           aria-hidden="true"
                         />
                       ) : null}
-                      <span className="line-clamp-1 text-[13px] font-semibold text-[#1F1D4F]">
+                      <span className="line-clamp-1 text-[13px] font-semibold text-[var(--sx-neutral-900)]">
                         {thread.title}
                       </span>
                     </span>
-                    <span className="mt-0.5 line-clamp-1 block text-[11.5px] text-[#8A89A3]">
+                    <span className="mt-0.5 line-clamp-1 block text-[11.5px] text-[var(--sx-neutral-500)]">
                       {thread.preview}
                     </span>
-                    <span className="mt-1 block text-[11px] text-[#A0A0B2]">
+                    <span className="mt-1 block text-[11px] text-[var(--sx-neutral-400)]">
                       {thread.updatedAt}
                     </span>
                   </button>
@@ -777,7 +777,7 @@ function HistoryGroup({
                       side="right"
                       align="start"
                       showCaret={false}
-                      triggerClassName="!size-7 !rounded-md text-[#8A89A3] hover:!bg-[#ECEAF7] hover:!text-[#1F1D4F]"
+                      triggerClassName="!size-7 !rounded-md text-[var(--sx-neutral-500)] hover:!bg-[var(--sx-neutral-100)] hover:!text-[var(--sx-neutral-900)]"
                       items={[
                         {
                           id: 'pin',
@@ -837,13 +837,13 @@ function Composer({
   const canSend = Boolean(input.trim() || attachments.length) && !typing
 
   return (
-    <div className="rounded-[14px] border border-[#CFCDE3] bg-white px-2.5 py-2 shadow-[0_1px_2px_rgba(31,29,79,0.04)]">
+    <div className="rounded-[14px] border border-[var(--sx-neutral-300)] bg-white px-2.5 py-2 shadow-[0_1px_2px_rgba(22,22,22,0.04)]">
       {attachments.length > 0 ? (
         <ul className="mb-2 flex flex-wrap gap-1.5">
           {attachments.map((item) => (
             <li
               key={item.id}
-              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#E6E5F2] bg-[#F4F4FB] py-1 pl-2.5 pr-1 text-xs text-[#1F1D4F]"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] py-1 pl-2.5 pr-1 text-xs text-[var(--sx-neutral-900)]"
             >
               {item.kind === 'photo' ? (
                 <ImagePlus className="size-3 shrink-0" strokeWidth={2} />
@@ -855,7 +855,7 @@ function Composer({
                 type="button"
                 onClick={() => onRemoveAttachment(item.id)}
                 aria-label={`Remove ${item.name}`}
-                className="inline-flex size-5 items-center justify-center rounded-full text-[#8A89A3] hover:bg-white hover:text-[#1F1D4F]"
+                className="inline-flex size-5 items-center justify-center rounded-full text-[var(--sx-neutral-500)] hover:bg-white hover:text-[var(--sx-neutral-900)]"
               >
                 <X className="size-3" strokeWidth={2} aria-hidden="true" />
               </button>
@@ -876,7 +876,7 @@ function Composer({
         rows={textareaRows(input)}
         placeholder={listening ? 'Listening…' : placeholder}
         aria-label="Message AI Copilot"
-        className="max-h-32 min-h-[2.5rem] w-full resize-none border-0 bg-transparent px-1.5 py-1.5 text-sm text-[#1F1D4F] outline-none placeholder:text-[#8A89A3]"
+        className="max-h-32 min-h-[2.5rem] w-full resize-none border-0 bg-transparent px-1.5 py-1.5 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-500)]"
       />
 
       <div className="mt-1 flex items-center gap-1">
@@ -902,7 +902,7 @@ function Composer({
           disabled={!canSend}
           onClick={onSend}
           aria-label="Send"
-          className="inline-flex size-8 items-center justify-center rounded-lg bg-[#2D2061] text-white transition-opacity disabled:opacity-40"
+          className="inline-flex size-8 items-center justify-center rounded-lg bg-[var(--sx-neutral-900)] text-white transition-opacity disabled:opacity-40"
         >
           <Send className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
         </button>
@@ -955,8 +955,8 @@ function ComposerIconButton({
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-lg text-[#4B4A66] transition-colors hover:bg-[#F4F4FB]',
-        active && 'bg-[#E8EEF9] text-[#2D2061] hover:bg-[#E8EEF9]',
+        'inline-flex size-8 items-center justify-center rounded-lg text-[var(--sx-neutral-700)] transition-colors hover:bg-[var(--sx-neutral-50)]',
+        active && 'bg-[var(--sx-info-50)] text-[var(--sx-neutral-900)] hover:bg-[var(--sx-info-50)]',
       )}
     >
       {icon}
@@ -964,9 +964,9 @@ function ComposerIconButton({
   )
 }
 
-const COPILOT_NAVY = '#2D2061'
+const COPILOT_NAVY = '#161616'
 
-const RICH_PANEL_BASE = 'mt-2.5 rounded-xl border border-[#E6E5F2] bg-white'
+const RICH_PANEL_BASE = 'mt-2.5 rounded-xl border border-[var(--sx-neutral-200)] bg-white'
 const RICH_PANEL = `${RICH_PANEL_BASE} overflow-hidden`
 
 const CQ_ROW_28 = '@min-[28rem]:flex-row @min-[28rem]:items-center'
@@ -980,15 +980,15 @@ const CQ_SELF_CENTER_28 = 'self-end @min-[28rem]:self-center'
 
 const BTN_SM =
   'inline-flex h-[30px] items-center justify-center rounded-[7px] border px-2.5 text-[12.5px] font-semibold transition-colors'
-const BTN_SM_NAVY = `${BTN_SM} border-[#2D2061] bg-[#2D2061] text-white hover:bg-[#241A52] disabled:cursor-not-allowed disabled:opacity-40`
-const BTN_SM_GHOST = `${BTN_SM} border-[#E6E5F2] bg-white text-[#1F1D4F] hover:bg-[#F4F4FB]`
-const BTN_SM_SUCCESS = `${BTN_SM} border-[#BFE4CD] bg-[#E3F5EA] text-[#1F8F57]`
+const BTN_SM_NAVY = `${BTN_SM} border-[var(--sx-neutral-900)] bg-[var(--sx-action)] text-white hover:bg-[var(--sx-action-hover)] disabled:cursor-not-allowed disabled:opacity-40`
+const BTN_SM_GHOST = `${BTN_SM} border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]`
+const BTN_SM_SUCCESS = `${BTN_SM} border-[var(--sx-success-200)] bg-[var(--sx-success-50)] text-[var(--sx-success-500)]`
 const BTN_SM_SOFT =
-  `${BTN_SM} border-[#E6E5F2] bg-white text-[#1F1D4F] hover:bg-[#E8EEF9]`
+  `${BTN_SM} border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-info-50)]`
 
 const TABLE_TH =
-  'border-b border-[#EEEBE4] px-3 py-2 text-left text-[11.5px] font-semibold text-[#8A89A3]'
-const TABLE_TD = 'border-b border-[#F3F1EC] px-3 py-2'
+  'border-b border-[var(--sx-neutral-100)] px-3 py-2 text-left text-[11.5px] font-semibold text-[var(--sx-neutral-500)]'
+const TABLE_TD = 'border-b border-[var(--sx-neutral-100)] px-3 py-2'
 
 function toggleSetMember(prev: Set<string>, key: string): Set<string> {
   const next = new Set(prev)
@@ -998,25 +998,25 @@ function toggleSetMember(prev: Set<string>, key: string): Set<string> {
 }
 
 const BADGE_TONE_CLASS = {
-  green: 'bg-[#E3F5EA] text-[#1F8F57]',
-  amber: 'bg-[#FFF5E3] text-[#B56A00]',
-  navy: 'bg-[#E8EEF9] text-[#2D2061]',
-  grey: 'bg-[#EEEFF4] text-[#7A756C]',
+  green: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
+  amber: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  navy: 'bg-[var(--sx-info-50)] text-[var(--sx-neutral-900)]',
+  grey: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
 } as const
 
 const PILL_TONE_CLASS = {
-  green: 'bg-[#E3F5EA] text-[#1F8F57]',
-  amber: 'bg-[#FFF5E3] text-[#B56A00]',
-  blue: 'bg-[#E5F0FB] text-[#1F5F9E]',
-  grey: 'bg-[#EEEFF4] text-[#7A756C]',
+  green: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
+  amber: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  blue: 'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]',
+  grey: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
 } as const
 
 const OPTION_ICON = {
-  ai: { glyph: '✦', className: 'bg-[#2D2061] text-white' },
-  upload: { glyph: '⇧', className: 'bg-[#E8EEF9] text-[#2D2061]' },
-  db: { glyph: '▤', className: 'bg-[#E3F5EA] text-[#1F8F57]' },
-  play: { glyph: '▶', className: 'bg-[#E8EEF9] text-[#2D2061]' },
-  call: { glyph: '☎', className: 'bg-[#FFF5E3] text-[#B56A00]' },
+  ai: { glyph: '✦', className: 'bg-[var(--sx-neutral-900)] text-white' },
+  upload: { glyph: '⇧', className: 'bg-[var(--sx-info-50)] text-[var(--sx-neutral-900)]' },
+  db: { glyph: '▤', className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]' },
+  play: { glyph: '▶', className: 'bg-[var(--sx-info-50)] text-[var(--sx-neutral-900)]' },
+  call: { glyph: '☎', className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]' },
 } as const
 
 function BotCard({
@@ -1035,16 +1035,16 @@ function BotCard({
   onOpenJob: (title: string) => void
 }) {
   return (
-    <div className="@container min-w-0 overflow-hidden rounded-xl border border-[#E6E5F2] bg-white px-3.5 py-3 text-[13.5px] leading-relaxed text-[#1F1D4F] shadow-[0_1px_2px_rgba(31,29,79,0.04)]">
+    <div className="@container min-w-0 overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3 text-[13.5px] leading-relaxed text-[var(--sx-neutral-900)] shadow-[0_1px_2px_rgba(22,22,22,0.04)]">
       {content.title ? (
-        <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A89A3]">
+        <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
           <Sparkles className="size-3" strokeWidth={2} aria-hidden="true" />
           {content.title}
         </p>
       ) : null}
 
       {content.successBanner ? (
-        <div className="mb-2.5 rounded-[10px] border border-[#BFE4CD] bg-[#E3F5EA] px-3 py-2.5 text-[13.5px] font-medium text-[#1F8F57]">
+        <div className="mb-2.5 rounded-[10px] border border-[var(--sx-success-200)] bg-[var(--sx-success-50)] px-3 py-2.5 text-[13.5px] font-medium text-[var(--sx-success-500)]">
           {content.successBanner}
         </div>
       ) : null}
@@ -1057,7 +1057,7 @@ function BotCard({
 
       {content.text
         ? content.text.split('\n\n').map((para) => (
-            <p key={para} className="mt-1.5 first:mt-0 text-[#2B2823]">
+            <p key={para} className="mt-1.5 first:mt-0 text-[var(--sx-neutral-900)]">
               {para}
             </p>
           ))
@@ -1124,11 +1124,11 @@ function BotCard({
       ) : null}
 
       {content.fileCard ? (
-        <div className="mt-2.5 rounded-lg border border-[#E6E5F2] bg-[#FBFAF7] px-3 py-2.5">
-          <p className="text-[13px] font-semibold text-[#1F1D4F]">
+        <div className="mt-2.5 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5">
+          <p className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
             {content.fileCard.name}
           </p>
-          <p className="text-xs text-[#8A89A3]">{content.fileCard.detail}</p>
+          <p className="text-xs text-[var(--sx-neutral-500)]">{content.fileCard.detail}</p>
         </div>
       ) : null}
 
@@ -1177,19 +1177,19 @@ function JobBanner({
   banner: NonNullable<CopilotBotContent['jobBanner']>
 }) {
   return (
-    <div className="mt-2.5 grid gap-3 rounded-xl border border-[#E6E5F2] bg-white px-3.5 py-3 @min-[22rem]:grid-cols-[minmax(0,1fr)_auto]">
+    <div className="mt-2.5 grid gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3 @min-[22rem]:grid-cols-[minmax(0,1fr)_auto]">
       <div className="min-w-0 break-words">
-        <p className="text-[15px] font-semibold text-[#1F1D4F]">{banner.title}</p>
+        <p className="text-[15px] font-semibold text-[var(--sx-neutral-900)]">{banner.title}</p>
         <div className="mt-1 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-[#E3F5EA] px-2 py-0.5 text-[11px] font-semibold text-[#1F8F57]">
+          <span className="rounded-full bg-[var(--sx-success-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-success-500)]">
             {banner.status}
           </span>
         </div>
-        <p className="mt-1 text-xs text-[#8A89A3]">{banner.meta}</p>
+        <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">{banner.meta}</p>
       </div>
       <div className="self-start text-left @min-[22rem]:self-center @min-[22rem]:text-center">
-        <p className="text-base font-semibold text-[#1F1D4F]">{banner.apps}</p>
-        <p className="text-[11px] text-[#8A89A3]">applications</p>
+        <p className="text-base font-semibold text-[var(--sx-neutral-900)]">{banner.apps}</p>
+        <p className="text-[11px] text-[var(--sx-neutral-500)]">applications</p>
       </div>
     </div>
   )
@@ -1206,8 +1206,8 @@ function DetailCard({
 
   return (
     <div className={RICH_PANEL}>
-      <div className="flex items-center gap-2 border-b border-[#EEEBE4] px-3.5 py-2.5">
-        <p className="min-w-0 flex-1 text-sm font-semibold text-[#1F1D4F]">
+      <div className="flex items-center gap-2 border-b border-[var(--sx-neutral-100)] px-3.5 py-2.5">
+        <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
           {card.heading}
         </p>
         {card.badge ? (
@@ -1230,7 +1230,7 @@ function DetailCard({
                 toast: `Opening ${card.heading}`,
               })
             }
-            className="text-xs font-semibold text-[#2D2061] hover:underline"
+            className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
           >
             {card.linkLabel}
           </button>
@@ -1239,8 +1239,8 @@ function DetailCard({
       <dl className="grid gap-x-3 gap-y-2 px-3.5 py-3 text-[13px] @min-[22rem]:grid-cols-[minmax(6rem,8.5rem)_1fr]">
         {card.rows.map((row) => (
           <div key={row.label} className="grid gap-0.5 @min-[22rem]:contents">
-            <dt className="text-[#8A89A3]">{row.label}</dt>
-            <dd className="min-w-0 break-words font-semibold text-[#1F1D4F]">
+            <dt className="text-[var(--sx-neutral-500)]">{row.label}</dt>
+            <dd className="min-w-0 break-words font-semibold text-[var(--sx-neutral-900)]">
               {row.value}
             </dd>
           </div>
@@ -1273,10 +1273,10 @@ function OptionCards({
               })
             }
             className={cn(
-              'grid gap-1.5 rounded-xl border bg-white p-3 text-left transition-colors hover:border-[#2D2061]',
+              'grid gap-1.5 rounded-xl border bg-white p-3 text-left transition-colors hover:border-[var(--sx-neutral-900)]',
               option.aiTag
-                ? 'border-[#C8D0E8] bg-gradient-to-b from-[#F5F7FC] to-white'
-                : 'border-[#E6E5F2]',
+                ? 'border-[var(--sx-neutral-300)] bg-gradient-to-b from-[var(--sx-neutral-50)] to-white'
+                : 'border-[var(--sx-neutral-200)]',
             )}
           >
             <span
@@ -1287,15 +1287,15 @@ function OptionCards({
             >
               {icon.glyph}
             </span>
-            <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[#1F1D4F]">
+            <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-900)]">
               {option.title}
               {option.aiTag ? (
-                <span className="rounded-full bg-[#2D2061] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="rounded-full bg-[var(--sx-neutral-900)] px-1.5 py-0.5 text-[10px] font-bold text-white">
                   AI
                 </span>
               ) : null}
             </span>
-            <span className="text-[12.5px] leading-snug text-[#8A89A3]">
+            <span className="text-[12.5px] leading-snug text-[var(--sx-neutral-500)]">
               {option.description}
             </span>
           </button>
@@ -1332,24 +1332,24 @@ function PersonCards({
               className={cn(
                 'grid gap-2 rounded-xl border bg-white p-3',
                 isAdded
-                  ? 'border-[#B8C0DC] bg-[#F7F8FC]'
-                  : 'border-[#E6E5F2]',
+                  ? 'border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-50)]'
+                  : 'border-[var(--sx-neutral-200)]',
               )}
             >
               <div className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-full bg-[#E8EEF9] text-xs font-bold text-[#2D2061]">
+                <span className="grid size-9 place-items-center rounded-full bg-[var(--sx-info-50)] text-xs font-bold text-[var(--sx-neutral-900)]">
                   {card.initials}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-[#1F1D4F]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {card.name}
                   </p>
-                  <p className="text-xs text-[#8A89A3]">{card.title}</p>
+                  <p className="text-xs text-[var(--sx-neutral-500)]">{card.title}</p>
                 </div>
                 <span
-                  className="grid size-11 place-items-center rounded-full text-[11.5px] font-bold text-[#1F8F57]"
+                  className="grid size-11 place-items-center rounded-full text-[11.5px] font-bold text-[var(--sx-success-500)]"
                   style={{
-                    background: `conic-gradient(#1F8F57 ${card.score * 3.6}deg, #EEEBE4 0)`,
+                    background: `conic-gradient(#2e9e6b ${card.score * 3.6}deg, #f6f1e7 0)`,
                   }}
                 >
                   <span className="grid size-8 place-items-center rounded-full bg-white">
@@ -1357,15 +1357,15 @@ function PersonCards({
                   </span>
                 </span>
               </div>
-              <ul className="grid gap-0.5 text-[12.5px] text-[#4B4A66]">
+              <ul className="grid gap-0.5 text-[12.5px] text-[var(--sx-neutral-700)]">
                 {card.why.map((line) => (
                   <li key={line}>
-                    <span className="text-[#2D2061]">✦ </span>
+                    <span className="text-[var(--sx-neutral-900)]">✦ </span>
                     {line}
                   </li>
                 ))}
               </ul>
-              <div className="flex items-center gap-2 text-[11.5px] text-[#8A89A3]">
+              <div className="flex items-center gap-2 text-[11.5px] text-[var(--sx-neutral-500)]">
                 <span className="min-w-0 flex-1 truncate">{card.source}</span>
                 <button
                   type="button"
@@ -1376,7 +1376,7 @@ function PersonCards({
                       toast: `Opening CV for ${card.name}`,
                     })
                   }
-                  className="font-semibold text-[#2D2061] hover:underline"
+                  className="font-semibold text-[var(--sx-neutral-900)] hover:underline"
                 >
                   View CV ↗
                 </button>
@@ -1384,10 +1384,10 @@ function PersonCards({
               {card.contact ? (
                 <p
                   className={cn(
-                    'rounded-lg border border-dashed border-[#E6E5F2] px-2.5 py-1.5 text-[12.5px]',
+                    'rounded-lg border border-dashed border-[var(--sx-neutral-200)] px-2.5 py-1.5 text-[12.5px]',
                     isRevealed
-                      ? 'text-[#1F1D4F]'
-                      : 'bg-[#FBFAF7] text-[#8A89A3]',
+                      ? 'text-[var(--sx-neutral-900)]'
+                      : 'bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-500)]',
                   )}
                 >
                   {isRevealed
@@ -1465,10 +1465,10 @@ function PersonContinueBar({
     <div
       className={cn(
         CQ_STACK_ROW_28,
-        'rounded-xl border border-[#DCD3FF] bg-[#F3EEFF] px-3.5 py-2.5',
+        'rounded-xl border border-[var(--sx-primary-200)] bg-[var(--sx-primary-50)] px-3.5 py-2.5',
       )}
     >
-      <p className="min-w-0 flex-1 text-[13.5px] text-[#1F1D4F]">
+      <p className="min-w-0 flex-1 text-[13.5px] text-[var(--sx-neutral-900)]">
         {count > 0 ? (
           <>
             <span className="font-semibold">{count}</span>
@@ -1522,7 +1522,7 @@ function ChecklistBlock({
   return (
     <div className={RICH_PANEL}>
       {checklist.heading ? (
-        <div className="border-b border-[#EEEBE4] px-3.5 py-2.5 text-sm font-semibold text-[#1F1D4F]">
+        <div className="border-b border-[var(--sx-neutral-100)] px-3.5 py-2.5 text-sm font-semibold text-[var(--sx-neutral-900)]">
           {checklist.heading}
         </div>
       ) : null}
@@ -1530,14 +1530,14 @@ function ChecklistBlock({
         {checklist.items.map((item) => (
           <li
             key={item.label}
-            className="flex items-start gap-2.5 text-[13px] text-[#1F1D4F]"
+            className="flex items-start gap-2.5 text-[13px] text-[var(--sx-neutral-900)]"
           >
             <span
               className={cn(
                 'mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-[5px] border-2 text-[11px]',
                 item.done
-                  ? 'border-[#1F8F57] bg-[#1F8F57] text-white'
-                  : 'border-[#D2CFC6]',
+                  ? 'border-[var(--sx-success-500)] bg-[var(--sx-success-500)] text-white'
+                  : 'border-[var(--sx-neutral-300)]',
               )}
             >
               {item.done ? '✓' : ''}
@@ -1545,7 +1545,7 @@ function ChecklistBlock({
             <span className="min-w-0 flex-1">
               {item.label}
               {item.detail ? (
-                <span className="mt-0.5 block text-xs text-[#8A89A3]">
+                <span className="mt-0.5 block text-xs text-[var(--sx-neutral-500)]">
                   {item.detail}
                 </span>
               ) : null}
@@ -1559,18 +1559,9 @@ function ChecklistBlock({
 
 function KpiStrip({ items }: { items: NonNullable<CopilotBotContent['kpis']> }) {
   return (
-    <div className={cn(RICH_PANEL, 'grid grid-cols-2 @min-[36rem]:grid-cols-4')}>
+    <div className="grid grid-cols-2 gap-2 @min-[36rem]:grid-cols-4">
       {items.map((item) => (
-        <div
-          key={item.label}
-          className="border-b border-r border-[#EEEBE4] px-3 py-2.5 last:border-r-0 @min-[36rem]:border-b-0"
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#8A89A3]">
-            {item.label}
-          </p>
-          <p className="text-lg font-semibold text-[#1F1D4F]">{item.value}</p>
-          <p className="text-xs text-[#8A89A3]">{item.hint}</p>
-        </div>
+        <MetricCard key={item.label} label={item.label} value={item.value} hint={item.hint} />
       ))}
     </div>
   )
@@ -1584,10 +1575,10 @@ function BarChart({ items }: { items: NonNullable<CopilotBotContent['bars']> }) 
           key={item.label}
           className="grid grid-cols-[minmax(4.5rem,7.5rem)_minmax(0,1fr)_2rem] items-center gap-2 text-[12.5px]"
         >
-          <span className="truncate font-semibold text-[#1F1D4F]">
+          <span className="truncate font-semibold text-[var(--sx-neutral-900)]">
             {item.label}
           </span>
-          <span className="h-2 overflow-hidden rounded bg-[#EEEBE4]">
+          <span className="h-2 overflow-hidden rounded bg-[var(--sx-neutral-100)]">
             <span
               className="block h-full rounded"
               style={{
@@ -1596,7 +1587,7 @@ function BarChart({ items }: { items: NonNullable<CopilotBotContent['bars']> }) 
               }}
             />
           </span>
-          <span className="text-right text-[#8A89A3]">{item.score}</span>
+          <span className="text-right text-[var(--sx-neutral-500)]">{item.score}</span>
         </div>
       ))}
     </div>
@@ -1613,12 +1604,12 @@ function DataTableBlock({
   return (
     <div className={RICH_PANEL}>
       {table.heading ? (
-        <div className="flex items-center gap-2 border-b border-[#EEEBE4] px-3.5 py-2.5">
-          <p className="flex-1 text-sm font-semibold text-[#1F1D4F]">
+        <div className="flex items-center gap-2 border-b border-[var(--sx-neutral-100)] px-3.5 py-2.5">
+          <p className="flex-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
             {table.heading}
           </p>
           {table.badge ? (
-            <span className="rounded-full bg-[#EEEFF4] px-2 py-0.5 text-[11px] font-semibold text-[#7A756C]">
+            <span className="rounded-full bg-[var(--sx-neutral-100)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-600)]">
               {table.badge}
             </span>
           ) : null}
@@ -1644,9 +1635,9 @@ function DataTableBlock({
                     key={`${cell}-${cellIndex}`}
                     className={cn(
                       TABLE_TD,
-                      'text-[#1F1D4F]',
+                      'text-[var(--sx-neutral-900)]',
                       cellIndex === 0 && 'font-semibold',
-                      cell.endsWith('%') && 'font-bold text-[#1F8F57]',
+                      cell.endsWith('%') && 'font-bold text-[var(--sx-success-500)]',
                     )}
                   >
                     {cell}
@@ -1706,12 +1697,12 @@ function PipelineTableBlock({
 
   return (
     <div className={RICH_PANEL}>
-      <div className="flex items-center gap-2 border-b border-[#EEEBE4] px-3.5 py-2.5">
-        <p className="flex-1 text-sm font-semibold text-[#1F1D4F]">
+      <div className="flex items-center gap-2 border-b border-[var(--sx-neutral-100)] px-3.5 py-2.5">
+        <p className="flex-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
           {table.heading}
         </p>
         {table.badge ? (
-          <span className="rounded-full bg-[#EEEFF4] px-2 py-0.5 text-[11px] font-semibold text-[#7A756C]">
+          <span className="rounded-full bg-[var(--sx-neutral-100)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-600)]">
             {table.badge}
           </span>
         ) : null}
@@ -1725,7 +1716,7 @@ function PipelineTableBlock({
                 toast: 'Opening pipeline in SniperAI',
               })
             }
-            className="text-xs font-semibold text-[#2D2061] hover:underline"
+            className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
           >
             {table.linkLabel}
           </button>
@@ -1748,7 +1739,7 @@ function PipelineTableBlock({
                         : [],
                     )
                   }
-                  className="size-4 accent-[#2D2061]"
+                  className="size-4 accent-[var(--sx-neutral-900)]"
                 />
               </th>
               <th className={TABLE_TH}>Candidate</th>
@@ -1764,7 +1755,7 @@ function PipelineTableBlock({
               return (
                 <tr
                   key={row.id}
-                  className={cn(isSel && !done && 'bg-[#F6F3FF]')}
+                  className={cn(isSel && !done && 'bg-[var(--sx-neutral-50)]')}
                 >
                   <td className={tdClass}>
                     <input
@@ -1781,24 +1772,24 @@ function PipelineTableBlock({
                           return next
                         })
                       }}
-                      className="size-4 accent-[#2D2061]"
+                      className="size-4 accent-[var(--sx-neutral-900)]"
                     />
                   </td>
                   <td className={tdClass}>
-                    <p className="font-semibold text-[#1F1D4F]">{row.name}</p>
-                    <p className="text-[11.5px] text-[#8A89A3]">{row.title}</p>
+                    <p className="font-semibold text-[var(--sx-neutral-900)]">{row.name}</p>
+                    <p className="text-[11.5px] text-[var(--sx-neutral-500)]">{row.title}</p>
                   </td>
                   <td
                     className={cn(
                       tdClass,
                       'font-bold',
-                      row.match < 85 ? 'text-[#B56A00]' : 'text-[#1F8F57]',
+                      row.match < 85 ? 'text-[var(--sx-warning-600)]' : 'text-[var(--sx-success-500)]',
                     )}
                   >
                     {row.match}%
                   </td>
-                  <td className={cn(tdClass, 'text-[#4B4A66]')}>{row.why}</td>
-                  <td className={cn(tdClass, 'text-[#4B4A66]')}>{row.gap}</td>
+                  <td className={cn(tdClass, 'text-[var(--sx-neutral-700)]')}>{row.why}</td>
+                  <td className={cn(tdClass, 'text-[var(--sx-neutral-700)]')}>{row.gap}</td>
                   <td className={tdClass}>
                     <select
                       value={stages[row.id] ?? row.stage}
@@ -1812,7 +1803,7 @@ function PipelineTableBlock({
                           toast: `${row.name} moved to ${value}`,
                         })
                       }}
-                      className="h-[30px] min-w-[8.5rem] rounded-[7px] border border-[#E6E5F2] bg-white px-2 text-[12.5px] text-[#1F1D4F] outline-none disabled:opacity-50"
+                      className="h-[30px] min-w-[8.5rem] rounded-[7px] border border-[var(--sx-neutral-200)] bg-white px-2 text-[12.5px] text-[var(--sx-neutral-900)] outline-none disabled:opacity-50"
                     >
                       {table.stages.map((stage) => (
                         <option key={stage} value={stage}>
@@ -1830,16 +1821,16 @@ function PipelineTableBlock({
       <div
         className={cn(
           CQ_STACK_ROW_28_TIGHT,
-          'border-t border-[#EEEBE4] px-3.5 py-2.5',
+          'border-t border-[var(--sx-neutral-100)] px-3.5 py-2.5',
         )}
       >
         {done ? (
-          <p className="flex-1 text-[13px] font-semibold text-[#1F8F57]">
+          <p className="flex-1 text-[13px] font-semibold text-[var(--sx-success-500)]">
             ✓ {count} shortlisted
           </p>
         ) : (
           <>
-            <p className="min-w-0 flex-1 text-[13px] text-[#8A89A3]">
+            <p className="min-w-0 flex-1 text-[13px] text-[var(--sx-neutral-500)]">
               {count
                 ? `${count} selected — they'll move to Screening.`
                 : 'Select candidates to enable Shortlist.'}
@@ -1901,19 +1892,19 @@ function ActionNoticeBlock({
 }) {
   return (
     <div className="mt-1.5 grid gap-2">
-      <div className="flex gap-2.5 rounded-[10px] border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-3">
+      <div className="flex gap-2.5 rounded-[10px] border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-3.5 py-3">
         <span
-          className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#3B82F6] text-[11px] font-bold text-white"
+          className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[var(--sx-info-500)] text-[11px] font-bold text-white"
           aria-hidden="true"
         >
           ✓
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13.5px] leading-relaxed text-[#1E293B]">
+          <p className="text-[13.5px] leading-relaxed text-[var(--sx-info-700)]">
             {notice.message}
           </p>
           {notice.meta.length ? (
-            <p className="mt-1.5 text-[12px] text-[#64748B]">
+            <p className="mt-1.5 text-[12px] text-[var(--sx-info-500)]">
               {notice.meta.join(' · ')}
             </p>
           ) : null}
@@ -1925,7 +1916,7 @@ function ActionNoticeBlock({
             <button
               type="button"
               onClick={() => onChip(resolveNoticeChip(notice.undo!))}
-              className="inline-flex h-[30px] items-center rounded-[7px] border border-[#E6E5F2] bg-white px-2.5 text-[12.5px] font-semibold text-[#C44B7A] hover:bg-[#FDF2F5]"
+              className="inline-flex h-[30px] items-center rounded-[7px] border border-[var(--sx-neutral-200)] bg-white px-2.5 text-[12.5px] font-semibold text-[var(--sx-primary-600)] hover:bg-[var(--sx-danger-50)]"
             >
               {notice.undo.label}
             </button>
@@ -1934,7 +1925,7 @@ function ActionNoticeBlock({
             <button
               type="button"
               onClick={() => onChip(resolveNoticeChip(notice.primary!))}
-              className="inline-flex h-[30px] items-center rounded-[7px] border border-[#E6E5F2] bg-white px-2.5 text-[12.5px] font-semibold text-[#2D2061] hover:bg-[#E8EEF9]"
+              className="inline-flex h-[30px] items-center rounded-[7px] border border-[var(--sx-neutral-200)] bg-white px-2.5 text-[12.5px] font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-info-50)]"
             >
               {notice.primary.label}
             </button>
@@ -1970,7 +1961,7 @@ function MasterDashboardBlock({
 
   const chartPanel = (
     <div className="w-full">
-      <p className="mb-2 text-[12px] text-[#8A89A3]">{chartTitle}</p>
+      <p className="mb-2 text-[12px] text-[var(--sx-neutral-500)]">{chartTitle}</p>
       <AreaLineChart
         series={activeTab.series}
         points={activeTab.points}
@@ -1986,19 +1977,19 @@ function MasterDashboardBlock({
         <div
           className={cn(
             CQ_STACK_ROW_32,
-            'border-b border-[#EEEBE4] bg-[#F7F7FA] px-3.5 py-2.5',
+            'border-b border-[var(--sx-neutral-100)] bg-[var(--sx-neutral-50)] px-3.5 py-2.5',
           )}
         >
-          <p className="text-sm font-semibold text-[#1F1D4F]">
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
             {dashboard.heading}
           </p>
           <div className="flex flex-wrap items-center gap-1.5">
-            <label className="inline-flex items-center gap-1.5 text-[12.5px] text-[#4B4A66]">
+            <label className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--sx-neutral-700)]">
               Activity Period:
               <select
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
-                className="h-[30px] rounded-[7px] border border-[#E6E5F2] bg-white px-2 font-semibold text-[#1F1D4F] outline-none"
+                className="h-[30px] rounded-[7px] border border-[var(--sx-neutral-200)] bg-white px-2 font-semibold text-[var(--sx-neutral-900)] outline-none"
                 aria-label="Activity period"
               >
                 {dashboard.periods.map((item) => (
@@ -2008,7 +1999,7 @@ function MasterDashboardBlock({
                 ))}
               </select>
             </label>
-            <div className="inline-flex rounded-[7px] border border-[#E6E5F2] bg-white p-0.5">
+            <div className="inline-flex rounded-[7px] border border-[var(--sx-neutral-200)] bg-white p-0.5">
               <Tooltip content="Table View">
                 <button
                   type="button"
@@ -2018,8 +2009,8 @@ function MasterDashboardBlock({
                   className={cn(
                     'grid size-7 place-items-center rounded-[6px] transition-colors',
                     view === 'table'
-                      ? 'bg-[#2D2061] text-white'
-                      : 'text-[#4B4A66] hover:bg-[#F7F7FA]',
+                      ? 'bg-[var(--sx-neutral-900)] text-white'
+                      : 'text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)]',
                   )}
                 >
                   <Table2
@@ -2038,8 +2029,8 @@ function MasterDashboardBlock({
                   className={cn(
                     'grid size-7 place-items-center rounded-[6px] transition-colors',
                     view === 'chart'
-                      ? 'bg-[#2D2061] text-white'
-                      : 'text-[#4B4A66] hover:bg-[#F7F7FA]',
+                      ? 'bg-[var(--sx-neutral-900)] text-white'
+                      : 'text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)]',
                   )}
                 >
                   <BarChart3
@@ -2058,7 +2049,7 @@ function MasterDashboardBlock({
                   setChartMaximized(true)
                 }}
                 aria-label="Maximize chart"
-                className="grid size-8 place-items-center rounded-[7px] border border-[#E6E5F2] bg-white text-[#2D2061] transition-colors hover:bg-[#E8EEF9]"
+                className="grid size-8 place-items-center rounded-[7px] border border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-info-50)]"
               >
                 <Maximize2
                   className="size-3.5"
@@ -2070,8 +2061,8 @@ function MasterDashboardBlock({
           </div>
         </div>
 
-        <div className="border-b border-[#EEEBE4] bg-[#F7F7FA] px-3.5 py-2.5">
-          <div className="inline-flex max-w-full flex-wrap rounded-[8px] border border-[#E6E5F2] bg-white p-0.5">
+        <div className="border-b border-[var(--sx-neutral-100)] bg-white px-3.5 py-2.5">
+          <div className="inline-flex max-w-full flex-wrap rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-0.5">
             {dashboard.tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -2080,8 +2071,8 @@ function MasterDashboardBlock({
                 className={cn(
                   'h-8 rounded-[6px] px-2.5 text-[12px] font-semibold transition-colors',
                   tab.id === activeTab.id
-                    ? 'bg-[#2D2061] text-white'
-                    : 'text-[#4B4A66] hover:bg-[#F7F7FA]',
+                    ? 'bg-[var(--sx-neutral-900)] text-white'
+                    : 'text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
                 {tab.label}
@@ -2090,19 +2081,9 @@ function MasterDashboardBlock({
           </div>
         </div>
 
-        <div className="grid gap-2 border-b border-[#EEEBE4] bg-white p-3 @min-[24rem]:grid-cols-2 @min-[40rem]:grid-cols-4">
+        <div className="grid gap-2 border-b border-[var(--sx-neutral-100)] bg-white p-3 @min-[24rem]:grid-cols-2 @min-[40rem]:grid-cols-4">
           {activeTab.kpis.map((kpi) => (
-            <div
-              key={kpi.label}
-              className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#E6E5F2] bg-white px-3 py-2.5"
-            >
-              <span className="min-w-0 truncate text-[12.5px] text-[#8A89A3]">
-                {kpi.label}
-              </span>
-              <span className="shrink-0 text-base font-semibold text-[#2D2061]">
-                {kpi.value}
-              </span>
-            </div>
+            <MetricCard key={kpi.label} label={kpi.label} value={kpi.value} />
           ))}
         </div>
 
@@ -2124,13 +2105,13 @@ function MasterDashboardBlock({
               <tbody>
                 {activeTab.points.map((point) => (
                   <tr key={point.label}>
-                    <td className={cn(TABLE_TD, 'font-semibold text-[#1F1D4F]')}>
+                    <td className={cn(TABLE_TD, 'font-semibold text-[var(--sx-neutral-900)]')}>
                       {point.label}
                     </td>
                     {activeTab.series.map((series) => (
                       <td
                         key={`${point.label}-${series.key}`}
-                        className={cn(TABLE_TD, 'font-semibold text-[#2D2061]')}
+                        className={cn(TABLE_TD, 'font-semibold text-[var(--sx-neutral-900)]')}
                       >
                         {point.values[series.key] ?? '—'}
                       </td>
@@ -2152,7 +2133,7 @@ function MasterDashboardBlock({
         zClassName="z-[80]"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex max-w-full flex-wrap rounded-[8px] border border-[#E6E5F2] bg-[#F7F7FA] p-0.5">
+          <div className="inline-flex max-w-full flex-wrap rounded-[8px] border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] p-0.5">
             {dashboard.tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -2161,20 +2142,20 @@ function MasterDashboardBlock({
                 className={cn(
                   'h-8 rounded-[6px] px-2.5 text-[12px] font-semibold transition-colors',
                   tab.id === activeTab.id
-                    ? 'bg-[#2D2061] text-white'
-                    : 'text-[#4B4A66] hover:bg-white',
+                    ? 'bg-[var(--sx-neutral-900)] text-white'
+                    : 'text-[var(--sx-neutral-700)] hover:bg-white',
                 )}
               >
                 {tab.label}
               </button>
             ))}
           </div>
-          <label className="ml-auto inline-flex items-center gap-1.5 text-[12.5px] text-[#4B4A66]">
+          <label className="ml-auto inline-flex items-center gap-1.5 text-[12.5px] text-[var(--sx-neutral-700)]">
             Activity Period:
             <select
               value={period}
               onChange={(e) => setPeriod(e.target.value)}
-              className="h-[30px] rounded-[7px] border border-[#E6E5F2] bg-white px-2 font-semibold text-[#1F1D4F] outline-none"
+              className="h-[30px] rounded-[7px] border border-[var(--sx-neutral-200)] bg-white px-2 font-semibold text-[var(--sx-neutral-900)] outline-none"
               aria-label="Activity period"
             >
               {dashboard.periods.map((item) => (
@@ -2187,18 +2168,10 @@ function MasterDashboardBlock({
         </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {activeTab.kpis.map((kpi) => (
-            <div
-              key={kpi.label}
-              className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#E6E5F2] bg-[#F7F7FA] px-3 py-2.5"
-            >
-              <span className="text-[12.5px] text-[#8A89A3]">{kpi.label}</span>
-              <span className="text-base font-semibold text-[#2D2061]">
-                {kpi.value}
-              </span>
-            </div>
+            <MetricCard key={kpi.label} label={kpi.label} value={kpi.value} />
           ))}
         </div>
-        <div className="rounded-xl border border-[#E6E5F2] bg-white px-3 py-3">
+        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-3 py-3">
           {chartPanel}
         </div>
       </Modal>
@@ -2239,20 +2212,20 @@ function ActivityReportBlock({
     )
 
   const selectClass =
-    'h-[30px] min-w-0 max-w-full flex-1 basis-[8.5rem] rounded-[7px] border border-[#E6E5F2] bg-white px-2 text-[12.5px] text-[#1F1D4F] outline-none @min-[28rem]:flex-none @min-[28rem]:basis-auto'
+    'h-[30px] min-w-0 max-w-full flex-1 basis-[8.5rem] rounded-[7px] border border-[var(--sx-neutral-200)] bg-white px-2 text-[12.5px] text-[var(--sx-neutral-900)] outline-none @min-[28rem]:flex-none @min-[28rem]:basis-auto'
 
   return (
     <div className={RICH_PANEL}>
       <div
         className={cn(
           CQ_STACK_ROW_28,
-          'border-b border-[#EEEBE4] bg-[#F7F7FA] px-3.5 py-2.5',
+          'border-b border-[var(--sx-neutral-100)] bg-[var(--sx-neutral-50)] px-3.5 py-2.5',
         )}
       >
-        <p className="min-w-0 flex-1 text-sm font-semibold text-[#1F1D4F]">
+        <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
           {report.heading}
         </p>
-        <span className="w-fit rounded-full bg-[#E8EEF9] px-2 py-0.5 text-[11px] font-semibold text-[#2D2061]">
+        <span className="w-fit rounded-full bg-[var(--sx-info-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-900)]">
           {filtered.length} records
         </span>
       </div>
@@ -2260,7 +2233,7 @@ function ActivityReportBlock({
       <div
         className={cn(
           CQ_STACK_ROW_40,
-          'border-b border-[#EEEBE4] bg-[#F7F7FA] px-3.5 py-2.5',
+          'border-b border-[var(--sx-neutral-100)] bg-[var(--sx-neutral-50)] px-3.5 py-2.5',
         )}
       >
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
@@ -2306,7 +2279,7 @@ function ActivityReportBlock({
         </div>
 
         <div className="flex flex-wrap items-center gap-1">
-          <div className="inline-flex rounded-[7px] border border-[#E6E5F2] bg-white p-0.5">
+          <div className="inline-flex rounded-[7px] border border-[var(--sx-neutral-200)] bg-white p-0.5">
             <Tooltip content="Table View">
               <button
                 type="button"
@@ -2316,8 +2289,8 @@ function ActivityReportBlock({
                 className={cn(
                   'grid size-7 place-items-center rounded-[6px] transition-colors',
                   view === 'table'
-                    ? 'bg-[#2D2061] text-white'
-                    : 'text-[#4B4A66] hover:bg-[#F7F7FA]',
+                    ? 'bg-[var(--sx-neutral-900)] text-white'
+                    : 'text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
                 <Table2 className="size-3.5" strokeWidth={2} aria-hidden="true" />
@@ -2332,8 +2305,8 @@ function ActivityReportBlock({
                 className={cn(
                   'grid size-7 place-items-center rounded-[6px] transition-colors',
                   view === 'chart'
-                    ? 'bg-[#2D2061] text-white'
-                    : 'text-[#4B4A66] hover:bg-[#F7F7FA]',
+                    ? 'bg-[var(--sx-neutral-900)] text-white'
+                    : 'text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
                 <BarChart3
@@ -2355,7 +2328,7 @@ function ActivityReportBlock({
                 })
               }
               aria-label="Download reports"
-              className="grid size-8 place-items-center rounded-[7px] border border-[#2D2061] bg-[#2D2061] text-white transition-colors hover:bg-[#241A52]"
+              className="grid size-8 place-items-center rounded-[7px] border border-[var(--sx-neutral-900)] bg-[var(--sx-action)] text-white transition-colors hover:bg-[var(--sx-action-hover)]"
             >
               <Download className="size-3.5" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -2379,13 +2352,13 @@ function ActivityReportBlock({
               {filtered.length ? (
                 filtered.map((row) => (
                   <tr key={`${row.candidate}-${row.position}-${row.source}`}>
-                    <td className={cn(TABLE_TD, 'font-semibold text-[#1F1D4F]')}>
+                    <td className={cn(TABLE_TD, 'font-semibold text-[var(--sx-neutral-900)]')}>
                       {row.candidate}
                     </td>
-                    <td className={cn(TABLE_TD, 'text-[#1F1D4F]')}>
+                    <td className={cn(TABLE_TD, 'text-[var(--sx-neutral-900)]')}>
                       {row.position}
                     </td>
-                    <td className={cn(TABLE_TD, 'text-[#4B4A66]')}>
+                    <td className={cn(TABLE_TD, 'text-[var(--sx-neutral-700)]')}>
                       {row.city}
                     </td>
                     <td
@@ -2393,13 +2366,13 @@ function ActivityReportBlock({
                         TABLE_TD,
                         'font-bold',
                         row.skillMatch >= 90
-                          ? 'text-[#1F8F57]'
-                          : 'text-[#2D2061]',
+                          ? 'text-[var(--sx-success-500)]'
+                          : 'text-[var(--sx-neutral-900)]',
                       )}
                     >
                       {row.skillMatch}%
                     </td>
-                    <td className={cn(TABLE_TD, 'text-[#4B4A66]')}>
+                    <td className={cn(TABLE_TD, 'text-[var(--sx-neutral-700)]')}>
                       {row.source}
                     </td>
                   </tr>
@@ -2408,7 +2381,7 @@ function ActivityReportBlock({
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-3 py-6 text-center text-[13px] text-[#8A89A3]"
+                    className="px-3 py-6 text-center text-[13px] text-[var(--sx-neutral-500)]"
                   >
                     No records match the selected filters.
                   </td>
@@ -2420,12 +2393,12 @@ function ActivityReportBlock({
       ) : (
         <div className="bg-white px-3.5 py-3">
           {filtered.length === 0 || barsByPosition.length === 0 ? (
-            <p className="py-4 text-center text-[13px] text-[#8A89A3]">
+            <p className="py-4 text-center text-[13px] text-[var(--sx-neutral-500)]">
               No chart data for the selected filters.
             </p>
           ) : (
-            <div className="w-full rounded-xl border border-[#EEEBE4] bg-[#F7F7FA] px-3 py-3">
-              <p className="mb-2 text-[12.5px] font-semibold text-[#1F1D4F]">
+            <div className="w-full rounded-xl border border-[var(--sx-neutral-100)] bg-white px-3 py-3">
+              <p className="mb-2 text-[12.5px] font-semibold text-[var(--sx-neutral-900)]">
                 Avg skill match by position
               </p>
               <VerticalBarChart
@@ -2453,11 +2426,11 @@ function EmailPreviewBlock({
   return (
     <div className="mt-2.5 grid gap-2.5">
       <div className={RICH_PANEL}>
-        <div className="flex items-center gap-2 border-b border-[#EEEBE4] px-3.5 py-2.5">
-          <p className="min-w-0 flex-1 text-sm font-semibold text-[#1F1D4F]">
+        <div className="flex items-center gap-2 border-b border-[var(--sx-neutral-100)] px-3.5 py-2.5">
+          <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
             {preview.recipientsHeading}
           </p>
-          <span className="rounded-full bg-[#E8EEF9] px-2 py-0.5 text-[11px] font-semibold text-[#2D2061]">
+          <span className="rounded-full bg-[var(--sx-info-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-900)]">
             {preview.recipientsBadge}
           </span>
         </div>
@@ -2467,26 +2440,26 @@ function EmailPreviewBlock({
               key={recipient.name}
               className={cn(
                 CQ_STACK_ROW_28,
-                'rounded-lg border border-[#E6E5F2] bg-white px-3 py-2.5',
+                'rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5',
               )}
             >
               <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#E8EEF9] text-xs font-bold text-[#2D2061]">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--sx-info-50)] text-xs font-bold text-[var(--sx-neutral-900)]">
                   {recipient.initials}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <p className="text-sm font-semibold text-[#1F1D4F]">
+                    <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                       {recipient.name}
                     </p>
-                    <span className="rounded-full bg-[#E3F5EA] px-2 py-0.5 text-[11px] font-semibold text-[#1F8F57]">
+                    <span className="rounded-full bg-[var(--sx-success-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-success-500)]">
                       {recipient.match}% match
                     </span>
-                    <span className="text-[12px] text-[#8A89A3]">
+                    <span className="text-[12px] text-[var(--sx-neutral-500)]">
                       · {recipient.experience}
                     </span>
                   </div>
-                  <p className="mt-0.5 break-all text-[12.5px] text-[#8A89A3]">
+                  <p className="mt-0.5 break-all text-[12.5px] text-[var(--sx-neutral-500)]">
                     Recipient Email: {recipient.email}
                   </p>
                 </div>
@@ -2501,7 +2474,7 @@ function EmailPreviewBlock({
                 }
                 className={cn(
                   CQ_SELF_CENTER_28,
-                  'text-[12.5px] font-semibold text-[#2D2061] hover:underline',
+                  'text-[12.5px] font-semibold text-[var(--sx-neutral-900)] hover:underline',
                 )}
               >
                 Action: Send Email
@@ -2512,11 +2485,11 @@ function EmailPreviewBlock({
       </div>
 
       <div className={RICH_PANEL}>
-        <div className="border-b border-[#EEEBE4] bg-[#F7F7FA] px-3.5 py-2.5 text-[13px] text-[#1F1D4F]">
+        <div className="border-b border-[var(--sx-neutral-100)] bg-white px-3.5 py-2.5 text-[13px] text-[var(--sx-neutral-900)]">
           Subject:{' '}
           <span className="font-semibold">{preview.subject}</span>
         </div>
-        <div className="whitespace-pre-wrap px-3.5 py-3 text-[13.5px] leading-relaxed text-[#2B2823]">
+        <div className="whitespace-pre-wrap px-3.5 py-3 text-[13.5px] leading-relaxed text-[var(--sx-neutral-900)]">
           {preview.body}
         </div>
       </div>
@@ -2525,14 +2498,14 @@ function EmailPreviewBlock({
         <button
           type="button"
           onClick={() => onChip(preview.editChip)}
-          className="inline-flex h-9 items-center rounded-lg border border-[#E6E5F2] bg-white px-3.5 text-[13px] font-semibold text-[#2D2061] hover:bg-[#E8EEF9]"
+          className="inline-flex h-9 items-center rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 text-[13px] font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-info-50)]"
         >
           {preview.editChip.label}
         </button>
         <button
           type="button"
           onClick={() => onChip(preview.sendChip)}
-          className="inline-flex h-9 items-center rounded-lg border border-[#2D2061] bg-[#2D2061] px-3.5 text-[13px] font-semibold text-white hover:bg-[#241A52]"
+          className="inline-flex h-9 items-center rounded-lg border border-[var(--sx-neutral-900)] bg-[var(--sx-action)] px-3.5 text-[13px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
         >
           {preview.sendChip.label}
         </button>
@@ -2550,11 +2523,11 @@ function RankedApplicantsBlock({
 }) {
   return (
     <div className={RICH_PANEL}>
-      <div className="flex items-center gap-2 border-b border-[#EEEBE4] px-3.5 py-2.5">
-        <p className="min-w-0 flex-1 text-sm font-semibold text-[#1F1D4F]">
+      <div className="flex items-center gap-2 border-b border-[var(--sx-neutral-100)] px-3.5 py-2.5">
+        <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
           {block.heading}
         </p>
-        <span className="rounded-full bg-[#E3F5EA] px-2 py-0.5 text-[11px] font-semibold text-[#1F8F57]">
+        <span className="rounded-full bg-[var(--sx-success-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-success-500)]">
           {block.badge}
         </span>
       </div>
@@ -2564,27 +2537,27 @@ function RankedApplicantsBlock({
             key={applicant.name}
             className={cn(
               CQ_STACK_ROW_28,
-              'border-b border-[#F3F1EC] px-3.5 py-3 last:border-b-0',
+              'border-b border-[var(--sx-neutral-100)] px-3.5 py-3 last:border-b-0',
             )}
           >
             <div className="flex min-w-0 flex-1 items-start gap-2.5">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E3F5EA] text-xs font-bold text-[#1F6B45]">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--sx-success-50)] text-xs font-bold text-[var(--sx-success-700)]">
                 {applicant.initials}
               </span>
               <div className="min-w-0 flex-1 break-words">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <p className="text-sm font-semibold text-[#1F1D4F]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {applicant.name}
                   </p>
-                  <span className="rounded-full bg-[#E3F5EA] px-2 py-0.5 text-[11px] font-semibold text-[#1F8F57]">
+                  <span className="rounded-full bg-[var(--sx-success-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-success-500)]">
                     {applicant.match}% match
                   </span>
-                  <span className="rounded-full bg-[#FFF5E3] px-2 py-0.5 text-[11px] font-semibold text-[#B56A00]">
+                  <span className="rounded-full bg-[var(--sx-warning-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-warning-600)]">
                     {applicant.experience}
                   </span>
                 </div>
-                <p className="mt-1 text-[12.5px] text-[#4B4A66]">
-                  <span className="font-semibold text-[#1F1D4F]">Skills:</span>{' '}
+                <p className="mt-1 text-[12.5px] text-[var(--sx-neutral-700)]">
+                  <span className="font-semibold text-[var(--sx-neutral-900)]">Skills:</span>{' '}
                   {applicant.skills}
                 </p>
               </div>
@@ -2595,7 +2568,7 @@ function RankedApplicantsBlock({
                 'flex shrink-0 flex-wrap items-center gap-2.5',
               )}
             >
-              <span className="text-[12.5px] font-semibold text-[#2D2061]">
+              <span className="text-[12.5px] font-semibold text-[var(--sx-neutral-900)]">
                 Status: {applicant.status}
               </span>
               <button
@@ -2618,16 +2591,16 @@ function RankedApplicantsBlock({
       <div
         className={cn(
           CQ_STACK_ROW_28,
-          'border-t border-[#EEEBE4] px-3.5 py-2.5',
+          'border-t border-[var(--sx-neutral-100)] px-3.5 py-2.5',
         )}
       >
-        <p className="min-w-0 flex-1 text-[13px] text-[#4B4A66]">
+        <p className="min-w-0 flex-1 text-[13px] text-[var(--sx-neutral-700)]">
           {block.footer}
         </p>
         <button
           type="button"
           onClick={() => onChip(block.primary)}
-          className="inline-flex h-9 shrink-0 items-center rounded-lg border border-[#2D2061] bg-[#2D2061] px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#241A52]"
+          className="inline-flex h-9 shrink-0 items-center rounded-lg border border-[var(--sx-neutral-900)] bg-[var(--sx-action)] px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[var(--sx-action-hover)]"
         >
           {block.primary.label}
         </button>
@@ -2661,10 +2634,10 @@ function ConfirmBox({
   onChip: (chip: CopilotChip) => void
 }) {
   return (
-    <div className="mt-2.5 grid gap-2 rounded-xl border border-[#F3DFB5] bg-[#FFF5E3] px-3.5 py-3">
-      <p className="text-sm font-semibold text-[#1F1D4F]">{box.title}</p>
+    <div className="mt-2.5 grid gap-2 rounded-xl border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-3.5 py-3">
+      <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{box.title}</p>
       {box.lines.map((line) => (
-        <p key={line} className="text-[13px] text-[#4B4A66]">
+        <p key={line} className="text-[13px] text-[var(--sx-neutral-700)]">
           {line}
         </p>
       ))}
@@ -2693,10 +2666,10 @@ function GapList({
           className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-2"
         >
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold text-[#1F1D4F]">
+            <p className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
               {gap.title}
             </p>
-            <p className="text-xs text-[#8A89A3]">{gap.detail}</p>
+            <p className="text-xs text-[var(--sx-neutral-500)]">{gap.detail}</p>
           </div>
           <ChipButton
             chip={{
@@ -2726,15 +2699,15 @@ function MatchList({
           <button
             type="button"
             onClick={() => onOpenJob(match.title)}
-            className="grid w-full grid-cols-[1fr_auto] gap-x-3 rounded-[10px] border border-[#E6E5F2] bg-white px-3 py-2.5 text-left transition-colors hover:border-[#5D5A8A]"
+            className="grid w-full grid-cols-[1fr_auto] gap-x-3 rounded-[10px] border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 text-left transition-colors hover:border-[var(--sx-primary-700)]"
           >
-            <span className="text-sm font-semibold text-[#1F1D4F]">
+            <span className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               {match.title}
             </span>
-            <span className="row-span-2 self-center text-[15px] font-bold text-[#2F8F5B]">
+            <span className="row-span-2 self-center text-[15px] font-bold text-[var(--sx-success-500)]">
               {match.score}%
             </span>
-            <span className="text-xs text-[#8A89A3]">
+            <span className="text-xs text-[var(--sx-neutral-500)]">
               {match.company}
               {match.why ? (
                 <>
@@ -2762,23 +2735,23 @@ function ParseList({
           key={item.title}
           className={cn(
             'grid grid-cols-[1fr_auto] gap-x-2.5 rounded-lg bg-white px-2.5 py-2',
-            item.confidence === 'low' && 'border border-dashed border-[#E0B45A]',
+            item.confidence === 'low' && 'border border-dashed border-[var(--sx-warning-500)]',
           )}
         >
-          <p className="text-[13px] font-semibold text-[#1F1D4F]">
+          <p className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
             {item.title}
           </p>
           <span
             className={cn(
               'row-span-2 self-center rounded-full px-2 py-0.5 text-[11px] font-semibold',
               item.confidence === 'high'
-                ? 'bg-[#E7F6EE] text-[#2F8F5B]'
-                : 'bg-[#F8EED8] text-[#8A5A0C]',
+                ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]'
+                : 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
             )}
           >
             {item.confidence === 'high' ? 'Confident' : 'Check'}
           </span>
-          <p className="text-[11.5px] text-[#8A89A3]">{item.detail}</p>
+          <p className="text-[11.5px] text-[var(--sx-neutral-500)]">{item.detail}</p>
         </li>
       ))}
     </ul>
@@ -2794,19 +2767,19 @@ function AppList({ apps }: { apps: NonNullable<CopilotBotContent['apps']> }) {
           className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-2"
         >
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold text-[#1F1D4F]">
+            <p className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
               {app.title}
             </p>
-            <p className="text-xs text-[#8A89A3]">
+            <p className="text-xs text-[var(--sx-neutral-500)]">
               {app.company} · {app.next}
             </p>
           </div>
           <span
             className={cn(
               'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold',
-              app.statusTone === 'interview' && 'bg-[#E8EEF9] text-[#2D2061]',
-              app.statusTone === 'review' && 'bg-[#FFF4E5] text-[#9A6700]',
-              app.statusTone === 'submitted' && 'bg-[#E8EEF9] text-[#1F5F9E]',
+              app.statusTone === 'interview' && 'bg-[var(--sx-info-50)] text-[var(--sx-neutral-900)]',
+              app.statusTone === 'review' && 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+              app.statusTone === 'submitted' && 'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]',
             )}
           >
             {app.status}
@@ -2823,23 +2796,23 @@ function Timeline({
   steps: NonNullable<CopilotBotContent['timeline']>
 }) {
   return (
-    <ol className="mt-2.5 ml-1.5 border-l-2 border-[#E6E5F2] pl-3">
+    <ol className="mt-2.5 ml-1.5 border-l-2 border-[var(--sx-neutral-200)] pl-3">
       {steps.map((step) => (
         <li key={step.label} className="relative pb-2.5 last:pb-0">
           <span
             className={cn(
               'absolute -left-[1.2rem] top-1.5 size-2 rounded-full',
-              step.state === 'done' && 'bg-[#2D2061]',
+              step.state === 'done' && 'bg-[var(--sx-neutral-900)]',
               step.state === 'now' &&
-                'bg-[#2D2061] shadow-[0_0_0_3px_#E8EEF9]',
-              step.state === 'upcoming' && 'bg-[#CFCDE3]',
+                'bg-[var(--sx-neutral-900)] shadow-[0_0_0_3px_#e8f0fa]',
+              step.state === 'upcoming' && 'bg-[var(--sx-neutral-300)]',
             )}
             aria-hidden="true"
           />
-          <p className="text-[13px] font-semibold text-[#1F1D4F]">
+          <p className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
             {step.label}
           </p>
-          <p className="text-xs text-[#8A89A3]">{step.detail}</p>
+          <p className="text-xs text-[var(--sx-neutral-500)]">{step.detail}</p>
         </li>
       ))}
     </ol>
@@ -2852,17 +2825,17 @@ function WhyList({ items }: { items: NonNullable<CopilotBotContent['why']> }) {
       {items.map((item) => (
         <li
           key={item.text}
-          className="flex items-start gap-2 text-[13px] text-[#1F1D4F]"
+          className="flex items-start gap-2 text-[13px] text-[var(--sx-neutral-900)]"
         >
           {item.ok ? (
             <Check
-              className="mt-0.5 size-3.5 shrink-0 text-[#2F8F5B]"
+              className="mt-0.5 size-3.5 shrink-0 text-[var(--sx-success-500)]"
               strokeWidth={2.4}
               aria-hidden="true"
             />
           ) : (
             <X
-              className="mt-0.5 size-3.5 shrink-0 text-[#C44B7A]"
+              className="mt-0.5 size-3.5 shrink-0 text-[var(--sx-primary-600)]"
               strokeWidth={2.4}
               aria-hidden="true"
             />
@@ -2883,16 +2856,16 @@ function ProfileRing({
   return (
     <div className="mt-1 flex items-center gap-3">
       <div
-        className="relative grid size-14 shrink-0 place-items-center rounded-full text-[13px] font-bold text-[#1F1D4F]"
+        className="relative grid size-14 shrink-0 place-items-center rounded-full text-[13px] font-bold text-[var(--sx-neutral-900)]"
         style={{
-          background: `conic-gradient(#2D2061 ${angle}deg, #E6E5F2 0deg)`,
+          background: `conic-gradient(#161616 ${angle}deg, #ede4d3 0deg)`,
         }}
       >
-        <span className="grid size-10 place-items-center rounded-full bg-[#F4F4FB]">
+        <span className="grid size-10 place-items-center rounded-full bg-[var(--sx-neutral-50)]">
           {ring.pct}%
         </span>
       </div>
-      <p className="text-[#1F1D4F]">
+      <p className="text-[var(--sx-neutral-900)]">
         <span className="font-semibold">{ring.summary}</span>
       </p>
     </div>
@@ -2912,17 +2885,17 @@ function UploadBlock({
 
   return (
     <div className="mt-2.5 grid grid-cols-[auto_1fr] items-center gap-2.5 rounded-lg bg-white px-3 py-2.5">
-      <div className="grid size-9 place-items-center rounded-lg bg-[#ECEAF7] text-[#2D2061]">
+      <div className="grid size-9 place-items-center rounded-lg bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]">
         <FileText className="size-4" strokeWidth={2} aria-hidden="true" />
       </div>
       <div className="min-w-0">
-        <p className="truncate text-[13px] font-semibold text-[#1F1D4F]">
+        <p className="truncate text-[13px] font-semibold text-[var(--sx-neutral-900)]">
           {upload.name}
         </p>
-        <p className="text-xs text-[#8A89A3]">{upload.detail}</p>
-        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E6E5F2]">
+        <p className="text-xs text-[var(--sx-neutral-500)]">{upload.detail}</p>
+        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--sx-neutral-200)]">
           <div
-            className="h-full rounded-full bg-[#2D2061] transition-[width] duration-1000 ease-out"
+            className="h-full rounded-full bg-[var(--sx-neutral-900)] transition-[width] duration-1000 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -3012,7 +2985,7 @@ function Field({
 }) {
   const id = `${baseId}-${field.id}`
   const controlClass =
-    'rounded-lg border border-[#CFCDE3] bg-white px-2.5 text-[13px] font-normal text-[#1F1D4F] outline-none'
+    'rounded-lg border border-[var(--sx-neutral-300)] bg-white px-2.5 text-[13px] font-normal text-[var(--sx-neutral-900)] outline-none'
   const kind = field.kind ?? 'text'
 
   let control: ReactNode
@@ -3062,7 +3035,7 @@ function Field({
   }
 
   return (
-    <label className="grid gap-1 text-xs font-medium text-[#4B4A66]">
+    <label className="grid gap-1 text-xs font-medium text-[var(--sx-neutral-700)]">
       {field.label}
       {control}
     </label>
@@ -3094,13 +3067,13 @@ function ChipButton({
       className={cn(
         'inline-flex h-[30px] items-center rounded-[7px] border px-2.5 text-[12.5px] font-semibold transition-colors',
         variant === 'primary' &&
-          'border-[#2D2061] bg-[#2D2061] text-white hover:bg-[#241A52]',
+          'border-[var(--sx-neutral-900)] bg-[var(--sx-action)] text-white hover:bg-[var(--sx-action-hover)]',
         variant === 'skip' &&
-          'border-dashed border-[#CFCDE3] bg-white text-[#8A89A3] hover:bg-[#F4F4FB]',
+          'border-dashed border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-50)]',
         variant === 'danger' &&
-          'border-[#C44B7A] bg-[#C44B7A] text-white hover:bg-[#B03F6C]',
+          'border-[var(--sx-primary-500)] bg-[var(--sx-primary-500)] text-white hover:bg-[var(--sx-primary-600)]',
         variant === 'default' &&
-          'border-[#E6E5F2] bg-white text-[#1F1D4F] hover:bg-[#E8EEF9]',
+          'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-info-50)]',
       )}
     >
       {chip.label}

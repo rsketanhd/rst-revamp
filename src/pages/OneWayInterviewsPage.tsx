@@ -159,7 +159,7 @@ export function OneWayInterviewsPage() {
             <Button
               type="button"
               onClick={() => navigate('/e2e-interviews/one-way/new')}
-              className="!h-10 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Create Interview
             </Button>
@@ -168,7 +168,7 @@ export function OneWayInterviewsPage() {
       />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <p className="text-sm text-[#2D2061]/80">
+        <p className="text-sm text-[var(--sx-neutral-900)]/80">
           <span className="font-semibold tabular-nums">
             &quot;{String(totalFound).padStart(2, '0')} Interviews found&quot;
           </span>
@@ -192,7 +192,7 @@ export function OneWayInterviewsPage() {
             label="Filter & Sort By"
             count={filterCount}
             onClick={() => setFiltersOpen(true)}
-            className="!h-9 !rounded-full !border-[#E0DDEA] !px-3.5 !text-xs !font-semibold !shadow-none sm:!h-8"
+            className="!h-9 !rounded-full !border-[var(--sx-neutral-200)] !px-3.5 !text-xs !font-semibold !shadow-none sm:!h-8"
           />
         </div>
       </div>
@@ -235,11 +235,11 @@ export function OneWayInterviewsPage() {
         ))}
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-white px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-[#2D2061]">
+          <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               No {status} interviews found
             </p>
-            <p className="mt-1 text-sm text-[#8B8B9E]">
+            <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
               Adjust filters or create a new one-way interview.
             </p>
           </div>
@@ -295,13 +295,13 @@ function InterviewCard({
   }))
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:px-5 sm:py-4">
+    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:px-5 sm:py-4">
       <div className="flex gap-3">
         <input
           type="checkbox"
           checked={selected}
           onChange={onSelectChange}
-          className="mt-1 size-4 shrink-0 rounded border-line accent-[#2D2061]"
+          className="mt-1 size-4 shrink-0 rounded border-line accent-[var(--sx-neutral-900)]"
           aria-label={`Select ${interview.title}`}
         />
 
@@ -311,7 +311,7 @@ function InterviewCard({
               <button
                 type="button"
                 onClick={onOpen}
-                className="text-left text-sm font-bold text-[#2D2061] transition-colors hover:text-[#241a52] hover:underline sm:text-base"
+                className="text-left text-sm font-bold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] hover:underline sm:text-base"
               >
                 {interview.title}
               </button>
@@ -326,7 +326,7 @@ function InterviewCard({
                   {ONE_WAY_TYPE_META[type].label}
                 </span>
               ))}
-              <span className="text-xs text-[#8B8B9E]">
+              <span className="text-xs text-[var(--sx-neutral-500)]">
                 {interview.jobReqId} · {interview.location}
               </span>
             </div>
@@ -366,8 +366,8 @@ function InterviewCard({
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 text-sm font-medium text-[#2D2061]">{value}</p>
+      <p className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}</p>
+      <p className="mt-0.5 text-sm font-medium text-[var(--sx-neutral-900)]">{value}</p>
     </div>
   )
 }

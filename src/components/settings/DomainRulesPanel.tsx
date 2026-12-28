@@ -99,14 +99,14 @@ export function DomainRulesPanel() {
               setEditing(null)
               setFormOpen(true)
             }}
-            className="!h-10 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Create New
           </Button>
         }
       >
         <DataTable minWidthClassName="min-w-[36rem]" className="border-0">
-          <DataTableHead className="bg-[#F5F5F8]">
+          <DataTableHead className="bg-[var(--sx-neutral-50)]">
             <DataTableSortHeader
               label="Domain"
               direction={directionFor('domain')}
@@ -133,8 +133,8 @@ export function DomainRulesPanel() {
                   key={rule.id}
                   className={
                     index % 2 === 1
-                      ? 'border-b border-[#F0EEF5] bg-[#F7F8FB] last:border-b-0'
-                      : 'border-b border-[#F0EEF5] last:border-b-0'
+                      ? 'border-b border-[var(--sx-neutral-100)] bg-[var(--sx-neutral-50)] last:border-b-0'
+                      : 'border-b border-[var(--sx-neutral-100)] last:border-b-0'
                   }
                 >
                   <DataTableTd strong>{rule.domain}</DataTableTd>
@@ -218,7 +218,7 @@ function IconButton({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="inline-flex size-8 items-center justify-center rounded-md text-[#9CA3AF] transition-colors hover:bg-[#F3F3F6] hover:text-[#2D2061]"
+      className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-400)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
     >
       {children}
     </button>

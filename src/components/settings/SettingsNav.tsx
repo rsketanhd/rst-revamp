@@ -76,12 +76,12 @@ export function SettingsNav({
       {groups.map((group) => (
         <div key={group.id}>
           {group.title.trim() ? (
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9999A8]">
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-400)]">
               {group.title}
             </p>
           ) : null}
 
-          <ul className="overflow-hidden rounded-lg border border-[#E0DDEA] bg-white">
+          <ul className="overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white">
             {group.items.map((item, index) => {
               const isFirst = index === 0
               const isLast = index === group.items.length - 1
@@ -122,8 +122,8 @@ export function SettingsNav({
               const itemClassName = cn(
                 'flex w-full items-center px-3.5 py-3 text-sm transition-colors',
                 isActive
-                  ? 'bg-[#2D2061] font-semibold text-white'
-                  : 'bg-white font-medium text-[#333340] hover:bg-[#F7F6FA]',
+                  ? 'bg-[var(--sx-neutral-900)] font-semibold text-white'
+                  : 'bg-white font-medium text-[var(--sx-neutral-800)] hover:bg-[var(--sx-neutral-50)]',
                 isFirst && 'rounded-t-lg',
                 isLast && 'rounded-b-lg',
               )
@@ -131,7 +131,7 @@ export function SettingsNav({
               return (
                 <li
                   key={`${group.id}-${item.id}`}
-                  className={cn(!isLast && 'border-b border-[#E8E6F0]')}
+                  className={cn(!isLast && 'border-b border-[var(--sx-neutral-200)]')}
                 >
                   <NavLink
                     to={path}
@@ -204,7 +204,7 @@ function NestedNavItem({
   }
 
   return (
-    <li className={cn(!isLast && 'border-b border-[#E8E6F0]')}>
+    <li className={cn(!isLast && 'border-b border-[var(--sx-neutral-200)]')}>
       <button
         type="button"
         aria-expanded={isOpen}
@@ -212,8 +212,8 @@ function NestedNavItem({
         className={cn(
           'flex w-full items-center gap-2 px-3.5 py-3 text-left text-sm transition-colors',
           groupSelected
-            ? 'bg-[#2D2061] font-semibold text-white'
-            : 'bg-white font-medium text-[#333340] hover:bg-[#F7F6FA]',
+            ? 'bg-[var(--sx-neutral-900)] font-semibold text-white'
+            : 'bg-white font-medium text-[var(--sx-neutral-800)] hover:bg-[var(--sx-neutral-50)]',
           isFirst && !isOpen && 'rounded-t-lg',
           isFirst && isOpen && 'rounded-t-lg',
           isLast && !isOpen && 'rounded-b-lg',
@@ -230,7 +230,7 @@ function NestedNavItem({
       </button>
 
       <Collapse open={isOpen}>
-          <ul className="bg-[#F7F6FA] pb-1.5 pt-0.5">
+          <ul className="bg-white pb-1.5 pt-0.5">
             {item.children?.map((child) => {
               const path = resolvePath(child.id)
               const isActive =
@@ -247,8 +247,8 @@ function NestedNavItem({
                     className={cn(
                       'flex w-full items-center px-3.5 py-2.5 pl-7 text-[13px] transition-colors',
                       isActive
-                        ? 'font-semibold text-[#2D2061]'
-                        : 'font-medium text-[#5C5878] hover:bg-white hover:text-[#2D2061]',
+                        ? 'font-semibold text-[var(--sx-neutral-900)]'
+                        : 'font-medium text-[var(--sx-neutral-600)] hover:bg-white hover:text-[var(--sx-neutral-900)]',
                     )}
                   >
                     {child.label}

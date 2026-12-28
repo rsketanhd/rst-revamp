@@ -91,14 +91,14 @@ export function CampaignsFiltersPanel({
             type="button"
             variant="outline"
             onClick={handleReset}
-            className="!h-10 !rounded-md border-[#d5d2e2] px-4 text-sm font-medium text-[#2D2061]"
+            className="!h-10 !rounded-md border-[var(--sx-neutral-300)] px-4 text-sm font-medium text-[var(--sx-neutral-900)]"
           >
             Reset
           </Button>
           <Button
             type="button"
             onClick={handleApply}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Apply
           </Button>

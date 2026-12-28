@@ -108,14 +108,14 @@ export function UpdateInterviewTeamPanel({
             type="button"
             variant="secondary"
             onClick={handlePostpone}
-            className="!h-10 !rounded-md !bg-[#EEF2FA] px-4 text-sm font-semibold text-[#2D2061] hover:!bg-[#E4EAF6]"
+            className="!h-10 !rounded-md !bg-[var(--sx-neutral-100)] px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-info-50)]"
           >
             Postpone
           </Button>
           <Button
             type="button"
             onClick={handleConfirm}
-            className="!h-10 !rounded-md !bg-[#2D2061] px-4 text-xs font-semibold uppercase tracking-wide text-white hover:!bg-[#241a52] sm:px-5"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] px-4 text-xs font-semibold uppercase tracking-wide text-white hover:!bg-[var(--sx-action-hover)] sm:px-5"
           >
             Confirm &amp; Update
           </Button>
@@ -123,28 +123,28 @@ export function UpdateInterviewTeamPanel({
       }
     >
       <div className="flex flex-col gap-5">
-        <p className="-mt-1 text-sm text-[#8B8B9E]">
+        <p className="-mt-1 text-sm text-[var(--sx-neutral-500)]">
           Setup candidate slot availability and overlap rosters
         </p>
 
         {/* Interviewee summary */}
-        <div className="rounded-lg border border-[#E4E1EE] bg-[#F7F7FA] px-3.5 py-3.5 sm:px-4">
+        <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3.5 sm:px-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Target Interviewee:
               </p>
-              <p className="mt-0.5 text-sm font-bold text-[#2D2061]">{name}</p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+              <p className="mt-0.5 text-sm font-bold text-[var(--sx-neutral-900)]">{name}</p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
                 Round Category:{' '}
-                <span className="text-[#6B6B80]">{round}</span>
+                <span className="text-[var(--sx-neutral-600)]">{round}</span>
               </p>
             </div>
             <div className="shrink-0 sm:text-right">
-              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Job Reference:
               </p>
-              <span className="mt-1 inline-flex rounded-md border border-[#E0DDEA] bg-white px-2.5 py-1 text-xs font-semibold text-[#6B6B80]">
+              <span className="mt-1 inline-flex rounded-md border border-[var(--sx-neutral-200)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--sx-neutral-600)]">
                 {jobRef}
               </span>
             </div>
@@ -156,7 +156,7 @@ export function UpdateInterviewTeamPanel({
           <div className="flex min-w-0 flex-col gap-1.5">
             <label
               htmlFor="interview-slot"
-              className="text-xs font-medium text-[#2D2061]"
+              className="text-xs font-medium text-[var(--sx-neutral-900)]"
             >
               Interview Date &amp; Time Slot:
             </label>
@@ -167,12 +167,12 @@ export function UpdateInterviewTeamPanel({
                 value={slot}
                 onChange={(e) => setSlot(e.target.value)}
                 className={cn(
-                  'h-11 w-full rounded-md border border-[#ddd9e8] bg-white py-2 pl-3 pr-10 text-sm text-[#2D2061]',
-                  'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+                  'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white py-2 pl-3 pr-10 text-sm text-[var(--sx-neutral-900)]',
+                  'outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
                 )}
               />
               <CalendarDays
-                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -188,17 +188,17 @@ export function UpdateInterviewTeamPanel({
         </div>
 
         {/* Overlap validation */}
-        <div className="rounded-lg border border-[#E4E1EE] bg-white px-3.5 py-3.5 sm:px-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.05em] text-[#5C5878]">
+        <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3.5 sm:px-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-600)]">
             Automatic Overlap Validation Checklists:
           </p>
           <ul className="mt-3 flex flex-col gap-2.5">
             {CHECKLIST_ITEMS.map((item) => (
               <li key={item.id} className="flex items-start gap-2.5">
-                <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#12B76A] text-white">
+                <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-success-500)] text-white">
                   <Check className="size-2.5" strokeWidth={3} aria-hidden="true" />
                 </span>
-                <p className="text-xs leading-relaxed text-[#3D3A52]">
+                <p className="text-xs leading-relaxed text-[var(--sx-neutral-700)]">
                   {item.getText(item.organizerName)}
                 </p>
               </li>
@@ -207,11 +207,11 @@ export function UpdateInterviewTeamPanel({
         </div>
 
         {/* Notice */}
-        <div className="flex items-start gap-2.5 rounded-lg bg-[#F2F1F6] px-3.5 py-3">
-          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[#D97706]">
+        <div className="flex items-start gap-2.5 rounded-lg bg-white px-3.5 py-3 border border-line">
+          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[var(--sx-warning-500)]">
             <AlertTriangle className="size-4" strokeWidth={2} aria-hidden="true" />
           </span>
-          <p className="text-xs leading-relaxed text-[#5C5878]">
+          <p className="text-xs leading-relaxed text-[var(--sx-neutral-600)]">
             Updating this team configuration will notify both the candidate and
             selected interview organizers. A secure calendar invitation with the
             meeting coordinates will be dispatched.

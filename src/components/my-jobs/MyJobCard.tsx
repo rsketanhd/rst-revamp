@@ -27,8 +27,8 @@ export function MyJobCard({
       className={cn(
         'w-full rounded-xl border px-3.5 py-3.5 text-left transition-colors',
         selected
-          ? 'border-[#2D2061] bg-[#2D2061] text-white shadow-sm'
-          : 'border-[#E8E6F0] bg-white text-[#2D2061] hover:border-[#2D2061]/25',
+          ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white shadow-sm'
+          : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-900)]/25',
         className,
       )}
     >
@@ -48,7 +48,7 @@ export function MyJobCard({
       <div
         className={cn(
           'mt-2.5 flex flex-col gap-1 text-xs',
-          selected ? 'text-white/85' : 'text-[#8B8B9E]',
+          selected ? 'text-white/85' : 'text-[var(--sx-neutral-500)]',
         )}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -66,7 +66,7 @@ export function MyJobCard({
           'mt-3 inline-flex items-center gap-1.5 border-t pt-2.5 text-xs',
           selected
             ? 'border-white/25 text-white/80'
-            : 'border-[#ECEAF3] text-[#A0A0B2]',
+            : 'border-[var(--sx-neutral-100)] text-[var(--sx-neutral-400)]',
         )}
       >
         <Clock className="size-3.5 shrink-0" strokeWidth={1.75} />
@@ -82,8 +82,8 @@ function JobTag({ label, selected }: { label: string; selected: boolean }) {
       className={cn(
         'inline-flex h-6 items-center rounded-md px-2 text-[11px] font-semibold',
         selected
-          ? 'bg-white text-[#2D2061]'
-          : 'border border-[#E0DDEA] bg-[#F7F6FA] text-[#6B6B80]',
+          ? 'bg-white text-[var(--sx-neutral-900)]'
+          : 'border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-600)]',
       )}
     >
       {label}
@@ -93,7 +93,7 @@ function JobTag({ label, selected }: { label: string; selected: boolean }) {
 
 function AppliedTag() {
   return (
-    <span className="inline-flex h-6 items-center rounded-md bg-[#E7F6EC] px-2 text-[11px] font-semibold text-[#1B7A3D]">
+    <span className="inline-flex h-6 items-center rounded-md bg-[var(--sx-success-50)] px-2 text-[11px] font-semibold text-[var(--sx-success-600)]">
       Applied
     </span>
   )

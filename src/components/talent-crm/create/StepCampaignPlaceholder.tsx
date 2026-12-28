@@ -18,8 +18,8 @@ export function StepCampaignPlaceholder({
   return (
     <div>
       <StepHeader title={title} description={description} />
-      <div className="max-w-2xl rounded-xl border border-dashed border-[#E0DDEA] bg-[#F8FAFC] px-5 py-8">
-        <p className="text-sm text-[#5B6178]">{body}</p>
+      <div className="max-w-2xl rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-5 py-8">
+        <p className="text-sm text-[var(--sx-neutral-600)]">{body}</p>
       </div>
     </div>
   )

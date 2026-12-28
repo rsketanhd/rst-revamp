@@ -166,7 +166,7 @@ export function OneWayAvatarSettingsPanel() {
             {NUDGE_CHIPS.map((chip) => (
               <span
                 key={chip}
-                className="rounded-full bg-[#F3EEFF] px-2.5 py-1 text-[11px] font-semibold text-[#6D5BD0]"
+                className="rounded-full bg-[var(--sx-primary-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-primary-600)]"
               >
                 {chip}
               </span>
@@ -183,7 +183,7 @@ export function OneWayAvatarSettingsPanel() {
             <button
               type="button"
               onClick={() => setCreateAvatarOpen(true)}
-              className="h-9 rounded-lg bg-[#2D2061] px-3.5 text-[13px] font-semibold text-white hover:bg-[#241a4e]"
+              className="h-9 rounded-lg bg-[var(--sx-action)] px-3.5 text-[13px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Create Custom Avatar
             </button>
@@ -373,7 +373,7 @@ export function OneWayAvatarSettingsPanel() {
                 min={0}
                 value={maxFocusOuts}
                 onChange={(event) => setMaxFocusOuts(event.target.value)}
-                className="h-9 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061]"
+                className="h-9 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)]"
               />
             </label>
           </div>
@@ -384,7 +384,7 @@ export function OneWayAvatarSettingsPanel() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left text-[13px]">
             <thead>
-              <tr className="border-b border-[#E8E6F0] text-[11px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+              <tr className="border-b border-[var(--sx-neutral-200)] text-[11px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
                 <th className="px-2 py-2 font-semibold">Nudge Type</th>
                 <th className="px-2 py-2 font-semibold">Trigger Condition</th>
                 <th className="px-2 py-2 font-semibold">Nudge Message</th>
@@ -397,18 +397,18 @@ export function OneWayAvatarSettingsPanel() {
             </thead>
             <tbody>
               {nudges.map((rule) => (
-                <tr key={rule.id} className="border-b border-[#F0EEF5] last:border-0">
-                  <td className="px-2 py-3 align-top font-semibold text-[#2A2740]">
+                <tr key={rule.id} className="border-b border-[var(--sx-neutral-100)] last:border-0">
+                  <td className="px-2 py-3 align-top font-semibold text-[var(--sx-neutral-900)]">
                     {rule.type}
                   </td>
-                  <td className="px-2 py-3 align-top text-[#5C5870]">
+                  <td className="px-2 py-3 align-top text-[var(--sx-neutral-600)]">
                     <p>{rule.trigger}</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#6D5BD0]">{rule.token}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--sx-primary-600)]">{rule.token}</p>
                   </td>
-                  <td className="max-w-[16rem] px-2 py-3 align-top leading-relaxed text-[#3D3A52]">
+                  <td className="max-w-[16rem] px-2 py-3 align-top leading-relaxed text-[var(--sx-neutral-700)]">
                     {rule.message}
                   </td>
-                  <td className="px-2 py-3 align-top text-[#2A2740]">{rule.priority}</td>
+                  <td className="px-2 py-3 align-top text-[var(--sx-neutral-900)]">{rule.priority}</td>
                   <td className="px-2 py-3 align-top">
                     <Switch
                       checked={rule.active}
@@ -427,7 +427,7 @@ export function OneWayAvatarSettingsPanel() {
                       <button
                         type="button"
                         aria-label={`Edit ${rule.type}`}
-                        className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] hover:bg-white"
+                        className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-white"
                       >
                         <Pencil className="size-3.5" strokeWidth={2} aria-hidden="true" />
                       </button>
@@ -435,7 +435,7 @@ export function OneWayAvatarSettingsPanel() {
                         type="button"
                         aria-label={`Delete ${rule.type}`}
                         onClick={() => setPendingNudge(rule)}
-                        className="inline-flex size-7 items-center justify-center rounded-md text-[#E53935] hover:bg-white"
+                        className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-danger-500)] hover:bg-white"
                       >
                         <Trash2 className="size-3.5" strokeWidth={2} aria-hidden="true" />
                       </button>
@@ -496,7 +496,7 @@ function AvatarTile({
   return (
     <div className="relative shrink-0">
       {selected ? (
-        <span className="absolute -top-2 -right-2 z-10 inline-flex size-5 items-center justify-center rounded-full bg-[#2D2061] text-white ring-2 ring-[#F7F8FB]">
+        <span className="absolute -top-2 -right-2 z-10 inline-flex size-5 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-white ring-2 ring-[var(--sx-neutral-50)]">
           <Check className="size-3" strokeWidth={3} aria-hidden="true" />
         </span>
       ) : null}
@@ -509,7 +509,7 @@ function AvatarTile({
         className={cn(
           'flex h-[4.5rem] items-center gap-2 rounded-[8px] border-2 bg-white py-1.5 pr-2 pl-1.5 text-left',
           avatar.custom ? 'w-[11.5rem]' : 'w-[9.25rem]',
-          selected ? 'border-[#2D2061]' : 'border-[#E8E6F0]',
+          selected ? 'border-[var(--sx-neutral-900)]' : 'border-[var(--sx-neutral-200)]',
           disabled && 'cursor-not-allowed',
         )}
       >
@@ -525,21 +525,21 @@ function AvatarTile({
               avatar.consent && 'pt-3.5',
             )}
           >
-            <span className="rounded-full bg-[#2D2061] px-1.5 py-px text-[8px] font-bold leading-tight tracking-wide text-white uppercase">
+            <span className="rounded-full bg-[var(--sx-neutral-900)] px-1.5 py-px text-[8px] font-bold leading-tight tracking-wide text-white uppercase">
               Custom
             </span>
-            <span className="max-w-full truncate text-[13px] font-semibold leading-none text-[#1A1A2E]">
+            <span className="max-w-full truncate text-[13px] font-semibold leading-none text-[var(--sx-neutral-900)]">
               {avatar.name}
             </span>
           </span>
         ) : (
-          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#1A1A2E]">
+          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[var(--sx-neutral-900)]">
             {avatar.name}
           </span>
         )}
       </button>
       {avatar.consent ? (
-        <span className="pointer-events-none absolute top-1.5 right-2 rounded-full bg-[#FDE8F0] px-1.5 py-px text-[9px] font-semibold leading-tight text-[#E25586]">
+        <span className="pointer-events-none absolute top-1.5 right-2 rounded-full bg-[var(--sx-danger-50)] px-1.5 py-px text-[9px] font-semibold leading-tight text-[var(--sx-danger-500)]">
           Consent
         </span>
       ) : null}
@@ -549,7 +549,7 @@ function AvatarTile({
             type="button"
             aria-label={`Edit ${avatar.name}`}
             disabled={disabled}
-            className="inline-flex text-[#A9A7B8] hover:text-[#2D2061] disabled:pointer-events-none"
+            className="inline-flex text-[var(--sx-neutral-400)] hover:text-[var(--sx-neutral-900)] disabled:pointer-events-none"
           >
             <Pencil className="size-3.5" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -558,7 +558,7 @@ function AvatarTile({
             aria-label={`Delete ${avatar.name}`}
             disabled={disabled}
             onClick={onDelete}
-            className="inline-flex text-[#A9A7B8] hover:text-[#E53935] disabled:pointer-events-none"
+            className="inline-flex text-[var(--sx-neutral-400)] hover:text-[var(--sx-danger-500)] disabled:pointer-events-none"
           >
             <Trash2 className="size-3.5" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -583,14 +583,14 @@ function DotChoice({
 }) {
   return (
     <fieldset>
-      <legend className="text-xs font-semibold text-[#2A2740]">{label}</legend>
+      <legend className="text-xs font-semibold text-[var(--sx-neutral-900)]">{label}</legend>
       <div className="mt-2 flex flex-wrap items-center gap-4">
         {options.map((option) => {
           const checked = value === option.value
           return (
             <label
               key={option.value}
-              className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#2A2740]"
+              className="inline-flex cursor-pointer items-center gap-2 text-sm text-[var(--sx-neutral-900)]"
             >
               <input
                 type="radio"
@@ -603,11 +603,11 @@ function DotChoice({
               <span
                 className={cn(
                   'inline-flex size-4 items-center justify-center rounded-full border',
-                  checked ? 'border-[#5B4DC7]' : 'border-[#C8C5D6]',
+                  checked ? 'border-[var(--sx-primary-700)]' : 'border-[var(--sx-neutral-300)]',
                 )}
                 aria-hidden="true"
               >
-                {checked ? <span className="size-2 rounded-full bg-[#5B4DC7]" /> : null}
+                {checked ? <span className="size-2 rounded-full bg-[var(--sx-primary-700)]" /> : null}
               </span>
               {option.label}
             </label>
@@ -658,7 +658,7 @@ function ControlSelect({
           aria-label={label}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="h-9 w-full appearance-none rounded-md border border-[#ddd9e8] bg-white px-3 pr-8 text-sm text-[#2D2061] outline-none focus:border-[#2D2061]"
+          className="h-9 w-full appearance-none rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 pr-8 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)]"
         >
           {options.map((option) => (
             <option key={option.value} value={option.value}>
@@ -667,7 +667,7 @@ function ControlSelect({
           ))}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-[#6B6B80]"
+          className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]"
           strokeWidth={1.75}
           aria-hidden="true"
         />

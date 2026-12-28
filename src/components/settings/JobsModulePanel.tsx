@@ -172,7 +172,7 @@ export function JobsModulePanel() {
           <button
             type="button"
             onClick={openCreatePanel}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
           >
             <Plus className="size-4" strokeWidth={2.5} aria-hidden="true" />
             Add New
@@ -183,7 +183,7 @@ export function JobsModulePanel() {
             <Button
               type="button"
               onClick={handleSave}
-              className="!h-10 !rounded-md !bg-[#2D2061] px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-md !bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Save Preferences
             </Button>
@@ -193,17 +193,17 @@ export function JobsModulePanel() {
         <div className="-mx-1 overflow-x-auto px-1">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E8E6F0]">
-                <th className="px-2 pb-3 text-xs font-medium text-[#6B6B80]">
+              <tr className="border-b border-[var(--sx-neutral-200)]">
+                <th className="px-2 pb-3 text-xs font-medium text-[var(--sx-neutral-600)]">
                   Field Name
                 </th>
-                <th className="px-2 pb-3 text-center text-xs font-medium text-[#6B6B80]">
+                <th className="px-2 pb-3 text-center text-xs font-medium text-[var(--sx-neutral-600)]">
                   Visibility
                 </th>
-                <th className="px-2 pb-3 text-center text-xs font-medium text-[#6B6B80]">
+                <th className="px-2 pb-3 text-center text-xs font-medium text-[var(--sx-neutral-600)]">
                   Required
                 </th>
-                <th className="px-2 pb-3 text-right text-xs font-medium text-[#6B6B80]">
+                <th className="px-2 pb-3 text-right text-xs font-medium text-[var(--sx-neutral-600)]">
                   Actions
                 </th>
               </tr>
@@ -212,9 +212,9 @@ export function JobsModulePanel() {
               {fields.map((field) => (
                 <tr
                   key={field.id}
-                  className="border-b border-[#F0EEF5] last:border-b-0"
+                  className="border-b border-[var(--sx-neutral-100)] last:border-b-0"
                 >
-                  <td className="px-2 py-3.5 font-medium text-[#2D2061]">
+                  <td className="px-2 py-3.5 font-medium text-[var(--sx-neutral-900)]">
                     {field.name}
                   </td>
                   <td className="px-2 py-3.5">
@@ -241,7 +241,7 @@ export function JobsModulePanel() {
                         }
                         aria-label={`Required for ${field.name}`}
                         className={cn(
-                          'size-4 rounded border-[#C8C5D6] accent-[#2D2061]',
+                          'size-4 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]',
                         )}
                       />
                     </div>
@@ -252,7 +252,7 @@ export function JobsModulePanel() {
                         type="button"
                         aria-label={`Delete ${field.name}`}
                         onClick={() => requestDelete(field.id, field.name)}
-                        className="inline-flex size-8 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-white hover:text-[#E53935]"
+                        className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-white hover:text-[var(--sx-danger-500)]"
                       >
                         <Trash2 className="size-4" strokeWidth={1.75} />
                       </button>
@@ -260,7 +260,7 @@ export function JobsModulePanel() {
                         type="button"
                         aria-label={`Edit ${field.name}`}
                         onClick={() => openEditPanel(field.id)}
-                        className="inline-flex size-8 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-white hover:text-[#2D2061]"
+                        className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-white hover:text-[var(--sx-neutral-900)]"
                       >
                         <Pencil className="size-4" strokeWidth={1.75} />
                       </button>

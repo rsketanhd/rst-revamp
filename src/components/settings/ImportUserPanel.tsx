@@ -98,7 +98,7 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
             fullWidth
             disabled={uploading}
             onClick={handleUpload}
-            className="!h-11 !rounded-md bg-[#2D2061] text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-11 !rounded-md bg-[var(--sx-action)] text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             {uploading ? 'Uploading…' : 'Upload CSV'}
           </Button>
@@ -110,13 +110,13 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
           className="flex flex-col items-center justify-center px-2 py-10 text-center"
           role="status"
         >
-          <div className="mb-5 inline-flex size-14 items-center justify-center rounded-full bg-[#22A45A] text-white shadow-[0_8px_24px_rgba(34,164,90,0.28)]">
+          <div className="mb-5 inline-flex size-14 items-center justify-center rounded-full bg-[var(--sx-success-500)] text-white shadow-[0_8px_24px_rgba(34,164,90,0.28)]">
             <Check className="size-7" strokeWidth={2.5} aria-hidden="true" />
           </div>
-          <h3 className="text-lg font-bold tracking-tight text-[#1a1a2e]">
+          <h3 className="text-lg font-bold tracking-tight text-[var(--sx-neutral-900)]">
             Users Imported Successfully
           </h3>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#8B8B9E]">
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--sx-neutral-500)]">
             {fileName
               ? `“${fileName}” was uploaded and users are ready in the list.`
               : 'Your CSV file was uploaded and users are ready in the list.'}
@@ -125,7 +125,7 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
             <Button
               type="button"
               onClick={handleDone}
-              className="!h-10 min-w-[8.5rem] !rounded-md bg-[#2D2061] text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 min-w-[8.5rem] !rounded-md bg-[var(--sx-action)] text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Done
             </Button>
@@ -133,7 +133,7 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
               type="button"
               variant="outline"
               onClick={handleImportAnother}
-              className="!h-10 min-w-[8.5rem] !rounded-md border-[#2D2061]/40 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-10 min-w-[8.5rem] !rounded-md border-[var(--sx-neutral-900)]/40 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               Import Another
             </Button>
@@ -142,8 +142,8 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
       ) : (
         <div className="flex flex-col gap-5">
           <div>
-            <p className="text-sm font-semibold text-[#2D2061]">Upload CSV</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">Upload CSV</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Import multiple users at once. Download the template, fill in user
               details, then upload the completed file.
             </p>
@@ -156,7 +156,7 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
                 title: 'Template',
               })
             }
-            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
           >
             <FileSpreadsheet
               className="size-4"
@@ -200,29 +200,29 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
             className={cn(
               'flex cursor-pointer flex-col items-center justify-center rounded-[8px] border border-dashed px-5 py-10 text-center transition-colors',
               dragging
-                ? 'border-[#2D2061] bg-[#F4F2FA]'
-                : 'border-[#C8C5D6] bg-[#FAFAFC] hover:border-[#2D2061]/50 hover:bg-[#F7F6FA]',
-              error && 'border-[#E53935]/60',
+                ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-100)]'
+                : 'border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-50)] hover:border-[var(--sx-neutral-900)]/50 hover:bg-[var(--sx-neutral-50)]',
+              error && 'border-[var(--sx-danger-500)]/60',
             )}
           >
-            <span className="mb-3 inline-flex size-12 items-center justify-center rounded-full bg-white text-[#2D2061] shadow-[0_1px_4px_rgba(45,32,97,0.08)]">
+            <span className="mb-3 inline-flex size-12 items-center justify-center rounded-full bg-white text-[var(--sx-neutral-900)] shadow-[0_1px_4px_rgba(22,22,22,0.08)]">
               <Upload className="size-5" strokeWidth={2} aria-hidden="true" />
             </span>
-            <p className="text-sm font-semibold text-[#2D2061]">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               Drag & drop your CSV here
             </p>
-            <p className="mt-1 text-xs text-[#8B8B9E]">
+            <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">
               or click to browse from your device
             </p>
-            <span className="mt-4 inline-flex h-9 items-center justify-center rounded-md border border-[#2D2061] bg-white px-3.5 text-xs font-semibold text-[#2D2061]">
+            <span className="mt-4 inline-flex h-9 items-center justify-center rounded-md border border-[var(--sx-neutral-900)] bg-white px-3.5 text-xs font-semibold text-[var(--sx-neutral-900)]">
               Choose File
             </span>
             {fileName ? (
-              <p className="mt-3 max-w-full truncate text-xs font-medium text-[#2F9E44]">
+              <p className="mt-3 max-w-full truncate text-xs font-medium text-[var(--sx-success-500)]">
                 {fileName}
               </p>
             ) : (
-              <p className="mt-3 text-xs text-[#A0A0B2]">No file chosen</p>
+              <p className="mt-3 text-xs text-[var(--sx-neutral-400)]">No file chosen</p>
             )}
           </div>
 
@@ -239,12 +239,12 @@ export function ImportUserPanel({ open, onClose }: ImportUserPanelProps) {
           />
 
           {error ? (
-            <p className="text-xs font-medium text-[#E53935]" role="alert">
+            <p className="text-xs font-medium text-[var(--sx-danger-500)]" role="alert">
               {error}
             </p>
           ) : null}
 
-          <ul className="list-disc space-y-1 pl-4 text-[11px] leading-relaxed text-[#8B8B9E]">
+          <ul className="list-disc space-y-1 pl-4 text-[11px] leading-relaxed text-[var(--sx-neutral-500)]">
             <li>Only .csv files are supported</li>
             <li>Maximum file size 5 MB</li>
             <li>

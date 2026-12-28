@@ -11,7 +11,7 @@ export type SparklineProps = {
  */
 export function Sparkline({
   points,
-  color = '#2D2061',
+  color = '#161616',
   className,
 }: SparklineProps) {
   const width = 240

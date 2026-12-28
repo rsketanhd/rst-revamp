@@ -117,7 +117,7 @@ export function AppShell({ className }: AppShellProps) {
     <ShellNavProvider value={shellNav}>
       <div
         className={cn(
-          'flex h-full max-h-full w-full min-w-0 overflow-hidden bg-white',
+          'flex h-full max-h-full w-full min-w-0 overflow-hidden bg-page',
           className,
         )}
       >
@@ -154,13 +154,13 @@ export function AppShell({ className }: AppShellProps) {
             setCopilotOpen(true)
           }}
           className={cn(
-            'shadow-[8px_0_32px_rgba(26,22,56,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] lg:hidden',
+            'shadow-[8px_0_32px_rgba(22,22,22,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] lg:hidden',
             mobileNavOpen ? 'translate-x-0' : '-translate-x-full pointer-events-none',
           )}
         />
 
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white">
-          <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-page">
+          <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-page">
             <Outlet />
           </main>
         </div>

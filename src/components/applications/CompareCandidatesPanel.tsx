@@ -64,14 +64,14 @@ const fieldLabel = (id: ConditionFieldId) =>
 
 /** Theme colours per score band (same palette as skill bars elsewhere). */
 const BAND_TEXT: Record<ScoreBand, string> = {
-  strong: 'text-[#1F8F57]',
-  moderate: 'text-[#B56A00]',
-  weak: 'text-[#C44B7A]',
+  strong: 'text-[var(--sx-success-500)]',
+  moderate: 'text-[var(--sx-warning-600)]',
+  weak: 'text-[var(--sx-primary-600)]',
 }
 const BAND_BAR: Record<ScoreBand, string> = {
-  strong: 'bg-[#22C55E]',
-  moderate: 'bg-[#F59E0B]',
-  weak: 'bg-[#E11D48]',
+  strong: 'bg-[var(--sx-success-500)]',
+  moderate: 'bg-[var(--sx-warning-500)]',
+  weak: 'bg-[var(--sx-danger-500)]',
 }
 
 type ScoredCandidate = ComparisonCandidate & { overall: number }
@@ -276,23 +276,23 @@ export function CompareCandidatesPanel({
       {/* Job + how the overall score is built */}
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
             {['Job Requisition ' + job.code, job.department, job.location, job.client]
               .filter(Boolean)
               .join(' · ')}
           </p>
-          <h2 className="mt-1 text-xl font-bold text-[#2D2061]">{job.title}</h2>
+          <h2 className="mt-1 text-xl font-bold text-[var(--sx-neutral-900)]">{job.title}</h2>
         </div>
-        <p className="max-w-md text-[12px] leading-relaxed text-[#6B6B80] sm:text-right">
+        <p className="max-w-md text-[12px] leading-relaxed text-[var(--sx-neutral-600)] sm:text-right">
           Overall score out of 100 = {COMPARISON_WEIGHT_NOTE}
         </p>
       </header>
 
       {/* Match conditions */}
-      <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="text-base font-bold text-[#2D2061]">Match</h3>
+            <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">Match</h3>
             <SegmentedControl
               aria-label="Match conditions"
               value={matchMode}
@@ -300,11 +300,11 @@ export function CompareCandidatesPanel({
               onChange={setMatchMode}
             />
           </div>
-          <p className="text-[13px] text-[#6B6B80]">
+          <p className="text-[13px] text-[var(--sx-neutral-600)]">
             {matching.length} of {scored.length} candidates match
           </p>
         </div>
-        <p className="mt-2 text-[12px] leading-relaxed text-[#8B8B9E]">
+        <p className="mt-2 text-[12px] leading-relaxed text-[var(--sx-neutral-500)]">
           {MATCH_MODE_HELP[matchMode]} AND / OR only decide which applications
           show — not the score. Only the applied conditions appear in the
           comparison.
@@ -314,9 +314,9 @@ export function CompareCandidatesPanel({
           {conditions.map((cond) => (
             <li
               key={cond.field}
-              className="flex items-center gap-3 rounded-lg border border-[#E8E6F0] bg-[#F7F5FF] py-2 pl-4 pr-2"
+              className="flex items-center gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] py-2 pl-4 pr-2"
             >
-              <span className="min-w-0 flex-1 truncate text-sm font-medium text-[#1F1D4F]">
+              <span className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--sx-neutral-900)]">
                 {fieldLabel(cond.field)}
               </span>
               <div className="w-36 shrink-0">
@@ -332,7 +332,7 @@ export function CompareCandidatesPanel({
                 type="button"
                 aria-label={`Remove ${fieldLabel(cond.field)} condition`}
                 onClick={() => removeCondition(cond.field)}
-                className="grid size-8 shrink-0 place-items-center rounded-md text-[#8B8B9E] transition-colors hover:bg-white hover:text-[#2D2061]"
+                className="grid size-8 shrink-0 place-items-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-white hover:text-[var(--sx-neutral-900)]"
               >
                 <X className="size-4" strokeWidth={1.75} />
               </button>
@@ -341,7 +341,7 @@ export function CompareCandidatesPanel({
         </ul>
 
         {conditions.length === 0 ? (
-          <p className="mt-3 rounded-lg border border-dashed border-[#E0DDEA] bg-white px-4 py-4 text-center text-[13px] text-[#8B8B9E]">
+          <p className="mt-3 rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-4 text-center text-[13px] text-[var(--sx-neutral-500)]">
             No conditions. Add one to choose what to compare on.
           </p>
         ) : null}
@@ -357,7 +357,7 @@ export function CompareCandidatesPanel({
                 onChange={(e) => {
                   if (e.target.value) addCondition(e.target.value as ConditionFieldId)
                 }}
-                className="!h-10 text-[13px] !text-[#2D2061]"
+                className="!h-10 text-[13px] !text-[var(--sx-neutral-900)]"
               />
             </div>
           ) : (
@@ -365,7 +365,7 @@ export function CompareCandidatesPanel({
           )}
           <div className="flex items-center gap-2">
             {hasUnapplied ? (
-              <span className="text-[12px] font-medium text-[#B56A00]">
+              <span className="text-[12px] font-medium text-[var(--sx-warning-600)]">
                 Changes not applied
               </span>
             ) : null}
@@ -391,19 +391,19 @@ export function CompareCandidatesPanel({
       </section>
 
       {/* Who to compare + table */}
-      <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-base font-bold text-[#2D2061]">Who to compare</h3>
+            <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">Who to compare</h3>
             {canAddMore ? (
-              <p className="mt-1 text-[12px] text-[#6B6B80]">
+              <p className="mt-1 text-[12px] text-[var(--sx-neutral-600)]">
                 You can compare up to {MAX_COMPARE} candidates ·{' '}
-                <span className="font-semibold text-[#2D2061]">
+                <span className="font-semibold text-[var(--sx-neutral-900)]">
                   {activeCount}/{MAX_COMPARE} selected
                 </span>
               </p>
             ) : (
-              <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#FDE3A7] bg-[#FFF8E8] px-3 py-1 text-[12px] font-semibold text-[#B45309]">
+              <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-3 py-1 text-[12px] font-semibold text-[var(--sx-warning-600)]">
                 <span aria-hidden className="size-1.5 rounded-full bg-current" />
                 Compare list is full ({MAX_COMPARE}/{MAX_COMPARE}). Remove someone to add another.
               </span>
@@ -414,7 +414,7 @@ export function CompareCandidatesPanel({
         {/* Candidate chips on the left, add-a-candidate on the right */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           {scored.length === 0 ? (
-            <p className="min-w-0 flex-1 rounded-lg border border-dashed border-[#E0DDEA] bg-white px-4 py-2.5 text-center text-sm text-[#8B8B9E]">
+            <p className="min-w-0 flex-1 rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-2.5 text-center text-sm text-[var(--sx-neutral-500)]">
               No candidates in the compare list. Add someone from the list.
             </p>
           ) : (
@@ -427,8 +427,8 @@ export function CompareCandidatesPanel({
                   className={cn(
                     'inline-flex items-center gap-2 rounded-lg border py-1.5 pl-3.5 pr-1.5 text-sm font-semibold',
                     matches
-                      ? 'border-[#2D2061] bg-[#EFEBFB] text-[#2D2061]'
-                      : 'border-dashed border-[#D5D2E2] bg-white text-[#8B8B9E]',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-primary-50)] text-[var(--sx-neutral-900)]'
+                      : 'border-dashed border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-500)]',
                   )}
                   title={matches ? undefined : 'Does not meet the applied Match conditions'}
                 >
@@ -473,28 +473,28 @@ export function CompareCandidatesPanel({
                 onChange={(e) => {
                   if (e.target.value) addCandidate(e.target.value)
                 }}
-                className="!h-10 text-[13px] !text-[#2D2061] disabled:cursor-not-allowed disabled:bg-[#F4F3F8]"
+                className="!h-10 text-[13px] !text-[var(--sx-neutral-900)] disabled:cursor-not-allowed disabled:bg-[var(--sx-neutral-50)]"
               />
             </div>
           ) : null}
         </div>
 
         {scored.length > 0 && matching.length === 0 ? (
-          <p className="mt-4 rounded-lg border border-dashed border-[#E0DDEA] bg-white px-4 py-6 text-center text-sm text-[#8B8B9E]">
+          <p className="mt-4 rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-6 text-center text-sm text-[var(--sx-neutral-500)]">
             No one on the list meets the applied Match conditions.
           </p>
         ) : null}
 
         {compared.length > 0 ? (
-          <div className="mt-5 overflow-hidden rounded-xl border border-[#E8E6F0] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E6F0] px-4 py-3">
-              <p className="text-[13px] font-semibold text-[#2D2061]">
+          <div className="mt-5 overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--sx-neutral-200)] px-4 py-3">
+              <p className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
                 Criteria comparison
-                <span className="ml-2 font-normal text-[#8B8B9E]">
+                <span className="ml-2 font-normal text-[var(--sx-neutral-500)]">
                   · sorted by {activeSortLabel.toLowerCase()}, highest first
                 </span>
               </p>
-              <label className="flex shrink-0 items-center gap-2 text-[12px] font-medium text-[#6B6B80]">
+              <label className="flex shrink-0 items-center gap-2 text-[12px] font-medium text-[var(--sx-neutral-600)]">
                 Sort by
                 <div className="w-56">
                   <Select
@@ -502,7 +502,7 @@ export function CompareCandidatesPanel({
                     value={activeSort}
                     options={rows.map((r) => ({ value: r.id, label: r.label }))}
                     onChange={(e) => setSortBy(e.target.value as RowId)}
-                    className="!h-9 text-[13px] !text-[#2D2061]"
+                    className="!h-9 text-[13px] !text-[var(--sx-neutral-900)]"
                   />
                 </div>
               </label>
@@ -520,21 +520,21 @@ export function CompareCandidatesPanel({
                 ))}
               </colgroup>
               <thead>
-                <tr className="border-b border-[#E8E6F0]">
+                <tr className="border-b border-[var(--sx-neutral-200)]">
                   <th
                     scope="col"
-                    className="px-4 py-3 align-bottom text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]"
+                    className="px-4 py-3 align-bottom text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]"
                   >
                     Criteria
                   </th>
                   {compared.map((c, index) => (
                     <th key={c.id} scope="col" className="px-3 py-3 align-bottom">
-                      <p className="truncate text-sm font-bold text-[#1F1D4F]" title={c.name}>{c.name}</p>
-                      <p className="text-[12px] font-normal text-[#8B8B9E]">
+                      <p className="truncate text-sm font-bold text-[var(--sx-neutral-900)]" title={c.name}>{c.name}</p>
+                      <p className="text-[12px] font-normal text-[var(--sx-neutral-500)]">
                         {c.stage}
                       </p>
                       {index === 0 && compared.length > 1 ? (
-                        <p className="truncate text-[12px] font-semibold text-[#1F8F57]">
+                        <p className="truncate text-[12px] font-semibold text-[var(--sx-success-500)]">
                           {activeSort === 'overall'
                             ? 'Top match'
                             : `Highest ${activeSortLabel}`}
@@ -552,20 +552,20 @@ export function CompareCandidatesPanel({
                     <tr
                       key={row.id}
                       className={cn(
-                        'border-b border-[#F0EEF5] last:border-b-0',
-                        isSortRow && 'bg-[#F7F5FF]',
+                        'border-b border-[var(--sx-neutral-100)] last:border-b-0',
+                        isSortRow && 'bg-[var(--sx-neutral-50)]',
                       )}
                     >
                       <th
                         scope="row"
                         className={cn(
                           'px-4 py-2 text-[13px] font-semibold',
-                          isSortRow ? 'text-[#2D2061]' : 'text-[#4B4A66]',
+                          isSortRow ? 'text-[var(--sx-neutral-900)]' : 'text-[var(--sx-neutral-700)]',
                         )}
                       >
                         {row.label}
                         {isSortRow ? (
-                          <span className="mt-0.5 block text-[11px] font-medium text-[#8B8B9E]">
+                          <span className="mt-0.5 block text-[11px] font-medium text-[var(--sx-neutral-500)]">
                             Sorted by
                           </span>
                         ) : null}
@@ -590,7 +590,7 @@ export function CompareCandidatesPanel({
           </div>
         ) : null}
 
-        <p className="mt-3 text-[12px] text-[#8B8B9E]">
+        <p className="mt-3 text-[12px] text-[var(--sx-neutral-500)]">
           Green highlight = best score in that row. 80+ strong · 65–79 moderate
           · under 65 weak.
         </p>
@@ -606,7 +606,7 @@ function ScoreCell({ score, isBest }: { score: number; isBest: boolean }) {
     <div
       className={cn(
         'rounded-lg px-3 py-2',
-        isBest && 'bg-[#E8F8EF] ring-1 ring-inset ring-[#BFE8D0]',
+        isBest && 'bg-[var(--sx-success-50)] ring-1 ring-inset ring-[var(--sx-success-200)]',
       )}
     >
       <div className="flex items-baseline justify-between gap-2">
@@ -614,10 +614,10 @@ function ScoreCell({ score, isBest }: { score: number; isBest: boolean }) {
           {score}
         </span>
         {isBest ? (
-          <span className="text-[11px] font-semibold text-[#1F8F57]">Best</span>
+          <span className="text-[11px] font-semibold text-[var(--sx-success-500)]">Best</span>
         ) : null}
       </div>
-      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#EDEAF6]">
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--sx-neutral-100)]">
         <div
           className={cn('h-full rounded-full', BAND_BAR[band])}
           style={{ width: `${score}%` }}

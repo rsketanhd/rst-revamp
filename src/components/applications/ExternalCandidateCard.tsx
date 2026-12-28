@@ -20,15 +20,15 @@ export function ExternalCandidateCard({
   onAddToJob,
 }: ExternalCandidateCardProps) {
   return (
-    <article className="flex flex-col gap-4 rounded-xl border border-[#E4E1EE] bg-white p-4 sm:flex-row sm:items-start">
+    <article className="flex flex-col gap-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:flex-row sm:items-start">
       <div className="min-w-0 flex-1">
-        <h3 className="text-[15px] font-bold text-[#1A1A2E]">{candidate.name}</h3>
-        <p className="mt-0.5 text-[13px] font-semibold leading-snug text-[#6D5BD0]">
+        <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">{candidate.name}</h3>
+        <p className="mt-0.5 text-[13px] font-semibold leading-snug text-[var(--sx-primary-600)]">
           {candidate.headline}
         </p>
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#6B6B80]">
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[var(--sx-neutral-600)]">
           <span className="inline-flex items-center gap-1">
-            <MapPin className="size-3.5 text-[#E53935]" strokeWidth={2} aria-hidden="true" />
+            <MapPin className="size-3.5 text-[var(--sx-danger-500)]" strokeWidth={2} aria-hidden="true" />
             {candidate.location}
           </span>
           {candidate.linkedinUrl ? (
@@ -36,7 +36,7 @@ export function ExternalCandidateCard({
               href={candidate.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-[#2F6FD6] underline underline-offset-2 hover:text-[#1F57B0]"
+              className="font-medium text-[var(--sx-info-500)] underline underline-offset-2 hover:text-[var(--sx-info-600)]"
             >
               LinkedIn
             </a>
@@ -46,7 +46,7 @@ export function ExternalCandidateCard({
           {candidate.skills.map((skill) => (
             <li
               key={skill}
-              className="rounded-full bg-[#EFEAFB] px-2.5 py-1 text-xs text-[#6D5BD0]"
+              className="rounded-full bg-[var(--sx-primary-50)] px-2.5 py-1 text-xs text-[var(--sx-primary-600)]"
             >
               {skill}
             </li>
@@ -59,7 +59,7 @@ export function ExternalCandidateCard({
           type="button"
           variant="outline"
           onClick={onViewCv}
-          className="!h-9 flex-1 !rounded-md border-[#D5D2E2] bg-white text-sm font-medium text-[#2D2061] hover:bg-[#F7F6FB] sm:flex-none"
+          className="!h-9 flex-1 !rounded-md border-[var(--sx-neutral-300)] bg-white text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] sm:flex-none"
         >
           View CV
         </Button>
@@ -67,7 +67,7 @@ export function ExternalCandidateCard({
           type="button"
           onClick={onAddToJob}
           disabled={added}
-          className="!h-10 flex-1 !rounded-md !bg-[#2D2061] text-sm font-semibold text-white hover:!bg-[#241a52] disabled:!bg-[#E6F6EC] disabled:!text-[#15803D] sm:flex-none"
+          className="!h-10 flex-1 !rounded-md !bg-[var(--sx-action)] text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:!bg-[var(--sx-success-50)] disabled:!text-[var(--sx-success-600)] sm:flex-none"
         >
           {added ? (
             <>

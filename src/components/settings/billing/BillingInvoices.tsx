@@ -115,16 +115,16 @@ export function BillingInvoices() {
         minWidthClassName="min-w-[46rem]"
         footer={
           <>
-            <p className="text-sm text-[#6B6B80]" aria-live="polite">
+            <p className="text-sm text-[var(--sx-neutral-600)]" aria-live="polite">
               {rows.length} {rows.length === 1 ? 'invoice' : 'invoices'}
             </p>
-            <p className="text-sm text-[#6B6B80]">
-              Total paid <strong className="ml-1 font-bold tabular-nums text-[#1A1A2E]">{formatMoney(totalPaid)}</strong>
+            <p className="text-sm text-[var(--sx-neutral-600)]">
+              Total paid <strong className="ml-1 font-bold tabular-nums text-[var(--sx-neutral-900)]">{formatMoney(totalPaid)}</strong>
             </p>
           </>
         }
       >
-        <DataTableHead className="bg-[#F7F6FA]">
+        <DataTableHead className="bg-[var(--sx-neutral-50)]">
           <DataTableTh className="!py-2.5">Invoice</DataTableTh>
           <DataTableTh className="w-[38%] !py-2.5">Description</DataTableTh>
           <DataTableTh className="!py-2.5 !text-right">Total</DataTableTh>
@@ -136,25 +136,25 @@ export function BillingInvoices() {
             <DataTableEmpty colSpan={5}>No invoices match these filters.</DataTableEmpty>
           ) : (
             rows.map((invoice) => (
-              <DataTableRow key={invoice.id} className="border-b border-[#EEEDF3] last:border-b-0">
+              <DataTableRow key={invoice.id} className="border-b border-[var(--sx-neutral-100)] last:border-b-0">
                 <DataTableTd className="!py-3">
-                  <span className="block font-semibold text-[#1A1A2E]">{formatBillingDate(invoice.date)}</span>
-                  <span className="block text-xs text-[#6B6B80]">{invoice.id}</span>
+                  <span className="block font-semibold text-[var(--sx-neutral-900)]">{formatBillingDate(invoice.date)}</span>
+                  <span className="block text-xs text-[var(--sx-neutral-600)]">{invoice.id}</span>
                 </DataTableTd>
                 <DataTableTd className="!whitespace-normal !py-3">
                   {invoice.description}
-                  {invoice.detail ? <span className="block text-xs text-[#6B6B80]">{invoice.detail}</span> : null}
+                  {invoice.detail ? <span className="block text-xs text-[var(--sx-neutral-600)]">{invoice.detail}</span> : null}
                 </DataTableTd>
                 <DataTableTd className="!py-3 text-right tabular-nums">
-                  <span className="block font-semibold text-[#1A1A2E]">{formatMoney(invoice.amount)}</span>
-                  <span className="block text-xs text-[#6B6B80]">No tax</span>
+                  <span className="block font-semibold text-[var(--sx-neutral-900)]">{formatMoney(invoice.amount)}</span>
+                  <span className="block text-xs text-[var(--sx-neutral-600)]">No tax</span>
                 </DataTableTd>
                 <DataTableTd className="!py-3">
                   {invoice.status === 'paid' ? <Tag tone="green">Paid</Tag> : <Tag tone="amber">Due</Tag>}
                 </DataTableTd>
                 <DataTableTd className="!py-3">
                   <OutlineButton
-                    className="!h-9 !border-[#D5D2E2] px-3"
+                    className="!h-9 !border-[var(--sx-neutral-300)] px-3"
                     aria-label={`Download invoice ${invoice.id} as PDF`}
                     onClick={() => downloadInvoices(invoice.id, [invoice])}
                   >

@@ -69,11 +69,11 @@ function channelLabel(channel: CampaignChannel): string {
 }
 
 const fieldShell =
-  'flex h-11 w-full items-center gap-2 rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] transition-colors focus-within:border-[#2D2061] focus-within:ring-2 focus-within:ring-[#2D2061]/10'
+  'flex h-11 w-full items-center gap-2 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] transition-colors focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10'
 const nativeInputClass =
-  'min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2]'
+  'min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)]'
 const cardShell =
-  'w-full rounded-xl border border-[#E4E1EE] bg-white text-left transition-colors'
+  'w-full rounded-xl border border-[var(--sx-neutral-200)] bg-white text-left transition-colors'
 
 /**
  * Create Campaign — Settings: Send Now / Schedule / Recurring.
@@ -89,32 +89,32 @@ export function StepCampaignSettings({
 
   return (
     <div className="flex w-full flex-col gap-4 pb-8">
-      <header className="border-b border-[#ECEAF3] pb-3">
+      <header className="border-b border-[var(--sx-neutral-100)] pb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-lg font-bold text-[#2D2061]">Settings</h2>
-          <span className="inline-flex items-center rounded-full bg-[#EEF0F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B6178]">
+          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Settings</h2>
+          <span className="inline-flex items-center rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-600)]">
             {label}
           </span>
         </div>
-        <p className="mt-0.5 text-sm text-[#8B8B9E]">
+        <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
           Build your outreach sequence.
         </p>
       </header>
 
       {!peakDismissed ? (
-        <div className="flex items-center gap-3 rounded-xl bg-[#F3F0FF] px-4 py-3">
+        <div className="flex items-center gap-3 rounded-xl bg-[var(--sx-primary-50)] px-4 py-3">
           <Sparkles
-            className="size-4 shrink-0 text-[#6B5A9E]"
+            className="size-4 shrink-0 text-[var(--sx-primary-600)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
-          <p className="min-w-0 flex-1 text-sm font-medium text-[#2D2061]">
+          <p className="min-w-0 flex-1 text-sm font-medium text-[var(--sx-neutral-900)]">
             Email Peak: Tue-Thu 9-11 AM
           </p>
           <button
             type="button"
             onClick={() => setPeakDismissed(true)}
-            className="shrink-0 text-sm font-semibold text-[#6B5A9E] transition-colors hover:text-[#2D2061]"
+            className="shrink-0 text-sm font-semibold text-[var(--sx-primary-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
           >
             Dismiss
           </button>
@@ -129,7 +129,7 @@ export function StepCampaignSettings({
               key={option.mode}
               className={cn(
                 cardShell,
-                selected ? 'border-[#C9C4D8] shadow-sm' : 'hover:border-[#D5D2E2]',
+                selected ? 'border-[var(--sx-neutral-300)] shadow-sm' : 'hover:border-[var(--sx-neutral-300)]',
               )}
             >
               <label className="flex cursor-pointer items-start gap-3 px-4 py-3.5 sm:px-5">
@@ -139,11 +139,11 @@ export function StepCampaignSettings({
                   value={option.mode}
                   checked={selected}
                   onChange={() => onChange({ sendMode: option.mode })}
-                  className="mt-0.5 size-4 shrink-0 accent-[#2D2061]"
+                  className="mt-0.5 size-4 shrink-0 accent-[var(--sx-neutral-900)]"
                 />
-                <span className="min-w-0 text-sm leading-snug text-[#2D2061]">
+                <span className="min-w-0 text-sm leading-snug text-[var(--sx-neutral-900)]">
                   <span className="font-semibold">{option.title}</span>
-                  <span className="font-medium text-[#5B6178]">
+                  <span className="font-medium text-[var(--sx-neutral-600)]">
                     {' '}
                     ({option.description})
                   </span>
@@ -151,13 +151,13 @@ export function StepCampaignSettings({
               </label>
 
               {selected && option.mode === 'schedule' ? (
-                <div className="border-t border-[#ECEAF3] px-4 pb-4 pt-3 sm:px-5">
+                <div className="border-t border-[var(--sx-neutral-100)] px-4 pb-4 pt-3 sm:px-5">
                   <ScheduleFields value={value} onChange={onChange} />
                 </div>
               ) : null}
 
               {selected && option.mode === 'recurring' ? (
-                <div className="border-t border-[#ECEAF3] px-4 pb-4 pt-3 sm:px-5">
+                <div className="border-t border-[var(--sx-neutral-100)] px-4 pb-4 pt-3 sm:px-5">
                   <RecurringFields value={value} onChange={onChange} />
                 </div>
               ) : null}
@@ -185,14 +185,14 @@ function ScheduleFields({
       />
       <IconSelectField
         ariaLabel="Time"
-        icon={<Clock className="size-4 text-[#8B8B9E]" strokeWidth={1.75} aria-hidden="true" />}
+        icon={<Clock className="size-4 text-[var(--sx-neutral-500)]" strokeWidth={1.75} aria-hidden="true" />}
         value={value.scheduleTime}
         options={CAMPAIGN_TIME_OPTIONS}
         onChange={(scheduleTime) => onChange({ scheduleTime })}
       />
       <IconSelectField
         ariaLabel="Timezone"
-        icon={<MapPin className="size-4 text-[#8B8B9E]" strokeWidth={1.75} aria-hidden="true" />}
+        icon={<MapPin className="size-4 text-[var(--sx-neutral-500)]" strokeWidth={1.75} aria-hidden="true" />}
         value={value.scheduleTimezone}
         options={CAMPAIGN_TIMEZONE_OPTIONS}
         onChange={(scheduleTimezone) => onChange({ scheduleTimezone })}
@@ -201,9 +201,9 @@ function ScheduleFields({
   )
 }
 
-const labelClass = 'text-xs font-medium text-[#8B8B9E]'
+const labelClass = 'text-xs font-medium text-[var(--sx-neutral-500)]'
 const compactSelectClass =
-  'h-10 rounded-lg border border-[#D5D2E2] bg-white px-2.5 pr-8 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-10 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-2.5 pr-8 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'
 
 function RecurringFields({
   value,
@@ -288,8 +288,8 @@ function RecurringFields({
                   className={cn(
                     'inline-flex h-9 min-w-[2.75rem] items-center justify-center rounded-lg border px-2 text-[12px] font-semibold transition-colors',
                     selected
-                      ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                      : 'border-[#D5D2E2] bg-white text-[#2D2061] hover:border-[#C9C4D8]',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                      : 'border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-300)]',
                   )}
                 >
                   {day.short}
@@ -311,9 +311,9 @@ function RecurringFields({
               onChange={() =>
                 onChange({ recurringMonthMode: 'day-of-month' })
               }
-              className="size-4 accent-[#2D2061]"
+              className="size-4 accent-[var(--sx-neutral-900)]"
             />
-            <span className="text-sm font-medium text-[#2D2061]">On day</span>
+            <span className="text-sm font-medium text-[var(--sx-neutral-900)]">On day</span>
             <select
               aria-label="Day of month"
               value={String(value.recurringMonthDay)}
@@ -334,7 +334,7 @@ function RecurringFields({
                 </option>
               ))}
             </select>
-            <span className="text-sm font-medium text-[#2D2061]">
+            <span className="text-sm font-medium text-[var(--sx-neutral-900)]">
               of the month
             </span>
           </label>
@@ -346,9 +346,9 @@ function RecurringFields({
               onChange={() =>
                 onChange({ recurringMonthMode: 'nth-weekday' })
               }
-              className="size-4 accent-[#2D2061]"
+              className="size-4 accent-[var(--sx-neutral-900)]"
             />
-            <span className="text-sm font-medium text-[#2D2061]">On the</span>
+            <span className="text-sm font-medium text-[var(--sx-neutral-900)]">On the</span>
             <select
               aria-label="Week of month"
               value={value.recurringMonthOrdinal}
@@ -433,7 +433,7 @@ function RecurringFields({
             ariaLabel="Send time"
             icon={
               <Clock
-                className="size-4 text-[#8B8B9E]"
+                className="size-4 text-[var(--sx-neutral-500)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -446,7 +446,7 @@ function RecurringFields({
             ariaLabel="Timezone"
             icon={
               <MapPin
-                className="size-4 text-[#8B8B9E]"
+                className="size-4 text-[var(--sx-neutral-500)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -476,9 +476,9 @@ function RecurringFields({
             name="campaign-recurring-end"
             checked={end.type === 'never'}
             onChange={() => setEnd({ type: 'never' })}
-            className="size-4 accent-[#2D2061]"
+            className="size-4 accent-[var(--sx-neutral-900)]"
           />
-          <span className="text-sm font-medium text-[#2D2061]">Never</span>
+          <span className="text-sm font-medium text-[var(--sx-neutral-900)]">Never</span>
         </label>
 
         <label className="inline-flex cursor-pointer flex-wrap items-center gap-2">
@@ -492,9 +492,9 @@ function RecurringFields({
                 occurrences: end.type === 'after' ? end.occurrences : 3,
               })
             }
-            className="size-4 accent-[#2D2061]"
+            className="size-4 accent-[var(--sx-neutral-900)]"
           />
-          <span className="text-sm font-medium text-[#2D2061]">After</span>
+          <span className="text-sm font-medium text-[var(--sx-neutral-900)]">After</span>
           <input
             type="number"
             min={1}
@@ -514,9 +514,9 @@ function RecurringFields({
               })
             }
             aria-label="Number of occurrences"
-            className="h-9 w-14 rounded-md border border-[#D5D2E2] bg-white px-2 text-center text-sm text-[#2D2061] outline-none disabled:bg-[#F7F6FB] disabled:text-[#A0A0B2]"
+            className="h-9 w-14 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2 text-center text-sm text-[var(--sx-neutral-900)] outline-none disabled:bg-[var(--sx-neutral-50)] disabled:text-[var(--sx-neutral-400)]"
           />
-          <span className="text-sm font-medium text-[#2D2061]">Occurrences</span>
+          <span className="text-sm font-medium text-[var(--sx-neutral-900)]">Occurrences</span>
         </label>
 
         <label className="inline-flex cursor-pointer flex-wrap items-center gap-2">
@@ -533,9 +533,9 @@ function RecurringFields({
                     : value.recurringStartDate || '2025-01-07',
               })
             }
-            className="size-4 accent-[#2D2061]"
+            className="size-4 accent-[var(--sx-neutral-900)]"
           />
-          <span className="text-sm font-medium text-[#2D2061]">On Date</span>
+          <span className="text-sm font-medium text-[var(--sx-neutral-900)]">On Date</span>
           <div
             className={cn(
               'min-w-[10rem] max-w-[12rem]',
@@ -555,7 +555,7 @@ function RecurringFields({
         </label>
       </fieldset>
 
-      <div className="rounded-lg bg-[#F5F4F9] px-4 py-3 text-sm text-[#5B6178]">
+      <div className="rounded-lg bg-white px-4 py-3 text-sm text-[var(--sx-neutral-600)] border border-line">
         {summary}
       </div>
     </div>
@@ -580,7 +580,7 @@ function IconDateField({
   return (
     <div className={fieldShell}>
       <Calendar
-        className="size-4 shrink-0 text-[#8B8B9E]"
+        className="size-4 shrink-0 text-[var(--sx-neutral-500)]"
         strokeWidth={1.75}
         aria-hidden="true"
       />

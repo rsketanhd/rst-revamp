@@ -74,14 +74,14 @@ export function AreaLineChart({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#E8E6F0"
+                stroke="#ede4d3"
                 strokeWidth={1}
               />
               <text
                 x={pad.left - 5}
                 y={y + 2}
                 textAnchor="end"
-                fill="#9B97AE"
+                fill="#9a9388"
                 style={{ fontSize: axisFont }}
               >
                 {tick}d
@@ -96,7 +96,7 @@ export function AreaLineChart({
             x={xFor(index)}
             y={height - 8}
             textAnchor="middle"
-            fill="#9B97AE"
+            fill="#9a9388"
             style={{ fontSize: axisFont }}
           >
             {point.label}
@@ -133,7 +133,7 @@ export function AreaLineChart({
         {series.map((item) => (
           <span
             key={item.key}
-            className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#5C5878]"
+            className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[var(--sx-neutral-600)]"
           >
             <span
               className="size-1.5 rounded-full"

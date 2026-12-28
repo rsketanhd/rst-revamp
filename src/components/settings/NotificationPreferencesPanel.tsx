@@ -100,9 +100,9 @@ function FrequencySelect({
         onChange={(event) => onChange(event.target.value)}
         aria-label="Select frequency"
         className={cn(
-          'h-9 w-full appearance-none rounded-md border border-[#E0DDEA] bg-white pl-3 pr-8 text-sm text-[#2D2061]',
-          'transition-colors focus:border-[#2D2061] focus:outline-none focus:ring-2 focus:ring-[#2D2061]/10',
-          !value && 'text-[#A0A0B2]',
+          'h-9 w-full appearance-none rounded-md border border-[var(--sx-neutral-200)] bg-white pl-3 pr-8 text-sm text-[var(--sx-neutral-900)]',
+          'transition-colors focus:border-[var(--sx-neutral-900)] focus:outline-none focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
+          !value && 'text-[var(--sx-neutral-400)]',
         )}
       >
         <option value="">Select Frequency</option>
@@ -113,7 +113,7 @@ function FrequencySelect({
         ))}
       </select>
       <ChevronDown
-        className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[#8B8B9E]"
+        className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--sx-neutral-500)]"
         strokeWidth={2}
         aria-hidden="true"
       />

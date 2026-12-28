@@ -78,9 +78,9 @@ const APPROVER_PEOPLE: Array<Pick<OfferApprover, 'name' | 'role' | 'initials'>> 
 const APPROVAL_DATES = ['8 Mar 2026', '9 Mar 2026', '10 Mar 2026'] as const
 
 const AVATAR_TONES = [
-  'bg-[#EDE7F6] text-[#5E35B1]',
-  'bg-[#E3F2FD] text-[#1565C0]',
-  'bg-[#FCE4EC] text-[#AD1457]',
+  'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+  'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]',
+  'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
 ] as const
 
 const COMPLETED_TIMELINE_PREFIX: OfferTimelineStep[] = [

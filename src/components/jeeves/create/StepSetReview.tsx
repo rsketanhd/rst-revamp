@@ -31,13 +31,13 @@ export function StepSetReview({
       />
 
       <div className="flex flex-col gap-4">
-        <div className="rounded-[10px] border border-[#E8E6F0] bg-white p-5 shadow-[0_4px_18px_rgba(45,32,97,0.04)]">
+        <div className="rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-5 shadow-[0_4px_18px_rgba(22,22,22,0.04)]">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-[#2D2061]">Details</h3>
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Details</h3>
             <button
               type="button"
               onClick={onEditDetails}
-              className="text-xs font-semibold text-[#2D2061] underline-offset-2 hover:underline"
+              className="text-xs font-semibold text-[var(--sx-neutral-900)] underline-offset-2 hover:underline"
             >
               Edit
             </button>
@@ -52,13 +52,13 @@ export function StepSetReview({
           </div>
         </div>
 
-        <div className="rounded-[10px] border border-[#E8E6F0] bg-white p-5 shadow-[0_4px_18px_rgba(45,32,97,0.04)]">
+        <div className="rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-5 shadow-[0_4px_18px_rgba(22,22,22,0.04)]">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-[#2D2061]">Questions</h3>
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Questions</h3>
             <button
               type="button"
               onClick={onEditQuestions}
-              className="text-xs font-semibold text-[#2D2061] underline-offset-2 hover:underline"
+              className="text-xs font-semibold text-[var(--sx-neutral-900)] underline-offset-2 hover:underline"
             >
               Edit
             </button>

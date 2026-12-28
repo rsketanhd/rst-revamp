@@ -76,7 +76,7 @@ export function UserManagementFiltersPanel({
             type="button"
             onClick={handleClearFilters}
             disabled={!hasDraftFilters}
-            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md px-3 text-sm font-medium text-[#2D2061] transition-colors hover:bg-[#f7f6fb] disabled:cursor-not-allowed disabled:text-[#A0A0B2] disabled:hover:bg-transparent"
+            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md px-3 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)] disabled:cursor-not-allowed disabled:text-[var(--sx-neutral-400)] disabled:hover:bg-transparent"
           >
             Clear filters
           </button>
@@ -86,7 +86,7 @@ export function UserManagementFiltersPanel({
               variant="outline"
               size="md"
               onClick={handleCancel}
-              className="!h-10 !min-w-[5.5rem] !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               Cancel
             </Button>
@@ -95,7 +95,7 @@ export function UserManagementFiltersPanel({
               variant="primary"
               size="md"
               onClick={handleApply}
-              className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Apply Now
             </Button>

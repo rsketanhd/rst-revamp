@@ -42,8 +42,8 @@ export function StarRating({
             className={cn(
               starSize,
               filled
-                ? 'fill-[#F5C518] text-[#F5C518]'
-                : 'fill-white text-[#C8C5D6]',
+                ? 'fill-[var(--sx-warning-500)] text-[var(--sx-warning-500)]'
+                : 'fill-white text-[var(--sx-neutral-300)]',
             )}
             strokeWidth={stroke}
             aria-hidden="true"
@@ -62,7 +62,7 @@ export function StarRating({
             aria-checked={starValue === value}
             aria-label={`${starValue} star${starValue === 1 ? '' : 's'}`}
             onClick={() => onChange?.(starValue === value ? 0 : starValue)}
-            className="rounded p-0.5 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-[#2D2061]/30"
+            className="rounded p-0.5 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30"
           >
             {star}
           </button>

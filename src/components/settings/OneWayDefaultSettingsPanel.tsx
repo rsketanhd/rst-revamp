@@ -149,7 +149,7 @@ export function OneWayDefaultSettingsPanel() {
           <button
             type="button"
             onClick={() => navigate('/settings/templates')}
-            className="h-8 rounded-md border border-[#D5D2E2] bg-white px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#F7F6FB]"
+            className="h-8 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Edit Email Templates
           </button>
@@ -177,7 +177,7 @@ function ReminderField({
   return (
     <div className="flex max-w-sm flex-col gap-1.5">
       <FieldLabel label={label} hint={hint} />
-      <p className="text-[11px] leading-relaxed text-[#8B8B9E]">{helper}</p>
+      <p className="text-[11px] leading-relaxed text-[var(--sx-neutral-500)]">{helper}</p>
       <Select
         aria-label={label}
         options={options}
@@ -231,7 +231,7 @@ function BoundSelect({
   onChange: (value: string) => void
 }) {
   return (
-    <label className="flex items-center gap-2 text-xs text-[#8B8B9E]">
+    <label className="flex items-center gap-2 text-xs text-[var(--sx-neutral-500)]">
       {label}
       <Select
         aria-label={`${label} time`}

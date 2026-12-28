@@ -12,8 +12,8 @@ export function MyApplicationMetaField({
 }: MyApplicationMetaFieldProps) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 text-sm font-medium text-[#2D2061]">{value}</p>
+      <p className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}</p>
+      <p className="mt-0.5 text-sm font-medium text-[var(--sx-neutral-900)]">{value}</p>
     </div>
   )
 }

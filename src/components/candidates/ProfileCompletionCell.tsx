@@ -86,9 +86,9 @@ export function ProfileCompletionCell({
             style={{ top: point.top, left: point.left }}
             onMouseEnter={show}
             onMouseLeave={hideSoon}
-            className="fixed z-[300] min-w-[11.5rem] rounded-md border border-[#EFEAF8] bg-white px-4 py-3 shadow-[0_8px_24px_rgba(16,12,40,0.12)]"
+            className="fixed z-[300] min-w-[11.5rem] rounded-md border border-[var(--sx-primary-50)] bg-white px-4 py-3 shadow-[0_8px_24px_rgba(22,22,22,0.12)]"
           >
-            <p className="text-[13px] font-medium text-[#1A1A2E]">
+            <p className="text-[13px] font-medium text-[var(--sx-neutral-900)]">
               Incomplete fields
             </p>
             {incompleteFields.length > 0 ? (
@@ -96,14 +96,14 @@ export function ProfileCompletionCell({
                 {incompleteFields.map((field) => (
                   <li
                     key={field}
-                    className="text-[13px] font-medium leading-5 text-[#E03131]"
+                    className="text-[13px] font-medium leading-5 text-[var(--sx-danger-500)]"
                   >
                     {field}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-[13px] text-[#6B6B80]">
+              <p className="mt-2 text-[13px] text-[var(--sx-neutral-600)]">
                 All profile fields are filled.
               </p>
             )}
@@ -136,7 +136,7 @@ export function ProfileCompletionCell({
           cy={SIZE / 2}
           r={radius}
           fill="none"
-          stroke="#E6E4EE"
+          stroke="#ede4d3"
           strokeWidth={STROKE}
         />
         <circle
@@ -144,14 +144,14 @@ export function ProfileCompletionCell({
           cy={SIZE / 2}
           r={radius}
           fill="none"
-          stroke="#8B6CE0"
+          stroke="#e4472b"
           strokeWidth={STROKE}
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
         />
       </svg>
-      <span className="text-[11px] font-medium tabular-nums text-[#6B6B80]">
+      <span className="text-[11px] font-medium tabular-nums text-[var(--sx-neutral-600)]">
         {percent}%
       </span>
       {card}

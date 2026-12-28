@@ -109,7 +109,7 @@ export function StepCreateJob({ value, onChange, errors }: Props) {
         description="Provide key information about the job."
       />
 
-      <p className="mb-3 text-sm font-semibold text-[#2D2061]">
+      <p className="mb-3 text-sm font-semibold text-[var(--sx-neutral-900)]">
         Select your Method
       </p>
 
@@ -134,14 +134,14 @@ export function StepCreateJob({ value, onChange, errors }: Props) {
               className={cn(
                 'flex items-start gap-3 rounded-xl border p-4 text-left transition-colors',
                 active
-                  ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                  : 'border-[#e0ddea] bg-white text-[#2D2061] hover:border-[#2D2061]/40',
+                  ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                  : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-900)]/40',
               )}
             >
               <span
                 className={cn(
                   'inline-flex size-10 shrink-0 items-center justify-center rounded-lg',
-                  active ? 'bg-white/15' : 'bg-[#f5f4f9]',
+                  active ? 'bg-white/15' : 'bg-[var(--sx-neutral-50)]',
                 )}
               >
                 <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
@@ -151,7 +151,7 @@ export function StepCreateJob({ value, onChange, errors }: Props) {
                 <span
                   className={cn(
                     'mt-0.5 block text-xs leading-relaxed',
-                    active ? 'text-white/80' : 'text-[#6B6B80]',
+                    active ? 'text-white/80' : 'text-[var(--sx-neutral-600)]',
                   )}
                 >
                   {method.description}
@@ -258,15 +258,15 @@ function CopyFromExisting({ value, onChange, errors }: Props) {
   const countLabel = `${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'}`
 
   return (
-    <div className="rounded-xl border border-[#ECEAF3] bg-[#F7F6FB] p-4 sm:p-5">
-      <p className="text-sm font-semibold text-[#2D2061]">
+    <div className="rounded-xl border border-[var(--sx-neutral-100)] bg-white p-4 sm:p-5">
+      <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
         Search or select an existing job to use as your template
       </p>
 
       <label className="relative mt-4 block">
         <span className="sr-only">Search by Job Title OR Job ID</span>
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]"
           strokeWidth={1.75}
           aria-hidden="true"
         />
@@ -279,20 +279,20 @@ function CopyFromExisting({ value, onChange, errors }: Props) {
           aria-describedby={
             errors?.sourceJobId ? 'copy-job-error' : undefined
           }
-          className="h-11 w-full rounded-md border border-[#E4E1EE] bg-white py-2 pl-10 pr-3 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          className="h-11 w-full rounded-md border border-[var(--sx-neutral-200)] bg-white py-2 pl-10 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
         />
       </label>
 
       {errors?.sourceJobId ? (
-        <p id="copy-job-error" className="mt-2 text-xs text-[#C62828]">
+        <p id="copy-job-error" className="mt-2 text-xs text-[var(--sx-danger-500)]">
           {errors.sourceJobId}
         </p>
       ) : null}
 
-      <p className="mt-3 text-xs text-[#6B6B80]">{countLabel}</p>
+      <p className="mt-3 text-xs text-[var(--sx-neutral-600)]">{countLabel}</p>
 
       {filtered.length === 0 ? (
-        <p className="py-8 text-center text-sm text-[#6B6B80]">
+        <p className="py-8 text-center text-sm text-[var(--sx-neutral-600)]">
           No jobs match that search.
         </p>
       ) : (
@@ -308,17 +308,17 @@ function CopyFromExisting({ value, onChange, errors }: Props) {
                   className={cn(
                     'flex w-full items-center justify-between gap-4 rounded-xl border bg-white px-4 py-3.5 text-left transition-colors',
                     selected
-                      ? 'border-[#2D2061] ring-1 ring-[#2D2061]'
-                      : 'border-[#E6E4EF]',
+                      ? 'border-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-900)]'
+                      : 'border-[var(--sx-neutral-200)]',
                   )}
                 >
                   <span className="min-w-0">
                     <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="truncate text-sm font-semibold text-[#1a1a2e]">
+                      <span className="truncate text-sm font-semibold text-[var(--sx-neutral-900)]">
                         {row.title}
                       </span>
                       {row.code ? (
-                        <span className="shrink-0 text-sm font-medium text-[#6B6B80]">
+                        <span className="shrink-0 text-sm font-medium text-[var(--sx-neutral-600)]">
                           {row.code}
                         </span>
                       ) : null}
@@ -328,7 +328,7 @@ function CopyFromExisting({ value, onChange, errors }: Props) {
                         />
                       ) : null}
                     </span>
-                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6B6B80]">
+                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--sx-neutral-600)]">
                       {row.location ? (
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -356,8 +356,8 @@ function CopyFromExisting({ value, onChange, errors }: Props) {
                     className={cn(
                       'inline-flex h-9 shrink-0 items-center rounded-md px-4 text-sm font-semibold transition-colors',
                       selected
-                        ? 'bg-[#2D2061] text-white'
-                        : 'border border-[#2D2061]/40 bg-white text-[#2D2061] hover:bg-[#F7F6FA]',
+                        ? 'bg-[var(--sx-neutral-900)] text-white'
+                        : 'border border-[var(--sx-neutral-900)]/40 bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
                     )}
                   >
                     {selected ? 'Selected' : 'Select'}
@@ -380,14 +380,14 @@ function ProvidedRoleBanner({
   onClear: () => void
 }) {
   return (
-    <div className="mb-6 rounded-xl bg-[#F6F4FB] px-4 py-3 sm:px-5 sm:py-4">
-      <p className="text-xs font-medium text-[#8E7BB8]">Your provided job role</p>
-      <div className="mt-2 flex items-start gap-3 rounded-lg border border-[#E6E4EF] bg-white px-3 py-2.5">
-        <p className="min-w-0 flex-1 text-sm leading-relaxed text-[#3D3A52]">{role}</p>
+    <div className="mb-6 rounded-xl bg-white px-4 py-3 sm:px-5 sm:py-4 border border-line">
+      <p className="text-xs font-medium text-[var(--sx-primary-600)]">Your provided job role</p>
+      <div className="mt-2 flex items-start gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5">
+        <p className="min-w-0 flex-1 text-sm leading-relaxed text-[var(--sx-neutral-700)]">{role}</p>
         <button
           type="button"
           onClick={onClear}
-          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#6B5A9E] transition-colors hover:text-[#2D2061]"
+          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--sx-primary-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           Clear Search
           <Sparkles className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -507,37 +507,37 @@ function UploadJd({ value, onChange, errors }: Props) {
         className={cn(
           'flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-12 text-center transition-colors',
           dragging
-            ? 'border-[#9B8EC4] bg-[#F7F5FC]'
-            : 'border-[#D9D7E3] bg-[#FAFAFC]',
+            ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
+            : 'border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-50)]',
         )}
       >
-        <span className="mb-3 inline-flex size-11 items-center justify-center rounded-xl bg-[#F3F0FA] text-[#B7A9D6]">
+        <span className="mb-3 inline-flex size-11 items-center justify-center rounded-xl bg-[var(--sx-neutral-100)] text-[var(--sx-primary-600)]">
           <CloudUpload className="size-5" strokeWidth={1.75} aria-hidden="true" />
         </span>
-        <p className="text-sm font-semibold text-[#1a1a2e]">
+        <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
           Drag & drop your JD here
         </p>
-        <p className="mt-1 text-xs text-[#6B6B80]">
+        <p className="mt-1 text-xs text-[var(--sx-neutral-600)]">
           PDF, DOC, DOCX or TXT · up to 10 MB
         </p>
         {fileName ? (
-          <p className="mt-2 text-xs font-medium text-[#2D2061]">{fileName}</p>
+          <p className="mt-2 text-xs font-medium text-[var(--sx-neutral-900)]">{fileName}</p>
         ) : null}
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="mt-4 inline-flex h-9 items-center rounded-md border border-[#E4E1EE] bg-white px-4 text-sm font-medium text-[#3D3A52] transition-colors hover:bg-[#F7F6FB]"
+          className="mt-4 inline-flex h-9 items-center rounded-md border border-[var(--sx-neutral-200)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-700)] transition-colors hover:bg-[var(--sx-neutral-50)]"
         >
           Browse files
         </button>
       </div>
 
       <div className="my-6 flex items-center gap-4">
-        <span className="h-px flex-1 bg-[#E6E4EF]" />
-        <span className="text-xs font-medium tracking-wide text-[#6B6B80]">
+        <span className="h-px flex-1 bg-[var(--sx-neutral-200)]" />
+        <span className="text-xs font-medium tracking-wide text-[var(--sx-neutral-600)]">
           OR Paste below
         </span>
-        <span className="h-px flex-1 bg-[#E6E4EF]" />
+        <span className="h-px flex-1 bg-[var(--sx-neutral-200)]" />
       </div>
 
       <Textarea

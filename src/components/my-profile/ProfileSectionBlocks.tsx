@@ -3,7 +3,7 @@ import { Pencil, Plus } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 export const PROFILE_SECTION_CLASS =
-  'rounded-xl border border-[#E8E6F0] bg-white px-4 py-4 sm:px-5 sm:py-5'
+  'rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:px-5 sm:py-5'
 
 export type ProfileSectionHeaderProps = {
   title: string
@@ -28,7 +28,7 @@ export function ProfileSectionHeader({
         className,
       )}
     >
-      <h3 className="text-sm font-bold uppercase tracking-[0.04em] text-[#2D2061]">
+      <h3 className="text-sm font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-900)]">
         {title}
       </h3>
       {action && onAction ? (
@@ -36,7 +36,7 @@ export function ProfileSectionHeader({
           type="button"
           onClick={onAction}
           aria-label={actionLabel ?? (action === 'edit' ? 'Edit section' : 'Add new entry')}
-          className="inline-flex size-8 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F5F6FF]"
+          className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
         >
           {action === 'edit' ? (
             <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
@@ -61,14 +61,14 @@ export function ProfileEmptySection({
   onAction,
 }: ProfileEmptySectionProps) {
   return (
-    <div className="rounded-lg border border-[#E8E6F0] bg-[#FAFAFC] px-4 py-10 text-center">
-      <p className="text-sm text-[#8B8B9E]">
+    <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white px-4 py-10 text-center">
+      <p className="text-sm text-[var(--sx-neutral-500)]">
         {message}.{' '}
         {onAction ? (
           <button
             type="button"
             onClick={onAction}
-            className="font-semibold text-[#2D2061] underline underline-offset-2 transition-colors hover:text-[#241a52]"
+            className="font-semibold text-[var(--sx-neutral-900)] underline underline-offset-2 transition-colors hover:text-[var(--sx-neutral-800)]"
           >
             {actionLabel}
           </button>
@@ -86,8 +86,8 @@ export type ProfileFieldProps = {
 export function ProfileField({ label, value }: ProfileFieldProps) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-1 truncate text-sm font-semibold text-[#2D2061]">{value}</dd>
+      <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-1 truncate text-sm font-semibold text-[var(--sx-neutral-900)]">{value}</dd>
     </div>
   )
 }

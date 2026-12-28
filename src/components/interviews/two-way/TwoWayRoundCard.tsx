@@ -52,8 +52,8 @@ export function TwoWayRoundCard({
     <article
       onDragOver={onDragOver}
       className={cn(
-        'overflow-hidden rounded-xl border border-[#E4E1EE] bg-white',
-        dragging && 'opacity-70 ring-2 ring-[#2D2061]/20',
+        'overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white',
+        dragging && 'opacity-70 ring-2 ring-[var(--sx-neutral-900)]/20',
       )}
     >
       {/* Round row — same layout as the One-Way round card */}
@@ -71,37 +71,37 @@ export function TwoWayRoundCard({
             onDragEnd={onDragEnd}
             onClick={(e) => e.stopPropagation()}
             title="Drag to reorder"
-            className="inline-flex cursor-grab text-[#C5C2D3] active:cursor-grabbing"
+            className="inline-flex cursor-grab text-[var(--sx-neutral-300)] active:cursor-grabbing"
           >
             <GripVertical className="size-4" strokeWidth={2} aria-hidden="true" />
           </span>
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#2D2061] text-sm font-bold tabular-nums text-white">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-neutral-900)] text-sm font-bold tabular-nums text-white">
             {String(number).padStart(2, '0')}
           </span>
           <div className="min-w-0">
             <p
               className={cn(
                 'truncate text-[15px] font-semibold',
-                round.active ? 'text-[#1F1B4D]' : 'text-[#8B8B9E]',
+                round.active ? 'text-[var(--sx-neutral-800)]' : 'text-[var(--sx-neutral-500)]',
               )}
             >
               {round.name}
             </p>
-            <p className="mt-0.5 truncate text-xs text-[#8B8B9E]">{subtitle}</p>
+            <p className="mt-0.5 truncate text-xs text-[var(--sx-neutral-500)]">{subtitle}</p>
           </div>
         </div>
 
-        <p className="w-40 shrink-0 truncate text-sm text-[#6B6B80]">
+        <p className="w-40 shrink-0 truncate text-sm text-[var(--sx-neutral-600)]">
           Panel{' '}
-          <span className="font-bold text-[#1F1B4D]">{round.organiser ?? '—'}</span>
+          <span className="font-bold text-[var(--sx-neutral-800)]">{round.organiser ?? '—'}</span>
         </p>
 
-        <p className="flex w-44 shrink-0 items-center gap-2 text-sm text-[#6B6B80]">
+        <p className="flex w-44 shrink-0 items-center gap-2 text-sm text-[var(--sx-neutral-600)]">
           Status
           <span
             className={cn(
               'inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold',
-              ready ? 'bg-[#E6F6EC] text-[#15803D]' : 'bg-[#FDF3D7] text-[#B7791F]',
+              ready ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]' : 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
             )}
           >
             {ready ? 'Ready' : 'Needs organiser'}
@@ -120,8 +120,8 @@ export function TwoWayRoundCard({
               className={cn(
                 'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border px-3.5 text-[13px] font-medium',
                 round.aiJoins
-                  ? 'border-[#C2185B] bg-[#C2185B] text-white hover:bg-[#A8154F]'
-                  : 'border-[#E9A3BD] bg-white text-[#C2185B] hover:bg-[#FFF5F8]',
+                  ? 'border-[var(--sx-danger-500)] bg-[var(--sx-danger-500)] text-white hover:bg-[var(--sx-danger-600)]'
+                  : 'border-[var(--sx-danger-200)] bg-white text-[var(--sx-danger-500)] hover:bg-[var(--sx-neutral-50)]',
               )}
             >
               <Sparkles className="size-3.5" strokeWidth={2} aria-hidden="true" />
@@ -136,7 +136,7 @@ export function TwoWayRoundCard({
               <button
                 type="button"
                 aria-label="About Two-Way AI"
-                className="inline-flex text-[#8B8B9E] hover:text-[#2D2061]"
+                className="inline-flex text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
               >
                 <Info className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -144,7 +144,7 @@ export function TwoWayRoundCard({
           </div>
 
           <div className="flex items-center gap-2 px-1">
-            <span className="text-sm text-[#6B6B80]">{round.active ? 'Active' : 'Inactive'}</span>
+            <span className="text-sm text-[var(--sx-neutral-600)]">{round.active ? 'Active' : 'Inactive'}</span>
             <Switch
               checked={round.active}
               onCheckedChange={(active) => onChange({ active })}
@@ -183,7 +183,7 @@ export function TwoWayRoundCard({
             onClick={onToggleExpanded}
             aria-expanded={expanded}
             aria-label={`${expanded ? 'Hide' : 'Show'} details for ${round.name}`}
-            className="inline-flex size-9 items-center justify-center rounded-md border border-[#E4E1EE] bg-[#F7F7FA] text-[#2D2061] transition-colors hover:bg-[#EFEEF5]"
+            className="inline-flex size-9 items-center justify-center rounded-md border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-100)]"
           >
             <ChevronDown
               className={cn('size-4 transition-transform duration-200', expanded && 'rotate-180')}
@@ -196,7 +196,7 @@ export function TwoWayRoundCard({
 
       {/* Body */}
       <Collapse open={expanded}>
-        <div className="border-t border-[#E4E1EE] bg-[#F7F7FA] p-4">
+        <div className="border-t border-[var(--sx-neutral-200)] bg-white p-4">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <PeopleBox
               title="Interview Organiser"
@@ -247,7 +247,7 @@ export function TwoWayRoundCard({
             />
           </div>
 
-          <dl className="mt-3 grid grid-cols-2 gap-4 rounded-xl border border-[#E4E1EE] bg-white p-3 sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="mt-3 grid grid-cols-2 gap-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-3 sm:grid-cols-3 lg:grid-cols-5">
             <Setting label="Duration" value={`${round.durationMins} min`} />
             <Setting label="Fallback timezone" value={round.fallbackTimezone} />
             <Setting label="Gap between start times" value={`${round.gapMins} min`} />
@@ -264,8 +264,8 @@ export function TwoWayRoundCard({
 }
 
 const MEMBER_TONE = {
-  lavender: 'bg-[#EEF0FB]',
-  pink: 'bg-[#FDECEC]',
+  lavender: 'bg-[var(--sx-neutral-100)]',
+  pink: 'bg-[var(--sx-danger-50)]',
 } as const
 
 function PeopleBox({
@@ -288,16 +288,16 @@ function PeopleBox({
   onRemove: (person: string) => void
 }) {
   return (
-    <section className="rounded-xl border border-[#E4E1EE] bg-white p-3">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-3">
       <header className="flex items-center justify-between gap-3">
-        <h4 className="text-sm font-semibold text-[#1F1B4D]">{title}</h4>
+        <h4 className="text-sm font-semibold text-[var(--sx-neutral-800)]">{title}</h4>
         <select
           value=""
           onChange={(e) => {
             if (e.target.value) onAdd(e.target.value)
           }}
           aria-label={`Add to ${title}`}
-          className="h-8 w-[6.5rem] rounded-md border border-[#ddd9e8] bg-white px-2 text-sm font-semibold text-[#1A1A2E] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          className="h-8 w-[6.5rem] rounded-md border border-[var(--sx-neutral-300)] bg-white px-2 text-sm font-semibold text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
         >
           <option value="">+ Add</option>
           {options.map((person) => (
@@ -308,7 +308,7 @@ function PeopleBox({
         </select>
       </header>
       {selected.length === 0 ? (
-        <p className="mt-2 text-sm text-[#8B8B9E]">None</p>
+        <p className="mt-2 text-sm text-[var(--sx-neutral-500)]">None</p>
       ) : (
         <ul className="mt-2 flex flex-col gap-2">
           {selected.map((name) => {
@@ -318,18 +318,18 @@ function PeopleBox({
                 key={name}
                 className={cn('relative animate-fade-up rounded-lg px-3 py-2.5 pr-8', MEMBER_TONE[tone])}
               >
-                <p className="text-sm font-bold text-[#1A1A2E]">{name}</p>
+                <p className="text-sm font-bold text-[var(--sx-neutral-900)]">{name}</p>
                 {member ? (
                   <>
-                    <p className="mt-0.5 truncate text-[13px] text-[#1A1A2E]">{member.email}</p>
-                    <p className="mt-0.5 text-xs text-[#8B8B9E]">Hours: {member.hours}</p>
+                    <p className="mt-0.5 truncate text-[13px] text-[var(--sx-neutral-900)]">{member.email}</p>
+                    <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">Hours: {member.hours}</p>
                   </>
                 ) : null}
                 <button
                   type="button"
                   onClick={() => onRemove(name)}
                   aria-label={`Remove ${name}`}
-                  className="absolute right-2 top-2 inline-flex size-5 items-center justify-center rounded text-[#8B8B9E] hover:bg-white/70 hover:text-[#E53935]"
+                  className="absolute right-2 top-2 inline-flex size-5 items-center justify-center rounded text-[var(--sx-neutral-500)] hover:bg-white/70 hover:text-[var(--sx-danger-500)]"
                 >
                   <X className="size-3.5" strokeWidth={2} aria-hidden="true" />
                 </button>
@@ -345,8 +345,8 @@ function PeopleBox({
 function Setting({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-1 text-sm font-semibold text-[#1F1B4D]">{value}</dd>
+      <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-1 text-sm font-semibold text-[var(--sx-neutral-800)]">{value}</dd>
     </div>
   )
 }

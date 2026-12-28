@@ -62,8 +62,8 @@ export function Pagination({
         disabled={safePage <= 1}
         onClick={() => onPageChange(safePage - 1)}
         className={cn(
-          'inline-flex h-9 items-center gap-1 rounded-md border border-[#d5d2e2] bg-white px-2.5 text-sm font-medium text-[#2D2061] transition-colors sm:px-3',
-          'hover:bg-[#f7f6fb] disabled:cursor-not-allowed disabled:opacity-45',
+          'inline-flex h-9 items-center gap-1 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors sm:px-3',
+          'hover:bg-[var(--sx-neutral-50)] disabled:cursor-not-allowed disabled:opacity-45',
         )}
       >
         <ChevronLeft className="size-4" aria-hidden="true" />
@@ -74,7 +74,7 @@ export function Pagination({
         item === 'ellipsis' ? (
           <span
             key={`e-${index}`}
-            className="inline-flex h-9 min-w-8 items-center justify-center text-sm text-[#6B6B80] sm:min-w-9"
+            className="inline-flex h-9 min-w-8 items-center justify-center text-sm text-[var(--sx-neutral-600)] sm:min-w-9"
           >
             …
           </span>
@@ -87,8 +87,8 @@ export function Pagination({
             className={cn(
               'inline-flex h-9 min-w-8 items-center justify-center rounded-md px-1.5 text-sm font-semibold transition-colors sm:min-w-9 sm:px-2',
               item === safePage
-                ? 'bg-[#2D2061] text-white'
-                : 'border border-[#d5d2e2] bg-white text-[#2D2061] hover:bg-[#f7f6fb]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'border border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
             )}
           >
             {item}
@@ -101,8 +101,8 @@ export function Pagination({
         disabled={safePage >= safeTotal}
         onClick={() => onPageChange(safePage + 1)}
         className={cn(
-          'inline-flex h-9 items-center gap-1 rounded-md border border-[#d5d2e2] bg-white px-2.5 text-sm font-medium text-[#2D2061] transition-colors sm:px-3',
-          'hover:bg-[#f7f6fb] disabled:cursor-not-allowed disabled:opacity-45',
+          'inline-flex h-9 items-center gap-1 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors sm:px-3',
+          'hover:bg-[var(--sx-neutral-50)] disabled:cursor-not-allowed disabled:opacity-45',
         )}
       >
         <span className="hidden sm:inline">Next</span>

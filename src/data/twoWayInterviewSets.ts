@@ -48,10 +48,10 @@ export const SETUP_STATUS_META: Record<
   InterviewSetSetupStatus,
   { label: string; className: string }
 > = {
-  partlySet: { label: 'Partly set', className: 'bg-[#FDF3D7] text-[#B7791F]' },
-  pending: { label: 'Pending', className: 'bg-[#FDEEDC] text-[#C2610C]' },
-  configured: { label: 'Configured', className: 'bg-[#E3F5EA] text-[#15803D]' },
-  notSetUp: { label: 'Not set up', className: 'bg-[#EEEEF2] text-[#6B6B80]' },
+  partlySet: { label: 'Partly set', className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]' },
+  pending: { label: 'Pending', className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]' },
+  configured: { label: 'Configured', className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]' },
+  notSetUp: { label: 'Not set up', className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]' },
 }
 
 const SETS: TwoWayInterviewSet[] = [

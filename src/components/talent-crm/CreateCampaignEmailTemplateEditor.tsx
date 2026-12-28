@@ -150,7 +150,7 @@ export function CreateCampaignEmailTemplateEditor({
   return createPortal(
     <div
       className={cn(
-        'fixed inset-0 z-[60] bg-[#f5f4f9] transition-opacity duration-180',
+        'fixed inset-0 z-[60] bg-[var(--sx-neutral-50)] transition-opacity duration-180',
         open ? 'opacity-100' : 'pointer-events-none opacity-0',
       )}
       role="dialog"
@@ -165,7 +165,7 @@ export function CreateCampaignEmailTemplateEditor({
         ref={iframeRef}
         title={isEdit ? 'Edit Email Template' : 'Email Template Editor'}
         src={EDITOR_SRC}
-        className="h-full w-full border-0 bg-[#f5f4f9]"
+        className="h-full w-full border-0 bg-[var(--sx-neutral-50)]"
         onLoad={postLoadToEditor}
       />
     </div>,

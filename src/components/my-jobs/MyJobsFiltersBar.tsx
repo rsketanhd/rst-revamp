@@ -68,12 +68,12 @@ export function MyJobsFiltersBar({
         type="button"
         onClick={onAllFiltersClick}
         className={cn(
-          'relative inline-flex h-9 items-center gap-1 rounded-md border border-[#E0DDEA] bg-white px-3 text-sm font-medium text-[#2D2061]',
-          'transition-colors hover:bg-[#FAFAFC]',
+          'relative inline-flex h-9 items-center gap-1 rounded-md border border-[var(--sx-neutral-200)] bg-white px-3 text-sm font-medium text-[var(--sx-neutral-900)]',
+          'transition-colors hover:bg-[var(--sx-neutral-50)]',
         )}
       >
         All Filters
-        <ChevronDown className="size-3.5 text-[#6B6B80]" strokeWidth={2} />
+        <ChevronDown className="size-3.5 text-[var(--sx-neutral-600)]" strokeWidth={2} />
         {activeFilterCount > 0 ? (
           <span className={cn(FILTER_CTA_COUNT_BADGE, 'ml-0.5')}>
             {activeFilterCount}
@@ -85,7 +85,7 @@ export function MyJobsFiltersBar({
         type="button"
         disabled={!hasActiveFilters}
         onClick={onClearAll}
-        className="px-1 text-sm font-medium text-[#2D2061] transition-colors hover:text-[#241a52] disabled:cursor-default disabled:text-[#A0A0B2]"
+        className="px-1 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] disabled:cursor-default disabled:text-[var(--sx-neutral-400)]"
       >
         Clear All
       </button>
@@ -113,9 +113,9 @@ function FilterDropdown({
         onChange={(event) => onChange(event.target.value)}
         aria-label={label}
         className={cn(
-          'h-9 appearance-none rounded-md border border-[#E0DDEA] bg-white pl-3 pr-8 text-sm font-medium text-[#2D2061]',
-          'transition-colors hover:bg-[#FAFAFC] focus:border-[#2D2061] focus:outline-none focus:ring-2 focus:ring-[#2D2061]/10',
-          value && 'border-[#2D2061]/25 bg-white',
+          'h-9 appearance-none rounded-md border border-[var(--sx-neutral-200)] bg-white pl-3 pr-8 text-sm font-medium text-[var(--sx-neutral-900)]',
+          'transition-colors hover:bg-[var(--sx-neutral-50)] focus:border-[var(--sx-neutral-900)] focus:outline-none focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
+          value && 'border-[var(--sx-neutral-900)]/25 bg-white',
         )}
       >
         <option value="">{label}</option>
@@ -126,7 +126,7 @@ function FilterDropdown({
         ))}
       </select>
       <ChevronDown
-        className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[#6B6B80]"
+        className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--sx-neutral-600)]"
         strokeWidth={2}
         aria-hidden="true"
       />

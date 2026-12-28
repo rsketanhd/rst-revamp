@@ -45,7 +45,7 @@ export function StepInterviewDetails({ value, onChange, jobOptions }: Props) {
             onChange={(e) => onChange({ linkExpiration: e.target.value })}
             placeholder="Select days"
           />
-          <p className="mt-1.5 text-xs text-[#8B8B9E]">
+          <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">
             1 to 60 days, applies to every round.
           </p>
         </div>

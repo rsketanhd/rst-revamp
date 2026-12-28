@@ -156,7 +156,7 @@ export function RecruiterProfilePanel() {
           <Button
             type="button"
             onClick={handleSaveProfile}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save Profile
           </Button>
@@ -214,15 +214,15 @@ export function RecruiterProfilePanel() {
         title="Recruiter's Daily Digest Configuration"
         trailing={
           <div className="inline-flex flex-wrap items-center gap-2">
-            <span className="text-sm font-medium text-[#333340]">
+            <span className="text-sm font-medium text-[var(--sx-neutral-800)]">
               Current Status
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2DAB8F] bg-[#E9F7F5] px-2.5 py-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-success-500)] bg-[var(--sx-success-50)] px-2.5 py-1">
               <span
-                className="size-1.5 shrink-0 rounded-full bg-[#2DAB8F]"
+                className="size-1.5 shrink-0 rounded-full bg-[var(--sx-success-500)]"
                 aria-hidden="true"
               />
-              <span className="text-[11px] font-bold uppercase tracking-wide text-[#2DAB8F]">
+              <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--sx-success-500)]">
                 Subscribed (Daily)
               </span>
             </span>
@@ -232,14 +232,14 @@ export function RecruiterProfilePanel() {
           <Button
             type="button"
             onClick={handleSaveDigest}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save Configurations
           </Button>
         }
       >
         <div className="flex flex-col gap-5">
-          <div className="max-w-md rounded-lg border border-[#E5E7EB] bg-white px-4 py-3">
+          <div className="max-w-md rounded-lg border border-[var(--sx-neutral-200)] bg-white px-4 py-3">
             <Switch
               label="Enable Digest Email"
               checked={digest.enabled}
@@ -288,7 +288,7 @@ export function RecruiterProfilePanel() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-medium text-[#2D2061]">
+            <p className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">
               Select Days
             </p>
             <div className="flex flex-wrap gap-2">
@@ -303,8 +303,8 @@ export function RecruiterProfilePanel() {
                     className={cn(
                       'inline-flex min-w-[3.25rem] items-center justify-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
                       active
-                        ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                        : 'border-[#E0DDEA] bg-white text-[#6B6B80] hover:border-[#2D2061]/40 hover:text-[#2D2061]',
+                        ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                        : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-600)] hover:border-[var(--sx-neutral-900)]/40 hover:text-[var(--sx-neutral-900)]',
                     )}
                   >
                     {day.label}
@@ -326,7 +326,7 @@ export function RecruiterProfilePanel() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-medium text-[#2D2061]">
+            <p className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">
               Suitability (Range)
             </p>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
@@ -344,21 +344,21 @@ export function RecruiterProfilePanel() {
                     }))
                   }
                   aria-label="Suitability threshold"
-                  className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#E4E1EE] accent-[#2D2061]"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[var(--sx-neutral-200)] accent-[var(--sx-neutral-900)]"
                 />
-                <div className="mt-1.5 flex justify-between text-[11px] text-[#8B8B9E]">
+                <div className="mt-1.5 flex justify-between text-[11px] text-[var(--sx-neutral-500)]">
                   <span>10% Minimum suitability</span>
                   <span>95% Max matching threshold</span>
                 </div>
               </div>
-              <span className="inline-flex h-9 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-white px-3 text-sm font-semibold tabular-nums text-[#2D2061]">
+              <span className="inline-flex h-9 shrink-0 items-center justify-center rounded-md border border-[var(--sx-neutral-200)] bg-white px-3 text-sm font-semibold tabular-nums text-[var(--sx-neutral-900)]">
                 {digest.suitability}%
               </span>
             </div>
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-medium text-[#2D2061]">
+            <p className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">
               Recruiter Assigned Role
             </p>
             <div className="flex flex-wrap gap-5">
@@ -394,7 +394,7 @@ export function RecruiterProfilePanel() {
           <Button
             type="button"
             onClick={handleSaveHours}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save Working Hours
           </Button>
@@ -402,7 +402,7 @@ export function RecruiterProfilePanel() {
       >
         <div className="flex flex-col gap-5">
           <div>
-            <p className="mb-2 text-xs font-medium text-[#2D2061]">
+            <p className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">
               Working Days
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -449,7 +449,7 @@ export function RecruiterProfilePanel() {
             />
           </div>
 
-          <p className="text-xs text-[#8B8B9E]">
+          <p className="text-xs text-[var(--sx-neutral-500)]">
             * These working hours will only apply to new interview invitations.
           </p>
         </div>
@@ -463,11 +463,11 @@ export function RecruiterProfilePanel() {
             <Button
               type="button"
               onClick={handleUpdatePassword}
-              className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Update Password Code
             </Button>
-            <p className="w-full text-left text-xs font-medium text-[#D97706]">
+            <p className="w-full text-left text-xs font-medium text-[var(--sx-warning-500)]">
               Security Precaution: Passwords are fully hashed state parameters.
               Do not disclose credential sequences with sandbox environments.
             </p>

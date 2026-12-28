@@ -171,7 +171,7 @@ export function PipelineFunnel({
         onClickCapture={handleClickCapture}
         aria-label="Pipeline stages — use Left and Right arrow keys to scroll"
         className={cn(
-          'w-full select-none overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-lg outline-none scrollbar-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/30',
+          'w-full select-none overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-lg outline-none scrollbar-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30',
           dragging ? 'cursor-grabbing' : 'cursor-grab',
         )}
       >
@@ -196,14 +196,14 @@ export function PipelineFunnel({
                   'flex min-h-[5.5rem] flex-col justify-center py-3 pr-8 text-left transition-colors [cursor:inherit]',
                   first ? 'pl-5' : 'pl-9',
                   active
-                    ? 'bg-[#2D2061] text-white'
-                    : 'bg-[#F1F0F7] text-[#1A1A2E] hover:bg-[#E9E7F2]',
+                    ? 'bg-[var(--sx-neutral-900)] text-white'
+                    : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-200)]',
                 )}
               >
                 <span
                   className={cn(
                     'text-[1.625rem] font-bold tabular-nums leading-none tracking-tight',
-                    active ? 'text-white' : 'text-[#1F1B4D]',
+                    active ? 'text-white' : 'text-[var(--sx-neutral-800)]',
                   )}
                 >
                   {stage.count}
@@ -211,7 +211,7 @@ export function PipelineFunnel({
                 <span
                   className={cn(
                     'mt-2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em]',
-                    active ? 'text-white' : 'text-[#1F1B4D]',
+                    active ? 'text-white' : 'text-[var(--sx-neutral-800)]',
                   )}
                 >
                   {stage.label}
@@ -222,10 +222,10 @@ export function PipelineFunnel({
                     stage.weeklyChange === null
                       ? active
                         ? 'text-white/70'
-                        : 'text-[#9CA3AF]'
+                        : 'text-[var(--sx-neutral-400)]'
                       : active
-                        ? 'text-[#5EE0A1]'
-                        : 'text-[#22A35A]',
+                        ? 'text-[var(--sx-success-200)]'
+                        : 'text-[var(--sx-success-500)]',
                   )}
                 >
                   {stage.weeklyChange === null
@@ -254,7 +254,7 @@ function ScrollButton({
       onClick={onClick}
       aria-label={side === 'left' ? 'Scroll stages left' : 'Scroll stages right'}
       className={cn(
-        'absolute top-1/2 z-10 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E4E1EE] bg-white text-[#2D2061] shadow-[0_2px_8px_rgba(45,32,97,0.18)] transition-colors hover:bg-[#F5F4FA]',
+        'absolute top-1/2 z-10 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] shadow-[0_2px_8px_rgba(22,22,22,0.18)] transition-colors hover:bg-[var(--sx-neutral-50)]',
         side === 'left' ? '-left-3' : '-right-3',
       )}
     >

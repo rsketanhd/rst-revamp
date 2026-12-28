@@ -13,11 +13,11 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="text-base font-bold text-[#2D2061]">{title}</h2>
+      <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">{title}</h2>
       {to ? (
         <Link
           to={to}
-          className="text-sm font-medium text-[#8B8B9E] transition-colors hover:text-[#2D2061]"
+          className="text-sm font-medium text-[var(--sx-neutral-500)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           {actionLabel}
         </Link>

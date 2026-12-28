@@ -124,11 +124,11 @@ export function ReportsPage() {
       <PageHeader
         title="Reports"
         subtitle="Select a report to view detailed analytics and insights."
-        className="border-b border-[#ECEAF3] pb-4"
+        className="border-b border-[var(--sx-neutral-100)] pb-4"
       />
 
       <label className="block lg:hidden">
-        <span className="mb-1.5 block text-[12px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+        <span className="mb-1.5 block text-[12px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
           Category
         </span>
         <select
@@ -140,7 +140,7 @@ export function ReportsPage() {
             navigate(getReportSectionPath(next))
           }}
           aria-label="Report category"
-          className="h-11 w-full rounded-lg border border-[#E0DDEA] bg-white px-3 text-sm font-medium text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          className="h-11 w-full rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 text-sm font-medium text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
         >
           {REPORT_CATEGORIES.map((category) => (
             <option key={category.id} value={category.id}>
@@ -163,7 +163,7 @@ export function ReportsPage() {
           />
         </aside>
 
-        <div className="min-w-0 flex-1 rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5 lg:p-6">
+        <div className="min-w-0 flex-1 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5 lg:p-6">
           <div className="flex flex-col gap-8">
             {REPORT_CATEGORIES.map((category) => (
               <ReportSection

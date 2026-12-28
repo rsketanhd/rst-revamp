@@ -80,7 +80,7 @@ export function CandidateProfilePage() {
   if (!navigation) {
     return (
       <PageContainer>
-        <p className="text-sm text-[#5C5870]">This candidate profile could not be found.</p>
+        <p className="text-sm text-[var(--sx-neutral-600)]">This candidate profile could not be found.</p>
         <Button
           type="button"
           variant="outline"
@@ -105,7 +105,7 @@ export function CandidateProfilePage() {
         <button
           type="button"
           onClick={() => navigate(navigation.backTo)}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5C5870] transition-colors hover:text-[#2D2061]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
           {navigation.backLabel}
@@ -119,7 +119,7 @@ export function CandidateProfilePage() {
             onClick={() => {
               if (navigation.previousTo) navigate(navigation.previousTo)
             }}
-            className="!h-9 flex-1 !rounded-md border-[#D5D2E2] px-3 text-[13px] font-semibold text-[#2D2061] sm:flex-none"
+            className="!h-9 flex-1 !rounded-md border-[var(--sx-neutral-300)] px-3 text-[13px] font-semibold text-[var(--sx-neutral-900)] sm:flex-none"
           >
             <ChevronLeft className="size-4" strokeWidth={2} aria-hidden="true" />
             <span className="sm:hidden">Previous</span>
@@ -133,7 +133,7 @@ export function CandidateProfilePage() {
             onClick={() => {
               if (navigation.nextTo) navigate(navigation.nextTo)
             }}
-            className="!h-9 flex-1 !rounded-md border-[#D5D2E2] px-3 text-[13px] font-semibold text-[#2D2061] sm:flex-none"
+            className="!h-9 flex-1 !rounded-md border-[var(--sx-neutral-300)] px-3 text-[13px] font-semibold text-[var(--sx-neutral-900)] sm:flex-none"
           >
             <span className="sm:hidden">Next</span>
             <span className="hidden sm:inline">Next Candidate</span>
@@ -158,13 +158,13 @@ export function CandidateProfilePage() {
           <ResumePreview />
         </div>
         <section className="min-w-0">
-          <div className="flex items-center gap-1 border-b border-[#E8E6F0]">
+          <div className="flex items-center gap-1 border-b border-[var(--sx-neutral-200)]">
             <button
               type="button"
               aria-label="Previous tab"
               disabled={!visibleTabs.some((item, index) => item.id === activeTab && index > 0)}
               onClick={() => moveProfileTab(tabListRef.current, activeTab, -1, setTab)}
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061] disabled:pointer-events-none disabled:opacity-35"
+              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)] disabled:pointer-events-none disabled:opacity-35"
             >
               <ChevronLeft className="size-4" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -198,8 +198,8 @@ export function CandidateProfilePage() {
                     className={cn(
                       'inline-flex shrink-0 items-center border-b-2 px-3 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors',
                       selected
-                        ? 'border-[#2D2061] text-[#2D2061]'
-                        : 'border-transparent text-[#8B8B9E] hover:text-[#2D2061]',
+                        ? 'border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)]'
+                        : 'border-transparent text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
                     )}
                   >
                     {item.label}
@@ -216,7 +216,7 @@ export function CandidateProfilePage() {
                 )
               }
               onClick={() => moveProfileTab(tabListRef.current, activeTab, 1, setTab)}
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061] disabled:pointer-events-none disabled:opacity-35"
+              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)] disabled:pointer-events-none disabled:opacity-35"
             >
               <ChevronRight className="size-4" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -288,9 +288,9 @@ function renderProfileTab(tabId: string, label: string) {
 
 function ProfileTabPlaceholder({ label }: { label: string }) {
   return (
-    <div className="rounded-lg border border-dashed border-[#E6E3EF] bg-white px-6 py-16 text-center">
-      <p className="text-sm font-semibold text-[#2D2061]">{label}</p>
-      <p className="mt-1 text-[13px] text-[#6B6B80]">No records in this section yet.</p>
+    <div className="rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-16 text-center">
+      <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{label}</p>
+      <p className="mt-1 text-[13px] text-[var(--sx-neutral-600)]">No records in this section yet.</p>
     </div>
   )
 }

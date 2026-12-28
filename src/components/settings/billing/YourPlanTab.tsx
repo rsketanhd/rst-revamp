@@ -43,10 +43,10 @@ export function YourPlanTab() {
 
   return (
     <>
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-bold text-[#1A1A2E]">
+            <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
               {plan.name}, {seatsLabel(billing.seatsTotal)}
             </h3>
             <StatusPillBadge
@@ -55,19 +55,19 @@ export function YourPlanTab() {
                   ? {
                       value: 'pending',
                       label: describePending(billing),
-                      className: 'bg-[#FFF8E8] text-[#92400E]',
-                      dotClassName: 'bg-[#D97706]',
+                      className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-700)]',
+                      dotClassName: 'bg-[var(--sx-warning-500)]',
                     }
                   : {
                       value: 'active',
                       label: 'Active',
-                      className: 'bg-[#E7F8ED] text-[#15803D]',
-                      dotClassName: 'bg-[#15803D]',
+                      className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+                      dotClassName: 'bg-[var(--sx-success-600)]',
                     }
               }
             />
           </div>
-          <p className="mt-1.5 text-sm text-[#6B6B80]">
+          <p className="mt-1.5 text-sm text-[var(--sx-neutral-600)]">
             {formatMoney(planPrice(plan, billing.seatsTotal, billing.cycle))} a{' '}
             {billing.cycle === 'annual' ? 'year' : 'month'} before tax.{' '}
             {cancelling
@@ -80,7 +80,7 @@ export function YourPlanTab() {
             <button
               type="button"
               onClick={() => setDialog('cancel')}
-              className="h-10 rounded-md px-3 text-sm font-medium text-[#A32A1E] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A32A1E]/30"
+              className="h-10 rounded-md px-3 text-sm font-medium text-[var(--sx-danger-600)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-danger-600)]/30"
             >
               Cancel plan
             </button>
@@ -101,7 +101,7 @@ export function YourPlanTab() {
 
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-base font-bold text-[#1A1A2E]">Compare plans</h3>
+          <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">Compare plans</h3>
           <SegmentedControl<BillingCycle>
             aria-label="Billing period"
             value={cycle}
@@ -130,8 +130,8 @@ export function YourPlanTab() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
-        <h3 className="text-base font-bold text-[#1A1A2E]">When plan changes take effect</h3>
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+        <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">When plan changes take effect</h3>
         <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-3">
           {[
             {
@@ -145,8 +145,8 @@ export function YourPlanTab() {
             { title: 'Your credits', text: 'Stay in your balance when you change plan.' },
           ].map((item) => (
             <div key={item.title}>
-              <h4 className="text-sm font-semibold text-[#1A1A2E]">{item.title}</h4>
-              <p className="mt-1 text-sm leading-relaxed text-[#6B6B80]">{item.text}</p>
+              <h4 className="text-sm font-semibold text-[var(--sx-neutral-900)]">{item.title}</h4>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--sx-neutral-600)]">{item.text}</p>
             </div>
           ))}
         </div>
@@ -167,7 +167,7 @@ export function YourPlanTab() {
           close()
         }}
       >
-        <p className="text-sm leading-relaxed text-[#4A4A5A]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           You can use {plan.name} until {renewal}, and you can undo this until then. Your credits stay in your
           balance.
         </p>
@@ -184,7 +184,7 @@ export function YourPlanTab() {
           close()
         }}
       >
-        <dl className="divide-y divide-[#E8E6F0]">
+        <dl className="divide-y divide-[var(--sx-neutral-200)]">
           <SummaryRow label={`${plan.name}, ${seatsLabel(billing.seatsTotal)}, one year`}>
             {formatMoney(planPrice(plan, billing.seatsTotal, 'annual'))}
           </SummaryRow>
@@ -213,7 +213,7 @@ export function YourPlanTab() {
         }}
       >
         {planChoice ? (
-          <p className="text-sm leading-relaxed text-[#4A4A5A]">
+          <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">
             {planChoice.name} starts on {renewal}. Nothing to pay today, and you can undo this until then.
           </p>
         ) : null}
@@ -276,27 +276,27 @@ function PlanCard({
       className={cn(
         'flex flex-col rounded-xl bg-white p-4',
         // The thicker current-plan border must not shift the content
-        isCurrent ? 'border-2 border-[#2D2061] sm:p-[17px]' : 'border border-[#E4E1EE] sm:p-[18px]',
+        isCurrent ? 'border-2 border-[var(--sx-neutral-900)] sm:p-[17px]' : 'border border-[var(--sx-neutral-200)] sm:p-[18px]',
       )}
     >
       <div className="flex min-h-6 items-center justify-between gap-2">
-        <h4 className="text-base font-bold text-[#2D2061]">{plan.name}</h4>
+        <h4 className="text-base font-bold text-[var(--sx-neutral-900)]">{plan.name}</h4>
         {isCurrent ? (
-          <span className="shrink-0 rounded-full bg-[#2D2061] px-2.5 py-1 text-[11px] font-semibold leading-none text-white">
+          <span className="shrink-0 rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-1 text-[11px] font-semibold leading-none text-white">
             Your plan
           </span>
         ) : null}
       </div>
-      <p className="mt-1.5 text-[13px] leading-snug text-[#6B6B80] xl:min-h-9">{plan.tagline}</p>
+      <p className="mt-1.5 text-[13px] leading-snug text-[var(--sx-neutral-600)] xl:min-h-9">{plan.tagline}</p>
 
       <div className="mt-5 xl:min-h-20">
-        <p className="text-xl font-bold leading-tight tabular-nums text-[#1A1A2E]">
+        <p className="text-xl font-bold leading-tight tabular-nums text-[var(--sx-neutral-900)]">
           {free ? 'Pay as you go' : `$${Math.floor(planPrice(plan, 1, cycle) / (cycle === 'annual' ? 12 : 1))}`}
           {free ? null : (
-            <span className="ml-1.5 text-[13px] font-normal text-[#6B6B80]">per seat a month</span>
+            <span className="ml-1.5 text-[13px] font-normal text-[var(--sx-neutral-600)]">per seat a month</span>
           )}
         </p>
-        <p className="mt-1 text-xs leading-snug text-[#6B6B80]">
+        <p className="mt-1 text-xs leading-snug text-[var(--sx-neutral-600)]">
           {free
             ? 'No monthly fee. Every action uses credits.'
             : isCurrent
@@ -309,10 +309,10 @@ function PlanCard({
         {plan.included.map((row) => (
           <div
             key={row.label}
-            className="flex items-baseline justify-between gap-3 border-b border-[#E8E6F0] py-2 text-[13px]"
+            className="flex items-baseline justify-between gap-3 border-b border-[var(--sx-neutral-200)] py-2 text-[13px]"
           >
-            <dt className="text-[#6B6B80]">{row.label}</dt>
-            <dd className="text-right font-semibold text-[#1A1A2E]">{row.value}</dd>
+            <dt className="text-[var(--sx-neutral-600)]">{row.label}</dt>
+            <dd className="text-right font-semibold text-[var(--sx-neutral-900)]">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -326,12 +326,12 @@ function PlanCard({
           <PrimaryButton
             fullWidth
             disabled
-            className="border border-[#E4E1EE] [&&]:!bg-[#F2F1F6] !font-medium !text-[#5C5878] !opacity-100"
+            className="border border-[var(--sx-neutral-200)] [&&]:!bg-[var(--sx-neutral-100)] !font-medium !text-[var(--sx-neutral-600)] !opacity-100"
           >
             {action.label}
           </PrimaryButton>
         )}
-        <p className="mt-2.5 min-h-4 text-center text-xs text-[#6B6B80]">{note}</p>
+        <p className="mt-2.5 min-h-4 text-center text-xs text-[var(--sx-neutral-600)]">{note}</p>
       </div>
     </div>
   )

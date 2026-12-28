@@ -47,13 +47,13 @@ export function ResumePreview() {
   }
 
   return (
-    <section className="flex min-h-[36rem] flex-col overflow-hidden rounded-lg border border-[#E6E3EF] bg-white">
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#EFEAF5] px-3 py-2">
-        <FileText className="size-4 shrink-0 text-[#E24B4B]" strokeWidth={2} aria-hidden="true" />
-        <span className="min-w-0 truncate text-[13px] font-medium text-[#2A2740]">
+    <section className="flex min-h-[36rem] flex-col overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--sx-neutral-100)] px-3 py-2">
+        <FileText className="size-4 shrink-0 text-[var(--sx-danger-500)]" strokeWidth={2} aria-hidden="true" />
+        <span className="min-w-0 truncate text-[13px] font-medium text-[var(--sx-neutral-900)]">
           {RESUME_FILE_NAME}
         </span>
-        <span className="text-[12px] text-[#8B8B9E]">{PAGE_COUNT} pages</span>
+        <span className="text-[12px] text-[var(--sx-neutral-500)]">{PAGE_COUNT} pages</span>
         <div className="ml-auto flex flex-wrap items-center gap-1">
           <ToolbarButton
             label="Previous page"
@@ -62,7 +62,7 @@ export function ResumePreview() {
           >
             <ChevronLeft className="size-3.5" strokeWidth={2} />
           </ToolbarButton>
-          <span className="px-1 text-[12px] tabular-nums text-[#5C5870]">
+          <span className="px-1 text-[12px] tabular-nums text-[var(--sx-neutral-600)]">
             {page} / {PAGE_COUNT}
           </span>
           <ToolbarButton
@@ -72,7 +72,7 @@ export function ResumePreview() {
           >
             <ChevronRight className="size-3.5" strokeWidth={2} />
           </ToolbarButton>
-          <span className="mx-1 h-4 w-px bg-[#E6E3EF]" aria-hidden="true" />
+          <span className="mx-1 h-4 w-px bg-[var(--sx-neutral-200)]" aria-hidden="true" />
           <ToolbarButton
             label="Zoom out"
             disabled={zoom <= 80}
@@ -80,7 +80,7 @@ export function ResumePreview() {
           >
             <Minus className="size-3.5" strokeWidth={2} />
           </ToolbarButton>
-          <span className="w-10 text-center text-[12px] tabular-nums text-[#5C5870]">
+          <span className="w-10 text-center text-[12px] tabular-nums text-[var(--sx-neutral-600)]">
             {zoom}%
           </span>
           <ToolbarButton
@@ -102,9 +102,9 @@ export function ResumePreview() {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto bg-[#F7F6F4] p-4">
+      <div className="min-h-0 flex-1 overflow-auto bg-white p-4">
         <article
-          className="mx-auto origin-top rounded-sm bg-[#E7F0E4] px-6 py-8 text-[#1E2A22] shadow-[0_1px_3px_rgba(16,24,16,0.08)] sm:px-8"
+          className="mx-auto origin-top rounded-sm bg-[var(--sx-success-50)] px-6 py-8 text-[var(--sx-success-700)] shadow-[0_1px_3px_rgba(16,24,16,0.08)] sm:px-8"
           style={{
             width: 'min(100%, 34rem)',
             transform: `scale(${zoom / 100})`,
@@ -120,11 +120,11 @@ export function ResumePreview() {
 function ResumePageOne() {
   return (
     <>
-      <header className="border-b border-[#1E2A22]/10 pb-4">
-        <h2 className="text-[28px] font-semibold tracking-tight text-[#243028]">
+      <header className="border-b border-[var(--sx-success-700)]/10 pb-4">
+        <h2 className="text-[28px] font-semibold tracking-tight text-[var(--sx-success-700)]">
           Harsh D. Mistry
         </h2>
-        <p className="mt-2 text-[12px] leading-5 text-[#3D4A40]">
+        <p className="mt-2 text-[12px] leading-5 text-[var(--sx-success-700)]">
           harshald.mistry@gmail.com · +91 98765 43210
           <br />
           Ahmedabad, Gujarat, India
@@ -132,7 +132,7 @@ function ResumePageOne() {
       </header>
       <section className="mt-5">
         <h3 className="text-[18px] font-semibold">Software Developer</h3>
-        <p className="mt-2 text-[13px] leading-6 text-[#2C3A31]">
+        <p className="mt-2 text-[13px] leading-6 text-[var(--sx-success-700)]">
           Proactive full-stack developer with 6+ years delivering web applications
           for fintech and e-commerce clients. Comfortable across PHP, JavaScript
           and MySQL, with strong communication skills that keep stakeholders
@@ -140,7 +140,7 @@ function ResumePageOne() {
         </p>
       </section>
       <section className="mt-6">
-        <h3 className="text-[16px] font-semibold text-[#1F6B45]">Career Experience</h3>
+        <h3 className="text-[16px] font-semibold text-[var(--sx-success-700)]">Career Experience</h3>
         <div className="mt-4 flex flex-col gap-5">
           {RESUME_EXPERIENCES.slice(0, 2).map((job) => (
             <ExperienceBlock key={job.title} title={job.title} dates={job.dates} bullets={job.bullets} />
@@ -155,18 +155,18 @@ function ResumePageTwo() {
   const last = RESUME_EXPERIENCES[2]
   return (
     <>
-      <h3 className="text-[16px] font-semibold text-[#1F6B45]">Career Experience</h3>
+      <h3 className="text-[16px] font-semibold text-[var(--sx-success-700)]">Career Experience</h3>
       {last ? (
         <div className="mt-4">
           <ExperienceBlock title={last.title} dates={last.dates} bullets={last.bullets} />
         </div>
       ) : null}
       <section className="mt-6">
-        <h3 className="text-[16px] font-semibold text-[#1F6B45]">Education</h3>
+        <h3 className="text-[16px] font-semibold text-[var(--sx-success-700)]">Education</h3>
         <p className="mt-3 text-[13px] font-semibold">Sinhgad Institute Of Management</p>
-        <p className="text-[13px] text-[#2C3A31]">Master of Computer Applications – MCA · 2016 – 2018</p>
+        <p className="text-[13px] text-[var(--sx-success-700)]">Master of Computer Applications – MCA · 2016 – 2018</p>
         <p className="mt-3 text-[13px] font-semibold">Saurashtra University</p>
-        <p className="text-[13px] text-[#2C3A31]">Bachelor of Computer Applications – BCA · 2012 – 2015</p>
+        <p className="text-[13px] text-[var(--sx-success-700)]">Bachelor of Computer Applications – BCA · 2012 – 2015</p>
       </section>
     </>
   )
@@ -185,11 +185,11 @@ function ExperienceBlock({
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-[13px] font-semibold">{title}</p>
-        <p className="text-[12px] text-[#4E5C52]">{dates}</p>
+        <p className="text-[12px] text-[var(--sx-success-700)]">{dates}</p>
       </div>
       <ul className="mt-2 flex flex-col gap-1.5 pl-4">
         {bullets.map((bullet) => (
-          <li key={bullet} className="list-disc text-[12.5px] leading-5 text-[#2C3A31]">
+          <li key={bullet} className="list-disc text-[12.5px] leading-5 text-[var(--sx-success-700)]">
             {bullet}
           </li>
         ))}
@@ -216,7 +216,7 @@ function ToolbarButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex size-7 items-center justify-center rounded-md text-[#5C5870] transition-colors hover:bg-[#F4F2F8] hover:text-[#2D2061]',
+        'inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]',
         'disabled:pointer-events-none disabled:opacity-40',
       )}
     >

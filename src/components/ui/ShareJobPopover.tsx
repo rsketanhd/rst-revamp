@@ -179,7 +179,7 @@ export function ShareJobPopover({
           : { top: -9999, left: -9999, visibility: 'hidden' as const }
       }
       className={cn(
-        'fixed z-[110] flex items-center gap-4 rounded-md border border-[#BDBDBD] bg-white px-4 py-3',
+        'fixed z-[110] flex items-center gap-4 rounded-md border border-[var(--sx-neutral-400)] bg-white px-4 py-3',
         'shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_2px_6px_rgba(0,0,0,0.14)]',
         className,
       )}
@@ -191,7 +191,7 @@ export function ShareJobPopover({
           role="menuitem"
           aria-label={`Share via ${channel.label}`}
           onClick={() => openChannel(channel.id)}
-          className="inline-flex size-8 shrink-0 items-center justify-center outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-[#2D2061]/30"
+          className="inline-flex size-8 shrink-0 items-center justify-center outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30"
         >
           <ShareChannelIcon channel={channel.id} />
         </button>
@@ -203,7 +203,7 @@ export function ShareJobPopover({
           <>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-full top-0 -ml-px size-0 -translate-y-1/2 border-y-[8px] border-l-[9px] border-y-transparent border-l-[#BDBDBD]"
+              className="pointer-events-none absolute left-full top-0 -ml-px size-0 -translate-y-1/2 border-y-[8px] border-l-[9px] border-y-transparent border-l-[var(--sx-neutral-400)]"
               style={{ top: coords.caretTop }}
             />
             <span
@@ -216,7 +216,7 @@ export function ShareJobPopover({
           <>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-full top-0 -mr-px size-0 -translate-y-1/2 border-y-[8px] border-r-[9px] border-y-transparent border-r-[#BDBDBD]"
+              className="pointer-events-none absolute right-full top-0 -mr-px size-0 -translate-y-1/2 border-y-[8px] border-r-[9px] border-y-transparent border-r-[var(--sx-neutral-400)]"
               style={{ top: coords.caretTop }}
             />
             <span
@@ -242,7 +242,7 @@ function ShareChannelIcon({ channel }: { channel: ShareChannelId }) {
           aria-hidden="true"
           focusable="false"
         >
-          <rect width="32" height="32" rx="4" fill="#5B6B7A" />
+          <rect width="32" height="32" rx="4" fill="#5e5850" />
           <path
             d="M6 10.5h20v12H6z"
             fill="none"

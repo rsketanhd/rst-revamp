@@ -22,9 +22,9 @@ import { Button, Checkbox, Input, PhoneInput, Select, SidePanel } from '../ui'
 
 const PANEL_PROPS = {
   widthClassName: 'w-full max-w-[28rem]',
-  headerClassName: 'border-b border-[#ECEAF3] bg-white',
-  titleClassName: 'font-bold text-[#2D2061]',
-  closeButtonClassName: 'text-[#6B6B80] hover:bg-[#F2F1F6] hover:text-[#2D2061]',
+  headerClassName: 'border-b border-[var(--sx-neutral-100)] bg-white',
+  titleClassName: 'font-bold text-[var(--sx-neutral-900)]',
+  closeButtonClassName: 'text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]',
   bodyClassName: 'py-5',
 } as const
 
@@ -39,7 +39,7 @@ function PanelPrimaryButton({
     <Button
       type="button"
       fullWidth
-      className="!h-11 !rounded-md bg-[#2D2061] text-sm font-semibold text-white hover:bg-[#241a52]"
+      className="!h-11 !rounded-md bg-[var(--sx-action)] text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
       onClick={onClick}
     >
       {label}
@@ -341,7 +341,7 @@ export function ProfileAddJobPanel({ open, onClose, onSave }: ProfileAddJobPanel
             if (event.target.checked) setEndDate('')
           }}
         />
-        {error ? <p className="text-xs text-[#E53935]">{error}</p> : null}
+        {error ? <p className="text-xs text-[var(--sx-danger-500)]">{error}</p> : null}
         <PanelPrimaryButton label="Add" onClick={handleSave} />
       </div>
     </SidePanel>
@@ -410,9 +410,9 @@ export function ProfileAddCompensationPanel({
     >
       <div className="flex flex-col gap-5">
         <div>
-          <p className="text-xs font-medium text-[#2D2061]">
+          <p className="text-xs font-medium text-[var(--sx-neutral-900)]">
             Total Experience
-            <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+            <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
               *
             </span>
           </p>
@@ -444,9 +444,9 @@ export function ProfileAddCompensationPanel({
         />
 
         <div>
-          <p className="text-xs font-medium text-[#2D2061]">
+          <p className="text-xs font-medium text-[var(--sx-neutral-900)]">
             Expected Salary Range
-            <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+            <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
               *
             </span>
           </p>
@@ -475,7 +475,7 @@ export function ProfileAddCompensationPanel({
           onChange={(event) => setCurrentlyWorking(event.target.checked)}
         />
 
-        {error ? <p className="text-xs text-[#E53935]">{error}</p> : null}
+        {error ? <p className="text-xs text-[var(--sx-danger-500)]">{error}</p> : null}
         <PanelPrimaryButton label="Add" onClick={handleSave} />
       </div>
     </SidePanel>
@@ -573,7 +573,7 @@ export function ProfileAddEducationPanel({
           }}
         />
         <div>
-          <p className="text-xs font-medium text-[#2D2061]">Years Attended</p>
+          <p className="text-xs font-medium text-[var(--sx-neutral-900)]">Years Attended</p>
           <div className="mt-1.5 grid grid-cols-2 gap-3">
             <Input
               name="startYear"

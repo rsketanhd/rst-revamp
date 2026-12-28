@@ -172,7 +172,7 @@ export function TalentPoolDetailPage() {
           <DataTableTd key={columnId}>
             <Link
               to={candidateProfilePath(row.id, poolId)}
-              className="font-semibold text-[#2D2061] hover:underline"
+              className="font-semibold text-[var(--sx-neutral-900)] hover:underline"
             >
               {row.name}
             </Link>
@@ -218,7 +218,7 @@ export function TalentPoolDetailPage() {
       <div className="flex flex-col gap-3">
         <Link
           to={LIST_PATH}
-          className="inline-flex w-fit items-center gap-1 text-[13px] font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+          className="inline-flex w-fit items-center gap-1 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           <ArrowLeft
             className="size-3.5 shrink-0"
@@ -236,7 +236,7 @@ export function TalentPoolDetailPage() {
               <Button
                 type="button"
                 onClick={() => setCreateCampaignOpen(true)}
-                className="!h-10 w-full shrink-0 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52] sm:w-auto"
+                className="!h-10 w-full shrink-0 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)] sm:w-auto"
               >
                 <Sparkles className="size-4" strokeWidth={2} aria-hidden="true" />
                 Create Campaign
@@ -245,7 +245,7 @@ export function TalentPoolDetailPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setAddCandidateOpen(true)}
-                className="!h-10 w-full shrink-0 !rounded-md border-[#2D2061]/30 bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb] sm:w-auto"
+                className="!h-10 w-full shrink-0 !rounded-md border-[var(--sx-neutral-900)]/30 bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] sm:w-auto"
               >
                 <UserPlus className="size-4" strokeWidth={2} aria-hidden="true" />
                 Add candidate
@@ -280,7 +280,7 @@ export function TalentPoolDetailPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -293,10 +293,10 @@ export function TalentPoolDetailPage() {
             }}
             placeholder="Type here to search"
             aria-label="Search talent pool candidates"
-            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pl-11 pr-12 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <span
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sx-info-500)]"
             aria-hidden="true"
           >
             <Send className="size-4" strokeWidth={1.75} />
@@ -346,7 +346,7 @@ export function TalentPoolDetailPage() {
               checked={allPageSelected}
               onChange={(event) => toggleAll(event.target.checked)}
               aria-label="Select all candidates on this page"
-              className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+              className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
             />
           </DataTableTh>
           {visibleColumns.map((column) => (
@@ -365,7 +365,7 @@ export function TalentPoolDetailPage() {
                   checked={Boolean(selected[row.id])}
                   onChange={() => toggleOne(row.id)}
                   aria-label={`Select ${row.name}`}
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 />
               </DataTableTd>
               {visibleColumns.map((column) =>
@@ -417,9 +417,9 @@ export function TalentPoolDetailPage() {
 
 function MetaChip({ label, value }: { label: string; value: string }) {
   return (
-    <div className="inline-flex min-w-0 items-center gap-2 rounded-lg bg-[#F5F4F8] px-3 py-2">
-      <span className="text-[11px] font-medium text-[#8B8B9E]">{label}:</span>
-      <span className="truncate text-[13px] font-semibold text-[#2D2061]">
+    <div className="inline-flex min-w-0 items-center gap-2 rounded-lg bg-white px-3 py-2 border border-line">
+      <span className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}:</span>
+      <span className="truncate text-[13px] font-semibold text-[var(--sx-neutral-900)]">
         {value}
       </span>
     </div>
@@ -432,7 +432,7 @@ function BadgeIcon({ badge }: { badge: TalentPoolCandidateBadge }) {
       return (
         <span
           title="Verified"
-          className="inline-flex size-6 items-center justify-center rounded-full bg-[#E7F8ED] text-[#15803D]"
+          className="inline-flex size-6 items-center justify-center rounded-full bg-[var(--sx-success-50)] text-[var(--sx-success-600)]"
         >
           <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
         </span>
@@ -441,7 +441,7 @@ function BadgeIcon({ badge }: { badge: TalentPoolCandidateBadge }) {
       return (
         <span
           title="Featured"
-          className="inline-flex size-6 items-center justify-center rounded-full bg-[#EDE8F8] text-[#5B4B9E]"
+          className="inline-flex size-6 items-center justify-center rounded-full bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]"
         >
           <Star className="size-3.5" strokeWidth={2} aria-hidden="true" />
         </span>
@@ -450,7 +450,7 @@ function BadgeIcon({ badge }: { badge: TalentPoolCandidateBadge }) {
       return (
         <span
           title="Education"
-          className="inline-flex size-6 items-center justify-center rounded-full bg-[#E3F0FF] text-[#1A6FD0]"
+          className="inline-flex size-6 items-center justify-center rounded-full bg-[var(--sx-info-50)] text-[var(--sx-info-500)]"
         >
           <GraduationCap
             className="size-3.5"
@@ -463,7 +463,7 @@ function BadgeIcon({ badge }: { badge: TalentPoolCandidateBadge }) {
       return (
         <span
           title="Profile"
-          className="inline-flex size-6 items-center justify-center rounded-full bg-[#F0ECF8] text-[#7B6BA8]"
+          className="inline-flex size-6 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[var(--sx-primary-600)]"
         >
           <UserRound className="size-3.5" strokeWidth={2} aria-hidden="true" />
         </span>

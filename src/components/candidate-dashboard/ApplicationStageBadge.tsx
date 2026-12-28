@@ -48,7 +48,7 @@ export function ApplicationStageBadge({
   return (
     <span
       className={cn(
-        'inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#2D2061] px-2.5 py-1 text-[11px] font-semibold leading-none text-white',
+        'inline-flex max-w-full items-center gap-1.5 rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-1 text-[11px] font-semibold leading-none text-white',
         className,
       )}
     >

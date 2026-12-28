@@ -83,7 +83,7 @@ export function TalentCrmPage() {
           <Button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="!h-10 w-full shrink-0 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52] sm:w-auto"
+            className="!h-10 w-full shrink-0 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)] sm:w-auto"
           >
             <Sparkles className="size-4" strokeWidth={2} aria-hidden="true" />
             Create Talent Pool
@@ -96,7 +96,7 @@ export function TalentCrmPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -106,10 +106,10 @@ export function TalentCrmPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Type here to search"
             aria-label="Search talent pools"
-            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pl-11 pr-12 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <span
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sx-info-500)]"
             aria-hidden="true"
           >
             <Send className="size-4" strokeWidth={1.75} />
@@ -135,7 +135,7 @@ export function TalentCrmPage() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[#2D2061]">
+        <p className="text-sm text-[var(--sx-neutral-900)]">
           “
           <span className="font-bold tabular-nums">
             {formatPaddedCount(filtered.length)}
@@ -147,17 +147,17 @@ export function TalentCrmPage() {
           value={scope}
           options={SCOPE_OPTIONS}
           onChange={setScope}
-          className="!h-auto shadow-[0_1px_2px_rgba(45,32,97,0.04)] [&_button]:h-8 [&_button]:px-3.5 [&_button]:text-xs"
+          className="!h-auto shadow-[0_1px_2px_rgba(22,22,22,0.04)] [&_button]:h-8 [&_button]:px-3.5 [&_button]:text-xs"
         />
       </div>
 
       <div className="flex flex-col gap-3">
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-[#F8FAFC] px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-[#2D2061]">
+          <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               No talent pools found
             </p>
-            <p className="mt-1 text-sm text-[#8B8B9E]">
+            <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
               Try adjusting search or filters, or create a new talent pool.
             </p>
           </div>

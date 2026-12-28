@@ -324,7 +324,7 @@ export function InterviewSchedulerPage() {
       />
 
       {/* Top tabs — Book Candidates / Team Panel */}
-      <div className="border-b border-[#E8E6F0]">
+      <div className="border-b border-[var(--sx-neutral-200)]">
         <nav
           className="flex flex-wrap gap-6"
           aria-label="Scheduler sections"
@@ -428,7 +428,7 @@ export function InterviewSchedulerPage() {
                   checked={allPageSelected}
                   onChange={(e) => toggleAll(e.target.checked)}
                   aria-label="Select all candidates on this page"
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 />
               </DataTableTh>
               {visibleColumns.map(renderHeader)}
@@ -450,7 +450,7 @@ export function InterviewSchedulerPage() {
                         checked={Boolean(selected[candidate.id])}
                         onChange={() => toggleOne(candidate.id)}
                         aria-label={`Select ${candidate.name}`}
-                        className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                        className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                       />
                     </DataTableTd>
                     {visibleColumns.map((col) =>
@@ -460,7 +460,7 @@ export function InterviewSchedulerPage() {
                       <button
                         type="button"
                         onClick={() => handleDownloadCsv(candidate)}
-                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1A6FD0] transition-colors hover:text-[#1559A8] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sx-info-500)] transition-colors hover:text-[var(--sx-info-600)] hover:underline"
                       >
                         Download CSV
                         <Download
@@ -603,7 +603,7 @@ function StageCell({
 }) {
   if (slot.scheduledAt) {
     return (
-      <span className="tabular-nums text-[13px] font-medium text-[#2A2740]">
+      <span className="tabular-nums text-[13px] font-medium text-[var(--sx-neutral-900)]">
         {slot.scheduledAt}
       </span>
     )
@@ -614,10 +614,10 @@ function StageCell({
       type="button"
       onClick={onAssign}
       className={cn(
-        'inline-flex h-8 items-center justify-center rounded-md border border-dashed border-[#C8C5D6] bg-[#FAFAFC] px-3',
-        'text-xs font-semibold text-[#8B8B9E] transition-colors',
-        'hover:border-[#2D2061]/40 hover:bg-white hover:text-[#2D2061]',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/20',
+        'inline-flex h-8 items-center justify-center rounded-md border border-dashed border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-50)] px-3',
+        'text-xs font-semibold text-[var(--sx-neutral-500)] transition-colors',
+        'hover:border-[var(--sx-neutral-900)]/40 hover:bg-white hover:text-[var(--sx-neutral-900)]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/20',
       )}
     >
       + Assign
@@ -640,13 +640,13 @@ function MainTab({
       onClick={onClick}
       className={cn(
         'relative pb-3 text-sm font-semibold transition-colors',
-        active ? 'text-[#2D2061]' : 'text-[#8B8B9E] hover:text-[#2D2061]',
+        active ? 'text-[var(--sx-neutral-900)]' : 'text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
       )}
     >
       {label}
       {active ? (
         <span
-          className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#C0278A]"
+          className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--sx-danger-500)]"
           aria-hidden="true"
         />
       ) : null}

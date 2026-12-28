@@ -30,7 +30,7 @@ const METHODS: MethodOption[] = [
     title: 'Upload Resumes',
     description: 'Single or bulk (up to 50). Parsed and scored on arrival.',
     icon: <Upload className="size-4" strokeWidth={2} aria-hidden="true" />,
-    iconClassName: 'bg-[#F1ECFB] text-[#2D2061]',
+    iconClassName: 'bg-[var(--sx-primary-50)] text-[var(--sx-neutral-900)]',
   },
   {
     value: 'global',
@@ -38,7 +38,7 @@ const METHODS: MethodOption[] = [
     description:
       'SniperAI recommends the closest profiles from 750M+, starting from this job.',
     icon: <Sparkles className="size-4" strokeWidth={2} aria-hidden="true" />,
-    iconClassName: 'bg-gradient-to-br from-[#8E2DB5] to-[#D6336C] text-white',
+    iconClassName: 'bg-[image:var(--sx-gradient-brand)] text-white',
     ai: true,
   },
   {
@@ -46,16 +46,16 @@ const METHODS: MethodOption[] = [
     title: 'Candidate Database Search',
     description: 'Search your own 12,480 profiles. No external sourcing.',
     icon: <Database className="size-4" strokeWidth={2} aria-hidden="true" />,
-    iconClassName: 'bg-[#E3F5EA] text-[#15803D]',
+    iconClassName: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
   },
 ]
 
 const PANEL_WIDTH = 'w-full max-w-[42rem]'
 
 const OUTLINE_BTN =
-  '!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]'
+  '!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]'
 const PRIMARY_BTN =
-  '!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]'
+  '!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]'
 
 /**
  * Job Applications → Add/Fetch Candidate. Pick a method, then the same panel
@@ -124,7 +124,7 @@ export function AddFetchCandidatePanel({
         onClose={onClose}
         title="Add/Fetch Candidate"
         widthClassName={PANEL_WIDTH}
-        footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+        footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
         footer={
           <>
             <Button type="button" variant="outline" onClick={onClose} className={OUTLINE_BTN}>
@@ -164,7 +164,7 @@ export function AddFetchCandidatePanel({
       onClose={onClose}
       title="Add/Fetch Candidate"
       widthClassName={PANEL_WIDTH}
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button type="button" variant="outline" onClick={onClose} className={OUTLINE_BTN}>
@@ -177,7 +177,7 @@ export function AddFetchCandidatePanel({
       }
     >
       <fieldset>
-        <legend className="mb-4 text-[15px] font-semibold text-[#1A1A2E]">
+        <legend className="mb-4 text-[15px] font-semibold text-[var(--sx-neutral-900)]">
           How would you like to add candidates?
         </legend>
         <div className="flex flex-col gap-3">
@@ -189,8 +189,8 @@ export function AddFetchCandidatePanel({
                 className={cn(
                   'flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-4 transition-colors',
                   selected
-                    ? 'border-[#2D2061] bg-[#F7F5FC]'
-                    : 'border-[#E4E1EE] bg-white hover:border-[#C8C2DE]',
+                    ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-50)]'
+                    : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-neutral-300)]',
                 )}
               >
                 <span
@@ -207,18 +207,18 @@ export function AddFetchCandidatePanel({
                   value={option.value}
                   checked={selected}
                   onChange={() => setMethod(option.value)}
-                  className="size-4 shrink-0 accent-[#2D2061]"
+                  className="size-4 shrink-0 accent-[var(--sx-neutral-900)]"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-[#1A1A2E]">
+                  <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {option.title}
                   </span>
-                  <span className="mt-0.5 block text-xs text-[#6B6B80]">
+                  <span className="mt-0.5 block text-xs text-[var(--sx-neutral-600)]">
                     {option.description}
                   </span>
                 </span>
                 {option.ai ? (
-                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-gradient-to-r from-[#8E2DB5] to-[#D6336C] px-2 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[image:var(--sx-gradient-brand)] px-2 py-0.5 text-[10px] font-semibold text-white">
                     <Sparkles className="size-2.5" strokeWidth={2.5} aria-hidden="true" />
                     AI
                   </span>
@@ -247,13 +247,13 @@ function StepIntro({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2D2061] transition-colors hover:text-[#241a52] hover:underline"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] hover:underline"
       >
         <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
         Go Back
       </button>
-      <h2 className="mt-2 text-xl font-bold text-[#1A1A2E]">{title}</h2>
-      <p className="mt-1 text-[13px] text-[#6B6B80]">{subtitle}</p>
+      <h2 className="mt-2 text-xl font-bold text-[var(--sx-neutral-900)]">{title}</h2>
+      <p className="mt-1 text-[13px] text-[var(--sx-neutral-600)]">{subtitle}</p>
     </div>
   )
 }

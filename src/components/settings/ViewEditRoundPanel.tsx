@@ -270,22 +270,22 @@ export function ViewEditRoundPanel({
       onClose={onClose}
       title={title}
       widthClassName="w-full max-w-[40rem]"
-      bodyClassName="!bg-[#F5F5F8] space-y-4"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      bodyClassName="!bg-[var(--sx-neutral-50)] space-y-4"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             {saveLabel}
           </Button>
@@ -366,7 +366,7 @@ export function ViewEditRoundPanel({
         </div>
 
         <div className="mt-5">
-          <p className="text-xs font-medium text-[#2D2061]">
+          <p className="text-xs font-medium text-[var(--sx-neutral-900)]">
             Durations the Interview Team may choose
           </p>
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -381,8 +381,8 @@ export function ViewEditRoundPanel({
                   className={cn(
                     'inline-flex h-9 items-center rounded-md border px-3 text-sm font-medium transition-colors',
                     selected
-                      ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                      : 'border-[#D5D2E2] bg-white text-[#2D2061] hover:border-[#2D2061]/50',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                      : 'border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-900)]/50',
                   )}
                 >
                   {mins} min
@@ -401,7 +401,7 @@ export function ViewEditRoundPanel({
             options={TIMEZONE_OPTIONS}
             placeholder="Select"
           />
-          <p className="mt-1.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Used for panel members who have no timezone on their profile.
           </p>
         </div>
@@ -440,7 +440,7 @@ export function ViewEditRoundPanel({
           />
         </div>
 
-        <p className="mt-3 text-xs leading-relaxed text-[#8B8B9E]">
+        <p className="mt-3 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           {`Every round gets two pipeline statuses of its own, “${roundLabel}” and “${roundLabel} Invite”, in Settings → Pipeline Workflow. Only applied while the candidate isn’t rejected, withdrawn or hired.`}
         </p>
       </SectionCard>
@@ -463,14 +463,14 @@ export function ViewEditRoundPanel({
               patch({ calendarInviteText: event.target.value })
             }
           />
-          <p className="mt-2 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Fields:{' '}
             {CALENDAR_FIELDS.map((field, index) => (
               <span key={field}>
                 <button
                   type="button"
                   onClick={() => insertField(field)}
-                  className="font-medium text-[#5B7C99] hover:underline"
+                  className="font-medium text-[var(--sx-info-500)] hover:underline"
                 >
                   {`|${field}|`}
                 </button>
@@ -503,12 +503,12 @@ function SectionCard({
   children: ReactNode
 }) {
   return (
-    <div className="rounded-[8px] border border-[#E4E1EE] bg-white p-4 sm:p-5">
+    <div className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
       {title ? (
         <div className="mb-4">
-          <h3 className="text-sm font-bold text-[#1F1F2E]">{title}</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
           {description ? (
-            <p className="mt-0.5 text-xs text-[#8B8B9E]">{description}</p>
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">{description}</p>
           ) : null}
         </div>
       ) : null}

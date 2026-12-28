@@ -14,7 +14,7 @@ export function DashboardActionBanner({ application }: DashboardActionBannerProp
   const navigate = useNavigate()
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl bg-[#2D2061] px-4 py-4 text-white sm:flex-row sm:items-center sm:justify-between sm:px-5">
+    <section className="flex flex-col gap-4 rounded-xl bg-[var(--sx-neutral-900)] px-4 py-4 text-white sm:flex-row sm:items-center sm:justify-between sm:px-5">
       <div className="min-w-0">
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/70">
           Action needed
@@ -31,7 +31,7 @@ export function DashboardActionBanner({ application }: DashboardActionBannerProp
         type="button"
         size="sm"
         onClick={() => navigate('/my-applications')}
-        className="shrink-0 !rounded-md !bg-white !text-[#2D2061] hover:!bg-[#F4F5F8]"
+        className="shrink-0 !rounded-md !bg-white !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
       >
         View application
         <ArrowRight className="size-4" strokeWidth={2.25} aria-hidden="true" />

@@ -296,7 +296,7 @@ export function CommunicationHubPage() {
               variant="outline"
               size="sm"
               onClick={() => setManageTagsOpen(true)}
-              className="!h-9 w-full !rounded-md border-[#D5D2E2] px-3 text-[13px] font-semibold text-[#2D2061] sm:!h-10 sm:w-auto sm:px-4"
+              className="!h-9 w-full !rounded-md border-[var(--sx-neutral-300)] px-3 text-[13px] font-semibold text-[var(--sx-neutral-900)] sm:!h-10 sm:w-auto sm:px-4"
             >
               Manage Tags
             </Button>
@@ -304,7 +304,7 @@ export function CommunicationHubPage() {
               type="button"
               size="sm"
               onClick={() => setNewConversationOpen(true)}
-              className="!h-9 w-full !rounded-md bg-[#2D2061] px-3 text-[13px] font-semibold text-white hover:bg-[#241a4e] sm:!h-10 sm:w-auto sm:px-4"
+              className="!h-9 w-full !rounded-md bg-[var(--sx-action)] px-3 text-[13px] font-semibold text-white hover:bg-[var(--sx-action-hover)] sm:!h-10 sm:w-auto sm:px-4"
             >
               New Conversations
             </Button>

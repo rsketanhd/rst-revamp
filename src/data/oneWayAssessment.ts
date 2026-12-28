@@ -888,32 +888,32 @@ export function getOneWayAssessment(
 }
 
 export const SKILL_TAG_CLASS: Record<AssessmentSkillTone, string> = {
-  match: 'bg-[#E3F5EA] text-[#1F8F57]',
-  partial: 'bg-[#FFF1E8] text-[#C2410C]',
-  miss: 'bg-[#FDF2F5] text-[#C44B7A]',
+  match: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
+  partial: 'bg-[var(--sx-neutral-50)] text-[var(--sx-warning-600)]',
+  miss: 'bg-[var(--sx-danger-50)] text-[var(--sx-primary-600)]',
 }
 
 export const SKILL_PERCENT_CLASS: Record<AssessmentBarTone, string> = {
-  green: 'text-[#1F8F57]',
-  red: 'text-[#C44B7A]',
-  amber: 'text-[#B56A00]',
+  green: 'text-[var(--sx-success-500)]',
+  red: 'text-[var(--sx-primary-600)]',
+  amber: 'text-[var(--sx-warning-600)]',
 }
 
 export const SKILL_BAR_CLASS: Record<AssessmentBarTone, string> = {
-  green: 'bg-[#22C55E]',
-  red: 'bg-[#E11D48]',
-  amber: 'bg-[#F59E0B]',
+  green: 'bg-[var(--sx-success-500)]',
+  red: 'bg-[var(--sx-danger-500)]',
+  amber: 'bg-[var(--sx-warning-500)]',
 }
 
 export const PROCTOR_CARD_CLASS: Record<AssessmentProctorTone, string> = {
-  green: 'bg-[#E8F8EF] text-[#1F8F57]',
-  amber: 'bg-[#FFF1E8] text-[#C2410C]',
-  pink: 'bg-[#FDF2F5] text-[#C44B7A]',
-  red: 'bg-[#FCE8EC] text-[#BE123C]',
-  yellow: 'bg-[#FFF8E8] text-[#B56A00]',
+  green: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
+  amber: 'bg-[var(--sx-neutral-50)] text-[var(--sx-warning-600)]',
+  pink: 'bg-[var(--sx-danger-50)] text-[var(--sx-primary-600)]',
+  red: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
+  yellow: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
 }
 
 export const MATCH_BAR_CLASS: Record<AssessmentMatchRow['tone'], string> = {
-  green: 'bg-[#22C55E]',
-  amber: 'bg-[#F59E0B]',
+  green: 'bg-[var(--sx-success-500)]',
+  amber: 'bg-[var(--sx-warning-500)]',
 }

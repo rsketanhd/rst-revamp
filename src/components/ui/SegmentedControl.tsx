@@ -44,8 +44,8 @@ export function SegmentedControl<T extends string>({
             className={cn(
               'min-w-0 shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5',
               active
-                ? 'bg-[#2D2061] text-white'
-                : 'text-[#2D2061]/70 hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'text-[var(--sx-neutral-900)]/70 hover:text-[var(--sx-neutral-900)]',
             )}
           >
             {option.label}

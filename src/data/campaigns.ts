@@ -105,28 +105,28 @@ export const CAMPAIGN_STATUS_META: Record<CampaignStatus, CampaignStatusMeta> =
   {
     draft: {
       label: 'Draft',
-      className: 'bg-[#EEF0F4] text-[#5B6178]',
-      dotClassName: 'bg-[#8B91A8]',
+      className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
+      dotClassName: 'bg-[var(--sx-neutral-500)]',
     },
     archived: {
       label: 'Archived',
-      className: 'bg-[#F0E9FA] text-[#6B4FA8]',
-      dotClassName: 'bg-[#8B6BC7]',
+      className: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+      dotClassName: 'bg-[var(--sx-primary-500)]',
     },
     active: {
       label: 'Active',
-      className: 'bg-[#E6F6ED] text-[#1F7A4D]',
-      dotClassName: 'bg-[#2F9E6B]',
+      className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+      dotClassName: 'bg-[var(--sx-success-500)]',
     },
     paused: {
       label: 'Paused',
-      className: 'bg-[#FFF3E6] text-[#B86A1A]',
-      dotClassName: 'bg-[#E89A3C]',
+      className: 'bg-[var(--sx-neutral-50)] text-[var(--sx-warning-600)]',
+      dotClassName: 'bg-[var(--sx-warning-500)]',
     },
     completed: {
       label: 'Completed',
-      className: 'bg-[#E8F1FE] text-[#2F6FD6]',
-      dotClassName: 'bg-[#4A8AE8]',
+      className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
+      dotClassName: 'bg-[var(--sx-info-500)]',
     },
   }
 

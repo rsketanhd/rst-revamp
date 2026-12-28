@@ -105,12 +105,12 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
     <PageContainer contentClassName="!gap-0 !p-0" showTopBar>
       <div
         data-knowledge-scroll
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-[#F7F8FB]"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-white"
       >
-        <div className="border-b border-[#ECEAF3] bg-white px-4 py-3 sm:px-6 lg:px-8">
+        <div className="border-b border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:px-6 lg:px-8">
           <Link
             to="/knowledgebase"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
           >
             <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
             Back to Knowledgebase
@@ -118,9 +118,9 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
         </div>
 
         <div className="grid w-full flex-1 grid-cols-1 gap-0 lg:grid-cols-[15.5rem_minmax(0,1fr)_14.5rem]">
-          <aside className="border-b border-[#ECEAF3] bg-white lg:border-b-0 lg:border-r">
+          <aside className="border-b border-[var(--sx-neutral-100)] bg-white lg:border-b-0 lg:border-r">
             <div className="sticky top-0 p-4 sm:p-5">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
                 Browse By Module
               </p>
               <ul className="flex flex-col gap-0.5">
@@ -135,16 +135,16 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                         type="button"
                         onClick={() => toggleModule(module.id)}
                         className={cn(
-                          'flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-[#F7F8FB]',
+                          'flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-[var(--sx-neutral-50)]',
                           containsActive
-                            ? 'font-semibold text-[#2D2061]'
-                            : 'font-medium text-[#4A4A60]',
+                            ? 'font-semibold text-[var(--sx-neutral-900)]'
+                            : 'font-medium text-[var(--sx-neutral-700)]',
                         )}
                       >
                         <span className="truncate">{module.title}</span>
                         <ChevronDown
                           className={cn(
-                            'size-3.5 shrink-0 text-[#8B8B9E] transition-transform',
+                            'size-3.5 shrink-0 text-[var(--sx-neutral-500)] transition-transform',
                             open && 'rotate-180',
                           )}
                           strokeWidth={2}
@@ -152,7 +152,7 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                         />
                       </button>
                       {open ? (
-                        <ul className="mb-1 ml-2 border-l border-[#E4E1EE] pl-1.5">
+                        <ul className="mb-1 ml-2 border-l border-[var(--sx-neutral-200)] pl-1.5">
                           {module.articles.map((item) => {
                             const active = item.id === article.id
                             return (
@@ -162,8 +162,8 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                                   className={cn(
                                     'block rounded-md px-2.5 py-1.5 text-xs leading-snug transition-colors',
                                     active
-                                      ? 'bg-[#2D2061] font-semibold text-white'
-                                      : 'text-[#5A5A72] hover:bg-[#F7F8FB] hover:text-[#2D2061]',
+                                      ? 'bg-[var(--sx-neutral-900)] font-semibold text-white'
+                                      : 'text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]',
                                   )}
                                 >
                                   {item.title}
@@ -186,25 +186,25 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                 <div className="min-w-0">
                   <nav
                     aria-label="Breadcrumb"
-                    className="flex flex-wrap items-center gap-1.5 text-xs text-[#8B8B9E]"
+                    className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--sx-neutral-500)]"
                   >
                     <Link
                       to="/knowledgebase"
-                      className="hover:text-[#2D2061]"
+                      className="hover:text-[var(--sx-neutral-900)]"
                     >
                       Knowledge Base
                     </Link>
                     <span aria-hidden="true">›</span>
-                    <span className="font-medium text-[#5A5A72]">
+                    <span className="font-medium text-[var(--sx-neutral-600)]">
                       {moduleForArticle?.title ?? article.module}
                     </span>
                   </nav>
-                  <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#1A1A2E] sm:text-[1.875rem]">
+                  <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--sx-neutral-900)] sm:text-[1.875rem]">
                     {article.title}
                   </h1>
-                  <p className="mt-2 text-xs text-[#8B8B9E]">
+                  <p className="mt-2 text-xs text-[var(--sx-neutral-500)]">
                     Last updated on {article.updatedAt}
-                    <span className="mx-2 text-[#D5D2E2]" aria-hidden="true">
+                    <span className="mx-2 text-[var(--sx-neutral-300)]" aria-hidden="true">
                       ·
                     </span>
                     {article.readMins} min read
@@ -213,7 +213,7 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="!h-9 !rounded-lg !border-[#2D2061] !px-3.5 !text-xs !font-semibold !text-[#2D2061] hover:!bg-[#F0EEF8]"
+                  className="!h-9 !rounded-lg !border-[var(--sx-neutral-900)] !px-3.5 !text-xs !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-100)]"
                   onClick={() =>
                     toast.success('Support request noted.', {
                       title: 'Contact Support',
@@ -225,8 +225,8 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
               </div>
             </header>
 
-            <div className="mb-6 rounded-[8px] border border-[#E4E1EE] bg-[#F8F9FB] px-4 py-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+            <div className="mb-6 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Contents of this article
               </p>
               <ul className="flex flex-col gap-1">
@@ -235,7 +235,7 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                     <button
                       type="button"
                       onClick={() => scrollToSection(item.id)}
-                      className="text-left text-sm font-medium text-[#2D2061] hover:underline"
+                      className="text-left text-sm font-medium text-[var(--sx-neutral-900)] hover:underline"
                     >
                       {index + 1}. {item.label}
                     </button>
@@ -250,8 +250,8 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
               ))}
             </div>
 
-            <section className="mt-10 border-t border-[#ECEAF3] pt-6">
-              <p className="text-sm font-semibold text-[#1A1A2E]">
+            <section className="mt-10 border-t border-[var(--sx-neutral-100)] pt-6">
+              <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                 Was this article helpful?
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -281,8 +281,8 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
             </section>
 
             {relatedArticles.length > 0 ? (
-              <section className="mt-8 border-t border-[#ECEAF3] pt-6">
-                <h2 className="text-sm font-bold text-[#1A1A2E]">
+              <section className="mt-8 border-t border-[var(--sx-neutral-100)] pt-6">
+                <h2 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                   Related articles
                 </h2>
                 <ul className="mt-3 flex flex-col gap-2">
@@ -290,7 +290,7 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                     <li key={item.id}>
                       <Link
                         to={`/knowledgebase/${item.id}`}
-                        className="text-sm font-medium text-[#2D2061] hover:underline"
+                        className="text-sm font-medium text-[var(--sx-neutral-900)] hover:underline"
                       >
                         {item.title}
                       </Link>
@@ -301,9 +301,9 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
             ) : null}
           </article>
 
-          <aside className="border-t border-[#ECEAF3] bg-white lg:border-l lg:border-t-0">
+          <aside className="border-t border-[var(--sx-neutral-100)] bg-white lg:border-l lg:border-t-0">
             <div className="sticky top-0 p-4 sm:p-5">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8B8B9E]">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--sx-neutral-500)]">
                 On this page
               </p>
               <ul className="flex flex-col gap-0.5">
@@ -317,8 +317,8 @@ function ArticleLayout({ article }: ArticleLayoutProps) {
                         className={cn(
                           'w-full rounded-md px-2 py-1.5 text-left text-xs leading-snug transition-colors',
                           active
-                            ? 'border-l-2 border-[#2D2061] bg-[#F0EEF8] font-semibold text-[#2D2061]'
-                            : 'border-l-2 border-transparent text-[#5A5A72] hover:bg-[#F7F8FB] hover:text-[#2D2061]',
+                            ? 'border-l-2 border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-100)] font-semibold text-[var(--sx-neutral-900)]'
+                            : 'border-l-2 border-transparent text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]',
                         )}
                       >
                         {item.label}
@@ -355,8 +355,8 @@ function HelpfulVoteButton({
       className={cn(
         'inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors',
         selected
-          ? 'border-[#2D2061] bg-[#2D2061] text-white'
-          : 'border-[#D5D2E2] bg-white text-[#2D2061] hover:border-[#2D2061] hover:bg-[#F7F8FB]',
+          ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+          : 'border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
       )}
     >
       <Icon className="size-3.5" strokeWidth={2} aria-hidden="true" />
@@ -373,20 +373,20 @@ function ArticleBlock({ block }: ArticleBlockProps) {
   switch (block.type) {
     case 'paragraph':
       return (
-        <p className="text-sm leading-relaxed text-[#4A4A60]">{block.text}</p>
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">{block.text}</p>
       )
     case 'heading':
       return (
         <h2
           id={block.id}
-          className="scroll-mt-6 pt-2 text-lg font-bold text-[#1A1A2E]"
+          className="scroll-mt-6 pt-2 text-lg font-bold text-[var(--sx-neutral-900)]"
         >
           {block.text}
         </h2>
       )
     case 'ordered-list':
       return (
-        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#4A4A60]">
+        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           {block.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -394,7 +394,7 @@ function ArticleBlock({ block }: ArticleBlockProps) {
       )
     case 'unordered-list':
       return (
-        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#4A4A60]">
+        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           {block.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -415,14 +415,14 @@ function ArticleBlock({ block }: ArticleBlockProps) {
       )
     case 'table':
       return (
-        <div className="overflow-x-auto rounded-[8px] border border-[#E4E1EE]">
+        <div className="overflow-x-auto rounded-[8px] border border-[var(--sx-neutral-200)]">
           <table className="min-w-full border-collapse text-left text-sm">
-            <thead className="bg-[#F0EEF8]">
+            <thead className="bg-[var(--sx-neutral-100)]">
               <tr>
                 {block.headers.map((header) => (
                   <th
                     key={header}
-                    className="border-b border-[#E4E1EE] px-3 py-2.5 font-semibold text-[#2D2061]"
+                    className="border-b border-[var(--sx-neutral-200)] px-3 py-2.5 font-semibold text-[var(--sx-neutral-900)]"
                   >
                     {header}
                   </th>
@@ -435,12 +435,12 @@ function ArticleBlock({ block }: ArticleBlockProps) {
                 return (
                   <tr
                     key={rowKey}
-                    className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-[#F8F9FB]'}
+                    className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-[var(--sx-neutral-50)]'}
                   >
                     {row.map((cell) => (
                       <td
                         key={`${rowKey}-${cell}`}
-                        className="border-b border-[#EEEDF3] px-3 py-2.5 text-[#4A4A60]"
+                        className="border-b border-[var(--sx-neutral-100)] px-3 py-2.5 text-[var(--sx-neutral-700)]"
                       >
                         {cell}
                       </td>
@@ -454,27 +454,27 @@ function ArticleBlock({ block }: ArticleBlockProps) {
       )
     case 'figure':
       return (
-        <figure className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-[#F8F9FB]">
-          <div className="flex min-h-[11rem] items-center justify-center border-b border-[#E4E1EE] bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F1FA_100%)] px-4 py-8">
-            <div className="w-full max-w-lg rounded-lg border border-[#E4E1EE] bg-white p-4 shadow-sm">
+        <figure className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
+          <div className="flex min-h-[11rem] items-center justify-center border-b border-[var(--sx-neutral-200)] bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F1FA_100%)] px-4 py-8">
+            <div className="w-full max-w-lg rounded-lg border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm">
               <div className="mb-3 flex items-center gap-2">
-                <div className="size-8 rounded-full bg-[#E8E6F0]" />
+                <div className="size-8 rounded-full bg-[var(--sx-neutral-200)]" />
                 <div className="flex-1 space-y-1.5">
-                  <div className="h-2.5 w-1/3 rounded bg-[#E8E6F0]" />
-                  <div className="h-2 w-1/2 rounded bg-[#F0EEF8]" />
+                  <div className="h-2.5 w-1/3 rounded bg-[var(--sx-neutral-200)]" />
+                  <div className="h-2 w-1/2 rounded bg-[var(--sx-neutral-100)]" />
                 </div>
               </div>
               <div className="space-y-2">
-                <div className="h-8 rounded bg-[#F0EEF8]" />
-                <div className="h-8 rounded bg-[#F7F8FB]" />
-                <div className="h-8 rounded bg-[#F7F8FB]" />
+                <div className="h-8 rounded bg-[var(--sx-neutral-100)]" />
+                <div className="h-8 rounded bg-[var(--sx-neutral-50)]" />
+                <div className="h-8 rounded bg-[var(--sx-neutral-50)]" />
               </div>
-              <p className="mt-3 text-center text-[11px] font-semibold text-[#8B8B9E]">
+              <p className="mt-3 text-center text-[11px] font-semibold text-[var(--sx-neutral-500)]">
                 {block.label}
               </p>
             </div>
           </div>
-          <figcaption className="px-4 py-2.5 text-xs leading-relaxed text-[#6B6B80]">
+          <figcaption className="px-4 py-2.5 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
             {block.caption}
           </figcaption>
         </figure>
@@ -502,9 +502,9 @@ function getKnowledgeScrollRoot(): HTMLElement | null {
 function calloutToneClass(tone: 'info' | 'important'): string {
   switch (tone) {
     case 'important':
-      return 'border-[#E11D48] bg-[#FFF1F2] text-[#9F1239]'
+      return 'border-[var(--sx-danger-500)] bg-[var(--sx-danger-50)] text-[var(--sx-danger-700)]'
     case 'info':
-      return 'border-[#7C6BB5] bg-[#F3F0FA] text-[#3D2F6B]'
+      return 'border-[var(--sx-primary-600)] bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]'
     default: {
       const _exhaustive: never = tone
       return _exhaustive

@@ -193,14 +193,14 @@ export function StepCampaignMessages({
 
   return (
     <div className="flex w-full flex-col gap-4 pb-8">
-      <header className="border-b border-[#ECEAF3] pb-3">
+      <header className="border-b border-[var(--sx-neutral-100)] pb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-lg font-bold text-[#2D2061]">Messages</h2>
-          <span className="inline-flex items-center rounded-full bg-[#EEF0F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B6178]">
+          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Messages</h2>
+          <span className="inline-flex items-center rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-600)]">
             {label}
           </span>
         </div>
-        <p className="mt-0.5 text-sm text-[#8B8B9E]">
+        <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
           Build your outreach sequence
         </p>
       </header>
@@ -297,20 +297,20 @@ function MessageBlock({
 }) {
   if (!message.template) {
     return (
-      <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F8F8F8] px-4 py-3.5 sm:px-5">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3.5 sm:px-5 border border-line">
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-          <p className="text-sm font-bold text-[#2D2061]">Message {number}</p>
+          <p className="text-sm font-bold text-[var(--sx-neutral-900)]">Message {number}</p>
           {message.rule ? (
             <button
               type="button"
               onClick={onEditRule}
-              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#D5D2E2] bg-white px-2.5 py-1 text-left text-[12px] font-medium text-[#5B6178] transition-colors hover:border-[#C9C4D8]"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1 text-left text-[12px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:border-[var(--sx-neutral-300)]"
             >
               <span className="truncate">
                 {formatCampaignMessageRuleBadge(message.rule, number - 1)}
               </span>
               <Pencil
-                className="size-3 shrink-0 text-[#8B8B9E]"
+                className="size-3 shrink-0 text-[var(--sx-neutral-500)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -321,7 +321,7 @@ function MessageBlock({
           type="button"
           variant="outline"
           onClick={onSelectTemplate}
-          className="!h-9 shrink-0 !rounded-md !border-[#D5D2E2] !bg-white !px-3.5 !text-[13px] !font-semibold !text-[#2D2061] hover:!bg-white"
+          className="!h-9 shrink-0 !rounded-md !border-[var(--sx-neutral-300)] !bg-white !px-3.5 !text-[13px] !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-white"
         >
           Select Template
         </Button>
@@ -350,20 +350,20 @@ function MessageBlock({
   ]
 
   return (
-    <section className="flex w-full flex-col gap-3 rounded-xl bg-[#F8F8F8] p-4 sm:gap-3.5 sm:p-5">
+    <section className="flex w-full flex-col gap-3 rounded-xl bg-white p-4 sm:gap-3.5 sm:p-5 border border-line">
       <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-        <p className="text-sm font-bold text-[#2D2061]">Message {number}</p>
+        <p className="text-sm font-bold text-[var(--sx-neutral-900)]">Message {number}</p>
         {message.rule ? (
           <button
             type="button"
             onClick={onEditRule}
-            className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#D5D2E2] bg-white px-2.5 py-1 text-left text-[12px] font-medium text-[#5B6178] transition-colors hover:border-[#C9C4D8]"
+            className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1 text-left text-[12px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:border-[var(--sx-neutral-300)]"
           >
             <span className="truncate">
               {formatCampaignMessageRuleBadge(message.rule, number - 1)}
             </span>
             <Pencil
-              className="size-3 shrink-0 text-[#8B8B9E]"
+              className="size-3 shrink-0 text-[var(--sx-neutral-500)]"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -371,13 +371,13 @@ function MessageBlock({
         ) : null}
       </div>
 
-      <article className="w-full rounded-xl border border-[#E4E1EE] bg-white">
+      <article className="w-full rounded-xl border border-[var(--sx-neutral-200)] bg-white">
         <div className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[#8B8B9E]">
+            <p className="text-[11px] font-medium text-[var(--sx-neutral-500)]">
               Template Name
             </p>
-            <p className="mt-0.5 text-[15px] font-semibold text-[#2D2061]">
+            <p className="mt-0.5 text-[15px] font-semibold text-[var(--sx-neutral-900)]">
               {message.template.name}
             </p>
           </div>
@@ -385,7 +385,7 @@ function MessageBlock({
             <button
               type="button"
               onClick={onRemove}
-              className="inline-flex items-center gap-1 rounded-md bg-[#FDECEC] px-2.5 py-1.5 text-[13px] font-semibold text-[#E53935] transition-colors hover:bg-[#FAD4D4]"
+              className="inline-flex items-center gap-1 rounded-md bg-[var(--sx-danger-50)] px-2.5 py-1.5 text-[13px] font-semibold text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
             >
               <X className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
               Remove
@@ -394,16 +394,16 @@ function MessageBlock({
               triggerLabel={`Actions for ${message.template.name}`}
               side="left"
               items={menuItems}
-              triggerClassName="text-[#6B6B80]"
+              triggerClassName="text-[var(--sx-neutral-600)]"
             />
           </div>
         </div>
 
-        <div className="mt-4 border-t border-[#ECEAF3] px-4 pt-4 pb-4 sm:px-5 sm:pb-5">
-          <p className="text-sm font-bold text-[#1A1A2E]">
+        <div className="mt-4 border-t border-[var(--sx-neutral-100)] px-4 pt-4 pb-4 sm:px-5 sm:pb-5">
+          <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
             {message.template.subject}
           </p>
-          <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#4A4A5C]">
+          <div className="mt-3 space-y-3 text-sm leading-relaxed text-[var(--sx-neutral-700)]">
             {previewBody.map((paragraph, index) => (
               <p key={`${message.id}-p-${index}`}>{paragraph}</p>
             ))}
@@ -413,7 +413,7 @@ function MessageBlock({
               <button
                 type="button"
                 onClick={onToggleExpanded}
-                className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+                className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
               >
                 {message.expanded ? 'Show Less' : 'Show More'}
                 {message.expanded ? (
@@ -447,31 +447,31 @@ function SequenceConnector({
 }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="h-4 w-px bg-[#D5D2E2]" aria-hidden="true" />
+      <div className="h-4 w-px bg-[var(--sx-neutral-300)]" aria-hidden="true" />
       <button
         type="button"
         onClick={onAdd}
         aria-label="Create rule"
-        className="inline-flex size-8 items-center justify-center rounded-md border border-[#D5D2E2] bg-white text-[#2D2061] shadow-sm transition-colors hover:bg-[#F7F6FB]"
+        className="inline-flex size-8 items-center justify-center rounded-md border border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] shadow-sm transition-colors hover:bg-[var(--sx-neutral-50)]"
       >
         <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
       </button>
       {showCompleted ? (
         <>
           <ChevronDown
-            className="mt-1 size-4 text-[#A0A0B2]"
+            className="mt-1 size-4 text-[var(--sx-neutral-400)]"
             strokeWidth={2}
             aria-hidden="true"
           />
-          <span className="mt-1 inline-flex size-8 items-center justify-center rounded-md border border-[#D5D2E2] bg-[#EEF2FF] text-[#2D2061]">
+          <span className="mt-1 inline-flex size-8 items-center justify-center rounded-md border border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]">
             <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
           </span>
-          <p className="mt-1.5 text-[13px] font-medium text-[#8B8B9E]">
+          <p className="mt-1.5 text-[13px] font-medium text-[var(--sx-neutral-500)]">
             Completed
           </p>
         </>
       ) : (
-        <div className="h-4 w-px bg-[#D5D2E2]" aria-hidden="true" />
+        <div className="h-4 w-px bg-[var(--sx-neutral-300)]" aria-hidden="true" />
       )}
     </div>
   )

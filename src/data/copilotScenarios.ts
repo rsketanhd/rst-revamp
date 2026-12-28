@@ -2018,13 +2018,13 @@ function masterRecruitmentDashboardContent(): CopilotBotContent {
     {
       key: 'experienced',
       label: 'Experienced',
-      color: '#2A9D8F',
+      color: '#2e9e6b',
       fillColor: 'rgba(42, 157, 143, 0.12)',
     },
     {
       key: 'fresh',
       label: 'Fresh Graduate',
-      color: '#C4784A',
+      color: '#8f5d00',
       fillColor: 'rgba(196, 120, 74, 0.14)',
     },
   ]
@@ -2070,13 +2070,13 @@ function masterRecruitmentDashboardContent(): CopilotBotContent {
             {
               key: 'linkedin',
               label: 'LinkedIn',
-              color: '#2A9D8F',
+              color: '#2e9e6b',
               fillColor: 'rgba(42, 157, 143, 0.12)',
             },
             {
               key: 'referral',
               label: 'Referral',
-              color: '#C4784A',
+              color: '#8f5d00',
               fillColor: 'rgba(196, 120, 74, 0.14)',
             },
           ],
@@ -2101,13 +2101,13 @@ function masterRecruitmentDashboardContent(): CopilotBotContent {
             {
               key: 'engineering',
               label: 'Engineering',
-              color: '#2A9D8F',
+              color: '#2e9e6b',
               fillColor: 'rgba(42, 157, 143, 0.12)',
             },
             {
               key: 'design',
               label: 'Design',
-              color: '#C4784A',
+              color: '#8f5d00',
               fillColor: 'rgba(196, 120, 74, 0.14)',
             },
           ],
@@ -2132,13 +2132,13 @@ function masterRecruitmentDashboardContent(): CopilotBotContent {
             {
               key: 'fulltime',
               label: 'Full-time',
-              color: '#2A9D8F',
+              color: '#2e9e6b',
               fillColor: 'rgba(42, 157, 143, 0.12)',
             },
             {
               key: 'contract',
               label: 'Contract',
-              color: '#C4784A',
+              color: '#8f5d00',
               fillColor: 'rgba(196, 120, 74, 0.14)',
             },
           ],

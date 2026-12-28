@@ -48,28 +48,28 @@ export const APPLICANT_STATUS_META: Record<
 > = {
   new: {
     label: 'New',
-    className: 'bg-[#E3F0FF] text-[#1A6FD0]',
-    dotClassName: 'bg-[#1A6FD0]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
+    dotClassName: 'bg-[var(--sx-info-500)]',
   },
   sendMail: {
     label: 'Send Mail',
-    className: 'bg-[#FFF0E0] text-[#D97706]',
-    dotClassName: 'bg-[#D97706]',
+    className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-500)]',
+    dotClassName: 'bg-[var(--sx-warning-500)]',
   },
   interviewReady: {
     label: 'Interview Ready',
-    className: 'bg-[#E7F8ED] text-[#15803D]',
-    dotClassName: 'bg-[#15803D]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+    dotClassName: 'bg-[var(--sx-success-600)]',
   },
   videoInterview: {
     label: 'Video Interview Scheduled',
-    className: 'bg-[#E0F7F5] text-[#0D9488]',
-    dotClassName: 'bg-[#0D9488]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-500)]',
+    dotClassName: 'bg-[var(--sx-success-500)]',
   },
   clientEndorsement: {
     label: 'Client Endorsement',
-    className: 'bg-[#EDE8F8] text-[#5B4B9E]',
-    dotClassName: 'bg-[#5B4B9E]',
+    className: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+    dotClassName: 'bg-[var(--sx-primary-700)]',
   },
 }
 

@@ -66,7 +66,7 @@ export function CompanyBrandingPanel() {
         footer={
           <Button
             type="button"
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             onClick={() => console.info('purchase seats')}
           >
             Purchase Seats
@@ -101,7 +101,7 @@ export function CompanyBrandingPanel() {
             value={domainHost}
             onChange={setDomainHost}
           />
-          <p className="mt-2 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Note: Setting a custom domain requires your network administrator to
             map the CNAME resource records over DNS.
           </p>
@@ -118,7 +118,7 @@ export function CompanyBrandingPanel() {
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
           />
-          <p className="mt-2 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             The selected language governs AI powered scribing alerts, dashboard
             navigation tables, and default client side notification templates.
           </p>
@@ -131,7 +131,7 @@ export function CompanyBrandingPanel() {
         footer={
           <Button
             type="button"
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             onClick={() =>
               console.info('save branding', {
                 logoName,
@@ -225,7 +225,7 @@ export function CompanyBrandingPanel() {
         footer={
           <Button
             type="button"
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             onClick={() =>
               console.info('save theme', { gradientStart, gradientStop })
             }
@@ -247,21 +247,21 @@ export function CompanyBrandingPanel() {
               onChange={setGradientStop}
             />
           </div>
-          <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-[#6B6B80]">
+          <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
             <li>
-              <span className="font-semibold text-[#2D2061]">
+              <span className="font-semibold text-[var(--sx-neutral-900)]">
                 Gradient Start Color
               </span>{' '}
               — primary brand gradient beginning for headers and CTA accents.
             </li>
             <li>
-              <span className="font-semibold text-[#2D2061]">
+              <span className="font-semibold text-[var(--sx-neutral-900)]">
                 Gradient Stop Color
               </span>{' '}
               — secondary blend color used across cards and marketing surfaces.
             </li>
             <li>
-              <span className="font-semibold text-[#2D2061]">UI Cohesion</span>{' '}
+              <span className="font-semibold text-[var(--sx-neutral-900)]">UI Cohesion</span>{' '}
               — keep start/stop within the same family for accessible contrast.
             </li>
           </ul>
@@ -275,8 +275,8 @@ export function CompanyBrandingPanel() {
             className={cn(
               'flex cursor-pointer flex-col gap-3 rounded-lg border bg-white p-4 transition-colors',
               vacancyMode === 'generated'
-                ? 'border-[#2D2061]'
-                : 'border-[#E5E7EB] hover:border-[#2D2061]/40',
+                ? 'border-[var(--sx-neutral-900)]'
+                : 'border-[var(--sx-neutral-200)] hover:border-[var(--sx-neutral-900)]/40',
             )}
           >
             <span className="inline-flex items-start gap-2.5">
@@ -285,9 +285,9 @@ export function CompanyBrandingPanel() {
                 name="vacancy-mode"
                 checked={vacancyMode === 'generated'}
                 onChange={() => setVacancyMode('generated')}
-                className="mt-0.5 size-4 accent-[#2D2061]"
+                className="mt-0.5 size-4 accent-[var(--sx-neutral-900)]"
               />
-              <span className="text-sm leading-relaxed text-[#2A2740]">
+              <span className="text-sm leading-relaxed text-[var(--sx-neutral-900)]">
                 We&apos;ve generated a vacancy page for you for free. You will
                 receive applications via your email.
               </span>
@@ -298,16 +298,16 @@ export function CompanyBrandingPanel() {
                   type="text"
                   readOnly
                   value={vacancyUrl}
-                  className="h-11 w-full rounded-md border border-[#E5E7EB] bg-white py-0 pl-3 pr-11 text-sm text-[#2D2061] outline-none"
+                  className="h-11 w-full rounded-md border border-[var(--sx-neutral-200)] bg-white py-0 pl-3 pr-11 text-sm text-[var(--sx-neutral-900)] outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleCopyVacancy}
                   aria-label={copied ? 'Copied' : 'Copy vacancy URL'}
-                  className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F2F1F6]"
+                  className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-100)]"
                 >
                   {copied ? (
-                    <Check className="size-4 text-[#15803D]" strokeWidth={2} />
+                    <Check className="size-4 text-[var(--sx-success-600)]" strokeWidth={2} />
                   ) : (
                     <Copy className="size-4" strokeWidth={1.75} />
                   )}
@@ -320,8 +320,8 @@ export function CompanyBrandingPanel() {
             className={cn(
               'flex cursor-pointer items-start gap-2.5 rounded-lg border bg-white p-4 transition-colors',
               vacancyMode === 'own'
-                ? 'border-[#2D2061]'
-                : 'border-[#E5E7EB] hover:border-[#2D2061]/40',
+                ? 'border-[var(--sx-neutral-900)]'
+                : 'border-[var(--sx-neutral-200)] hover:border-[var(--sx-neutral-900)]/40',
             )}
           >
             <input
@@ -329,9 +329,9 @@ export function CompanyBrandingPanel() {
               name="vacancy-mode"
               checked={vacancyMode === 'own'}
               onChange={() => setVacancyMode('own')}
-              className="mt-0.5 size-4 accent-[#2D2061]"
+              className="mt-0.5 size-4 accent-[var(--sx-neutral-900)]"
             />
-            <span className="text-sm leading-relaxed text-[#2A2740]">
+            <span className="text-sm leading-relaxed text-[var(--sx-neutral-900)]">
               I will use my own vacancy page for publishing.
             </span>
           </label>
@@ -344,8 +344,8 @@ export function CompanyBrandingPanel() {
 function DetailField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-1 text-sm font-semibold text-[#1A1A2E]">{value}</dd>
+      <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">{value}</dd>
     </div>
   )
 }
@@ -366,16 +366,16 @@ function PrefixedUrlField({
   const id = useId()
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-[#2D2061]">
+      <label htmlFor={id} className="text-xs font-medium text-[var(--sx-neutral-900)]">
         {label}
         {requiredMark ? (
-          <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+          <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
             *
           </span>
         ) : null}
       </label>
-      <div className="flex h-11 overflow-hidden rounded-md border border-[#ddd9e8] bg-white focus-within:border-[#2D2061] focus-within:ring-2 focus-within:ring-[#2D2061]/10">
-        <span className="inline-flex shrink-0 items-center border-r border-[#E5E7EB] bg-[#F3F2F7] px-3 text-sm font-medium text-[#6B6B80]">
+      <div className="flex h-11 overflow-hidden rounded-md border border-[var(--sx-neutral-300)] bg-white focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10">
+        <span className="inline-flex shrink-0 items-center border-r border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-100)] px-3 text-sm font-medium text-[var(--sx-neutral-600)]">
           {prefix}
         </span>
         <input
@@ -383,7 +383,7 @@ function PrefixedUrlField({
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="min-w-0 flex-1 border-0 bg-white px-3 text-sm text-[#2D2061] outline-none"
+          className="min-w-0 flex-1 border-0 bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none"
         />
       </div>
     </div>
@@ -407,8 +407,8 @@ function FileUploadCard({
 }) {
   const id = useId()
   return (
-    <div className="rounded-lg border border-dashed border-[#C8C5D6] bg-white p-4">
-      <p className="text-xs font-semibold text-[#2D2061]">{label}</p>
+    <div className="rounded-lg border border-dashed border-[var(--sx-neutral-300)] bg-white p-4">
+      <p className="text-xs font-semibold text-[var(--sx-neutral-900)]">{label}</p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <input
           ref={inputRef}
@@ -425,16 +425,16 @@ function FileUploadCard({
           type="button"
           variant="outline"
           size="sm"
-          className="!h-9 !rounded-md border-[#2D2061] text-[#2D2061]"
+          className="!h-9 !rounded-md border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)]"
           onClick={() => inputRef.current?.click()}
         >
           Choose File
         </Button>
-        <span className="min-w-0 truncate text-sm text-[#6B6B80]">
+        <span className="min-w-0 truncate text-sm text-[var(--sx-neutral-600)]">
           {fileName || 'No file chosen'}
         </span>
       </div>
-      <ul className="mt-3 list-disc space-y-0.5 pl-4 text-[11px] leading-relaxed text-[#8B8B9E]">
+      <ul className="mt-3 list-disc space-y-0.5 pl-4 text-[11px] leading-relaxed text-[var(--sx-neutral-500)]">
         {notes.map((note) => (
           <li key={note}>{note}</li>
         ))}
@@ -457,11 +457,11 @@ function SocialUrlField({
   const id = useId()
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-[#2D2061]">
+      <label htmlFor={id} className="text-xs font-medium text-[var(--sx-neutral-900)]">
         {label}
       </label>
-      <div className="flex h-11 overflow-hidden rounded-md border border-[#ddd9e8] bg-white focus-within:border-[#2D2061] focus-within:ring-2 focus-within:ring-[#2D2061]/10">
-        <span className="inline-flex w-11 shrink-0 items-center justify-center border-r border-[#E5E7EB] bg-[#FAFAFC]">
+      <div className="flex h-11 overflow-hidden rounded-md border border-[var(--sx-neutral-300)] bg-white focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10">
+        <span className="inline-flex w-11 shrink-0 items-center justify-center border-r border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]">
           {icon}
         </span>
         <input
@@ -469,7 +469,7 @@ function SocialUrlField({
           type="url"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="min-w-0 flex-1 border-0 bg-white px-3 text-sm text-[#2D2061] outline-none"
+          className="min-w-0 flex-1 border-0 bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none"
         />
       </div>
     </div>
@@ -488,13 +488,13 @@ function ColorField({
   const id = useId()
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-[#2D2061]">
+      <label htmlFor={id} className="text-xs font-medium text-[var(--sx-neutral-900)]">
         {label}
       </label>
-      <div className="flex h-11 items-stretch overflow-hidden rounded-md border border-[#ddd9e8] bg-white focus-within:border-[#2D2061] focus-within:ring-2 focus-within:ring-[#2D2061]/10">
-        <label className="relative inline-flex w-11 shrink-0 cursor-pointer items-center justify-center border-r border-[#E5E7EB]">
+      <div className="flex h-11 items-stretch overflow-hidden rounded-md border border-[var(--sx-neutral-300)] bg-white focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10">
+        <label className="relative inline-flex w-11 shrink-0 cursor-pointer items-center justify-center border-r border-[var(--sx-neutral-200)]">
           <span
-            className="size-7 rounded border border-[#E5E7EB]"
+            className="size-7 rounded border border-[var(--sx-neutral-200)]"
             style={{ backgroundColor: value }}
             aria-hidden="true"
           />
@@ -511,7 +511,7 @@ function ColorField({
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="min-w-0 flex-1 border-0 bg-white px-3 font-mono text-sm uppercase text-[#2D2061] outline-none"
+          className="min-w-0 flex-1 border-0 bg-white px-3 font-mono text-sm uppercase text-[var(--sx-neutral-900)] outline-none"
           spellCheck={false}
         />
       </div>
@@ -541,7 +541,7 @@ function BrandIconX() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="size-3.5 text-[#0F1419]"
+      className="size-3.5 text-[var(--sx-neutral-900)]"
       aria-hidden="true"
     >
       <path

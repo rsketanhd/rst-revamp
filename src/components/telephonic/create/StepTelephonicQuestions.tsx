@@ -101,19 +101,19 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
 
   return (
     <div className="flex flex-col gap-5 pb-4">
-      <div className="border-b border-[#eceaf3] pb-3">
-        <h2 className="text-lg font-bold text-[#2D2061]">Questions</h2>
-        <p className="mt-0.5 text-sm text-[#8B8B9E]">
+      <div className="border-b border-[var(--sx-neutral-100)] pb-3">
+        <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Questions</h2>
+        <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
           What the agent says first, the questions it asks in order, and what it
           says last.
         </p>
       </div>
 
-      <div className="flex flex-col gap-2 rounded-lg border border-[#D4DCF0] bg-[#EEF2FA] px-3.5 py-2.5 sm:flex-row sm:items-center sm:gap-3">
-        <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-[#2D2061]/30 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#2D2061]">
+      <div className="flex flex-col gap-2 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3.5 py-2.5 sm:flex-row sm:items-center sm:gap-3">
+        <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-[var(--sx-neutral-900)]/30 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sx-neutral-900)]">
           {kindLabel}
         </span>
-        <p className="text-xs leading-snug text-[#3B4BA8]">
+        <p className="text-xs leading-snug text-[var(--sx-primary-600)]">
           {TELEPHONIC_KIND_BANNER[value.kind]}
         </p>
       </div>
@@ -130,10 +130,10 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
       <section className="flex flex-col gap-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <h3 className="text-sm font-bold text-[#2D2061]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
               {kindLabel} Questions ({count}/{MAX_TELEPHONIC_QUESTIONS})
             </h3>
-            <p className="mt-0.5 text-xs text-[#6B6B80]">
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-600)]">
               Each question must be answerable with yes or no. Put any threshold
               or location into the wording, e.g. “Is your notice period 60 days
               or less?”.
@@ -145,7 +145,7 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
               size="sm"
               disabled={atLimit}
               onClick={() => setSuggestOpen(true)}
-              className="!h-8 gap-1.5 !rounded-md !bg-[#7C3AED] px-3 text-xs font-semibold text-white hover:!bg-[#6D28D9]"
+              className="!h-8 gap-1.5 !rounded-md !bg-[var(--sx-primary-600)] px-3 text-xs font-semibold text-white hover:!bg-[var(--sx-primary-700)]"
             >
               <Sparkles className="size-3.5" strokeWidth={2} aria-hidden="true" />
               Suggest from a Job
@@ -156,7 +156,7 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
               variant="outline"
               disabled={atLimit}
               onClick={addQuestion}
-              className="!h-8 gap-1 !rounded-md border-[#2D2061]/40 px-3 text-xs font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-8 gap-1 !rounded-md border-[var(--sx-neutral-900)]/40 px-3 text-xs font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               <Plus className="size-3.5" strokeWidth={2} aria-hidden="true" />
               Add Questions
@@ -165,7 +165,7 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
         </div>
 
         {isAssessment ? (
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#2D2061]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--sx-neutral-900)]">
             <label htmlFor="telephonic-pass-mark" className="font-medium">
               Pass Mark
             </label>
@@ -178,9 +178,9 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
               onChange={(e) =>
                 onChange({ passMark: Math.max(1, Number(e.target.value) || 1) })
               }
-              className="h-8 w-20 rounded-md border border-[#ddd9e8] bg-white px-2.5 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-8 w-20 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
             />
-            <span className="text-[#8B8B9E]">
+            <span className="text-[var(--sx-neutral-500)]">
               out of {totalPoints} {totalPoints === 1 ? 'point' : 'points'}
             </span>
           </div>
@@ -190,16 +190,16 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
           <div
             className={
               showErrors
-                ? 'rounded-lg border border-dashed border-[#E53935] px-6 py-8 text-center'
-                : 'rounded-lg border border-dashed border-[#ddd9e8] px-6 py-8 text-center'
+                ? 'rounded-lg border border-dashed border-[var(--sx-danger-500)] px-6 py-8 text-center'
+                : 'rounded-lg border border-dashed border-[var(--sx-neutral-300)] px-6 py-8 text-center'
             }
           >
-            <p className="text-sm font-semibold text-[#2D2061]">No questions yet</p>
-            <p className="mt-1 text-xs text-[#8B8B9E]">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">No questions yet</p>
+            <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">
               Add a question or let us suggest some from a job.
             </p>
             {showErrors ? (
-              <p className="mt-2 text-xs text-[#E53935]">
+              <p className="mt-2 text-xs text-[var(--sx-danger-500)]">
                 Add at least one question to continue.
               </p>
             ) : null}
@@ -244,7 +244,7 @@ export function StepTelephonicQuestions({ value, onChange, showErrors }: Props) 
         title="Suggest from a Job"
         className="max-w-md"
       >
-        <p className="mb-4 text-sm text-[#6B6B80]">
+        <p className="mb-4 text-sm text-[var(--sx-neutral-600)]">
           Pick a job and we'll add yes / no questions based on its location and
           requirements. You can edit them afterwards.
         </p>

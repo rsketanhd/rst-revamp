@@ -16,11 +16,12 @@ import {
   DataTableTd,
   DataTableTh,
   toast,
+  MetricCard,
 } from '../../ui'
 
 const TOAST_TITLE = 'Campaigns'
 const cardClass =
-  'rounded-xl border border-[#E4E1EE] bg-white p-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:p-5'
+  'rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:p-5'
 
 export type CampaignDetailPerformanceTabProps = {
   detail: CampaignDetail
@@ -56,40 +57,34 @@ export function CampaignDetailPerformanceTab({
           onClick={() =>
             toast.success('CSV export coming soon.', { title: TOAST_TITLE })
           }
-          className="!h-9 !rounded-md !border-[#D5D2E2] !px-3.5 !text-[13px] !font-semibold !text-[#2D2061]"
+          className="!h-9 !rounded-md !border-[var(--sx-neutral-300)] !px-3.5 !text-[13px] !font-semibold !text-[var(--sx-neutral-900)]"
         >
           Export CSV
         </Button>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
         {detail.performanceMetrics.map((metric) => (
-          <div
+          <MetricCard
             key={metric.id}
-            className="rounded-xl bg-[#F5F4F9] px-3 py-3 text-center"
-          >
-            <p className="text-[10px] font-semibold tracking-[0.06em] text-[#8B8B9E]">
-              {metric.label}
-            </p>
-            <p className="mt-1 text-xl font-bold tabular-nums text-[#2D2061]">
-              {metric.value.toLocaleString()}
-            </p>
-          </div>
+            label={metric.label}
+            value={metric.value.toLocaleString()}
+          />
         ))}
       </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <section className={cardClass}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[#2D2061]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
               Engagement Funnel
             </h3>
-            <label className="inline-flex items-center gap-1.5 text-xs text-[#8B8B9E]">
+            <label className="inline-flex items-center gap-1.5 text-xs text-[var(--sx-neutral-500)]">
               Activity Period:
               <select
                 value={activityPeriod}
                 onChange={(event) => setActivityPeriod(event.target.value)}
-                className="h-8 rounded-md border border-[#D5D2E2] bg-white px-2 text-xs font-semibold text-[#2D2061]"
+                className="h-8 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2 text-xs font-semibold text-[var(--sx-neutral-900)]"
               >
                 <option value="All">All</option>
                 <option value="7d">Last 7 days</option>
@@ -109,15 +104,15 @@ export function CampaignDetailPerformanceTab({
 
         <section className={cardClass}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[#2D2061]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
               Performance Trend
             </h3>
-            <label className="inline-flex items-center gap-1.5 text-xs text-[#8B8B9E]">
+            <label className="inline-flex items-center gap-1.5 text-xs text-[var(--sx-neutral-500)]">
               Message:
               <select
                 value={trendMessageId}
                 onChange={(event) => setTrendMessageId(event.target.value)}
-                className="h-8 rounded-md border border-[#D5D2E2] bg-white px-2 text-xs font-semibold text-[#2D2061]"
+                className="h-8 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2 text-xs font-semibold text-[var(--sx-neutral-900)]"
               >
                 {detail.funnels.map((funnel) => (
                   <option key={funnel.id} value={funnel.id}>
@@ -132,20 +127,20 @@ export function CampaignDetailPerformanceTab({
             hoverIndex={hoverIndex}
             onHover={setHoverIndex}
           />
-          <div className="mt-3 flex flex-wrap gap-3 text-[11px] font-medium text-[#5B6178]">
-            <LegendDot color="#22C55E" label="Delivery Rate" />
-            <LegendDot color="#EAB308" label="Open Rate" />
-            <LegendDot color="#8B5CF6" label="Click Rate" />
-            <LegendDot color="#F43F5E" label="Reply Rate" />
+          <div className="mt-3 flex flex-wrap gap-3 text-[11px] font-medium text-[var(--sx-neutral-600)]">
+            <LegendDot color="#2e9e6b" label="Delivery Rate" />
+            <LegendDot color="#f2b544" label="Open Rate" />
+            <LegendDot color="#e4472b" label="Click Rate" />
+            <LegendDot color="#c9294b" label="Reply Rate" />
           </div>
         </section>
       </div>
 
       <section className="flex flex-col gap-3">
-        <h3 className="text-sm font-bold text-[#2D2061]">Candidate Activity</h3>
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Candidate Activity</h3>
         <div className="relative min-w-0">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -155,10 +150,10 @@ export function CampaignDetailPerformanceTab({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Type here to search"
             aria-label="Search candidates"
-            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pl-11 pr-12 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <span
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sx-info-500)]"
             aria-hidden="true"
           >
             <Send className="size-4" strokeWidth={1.75} />
@@ -190,7 +185,7 @@ export function CampaignDetailPerformanceTab({
                         title: TOAST_TITLE,
                       })
                     }
-                    className="text-sm font-semibold text-[#2D2061] underline-offset-2 hover:underline"
+                    className="text-sm font-semibold text-[var(--sx-neutral-900)] underline-offset-2 hover:underline"
                   >
                     Message History
                   </button>
@@ -225,12 +220,12 @@ function LegendDot({ color, label }: { color: string; label: string }) {
 function FunnelBridge({ percent, label }: { percent: string; label: string }) {
   return (
     <div className="flex shrink-0 flex-col items-center justify-center px-1 text-center">
-      <p className="text-lg font-bold tabular-nums text-[#2D2061]">{percent}</p>
+      <p className="text-lg font-bold tabular-nums text-[var(--sx-neutral-900)]">{percent}</p>
       <svg
         width="36"
         height="14"
         viewBox="0 0 36 14"
-        className="my-1 text-[#9CA3AF]"
+        className="my-1 text-[var(--sx-neutral-400)]"
         aria-hidden="true"
       >
         <path
@@ -242,7 +237,7 @@ function FunnelBridge({ percent, label }: { percent: string; label: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      <p className="max-w-[6.5rem] text-[11px] font-medium leading-snug text-[#5B6178]">
+      <p className="max-w-[6.5rem] text-[11px] font-medium leading-snug text-[var(--sx-neutral-600)]">
         {label}
       </p>
     </div>
@@ -263,7 +258,7 @@ function FunnelColumn({ funnel }: { funnel?: CampaignFunnelMessage }) {
 
   return (
     <div className="flex w-full max-w-[14.5rem] flex-col items-center">
-      <p className="mb-3 text-center text-sm font-bold text-[#2D2061]">
+      <p className="mb-3 text-center text-sm font-bold text-[var(--sx-neutral-900)]">
         {funnel.label}
       </p>
       <svg
@@ -353,10 +348,10 @@ function PerformanceTrendChart({
   }
 
   const series = [
-    { key: 'deliveryRate' as const, color: '#22C55E', label: 'Delivery Rate' },
-    { key: 'openRate' as const, color: '#EAB308', label: 'Open Rate' },
-    { key: 'clickRate' as const, color: '#8B5CF6', label: 'Click Rate' },
-    { key: 'replyRate' as const, color: '#F43F5E', label: 'Reply Rate' },
+    { key: 'deliveryRate' as const, color: '#2e9e6b', label: 'Delivery Rate' },
+    { key: 'openRate' as const, color: '#f2b544', label: 'Open Rate' },
+    { key: 'clickRate' as const, color: '#e4472b', label: 'Click Rate' },
+    { key: 'replyRate' as const, color: '#c9294b', label: 'Reply Rate' },
   ]
 
   const active = hoverIndex != null ? points[hoverIndex] : null
@@ -378,14 +373,14 @@ function PerformanceTrendChart({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#ECEAF3"
+                stroke="#f6f1e7"
                 strokeWidth={1}
               />
               <text
                 x={pad.left - 8}
                 y={y + 3}
                 textAnchor="end"
-                fill="#9B97AE"
+                fill="#9a9388"
                 style={{ fontSize: 9 }}
               >
                 {tick}%
@@ -423,7 +418,7 @@ function PerformanceTrendChart({
                 x={x}
                 y={height - 10}
                 textAnchor="middle"
-                fill="#9B97AE"
+                fill="#9a9388"
                 style={{ fontSize: 8 }}
               >
                 {point.label.replace(/ 20\d{2}$/, '')}
@@ -438,7 +433,7 @@ function PerformanceTrendChart({
             x2={xFor(hoverIndex)}
             y1={pad.top}
             y2={pad.top + innerH}
-            stroke="#C9C4D8"
+            stroke="#ded2be"
             strokeDasharray="4 3"
           />
         ) : null}
@@ -446,13 +441,13 @@ function PerformanceTrendChart({
 
       {active && hoverIndex != null ? (
         <div
-          className="pointer-events-none absolute z-10 min-w-[9.5rem] rounded-lg bg-[#1F1A33] px-3 py-2 text-[11px] text-white shadow-lg"
+          className="pointer-events-none absolute z-10 min-w-[9.5rem] rounded-lg bg-[var(--sx-neutral-900)] px-3 py-2 text-[11px] text-white shadow-lg"
           style={{
             left: `clamp(0px, calc(${(hoverIndex / Math.max(points.length - 1, 1)) * 100}% - 4.75rem), calc(100% - 10rem))`,
             top: 8,
           }}
         >
-          <p className="mb-1 font-semibold text-[#C9C4D8]">{active.label}</p>
+          <p className="mb-1 font-semibold text-[var(--sx-neutral-300)]">{active.label}</p>
           {series.map((item) => (
             <p key={item.key} className="flex justify-between gap-3">
               <span style={{ color: item.color }}>{item.label}</span>

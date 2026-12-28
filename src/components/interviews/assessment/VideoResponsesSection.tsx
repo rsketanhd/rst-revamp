@@ -46,7 +46,7 @@ function QuestionNavButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="grid size-8 place-items-center rounded-md border border-[#E0DDEA] bg-white text-[#2D2061] hover:bg-[#F7F6FA] disabled:cursor-not-allowed disabled:opacity-40"
+      className="grid size-8 place-items-center rounded-md border border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>
@@ -258,7 +258,7 @@ export function VideoResponsesSection({
 
   if (!active) {
     return (
-      <p className="text-sm text-[#8B8B9E]">No video responses available.</p>
+      <p className="text-sm text-[var(--sx-neutral-500)]">No video responses available.</p>
     )
   }
 
@@ -268,7 +268,7 @@ export function VideoResponsesSection({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-[15px] font-bold text-[#2D2061]">Video Responses</h3>
+        <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">Video Responses</h3>
         <div className="flex flex-wrap items-center gap-3">
           <Checkbox
             id="video-auto-play-next"
@@ -283,12 +283,12 @@ export function VideoResponsesSection({
               )
             }}
             label="Auto-play next"
-            className="!gap-0 [&_label]:items-center [&_label]:gap-2 [&_span]:text-[13px] [&_span]:font-medium [&_span]:text-[#4B4A66] [&_input]:mt-0"
+            className="!gap-0 [&_label]:items-center [&_label]:gap-2 [&_span]:text-[13px] [&_span]:font-medium [&_span]:text-[var(--sx-neutral-700)] [&_input]:mt-0"
           />
           <button
             type="button"
             onClick={handlePlayAll}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#2D2061] px-3.5 text-[12px] font-semibold text-white hover:bg-[#241A52]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--sx-action)] px-3.5 text-[12px] font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             <Play
               className="size-3.5 translate-x-px"
@@ -299,10 +299,10 @@ export function VideoResponsesSection({
             Play All · {playAllDuration}
           </button>
           <span
-            className="hidden h-5 w-px bg-[#E0DDEA] sm:block"
+            className="hidden h-5 w-px bg-[var(--sx-neutral-200)] sm:block"
             aria-hidden="true"
           />
-          <span className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E0DDEA] bg-white px-3.5 text-[12px] font-medium text-[#4B4A66]">
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--sx-neutral-200)] bg-white px-3.5 text-[12px] font-medium text-[var(--sx-neutral-700)]">
             <Clock3 className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
             Interview Duration: {durationLabel}
           </span>
@@ -314,7 +314,7 @@ export function VideoResponsesSection({
                 title: 'Download Transcript',
               })
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#2D2061] bg-white px-3.5 text-[12px] font-semibold text-[#2D2061] hover:bg-[#F7F6FA]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--sx-neutral-900)] bg-white px-3.5 text-[12px] font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             <FileText
               className="size-3.5"
@@ -343,8 +343,8 @@ export function VideoResponsesSection({
                   className={cn(
                     'flex w-full items-center gap-2.5 rounded-lg border px-3 py-3 text-left transition-colors',
                     selected
-                      ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                      : 'border-[#E8E6F0] bg-white text-[#1F1D4F] hover:border-[#C8C5D6]',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                      : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-300)]',
                   )}
                 >
                   <span
@@ -352,7 +352,7 @@ export function VideoResponsesSection({
                       'grid size-7 shrink-0 place-items-center rounded text-[11px] font-bold',
                       selected
                         ? 'bg-white/20 text-white'
-                        : 'bg-[#2D2061] text-white',
+                        : 'bg-[var(--sx-neutral-900)] text-white',
                     )}
                   >
                     Q{item.number}
@@ -363,7 +363,7 @@ export function VideoResponsesSection({
                   <span
                     className={cn(
                       'inline-flex shrink-0 flex-col items-end gap-1.5 text-[11px] font-semibold',
-                      selected ? 'text-white/85' : 'text-[#8B8B9E]',
+                      selected ? 'text-white/85' : 'text-[var(--sx-neutral-500)]',
                     )}
                   >
                     <span className="inline-flex items-center gap-1">
@@ -375,7 +375,7 @@ export function VideoResponsesSection({
                         'grid size-6 place-items-center rounded-full',
                         selected
                           ? 'bg-white/15 text-white'
-                          : 'bg-[#F0EEF5] text-[#2D2061]',
+                          : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]',
                       )}
                     >
                       <Play
@@ -391,16 +391,16 @@ export function VideoResponsesSection({
           })}
         </ul>
 
-        <div className="min-w-0 overflow-hidden rounded-xl border border-[#E8E6F0] bg-white">
-          <div className="border-b border-[#F0EEF5] p-4 sm:p-5">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white">
+          <div className="border-b border-[var(--sx-neutral-100)] p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-2.5">
-                <p className="text-[13px] leading-relaxed text-[#1F1D4F]">
+                <p className="text-[13px] leading-relaxed text-[var(--sx-neutral-900)]">
                   <span className="font-bold">Que : </span>
                   {active.question}
                 </p>
-                <p className="text-[13px] leading-relaxed text-[#4B4A66]">
-                  <span className="font-bold text-[#1F1D4F]">Ans : </span>
+                <p className="text-[13px] leading-relaxed text-[var(--sx-neutral-700)]">
+                  <span className="font-bold text-[var(--sx-neutral-900)]">Ans : </span>
                   {active.answer}
                 </p>
               </div>
@@ -423,13 +423,13 @@ export function VideoResponsesSection({
             </div>
 
             <div className="mt-3.5 flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-[#F4F5F8] px-2.5 py-1 text-[11px] font-semibold text-[#4B4A66]">
+              <span className="rounded-md bg-[var(--sx-neutral-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-neutral-700)]">
                 Answer : {active.duration}
               </span>
-              <span className="rounded-md bg-[#F4F5F8] px-2.5 py-1 text-[11px] font-semibold text-[#4B4A66]">
+              <span className="rounded-md bg-[var(--sx-neutral-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-neutral-700)]">
                 Retakes : {active.retakes}
               </span>
-              <span className="rounded-md bg-[#FFF1E8] px-2.5 py-1 text-[11px] font-semibold text-[#C2410C]">
+              <span className="rounded-md bg-[var(--sx-neutral-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-warning-600)]">
                 {active.skillTag}
               </span>
             </div>
@@ -437,12 +437,12 @@ export function VideoResponsesSection({
 
           <div
             ref={playerRef}
-            className="relative bg-[#2D2061] text-white"
+            className="relative bg-[var(--sx-neutral-900)] text-white"
           >
             <button
               type="button"
               onClick={() => (isPlaying ? handlePause() : handlePlayCurrent())}
-              className="flex min-h-[14rem] w-full flex-col items-center justify-center gap-2.5 px-4 py-12 transition-colors hover:bg-[#241A52] sm:min-h-[16rem]"
+              className="flex min-h-[14rem] w-full flex-col items-center justify-center gap-2.5 px-4 py-12 transition-colors hover:bg-[var(--sx-neutral-800)] sm:min-h-[16rem]"
             >
               <span className="grid size-12 place-items-center rounded-full border-2 border-white">
                 {isPlaying ? (
@@ -475,7 +475,7 @@ export function VideoResponsesSection({
               ) : null}
             </button>
 
-            <div className="border-t border-white/10 bg-[#241A52] px-3 py-2.5">
+            <div className="border-t border-white/10 bg-[var(--sx-neutral-800)] px-3 py-2.5">
               <button
                 type="button"
                 aria-label="Seek"
@@ -487,7 +487,7 @@ export function VideoResponsesSection({
                 }}
               >
                 <span
-                  className="block h-full rounded-full bg-[#E53935]"
+                  className="block h-full rounded-full bg-[var(--sx-danger-500)]"
                   style={{ width: `${Math.max(progressPercent, 1)}%` }}
                 />
               </button>

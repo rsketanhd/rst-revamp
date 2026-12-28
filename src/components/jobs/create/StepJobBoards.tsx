@@ -155,27 +155,27 @@ export function StepJobBoards({ value, onChange }: Props) {
 
       {/* Sources */}
       <div className="mb-5">
-        <p className="mb-2.5 text-xs font-semibold text-[#2D2061]">Sources</p>
+        <p className="mb-2.5 text-xs font-semibold text-[var(--sx-neutral-900)]">Sources</p>
         <div className="flex flex-wrap items-center gap-6">
           <Checkbox
             label="RS Plus"
             checked={value.rsPlusEnabled}
             onChange={(e) => handleSourceChange('rsPlus', e.target.checked)}
-            className="[&_span]:text-sm [&_span]:font-medium [&_span]:text-[#2D2061]"
+            className="[&_span]:text-sm [&_span]:font-medium [&_span]:text-[var(--sx-neutral-900)]"
           />
           <div className="inline-flex items-center gap-2">
             <Checkbox
               label="LinkedIn"
               checked={value.linkedInEnabled}
               onChange={(e) => handleSourceChange('linkedin', e.target.checked)}
-              className="[&_span]:text-sm [&_span]:font-medium [&_span]:text-[#2D2061]"
+              className="[&_span]:text-sm [&_span]:font-medium [&_span]:text-[var(--sx-neutral-900)]"
             />
             <span
               className={cn(
                 'text-xs font-medium',
                 value.linkedInConnected
-                  ? 'text-[#1B9E4B]'
-                  : 'text-[#E08A00]',
+                  ? 'text-[var(--sx-success-500)]'
+                  : 'text-[var(--sx-warning-500)]',
               )}
             >
               {value.linkedInConnected ? 'Connected' : 'Not Connected'}
@@ -185,8 +185,8 @@ export function StepJobBoards({ value, onChange }: Props) {
       </div>
 
       {!hasAnySource ? (
-        <div className="rounded-xl border border-dashed border-[#E4E3EC] bg-[#FAFAFC] px-5 py-8 text-center">
-          <p className="text-sm text-[#6B6B80]">
+        <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-5 py-8 text-center">
+          <p className="text-sm text-[var(--sx-neutral-600)]">
             Select at least one source to configure job boards.
           </p>
         </div>
@@ -212,7 +212,7 @@ export function StepJobBoards({ value, onChange }: Props) {
             ) : null}
           </div>
 
-          <div className="rounded-b-xl rounded-t-none border border-[#E4E3EC] bg-white p-5 sm:p-6">
+          <div className="rounded-b-xl rounded-t-none border border-[var(--sx-neutral-200)] bg-white p-5 sm:p-6">
             {activeTab === 'rsPlus' && showRsPlus ? (
               <RsPlusFiltersContent
                 value={value}
@@ -280,50 +280,50 @@ function ConnectLinkedInPanel({
       bodyClassName="flex flex-col gap-4"
     >
       {/* How to link */}
-      <section className="rounded-xl border border-[#E4E8EE] bg-[#F4F7FA] p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <div className="mb-3 flex items-center gap-2">
-          <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#2B6CB0] text-white">
+          <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--sx-info-500)] text-white">
             <Info className="size-3" strokeWidth={2.5} aria-hidden="true" />
           </span>
-          <h3 className="text-[11px] font-bold uppercase tracking-wide text-[#1A365D]">
+          <h3 className="text-[11px] font-bold uppercase tracking-wide text-[var(--sx-info-700)]">
             How to Link Your LinkedIn Session
           </h3>
         </div>
 
-        <p className="mb-3 text-sm leading-relaxed text-[#4A5568]">
+        <p className="mb-3 text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           Background indexing crawls LinkedIn using your recruiter session so we
           can push matching applicants into this job pipeline.
         </p>
 
-        <ol className="mb-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#4A5568]">
+        <ol className="mb-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--sx-neutral-700)]">
           <li>
             Open LinkedIn.com and verify you are logged in to your professional
             Recruiter account.
           </li>
           <li>
-            Press <strong className="font-semibold text-[#2D3748]">F12</strong>{' '}
+            Press <strong className="font-semibold text-[var(--sx-neutral-800)]">F12</strong>{' '}
             or right-click and click{' '}
-            <strong className="font-semibold text-[#2D3748]">Inspect</strong>.
+            <strong className="font-semibold text-[var(--sx-neutral-800)]">Inspect</strong>.
           </li>
           <li>
             Under the DevTools tab header list, click{' '}
-            <strong className="font-semibold text-[#2D3748]">Application</strong>{' '}
+            <strong className="font-semibold text-[var(--sx-neutral-800)]">Application</strong>{' '}
             (or{' '}
-            <strong className="font-semibold text-[#2D3748]">Storage</strong> on
+            <strong className="font-semibold text-[var(--sx-neutral-800)]">Storage</strong> on
             Firefox).
           </li>
           <li>
             Expand the{' '}
-            <strong className="font-semibold text-[#2D3748]">Cookies</strong>{' '}
+            <strong className="font-semibold text-[var(--sx-neutral-800)]">Cookies</strong>{' '}
             subsection on the sidebar and click on{' '}
-            <code className="rounded bg-white/80 px-1 text-[12px] text-[#2D3748]">
+            <code className="rounded bg-white/80 px-1 text-[12px] text-[var(--sx-neutral-800)]">
               https://www.linkedin.com
             </code>
             .
           </li>
           <li>
             Search for the registry element called{' '}
-            <code className="rounded bg-white/80 px-1 text-[12px] text-[#2D3748]">
+            <code className="rounded bg-white/80 px-1 text-[12px] text-[var(--sx-neutral-800)]">
               li_at
             </code>{' '}
             and copy its entire string value, then paste it below.
@@ -332,7 +332,7 @@ function ConnectLinkedInPanel({
 
         <label
           htmlFor="linkedin-li-at"
-          className="mb-1.5 block text-xs font-medium text-[#4A5568]"
+          className="mb-1.5 block text-xs font-medium text-[var(--sx-neutral-700)]"
         >
           LinkedIn session cookie (<code className="text-[11px]">li_at</code>)
         </label>
@@ -341,19 +341,19 @@ function ConnectLinkedInPanel({
           type="password"
           autoComplete="off"
           placeholder="Paste li_at cookie value"
-          className="mb-4 h-10 w-full rounded-md border border-[#D0D7E2] bg-white px-3 text-sm text-[#2D3748] outline-none placeholder:text-[#A0AEC0] focus:border-[#2B6CB0] focus:ring-2 focus:ring-[#2B6CB0]/15"
+          className="mb-4 h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-800)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-info-500)] focus:ring-2 focus:ring-[var(--sx-info-500)]/15"
         />
 
-        <div className="rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-3">
-          <p className="text-xs font-semibold text-[#C05621]">
+        <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3">
+          <p className="text-xs font-semibold text-[var(--sx-warning-600)]">
             Auto-Deactivation Warning
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#718096]">
+          <p className="mt-1 text-xs leading-relaxed text-[var(--sx-info-500)]">
             Session tokens typically expire every 30 days. If indexing stops,
             reconnect your profile or contact{' '}
             <a
               href="mailto:heli@recruitmentsmart.com"
-              className="font-medium text-[#2B6CB0] underline-offset-2 hover:underline"
+              className="font-medium text-[var(--sx-info-500)] underline-offset-2 hover:underline"
             >
               heli@recruitmentsmart.com
             </a>
@@ -363,21 +363,21 @@ function ConnectLinkedInPanel({
       </section>
 
       {/* Authorization */}
-      <section className="flex flex-col items-center rounded-xl border border-[#F0E6D8] bg-[#FDFAF2] px-5 py-8 text-center sm:px-8">
+      <section className="flex flex-col items-center rounded-xl border border-[var(--sx-neutral-200)] bg-white px-5 py-8 text-center sm:px-8">
         <span className="mb-4 inline-flex size-11 items-center justify-center rounded-md bg-[#0A66C2] text-white shadow-sm">
           <LinkedInMark className="size-6" />
         </span>
-        <h3 className="text-base font-bold text-[#1A202C] sm:text-lg">
+        <h3 className="text-base font-bold text-[var(--sx-neutral-900)] sm:text-lg">
           Authorization Required for LinkedIn Sourcing
         </h3>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-[#718096]">
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--sx-info-500)]">
           To utilize advanced applicant sourcing filter pipelines directly linked
           to passive professional profiles, authorize your profile identity first.
         </p>
         <Button
           type="button"
           onClick={onAuthorize}
-          className="mt-6 h-11 gap-2 rounded-full !bg-[#0A66C2] px-6 shadow-md hover:!bg-[#004182]"
+          className="mt-6 h-11 gap-2 rounded-full !bg-[#0A66C2] px-6 shadow-md hover:!bg-[var(--sx-info-700)]"
         >
           <LinkedInMark className="size-4" />
           Authorize LinkedIn Profile
@@ -512,14 +512,14 @@ function LinkedInAllFiltersPanel({
           <button
             type="button"
             onClick={handleCancel}
-            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md border border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] transition-colors hover:bg-[#f7f6fb]"
+            className="inline-flex h-10 min-w-[5.5rem] items-center justify-center rounded-md border border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleApply}
-            className="inline-flex h-10 min-w-[6.5rem] items-center justify-center rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#241a52]"
+            className="inline-flex h-10 min-w-[6.5rem] items-center justify-center rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--sx-action-hover)]"
           >
             Apply Now
           </button>
@@ -632,7 +632,7 @@ function LinkedInFilterField({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-xs font-medium text-[#2D2061]">{label}</span>
+      <span className="text-xs font-medium text-[var(--sx-neutral-900)]">{label}</span>
       {children}
     </div>
   )
@@ -654,8 +654,8 @@ function TabButton({
       className={cn(
         'inline-flex rounded-t-md px-4 py-2 text-xs font-semibold tracking-wide transition-colors',
         active
-          ? 'bg-[#2D2061] text-white'
-          : 'border border-b-0 border-[#E4E3EC] bg-[#F2F1F6] text-[#6B6B80] hover:bg-[#ebe9f2] hover:text-[#2D2061]',
+          ? 'bg-[var(--sx-neutral-900)] text-white'
+          : 'border border-b-0 border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-200)] hover:text-[var(--sx-neutral-900)]',
       )}
     >
       {children}
@@ -704,45 +704,45 @@ function LinkedInFiltersContent({
     return (
       <div className="flex flex-col gap-3">
         {/* Connected profile bar — light lavender per design */}
-        <div className="flex flex-col gap-3 rounded-md border border-[#E4E3EC] bg-[#F0F1F8] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
+        <div className="flex flex-col gap-3 rounded-md border border-[var(--sx-neutral-200)] bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span
-              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#2D2061] text-sm font-semibold text-white"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-sm font-semibold text-white"
               aria-hidden="true"
             >
               SJ
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-[#2D2061]">
+              <p className="truncate text-sm font-bold text-[var(--sx-neutral-900)]">
                 Sarah Johnson
               </p>
-              <p className="truncate text-xs text-[#6B6B80]">
+              <p className="truncate text-xs text-[var(--sx-neutral-600)]">
                 Lead IT Recruiter & Talent Specialist
               </p>
-              <p className="mt-0.5 truncate text-xs font-medium text-[#1AA6B5]">
+              <p className="mt-0.5 truncate text-xs font-medium text-[var(--sx-success-500)]">
                 Last Synced : {value.linkedInLastSynced || '—'}
               </p>
             </div>
           </div>
           <button
             type="button"
-            className="inline-flex h-8 shrink-0 items-center justify-center self-start rounded-full border border-[#C9C3E8] bg-[#E8E4F5] px-4 text-[11px] font-bold uppercase tracking-wide text-[#5B4B9E] transition-colors hover:bg-[#ddd7f0] sm:self-center"
+            className="inline-flex h-8 shrink-0 items-center justify-center self-start rounded-full border border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-200)] px-4 text-[11px] font-bold uppercase tracking-wide text-[var(--sx-primary-600)] transition-colors hover:bg-[var(--sx-neutral-300)] sm:self-center"
           >
             LinkedIn Classic
           </button>
         </div>
 
         {/* Filters */}
-        <div className="rounded-xl border border-[#E4E3EC] bg-white p-4 sm:p-5">
+        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-[15px] font-bold text-[#2D2061]">
+            <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">
               LinkedIn Filters
             </h3>
             <FilterCtaButton
               label="More Filters"
               count={countLinkedInAllFilters(value.linkedInAllFilters)}
               onClick={() => setAllFiltersOpen(true)}
-              className="!h-8 !rounded-md !border-[#D5D2E2] !px-3 !text-xs !font-medium !shadow-none hover:!border-[#2D2061]/40"
+              className="!h-8 !rounded-md !border-[var(--sx-neutral-300)] !px-3 !text-xs !font-medium !shadow-none hover:!border-[var(--sx-neutral-900)]/40"
             />
           </div>
 
@@ -778,7 +778,7 @@ function LinkedInFiltersContent({
             <Button
               type="button"
               onClick={runSearch}
-              className="h-11 min-w-[5.5rem] !bg-[#2D2061] hover:!bg-[#241a52] sm:w-full xl:w-auto"
+              className="h-11 min-w-[5.5rem] !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)] sm:w-full xl:w-auto"
             >
               Apply
             </Button>
@@ -788,20 +788,20 @@ function LinkedInFiltersContent({
         {resultsVisible ? (
           <>
             {/* Bulk actions row */}
-            <div className="flex flex-col gap-3 rounded-xl border border-[#E4E3EC] bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
+            <div className="flex flex-col gap-3 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
               <div className="flex shrink-0 flex-wrap items-center gap-3">
                 <Checkbox
                   id="li-select-all"
                   label="Select All"
                   checked={allSelected}
                   onChange={(e) => toggleSelectAll(e.target.checked)}
-                  className="[&_span]:text-sm [&_span]:font-medium [&_span]:text-[#2D2061]"
+                  className="[&_span]:text-sm [&_span]:font-medium [&_span]:text-[var(--sx-neutral-900)]"
                 />
                 <Button
                   type="button"
                   variant="outline"
                   disabled={selectedIds.length === 0}
-                  className="h-9 gap-1 border-[#2D2061]/35 px-3 text-xs font-medium text-[#2D2061] hover:bg-[#f7f6fb] disabled:opacity-50"
+                  className="h-9 gap-1 border-[var(--sx-neutral-900)]/35 px-3 text-xs font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] disabled:opacity-50"
                 >
                   <Plus className="size-3.5" aria-hidden="true" />
                   Add to Job
@@ -820,7 +820,7 @@ function LinkedInFiltersContent({
                 const selected = selectedIds.includes(candidate.id)
                 return (
                   <li key={candidate.id}>
-                    <article className="rounded-xl border border-[#E4E3EC] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:px-5">
+                    <article className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:px-5">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                         <div className="flex min-w-0 flex-1 items-center gap-3">
                           <input
@@ -828,29 +828,29 @@ function LinkedInFiltersContent({
                             checked={selected}
                             onChange={() => toggleCandidate(candidate.id)}
                             aria-label={`Select ${candidate.name}`}
-                            className="size-4 shrink-0 rounded border-line accent-[#2D2061]"
+                            className="size-4 shrink-0 rounded border-line accent-[var(--sx-neutral-900)]"
                           />
                           <span
-                            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#D6E4F7] text-sm font-semibold text-[#2D2061]"
+                            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-200)] text-sm font-semibold text-[var(--sx-neutral-900)]"
                             aria-hidden="true"
                           >
                             {candidate.initials}
                           </span>
                           <div className="min-w-0">
-                            <h4 className="truncate text-sm font-bold text-[#2D2061]">
+                            <h4 className="truncate text-sm font-bold text-[var(--sx-neutral-900)]">
                               {candidate.name}
                             </h4>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6B6B80]">
+                            <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--sx-neutral-600)]">
                               <span className="inline-flex items-center gap-1">
                                 <MapPin
-                                  className="size-3.5 shrink-0 text-[#6B6B80]"
+                                  className="size-3.5 shrink-0 text-[var(--sx-neutral-600)]"
                                   aria-hidden="true"
                                 />
                                 {candidate.location}
                               </span>
                               <span className="inline-flex items-center gap-1">
                                 <Calendar
-                                  className="size-3.5 shrink-0 text-[#6B6B80]"
+                                  className="size-3.5 shrink-0 text-[var(--sx-neutral-600)]"
                                   aria-hidden="true"
                                 />
                                 {candidate.experienceYears} years of experience
@@ -861,7 +861,7 @@ function LinkedInFiltersContent({
                         <Button
                           type="button"
                           variant="outline"
-                          className="h-9 shrink-0 gap-1 self-start border-[#2D2061]/35 px-3 text-xs font-medium text-[#2D2061] hover:bg-[#f7f6fb] sm:self-center"
+                          className="h-9 shrink-0 gap-1 self-start border-[var(--sx-neutral-900)]/35 px-3 text-xs font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] sm:self-center"
                         >
                           <Plus className="size-3.5" aria-hidden="true" />
                           Add to Job
@@ -892,12 +892,12 @@ function LinkedInFiltersContent({
   return (
     <div className="flex flex-col gap-4">
       {/* Connect LinkedIn banner */}
-      <div className="flex flex-col gap-4 rounded-xl border border-[#E8E6F2] bg-[#F7F6FB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+      <div className="flex flex-col gap-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
         <div className="min-w-0">
-          <h3 className="text-[15px] font-bold text-[#2D2061]">
+          <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">
             Find More Candidates with LinkedIn
           </h3>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#6B6B80]">
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--sx-neutral-600)]">
             Connect your LinkedIn account to search profiles, reach out via
             InMail, and add matched candidates straight to this job — without
             leaving SniperAI.
@@ -906,32 +906,32 @@ function LinkedInFiltersContent({
         <Button
           type="button"
           onClick={onConnect}
-          className="h-10 shrink-0 !bg-[#2D2061] px-5 hover:!bg-[#241a52]"
+          className="h-10 shrink-0 !bg-[var(--sx-action)] px-5 hover:!bg-[var(--sx-action-hover)]"
         >
           Connect LinkedIn
         </Button>
       </div>
 
       {/* Locked filters preview */}
-      <div className="rounded-xl border border-[#E4E3EC] bg-[#F5F5F5] p-4 sm:p-5">
-        <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-[#E8E6F0] bg-white px-3.5 py-3">
-          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#F5A623] text-[11px] font-bold text-white">
+      <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+        <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3">
+          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--sx-warning-500)] text-[11px] font-bold text-white">
             i
           </span>
-          <p className="text-sm leading-snug text-[#E08A00]">
+          <p className="text-sm leading-snug text-[var(--sx-warning-500)]">
             Filters unlock once LinkedIn is connected. They&apos;re carried over
             from the Candidate Scoring step and will run on your first search
           </p>
         </div>
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-[15px] font-bold text-[#2D2061]">
+          <h3 className="text-[15px] font-bold text-[var(--sx-neutral-900)]">
             LinkedIn Filters
           </h3>
           <button
             type="button"
             disabled
-            className="inline-flex h-8 cursor-not-allowed items-center rounded-md border border-[#D5D2E2] bg-white px-3 text-xs font-medium text-[#6B6B80] opacity-50"
+            className="inline-flex h-8 cursor-not-allowed items-center rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-xs font-medium text-[var(--sx-neutral-600)] opacity-50"
           >
             More Filters
           </button>
@@ -965,7 +965,7 @@ function LinkedInFiltersContent({
           <Button
             type="button"
             disabled
-            className="h-11 min-w-[5.5rem] cursor-not-allowed !bg-[#706BB0] opacity-70 sm:w-full xl:w-auto"
+            className="h-11 min-w-[5.5rem] cursor-not-allowed !bg-[var(--sx-primary-600)] opacity-70 sm:w-full xl:w-auto"
           >
             Apply
           </Button>
@@ -985,14 +985,14 @@ function LinkedInInfoBanner({
   return (
     <div
       className={cn(
-        'flex items-start gap-2.5 rounded-md border border-[#F0E0B0] bg-[#FFF9E8] px-3 py-2.5',
+        'flex items-start gap-2.5 rounded-md border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-3 py-2.5',
         className,
       )}
     >
-      <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#E8A317] text-[10px] font-bold leading-none text-white">
+      <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-warning-500)] text-[10px] font-bold leading-none text-white">
         i
       </span>
-      <p className="text-xs leading-relaxed text-[#8A6A1A] sm:text-sm">
+      <p className="text-xs leading-relaxed text-[var(--sx-warning-600)] sm:text-sm">
         {children}
       </p>
     </div>
@@ -1027,7 +1027,7 @@ function LinkedInField({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-[#6B6B80]">
+      <label htmlFor={id} className="text-xs font-medium text-[var(--sx-neutral-600)]">
         {label}
       </label>
       <input
@@ -1038,10 +1038,10 @@ function LinkedInField({
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          'h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061]',
-          'placeholder:text-[#6B6B80] outline-none transition-colors',
-          'focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
-          disabled && 'cursor-not-allowed bg-[#fafafa]',
+          'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)]',
+          'placeholder:text-[var(--sx-neutral-600)] outline-none transition-colors',
+          'focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
+          disabled && 'cursor-not-allowed bg-[var(--sx-neutral-50)]',
         )}
       />
     </div>
@@ -1075,19 +1075,19 @@ function LinkedInChipField({
 
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-[#6B6B80]">
+      <label htmlFor={id} className="text-xs font-medium text-[var(--sx-neutral-600)]">
         {label}
       </label>
       <div
         className={cn(
-          'flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-[#ddd9e8] bg-white px-2 py-1.5',
-          'focus-within:border-[#2D2061] focus-within:ring-2 focus-within:ring-[#2D2061]/10',
+          'flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2 py-1.5',
+          'focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10',
         )}
       >
         {chips.map((chip) => (
           <span
             key={chip}
-            className="inline-flex max-w-full items-center gap-1 rounded bg-[#4A90D9] px-2 py-0.5 text-xs font-medium text-white"
+            className="inline-flex max-w-full items-center gap-1 rounded bg-[var(--sx-info-500)] px-2 py-0.5 text-xs font-medium text-white"
           >
             <span className="truncate">{chip}</span>
             <button
@@ -1115,7 +1115,7 @@ function LinkedInChipField({
             }
           }}
           onBlur={commitDraft}
-          className="min-w-[6rem] flex-1 border-0 bg-transparent px-1 py-0.5 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
+          className="min-w-[6rem] flex-1 border-0 bg-transparent px-1 py-0.5 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)]"
         />
       </div>
     </div>
@@ -1147,10 +1147,10 @@ function RsPlusFiltersContent({
             <button
               type="button"
               onClick={applyAutoDetectIndustry}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#AEC8F5] bg-[#E8F1FF] px-2.5 py-1 text-xs font-medium text-[#2B5FBF] transition-colors hover:bg-[#dceaff]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-2.5 py-1 text-xs font-medium text-[var(--sx-info-600)] transition-colors hover:bg-[var(--sx-info-50)]"
             >
               <Star
-                className="size-3.5 fill-[#2B5FBF] text-[#2B5FBF]"
+                className="size-3.5 fill-[var(--sx-info-600)] text-[var(--sx-info-600)]"
                 aria-hidden="true"
               />
               Auto-detect: Design & Creative Services
@@ -1160,7 +1160,7 @@ function RsPlusFiltersContent({
 
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-medium text-[#2D2061]">
+            <span className="text-xs font-medium text-[var(--sx-neutral-900)]">
               Company (Choose up to 5)
             </span>
             <div className="flex items-center gap-4">
@@ -1204,7 +1204,7 @@ function RsPlusFiltersContent({
             placeholder="Search for a location."
           />
           <div className="mt-0.5 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#6B6B80]">
+            <span className="text-xs font-medium text-[var(--sx-neutral-600)]">
               AI suggests:
             </span>
             {AI_LOCATION_SUGGESTIONS.map((city) => {
@@ -1218,8 +1218,8 @@ function RsPlusFiltersContent({
                   className={cn(
                     'inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
                     selected
-                      ? 'border-[#2D2061] bg-[#2D2061]/8 text-[#2D2061]'
-                      : 'border-[#C9C3E8] bg-white text-[#2D2061] hover:bg-[#f5f3fb]',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)]/8 text-[var(--sx-neutral-900)]'
+                      : 'border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
                     'disabled:cursor-not-allowed disabled:opacity-50',
                   )}
                 >
@@ -1231,14 +1231,14 @@ function RsPlusFiltersContent({
         </div>
       </div>
 
-      <div className="mt-6 border-t border-[#ECEAF3] pt-5">
+      <div className="mt-6 border-t border-[var(--sx-neutral-100)] pt-5">
         <div className="flex flex-wrap items-center gap-3">
           <label
             htmlFor="rs-plus-candidates-count"
-            className="text-xs font-medium text-[#2D2061]"
+            className="text-xs font-medium text-[var(--sx-neutral-900)]"
           >
             RS Plus Candidates Count{' '}
-            <span className="font-normal text-[#6B6B80]">
+            <span className="font-normal text-[var(--sx-neutral-600)]">
               (Please add value ≤ 100)
             </span>
           </label>
@@ -1256,19 +1256,19 @@ function RsPlusFiltersContent({
                 ),
               })
             }
-            className="h-9 w-14 rounded-md border border-[#ddd9e8] bg-white px-2 text-center text-sm font-medium text-[#2D2061] outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-9 w-14 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2 text-center text-sm font-medium text-[var(--sx-neutral-900)] outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
         </div>
 
         <div className="mt-3 inline-flex items-center gap-1.5">
-          <p className="text-xs font-semibold text-[#E53935]">
+          <p className="text-xs font-semibold text-[var(--sx-danger-500)]">
             Total Available Credits: 28
           </p>
           <Tooltip content={CREDITS_INFO} side="top" align="start" maxWidth={280}>
             <button
               type="button"
               aria-label="Credits information"
-              className="inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-[#E53935] text-[10px] font-bold leading-none text-[#E53935] outline-none transition-colors hover:bg-[#fdecec] focus-visible:ring-2 focus-visible:ring-[#E53935]/25"
+              className="inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-[var(--sx-danger-500)] text-[10px] font-bold leading-none text-[var(--sx-danger-500)] outline-none transition-colors hover:bg-[var(--sx-danger-50)] focus-visible:ring-2 focus-visible:ring-[var(--sx-danger-500)]/25"
             >
               <span aria-hidden="true" className="translate-y-px">
                 i
@@ -1296,9 +1296,9 @@ function InlineCheckbox({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-3.5 rounded border-line accent-[#2D2061]"
+        className="size-3.5 rounded border-line accent-[var(--sx-neutral-900)]"
       />
-      <span className="text-xs font-medium text-[#2D2061]">{label}</span>
+      <span className="text-xs font-medium text-[var(--sx-neutral-900)]">{label}</span>
     </label>
   )
 }

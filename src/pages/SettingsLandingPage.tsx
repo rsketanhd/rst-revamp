@@ -28,7 +28,7 @@ export function SettingsLandingPage() {
       <div className="flex w-full flex-col gap-8">
         {SETTINGS_LANDING_SECTIONS.map((section) => (
           <section key={section.id} className="min-w-0">
-            <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8B8B9E]">
+            <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--sx-neutral-500)]">
               {section.title}
             </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -49,9 +49,9 @@ function SettingsGroupCard({ card }: { card: SettingsLandingCard }) {
   const href = getSettingsSectionPath(card.href)
 
   return (
-    <article className="flex h-full flex-col rounded-[10px] border border-[#E8E6F0] bg-white p-4 shadow-[0_4px_18px_rgba(45,32,97,0.05)] sm:p-5">
+    <article className="flex h-full flex-col rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-4 shadow-[0_4px_18px_rgba(22,22,22,0.05)] sm:p-5">
       <div className="flex items-start gap-3">
-        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#F0EEF8] text-[#2D2061]">
+        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]">
           <Icon className="size-[1.125rem]" strokeWidth={1.75} aria-hidden="true" />
         </span>
 
@@ -60,18 +60,18 @@ function SettingsGroupCard({ card }: { card: SettingsLandingCard }) {
             <div className="min-w-0">
               <Link
                 to={href}
-                className="block text-[15px] font-bold text-[#1A1A2E] transition-colors hover:text-[#2D2061]"
+                className="block text-[15px] font-bold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-900)]"
               >
                 {card.title}
               </Link>
-              <p className="mt-0.5 text-xs text-[#8B8B9E]">
+              <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
                 {count} {count === 1 ? 'setting' : 'settings'}
               </p>
             </div>
             <Link
               to={href}
               aria-label={`Open ${card.title}`}
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[#A0A0B2] transition-colors hover:bg-[#F7F8FB] hover:text-[#2D2061]"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-400)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
             >
               <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
             </Link>
@@ -84,7 +84,7 @@ function SettingsGroupCard({ card }: { card: SettingsLandingCard }) {
           <li key={`${card.id}-tag-${item.label}`}>
             <Link
               to={getSettingsSectionPath(item.sectionId)}
-              className="inline-flex max-w-full items-center rounded-full border border-[#E4E1EE] bg-[#F7F8FB] px-2.5 py-1 text-[11px] font-semibold text-[#5A5A72] transition-colors hover:border-[#2D2061] hover:bg-[#F0EEF8] hover:text-[#2D2061]"
+              className="inline-flex max-w-full items-center rounded-full border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-neutral-600)] transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
             >
               <span className="truncate">{item.label}</span>
             </Link>

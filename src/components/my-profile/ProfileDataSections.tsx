@@ -16,7 +16,7 @@ import { ProfileEmptySection, ProfileSectionHeader, PROFILE_SECTION_CLASS } from
 
 function CurrentlyWorkingBadge() {
   return (
-    <span className="inline-flex shrink-0 rounded-full bg-[#EEF0F6] px-3 py-1 text-xs font-medium text-[#5C5878]">
+    <span className="inline-flex shrink-0 rounded-full bg-[var(--sx-neutral-100)] px-3 py-1 text-xs font-medium text-[var(--sx-neutral-600)]">
       Currently Working
     </span>
   )
@@ -34,7 +34,7 @@ function ProfileEntryEditButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-[#F5F6FF] hover:text-[#2D2061]"
+      className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
     >
       <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
     </button>
@@ -53,7 +53,7 @@ function ProfileEntryCard({
   onEdit?: () => void
 }) {
   return (
-    <article className="flex items-start justify-between gap-3 rounded-lg border border-[#E8E6F0] bg-white px-4 py-4">
+    <article className="flex items-start justify-between gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-4 py-4">
       <div className="min-w-0 flex-1">{children}</div>
       <div className="flex shrink-0 items-center gap-2">
         {badge}
@@ -98,13 +98,13 @@ export function ProfileJobInfoSection({
               onEdit={onEdit ? () => onEdit(entry) : undefined}
               badge={entry.currentlyWorking ? <CurrentlyWorkingBadge /> : null}
             >
-              <h4 className="text-base font-bold leading-snug text-[#2D2061]">
+              <h4 className="text-base font-bold leading-snug text-[var(--sx-neutral-900)]">
                 {entry.currentTitle}
               </h4>
-              <p className="mt-1 text-sm font-medium text-[#5B6BBF]">
+              <p className="mt-1 text-sm font-medium text-[var(--sx-primary-600)]">
                 {entry.currentCompany}
               </p>
-              <p className="mt-1 text-sm text-[#8B8B9E]">{formatJobTimeline(entry)}</p>
+              <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">{formatJobTimeline(entry)}</p>
             </ProfileEntryCard>
           ))}
         </div>
@@ -146,10 +146,10 @@ export function ProfileCompensationSection({
               onEdit={onEdit ? () => onEdit(entry) : undefined}
               badge={entry.currentlyWorking ? <CurrentlyWorkingBadge /> : null}
             >
-              <p className="text-sm font-semibold text-[#2D2061]">
+              <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                 {formatExperienceLabel(entry)}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-[#8B8B9E]">
+              <p className="mt-1 text-sm leading-relaxed text-[var(--sx-neutral-500)]">
                 {formatCompensationSummary(entry)}
               </p>
             </ProfileEntryCard>
@@ -192,13 +192,13 @@ export function ProfileEducationSection({
               editLabel={`Edit ${entry.institution || 'education entry'}`}
               onEdit={onEdit ? () => onEdit(entry) : undefined}
             >
-              <h4 className="text-base font-bold leading-snug text-[#2D2061]">
+              <h4 className="text-base font-bold leading-snug text-[var(--sx-neutral-900)]">
                 {entry.institution || '-'}
               </h4>
-              <p className="mt-1 text-sm font-medium text-[#5B6BBF]">
+              <p className="mt-1 text-sm font-medium text-[var(--sx-primary-600)]">
                 {formatEducationDegreeLine(entry)}
               </p>
-              <p className="mt-1 text-sm text-[#8B8B9E]">
+              <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
                 {formatEducationYears(entry)}
               </p>
             </ProfileEntryCard>

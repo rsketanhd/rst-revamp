@@ -58,11 +58,11 @@ export function Select({
         <div className="flex items-center gap-1.5">
           <label
             htmlFor={selectId}
-            className="text-xs font-medium text-[#2D2061]"
+            className="text-xs font-medium text-[var(--sx-neutral-900)]"
           >
             {label}
             {requiredMark ? (
-              <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+              <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
                 *
               </span>
             ) : null}
@@ -72,7 +72,7 @@ export function Select({
               <button
                 type="button"
                 aria-label={`About ${label}`}
-                className="inline-flex text-[#6B6B80] outline-none transition-colors hover:text-[#2D2061] focus-visible:text-[#2D2061]"
+                className="inline-flex text-[var(--sx-neutral-600)] outline-none transition-colors hover:text-[var(--sx-neutral-900)] focus-visible:text-[var(--sx-neutral-900)]"
               >
                 <Info className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -85,10 +85,10 @@ export function Select({
         <select
           id={selectId}
           className={cn(
-            'h-11 w-full appearance-none rounded-md border border-[#ddd9e8] bg-white px-3 pr-9 text-sm text-[#2D2061]',
-            'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
-            !props.value && 'text-[#6B6B80]',
-            error && '!border-[#E53935] focus:ring-[#E53935]/15',
+            'h-11 w-full appearance-none rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 pr-9 text-sm text-[var(--sx-neutral-900)]',
+            'outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
+            !props.value && 'text-[var(--sx-neutral-600)]',
+            error && '!border-[var(--sx-danger-500)] focus:ring-[var(--sx-danger-500)]/15',
             className,
           )}
           aria-invalid={error ? true : undefined}
@@ -109,17 +109,17 @@ export function Select({
           ))}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]"
           aria-hidden="true"
         />
       </div>
 
       {error ? (
-        <p id={`${selectId}-error`} className="text-xs text-[#E53935]">
+        <p id={`${selectId}-error`} className="text-xs text-[var(--sx-danger-500)]">
           {error}
         </p>
       ) : helperText ? (
-        <p id={`${selectId}-help`} className="text-xs italic text-[#6B6B80]">{helperText}</p>
+        <p id={`${selectId}-help`} className="text-xs italic text-[var(--sx-neutral-600)]">{helperText}</p>
       ) : null}
     </div>
   )

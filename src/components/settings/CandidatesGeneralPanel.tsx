@@ -92,7 +92,7 @@ export function CandidatesGeneralPanel() {
         description={
           <>
             Every CV is kept as a version. The{' '}
-            <span className="font-semibold text-[#2D2061]">primary CV</span> is
+            <span className="font-semibold text-[var(--sx-neutral-900)]">primary CV</span> is
             shown on the candidate page, used for the profile, and scored on
             every job the candidate is on.
           </>
@@ -111,8 +111,8 @@ export function CandidatesGeneralPanel() {
                 className={cn(
                   'flex h-full cursor-pointer items-start gap-3 rounded-[8px] border bg-white px-4 py-3.5 transition-colors',
                   selected
-                    ? 'border-[#2D2061]'
-                    : 'border-[#E4E1EE] hover:border-[#2D2061]/40',
+                    ? 'border-[var(--sx-neutral-900)]'
+                    : 'border-[var(--sx-neutral-200)] hover:border-[var(--sx-neutral-900)]/40',
                 )}
               >
                 <input
@@ -127,8 +127,8 @@ export function CandidatesGeneralPanel() {
                   className={cn(
                     'mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border',
                     selected
-                      ? 'border-[#2D2061] bg-[#2D2061]'
-                      : 'border-[#C8C5D6] bg-white',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)]'
+                      : 'border-[var(--sx-neutral-300)] bg-white',
                   )}
                   aria-hidden="true"
                 >
@@ -137,10 +137,10 @@ export function CandidatesGeneralPanel() {
                   ) : null}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#2D2061]">
+                  <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {option.title}
                   </span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-[#8B8B9E]">
+                  <span className="mt-0.5 block text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                     {option.description}
                   </span>
                 </span>
@@ -151,19 +151,19 @@ export function CandidatesGeneralPanel() {
 
         {rule === 'source-priority' ? (
           <div className="mt-5">
-            <p className="mb-2.5 text-[11px] font-semibold tracking-[0.06em] text-[#8B8B9E] uppercase">
+            <p className="mb-2.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--sx-neutral-500)] uppercase">
               Source priority (highest first)
             </p>
             <ol className="flex flex-col gap-2">
               {sources.map((source, index) => (
                 <li
                   key={source.id}
-                  className="flex items-center gap-3 rounded-lg border border-[#E4E1EE] bg-white px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5"
                 >
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-[#F5F4FA] text-xs font-semibold text-[#2D2061]">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-[var(--sx-neutral-50)] text-xs font-semibold text-[var(--sx-neutral-900)]">
                     {index + 1}
                   </span>
-                  <span className="min-w-0 flex-1 text-sm font-medium text-[#2D2061]">
+                  <span className="min-w-0 flex-1 text-sm font-medium text-[var(--sx-neutral-900)]">
                     {source.label}
                   </span>
                   <div className="flex items-center gap-1">
@@ -185,7 +185,7 @@ export function CandidatesGeneralPanel() {
                 </li>
               ))}
             </ol>
-            <p className="mt-3 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-3 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Example: with Candidate Portal first, a CV a recruiter uploads
               never replaces the one the candidate uploaded themselves — it is
               kept as a version.
@@ -194,10 +194,10 @@ export function CandidatesGeneralPanel() {
         ) : null}
       </SettingsBlock>
 
-      <p className="text-xs leading-relaxed text-[#8B8B9E]">
+      <p className="text-xs leading-relaxed text-[var(--sx-neutral-500)]">
         Changing the rule applies to CVs added from now on; existing primary CVs
         stay as they are. A recruiter can always pick another version with{' '}
-        <span className="font-semibold text-[#6B6B80]">Make primary</span> on the
+        <span className="font-semibold text-[var(--sx-neutral-600)]">Make primary</span> on the
         candidate page.
       </p>
 
@@ -206,14 +206,14 @@ export function CandidatesGeneralPanel() {
           type="button"
           variant="outline"
           onClick={handleReset}
-          className="!h-10 !rounded-md !border-[#D5D2E2] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+          className="!h-10 !rounded-md !border-[var(--sx-neutral-300)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
         >
           Reset to default
         </Button>
         <Button
           type="button"
           onClick={handleSave}
-          className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Save
         </Button>
@@ -240,9 +240,9 @@ function OrderButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-md border border-[#E4E1EE] bg-white text-[#2D2061] transition-colors',
-        'hover:bg-[#F7F6FA]',
-        'disabled:cursor-not-allowed disabled:border-[#F0EEF5] disabled:text-[#C8C5D6] disabled:hover:bg-white',
+        'inline-flex size-8 items-center justify-center rounded-md border border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] transition-colors',
+        'hover:bg-[var(--sx-neutral-50)]',
+        'disabled:cursor-not-allowed disabled:border-[var(--sx-neutral-100)] disabled:text-[var(--sx-neutral-300)] disabled:hover:bg-white',
       )}
     >
       {children}

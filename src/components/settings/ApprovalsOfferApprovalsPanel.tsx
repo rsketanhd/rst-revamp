@@ -78,7 +78,7 @@ export function ApprovalsOfferApprovalsPanel() {
     >
       <div
         role="status"
-        className="flex items-start gap-2.5 rounded-[8px] border border-[#C9D8F5] bg-[#EAF1FE] px-4 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+        className="flex items-start gap-2.5 rounded-[8px] border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-4 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
       >
         <CircleHelp
           className="mt-0.5 size-3.5 shrink-0"
@@ -94,11 +94,11 @@ export function ApprovalsOfferApprovalsPanel() {
         </p>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-3xl">
-            <h3 className="text-sm font-bold text-[#2D2061]">Use approvals</h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Use approvals</h3>
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               When off, or when no rule matches, submitting an offer approves it
               straight away and the main action becomes &apos;Send Offer&apos;.
             </p>
@@ -128,14 +128,14 @@ export function ApprovalsOfferApprovalsPanel() {
             variant="outline"
             disabled={!useApprovals}
             onClick={() => setEditor({ mode: 'add' })}
-            className="shrink-0 !h-9 !rounded-md !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-white disabled:!opacity-50"
+            className="shrink-0 !h-9 !rounded-md !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white disabled:!opacity-50"
           >
             Add rule
           </Button>
         }
       >
         {rules.length === 0 ? (
-          <p className="rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-8 text-center text-sm text-[#8B8B9E]">
+          <p className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
             No rules yet — every submitted offer is approved automatically.
           </p>
         ) : (
@@ -143,10 +143,10 @@ export function ApprovalsOfferApprovalsPanel() {
             {rules.map((rule) => (
               <li
                 key={rule.id}
-                className="rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-3.5 sm:px-5"
+                className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 sm:px-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm font-semibold text-[#2D2061]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {rule.form.name}
                   </p>
                   <div className="flex items-center gap-1.5">
@@ -161,7 +161,7 @@ export function ApprovalsOfferApprovalsPanel() {
                           form: rule.form,
                         })
                       }
-                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[#6B6B80] transition-colors hover:bg-[#F5F4FA] hover:text-[#2D2061] disabled:opacity-50"
+                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)] disabled:opacity-50"
                     >
                       <Pencil
                         className="size-4"
@@ -174,7 +174,7 @@ export function ApprovalsOfferApprovalsPanel() {
                       aria-label={`Delete ${rule.form.name}`}
                       disabled={!useApprovals}
                       onClick={() => setPendingDelete(rule)}
-                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[#6B6B80] transition-colors hover:bg-[#F5F4FA] hover:text-[#C44B4B] disabled:opacity-50"
+                      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)] disabled:opacity-50"
                     >
                       <Trash2
                         className="size-4"
@@ -239,8 +239,8 @@ export function ApprovalsOfferApprovalsPanel() {
 function RuleField({ label, value }: { label: string; value: string }) {
   return (
     <>
-      <dt className="text-xs font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="text-sm text-[#2D2061]">{value}</dd>
+      <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="text-sm text-[var(--sx-neutral-900)]">{value}</dd>
     </>
   )
 }

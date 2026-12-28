@@ -105,7 +105,7 @@ export function ViewApprovalDelegationPanel({
             <Button
               type="button"
               variant="outline"
-              className="!border-[#F5C2C2] !text-[#C44B4B] hover:!bg-[#FFF5F5]"
+              className="!border-[var(--sx-danger-200)] !text-[var(--sx-danger-500)] hover:!bg-[var(--sx-neutral-50)]"
               onClick={onEndDelegation}
             >
               End delegation
@@ -118,7 +118,7 @@ export function ViewApprovalDelegationPanel({
       }
     >
       <div className="flex flex-col gap-5">
-        <p className="text-sm leading-relaxed text-[#6B6B80]">
+        <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
           Your delegate sees the job and offer approvals meant for you in
           “Waiting for me” and decides on your behalf. The history shows both
           names.
@@ -159,20 +159,20 @@ export function ViewApprovalDelegationPanel({
         ) : (
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-medium text-[#8B8B9E]">Delegate</dt>
-              <dd className="mt-1 text-sm font-semibold text-[#2D2061]">
+              <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">Delegate</dt>
+              <dd className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
                 {getDelegateLabel(delegation.delegateId)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-[#8B8B9E]">From</dt>
-              <dd className="mt-1 text-sm font-semibold text-[#2D2061]">
+              <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">From</dt>
+              <dd className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
                 {delegation.from}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-[#8B8B9E]">To</dt>
-              <dd className="mt-1 text-sm font-semibold text-[#2D2061]">
+              <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">To</dt>
+              <dd className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
                 {delegation.to}
               </dd>
             </div>

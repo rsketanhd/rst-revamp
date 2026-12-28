@@ -74,9 +74,9 @@ const DELETE_MESSAGES: Record<AddSection, string> = {
 }
 
 const TH_CLASS =
-  'px-4 py-3 text-xs font-medium uppercase tracking-[0.04em] text-[#8B8B9E]'
+  'px-4 py-3 text-xs font-medium uppercase tracking-[0.04em] text-[var(--sx-neutral-500)]'
 
-const TD_CLASS = 'px-4 py-3.5 text-[#2A2740]'
+const TD_CLASS = 'px-4 py-3.5 text-[var(--sx-neutral-900)]'
 
 const INITIAL_FROM_ADDRESSES: EmailAddressRow[] = [
   {
@@ -358,11 +358,11 @@ function SenderTab({
 
 function ComingSoonTab({ label }: { label?: string }) {
   return (
-    <div className="rounded-lg border border-dashed border-[#E0DDEA] bg-[#FAFAFC] px-4 py-10 text-center">
-      <p className="text-sm font-medium text-[#2D2061]">
+    <div className="rounded-lg border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-10 text-center">
+      <p className="text-sm font-medium text-[var(--sx-neutral-900)]">
         {label ?? 'This section'}
       </p>
-      <p className="mt-1 text-sm text-[#8B8B9E]">Content coming soon.</p>
+      <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">Content coming soon.</p>
     </div>
   )
 }
@@ -374,7 +374,7 @@ function AddNewButton({ onClick }: { onClick: () => void }) {
       variant="outline"
       size="sm"
       onClick={onClick}
-      className="!h-9 !gap-1.5 !rounded-md !border-[#2D2061] !px-3.5 !text-sm !font-semibold !text-[#2D2061] hover:!bg-[#F7F6FA]"
+      className="!h-9 !gap-1.5 !rounded-md !border-[var(--sx-neutral-900)] !px-3.5 !text-sm !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
     >
       <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
       Add New
@@ -384,7 +384,7 @@ function AddNewButton({ onClick }: { onClick: () => void }) {
 
 function VerifiedBadge() {
   return (
-    <span className="inline-flex items-center rounded-full bg-[#2D2061] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+    <span className="inline-flex items-center rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
       Verified
     </span>
   )
@@ -404,7 +404,7 @@ function IconActionButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-8 items-center justify-center rounded-md text-[#9A97AB] transition-colors hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+      className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-400)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
     >
       {children}
     </button>
@@ -420,7 +420,7 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-      <h3 className="text-sm font-bold text-[#1F1F2E]">{title}</h3>
+      <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
       <AddNewButton onClick={onAdd} />
     </div>
   )
@@ -434,7 +434,7 @@ function DataTable({
   children: ReactNode
 }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-[#E8E6F0]">
+    <div className="overflow-hidden rounded-lg border border-[var(--sx-neutral-200)]">
       <div className="-mx-1 overflow-x-auto px-1">
         <table
           className={cn(
@@ -451,8 +451,8 @@ function DataTable({
 
 function stripedRowClass(index: number): string {
   return cn(
-    'border-b border-[#ECEAF3] last:border-b-0',
-    index % 2 === 1 ? 'bg-[#F7F7F9]' : 'bg-white',
+    'border-b border-[var(--sx-neutral-100)] last:border-b-0',
+    index % 2 === 1 ? 'bg-[var(--sx-neutral-50)]' : 'bg-white',
   )
 }
 
@@ -480,7 +480,7 @@ function AddressSection({
       <SectionHeader title={title} onAdd={onAdd} />
       <DataTable minWidthClass="min-w-[36rem]">
         <thead>
-          <tr className="border-b border-[#E8E6F0] bg-white">
+          <tr className="border-b border-[var(--sx-neutral-200)] bg-white">
             <th className={TH_CLASS}>{addressHeader}</th>
             <th className={TH_CLASS}>{nameHeader}</th>
             <th className={TH_CLASS}>Status</th>
@@ -535,7 +535,7 @@ function PhoneNumbersSection({
       <SectionHeader title="Phone Number(s)" onAdd={onAdd} />
       <DataTable minWidthClass="min-w-[28rem]">
         <thead>
-          <tr className="border-b border-[#E8E6F0] bg-white">
+          <tr className="border-b border-[var(--sx-neutral-200)] bg-white">
             <th className={TH_CLASS}>Phone Number(s)</th>
             <th className={TH_CLASS}>Description</th>
             <th className={cn(TH_CLASS, 'text-right')}>Actions</th>

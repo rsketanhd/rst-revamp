@@ -45,11 +45,11 @@ export function Input({
         {...props}
       />
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs text-[#C2334A]">
+        <p id={`${inputId}-error`} className="text-xs text-[var(--sx-danger-500)]">
           {error}
         </p>
       ) : helperText ? (
-        <p id={`${inputId}-help`} className="text-xs text-[#6B6B80]">
+        <p id={`${inputId}-help`} className="text-xs text-[var(--sx-neutral-600)]">
           {helperText}
         </p>
       ) : null}

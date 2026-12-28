@@ -87,7 +87,7 @@ export function CandidateSearchResults({
           variant="outline"
           onClick={fetchMore}
           disabled={loading}
-          className="!h-9 w-fit !rounded-md border-[#D5D2E2] bg-white px-3 text-[13px] font-medium text-[#2D2061] hover:bg-[#F7F6FB]"
+          className="!h-9 w-fit !rounded-md border-[var(--sx-neutral-300)] bg-white px-3 text-[13px] font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
         >
           {loading ? (
             <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function CandidateSearchResults({
           {loading ? 'Fetching…' : 'Fetch more candidates'}
         </Button>
       ) : (
-        <p className="text-xs text-[#8B8B9E]">{EMPTY_TEXT[source]}</p>
+        <p className="text-xs text-[var(--sx-neutral-500)]">{EMPTY_TEXT[source]}</p>
       )}
     </div>
   )

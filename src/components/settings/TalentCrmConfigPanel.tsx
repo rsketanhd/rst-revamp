@@ -8,7 +8,7 @@ export type TalentCrmConfigPanelProps = {
 }
 
 const DEFAULTS = {
-  generalConfig: `{"footer_banner": "false", "global_primary": "#750D95", "footer_branding": "false", "button_text_color": "#ffc107", "secondary_brand_transparent": "#FFF7EF"}`,
+  generalConfig: `{"footer_banner": "false", "global_primary": "#8a2816", "footer_branding": "false", "button_text_color": "#f2b544", "secondary_brand_transparent": "#fbf8f2"}`,
   formConfig: `{"social_profile": { "fb": true, "linkedin": true } }`,
   logoBackground: `{"default_url": "https://rs-in-assets.s3.amazonaws.com/logo/default.png", "border_url": "https://rs-in-assets.s3.amazonaws.com/logo/border.png"}`,
   invoiceTemplate: `<div class="invoice">
@@ -66,14 +66,14 @@ export function TalentCrmConfigPanel({
       onClose={onClose}
       title="Talent CRM Configuration"
       widthClassName="w-full max-w-[52rem]"
-      bodyClassName="bg-[#F0F0F4] px-4 py-4 sm:px-5"
+      bodyClassName="bg-[var(--sx-neutral-100)] px-4 py-4 sm:px-5"
     >
-      <section className="rounded-[8px] border border-[#E4E1EE] bg-white p-4 shadow-sm sm:p-5">
+      <section className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4 shadow-sm sm:p-5">
         <header className="mb-5">
-          <h3 className="text-base font-bold text-[#2A2740]">
+          <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
             Talent CRM Branding & Templates
           </h3>
-          <p className="mt-1 text-sm leading-relaxed text-[#8B8B9E]">
+          <p className="mt-1 text-sm leading-relaxed text-[var(--sx-neutral-500)]">
             These settings are specific configurations and updates regarding
             public Talent CRM.
           </p>
@@ -173,7 +173,7 @@ export function TalentCrmConfigPanel({
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md bg-[#2D2061] px-6 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-6 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save
           </Button>
@@ -196,14 +196,14 @@ function CodeField({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+      <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
         {label}
       </span>
       <Textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
         rows={rows}
-        className="!bg-[#FAFAFC] font-mono text-[12px] leading-relaxed"
+        className="!bg-[var(--sx-neutral-50)] font-mono text-[12px] leading-relaxed"
       />
     </label>
   )
@@ -220,7 +220,7 @@ function TextField({
 }) {
   return (
     <label className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+      <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
         {label}
       </span>
       <input
@@ -228,8 +228,8 @@ function TextField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          'h-10 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061]',
-          'outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+          'h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)]',
+          'outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
         )}
       />
     </label>

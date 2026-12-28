@@ -61,9 +61,9 @@ export function DiscoveryCandidateCard({
         }
       }}
       className={cn(
-        'rounded-xl border border-[#E8E6F0] bg-white p-4 transition-shadow sm:p-5',
-        onViewProfile && 'cursor-pointer hover:border-[#C8C0E8] hover:shadow-[0_2px_8px_rgba(45,32,97,0.06)]',
-        selected && 'border-[#C8C0E8] shadow-[0_2px_8px_rgba(45,32,97,0.06)]',
+        'rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 transition-shadow sm:p-5',
+        onViewProfile && 'cursor-pointer hover:border-[var(--sx-neutral-300)] hover:shadow-[0_2px_8px_rgba(22,22,22,0.06)]',
+        selected && 'border-[var(--sx-neutral-300)] shadow-[0_2px_8px_rgba(22,22,22,0.06)]',
       )}
     >
       <div className="flex gap-3">
@@ -77,7 +77,7 @@ export function DiscoveryCandidateCard({
             checked={selected}
             onChange={(e) => onSelectChange(e.target.checked)}
             aria-label={`Select ${candidate.name}`}
-            className="size-4 rounded border-[#C8C5D6] accent-[#2D2061]"
+            className="size-4 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
           />
         </label>
 
@@ -96,10 +96,10 @@ export function DiscoveryCandidateCard({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h3 className="text-base font-bold text-[#2D2061]">
+                  <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
                     {candidate.name}
                   </h3>
-                  <p className="mt-0.5 text-sm text-[#6B6B80]">
+                  <p className="mt-0.5 text-sm text-[var(--sx-neutral-600)]">
                     {candidate.title} at {candidate.company}
                   </p>
                 </div>
@@ -131,28 +131,28 @@ export function DiscoveryCandidateCard({
                 </div>
               </div>
 
-              <ul className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#6B6B80]">
+              <ul className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--sx-neutral-600)]">
                 <li className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-3.5 text-[#6B6B80]" aria-hidden="true" />
+                  <MapPin className="size-3.5 text-[var(--sx-neutral-600)]" aria-hidden="true" />
                   {candidate.location}
                 </li>
                 <li className="inline-flex items-center gap-1.5">
-                  <Timer className="size-3.5 text-[#6B6B80]" aria-hidden="true" />
+                  <Timer className="size-3.5 text-[var(--sx-neutral-600)]" aria-hidden="true" />
                   {candidate.noticePeriod}
                 </li>
                 <li className="inline-flex items-center gap-1.5">
                   <Briefcase
-                    className="size-3.5 text-[#6B6B80]"
+                    className="size-3.5 text-[var(--sx-neutral-600)]"
                     aria-hidden="true"
                   />
                   {candidate.experienceYears}+ Years of Experience
                 </li>
                 <li className="inline-flex max-w-full items-center gap-1.5">
-                  <Mail className="size-3.5 shrink-0 text-[#6B6B80]" aria-hidden="true" />
+                  <Mail className="size-3.5 shrink-0 text-[var(--sx-neutral-600)]" aria-hidden="true" />
                   <span className="truncate">{candidate.email}</span>
                   {candidate.emailLocked ? (
                     <Lock
-                      className="size-3 shrink-0 text-[#6B6B80]"
+                      className="size-3 shrink-0 text-[var(--sx-neutral-600)]"
                       aria-label="Email locked"
                     />
                   ) : null}
@@ -161,25 +161,25 @@ export function DiscoveryCandidateCard({
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[#F0EEF5] pt-3.5 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[var(--sx-neutral-100)] pt-3.5 sm:grid-cols-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
                 Experience
               </p>
-              <p className="mt-1 text-sm leading-snug text-[#2A2740]">
+              <p className="mt-1 text-sm leading-snug text-[var(--sx-neutral-900)]">
                 {candidate.latestRole}
               </p>
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
                 Education
               </p>
-              <p className="mt-1 text-sm leading-snug text-[#2A2740]">
+              <p className="mt-1 text-sm leading-snug text-[var(--sx-neutral-900)]">
                 {candidate.education}
               </p>
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#6B6B80]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
                 Skills
               </p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -189,8 +189,8 @@ export function DiscoveryCandidateCard({
                     className={cn(
                       'inline-flex h-6 items-center gap-1 rounded-full border px-2.5 text-xs font-medium',
                       matched.includes(skill)
-                        ? 'border-[#9DD4C8] bg-[#E8F7F3] text-[#1F7A68]'
-                        : 'border-[#E4E1EE] bg-[#F7F6FA] text-[#2D2061]',
+                        ? 'border-[var(--sx-success-200)] bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
+                        : 'border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-900)]',
                     )}
                   >
                     {matched.includes(skill) ? (
@@ -204,7 +204,7 @@ export function DiscoveryCandidateCard({
                   </span>
                 ))}
                 {extraSkills > 0 ? (
-                  <span className="inline-flex h-6 items-center rounded-full border border-[#E4E1EE] bg-white px-2.5 text-xs font-semibold text-[#6B6B80]">
+                  <span className="inline-flex h-6 items-center rounded-full border border-[var(--sx-neutral-200)] bg-white px-2.5 text-xs font-semibold text-[var(--sx-neutral-600)]">
                     +{extraSkills}
                   </span>
                 ) : null}
@@ -236,8 +236,8 @@ function IconAction({
       className={cn(
         'inline-flex size-9 items-center justify-center rounded-md border transition-colors',
         solid
-          ? 'border-[#2D2061] bg-[#2D2061] text-white hover:bg-[#241a52]'
-          : 'border-[#E0DDEA] bg-white text-[#2D2061] hover:bg-[#F7F6FA]',
+          ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-action)] text-white hover:bg-[var(--sx-action-hover)]'
+          : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
       )}
     >
       {children}

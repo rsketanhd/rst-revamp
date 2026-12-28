@@ -136,7 +136,7 @@ export function TwoWayPlanSummaryPanel() {
     >
       <div
         role="status"
-        className="rounded-lg border border-[#F5D78E] bg-[#FFF8E8] px-3.5 py-3 text-sm leading-relaxed text-[#5C4B1F] sm:px-4"
+        className="rounded-lg border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-3.5 py-3 text-sm leading-relaxed text-[var(--sx-warning-700)] sm:px-4"
       >
         Locked: needs Microsoft Teams as the platform and at least one active
         round with the AI co-pilot on (Settings → Interviews → Rounds).
@@ -220,7 +220,7 @@ export function TwoWayPlanSummaryPanel() {
               options={IDLE_TIME_OPTIONS}
               placeholder=""
             />
-            <p className="mt-1.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               The co-pilot ends a meeting in which nobody has spoken for this
               long.
             </p>
@@ -240,7 +240,7 @@ function PortalFieldset({
 }) {
   return (
     <fieldset>
-      <legend className="text-[13px] font-semibold text-[#2A2740]">
+      <legend className="text-[13px] font-semibold text-[var(--sx-neutral-900)]">
         {legend}
       </legend>
       <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
@@ -289,10 +289,10 @@ function FeatureMatrix({ rows, flags, onChange }: FeatureMatrixProps) {
             className={cn(ROUND_COL_CLASS, '!pb-3 align-top')}
           >
             <div className="flex flex-col items-center gap-2.5">
-              <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#6B6B80]">
+              <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--sx-neutral-600)]">
                 {round.label}
                 <ChevronsUpDown
-                  className="size-3.5 shrink-0 text-[#B0ACC4]"
+                  className="size-3.5 shrink-0 text-[var(--sx-neutral-400)]"
                   strokeWidth={2}
                   aria-hidden="true"
                 />
@@ -315,13 +315,13 @@ function FeatureMatrix({ rows, flags, onChange }: FeatureMatrixProps) {
         {bodyRows.map((row) => (
           <DataTableRow
             key={row.id}
-            className="border-b border-[#F0EEF5] last:border-0"
+            className="border-b border-[var(--sx-neutral-100)] last:border-0"
           >
-            <DataTableTd className="min-w-[12rem] font-normal text-[#3D3A52]">
+            <DataTableTd className="min-w-[12rem] font-normal text-[var(--sx-neutral-700)]">
               <span className="inline-flex flex-wrap items-center gap-2">
                 {row.label}
                 {row.later ? (
-                  <span className="inline-flex h-5 items-center rounded-md bg-[#EEEDF5] px-1.5 text-[10px] font-semibold tracking-wide text-[#6B6B80] uppercase">
+                  <span className="inline-flex h-5 items-center rounded-md bg-[var(--sx-neutral-100)] px-1.5 text-[10px] font-semibold tracking-wide text-[var(--sx-neutral-600)] uppercase">
                     Later
                   </span>
                 ) : null}

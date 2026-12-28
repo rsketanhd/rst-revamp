@@ -268,7 +268,7 @@ export function useImportCandidatesFlow({
       ? '!flex min-h-0 flex-col overflow-hidden !p-0'
       : undefined,
     footerClassName: compactUploadFooter
-      ? 'justify-end gap-3 border-t border-[#ECEAF3]'
+      ? 'justify-end gap-3 border-t border-[var(--sx-neutral-100)]'
       : showFooter
         ? 'justify-end'
         : undefined,
@@ -278,7 +278,7 @@ export function useImportCandidatesFlow({
           type="button"
           variant="outline"
           onClick={onBack}
-          className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+          className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
         >
           Go Back
         </Button>
@@ -286,7 +286,7 @@ export function useImportCandidatesFlow({
           type="button"
           onClick={() => startUpload(pendingFiles)}
           disabled={pendingFiles.length === 0}
-          className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52] disabled:opacity-50"
+          className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:opacity-50"
         >
           Continue
         </Button>
@@ -295,7 +295,7 @@ export function useImportCandidatesFlow({
       <Button
         type="button"
         onClick={handleContinue}
-        className="!h-10 !rounded-md !bg-[#2D2061] px-6 text-sm font-semibold text-white hover:!bg-[#241a52]"
+        className="!h-10 !rounded-md !bg-[var(--sx-action)] px-6 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
       >
         Continue
       </Button>
@@ -456,10 +456,10 @@ function UploadStep({
       {showUpload ? (
         <>
       <div>
-        <h3 className="text-base font-bold text-[#2D2061]">
+        <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
           Upload Candidate Resumes
         </h3>
-        <p className="mt-1 text-sm text-[#6B6B80]">
+        <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
           Drag and drop your files here or click to browse. RecruitmentSMART
           supports bulk uploads for efficient candidate processing.
         </p>
@@ -489,26 +489,26 @@ function UploadStep({
         className={cn(
           'flex cursor-pointer flex-col items-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors',
           dragOver
-            ? 'border-[#2D2061] bg-[#F7F6FB]'
-            : 'border-[#D5D2E2] bg-[#FAFAFC]',
+            ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-50)]'
+            : 'border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-50)]',
         )}
       >
         <CloudUpload
-          className="size-10 text-[#2D2061]"
+          className="size-10 text-[var(--sx-neutral-900)]"
           strokeWidth={1.5}
           aria-hidden="true"
         />
-        <p className="mt-3 text-sm font-bold text-[#2D2061]">
+        <p className="mt-3 text-sm font-bold text-[var(--sx-neutral-900)]">
           Drop files here or click to upload
         </p>
-        <p className="mt-1 max-w-md text-xs leading-relaxed text-[#6B6B80]">
+        <p className="mt-1 max-w-md text-xs leading-relaxed text-[var(--sx-neutral-600)]">
           You can upload single resumes or multiple resumes at once. We support
           bulk ZIP files for large imports.
         </p>
-        <p className="mt-3 text-xs text-[#6B6B80]">
+        <p className="mt-3 text-xs text-[var(--sx-neutral-600)]">
           Supported: PDF, DOC, DOCX, HTML, TXT (up to 5 MB each)
         </p>
-        <p className="text-xs text-[#6B6B80]">
+        <p className="text-xs text-[var(--sx-neutral-600)]">
           Bulk upload: ZIP file with up to 100 resumes (max 100 MB)
         </p>
       </label>
@@ -517,7 +517,7 @@ function UploadStep({
         <Button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="!h-10 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           <Upload className="size-4" strokeWidth={2} aria-hidden="true" />
           Upload Files
@@ -530,7 +530,7 @@ function UploadStep({
               title: 'Download Sample CSV',
             })
           }
-          className="!h-10 !rounded-md border-[#2D2061] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+          className="!h-10 !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
         >
           <Download className="size-4" strokeWidth={2} aria-hidden="true" />
           Download Sample CSV
@@ -538,22 +538,22 @@ function UploadStep({
       </div>
 
       {compact && pendingFiles.length > 0 ? (
-        <div className="rounded-lg border border-[#E4E1EE] bg-white p-3">
-          <p className="mb-2 text-xs font-semibold text-[#2D2061]">
+        <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white p-3">
+          <p className="mb-2 text-xs font-semibold text-[var(--sx-neutral-900)]">
             {pendingFiles.length} {pendingFiles.length === 1 ? 'file' : 'files'} selected
           </p>
           <ul className="flex flex-wrap gap-2">
             {pendingFiles.map((file) => (
               <li
                 key={file.name}
-                className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#F1F0F7] py-1 pl-3 pr-1.5 text-xs text-[#2D2061]"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[var(--sx-neutral-100)] py-1 pl-3 pr-1.5 text-xs text-[var(--sx-neutral-900)]"
               >
                 <span className="truncate">{file.name}</span>
                 <button
                   type="button"
                   onClick={() => onRemovePendingFile?.(file.name)}
                   aria-label={`Remove ${file.name}`}
-                  className="inline-flex size-5 items-center justify-center rounded-full text-[#6B6B80] hover:bg-white hover:text-[#E53935]"
+                  className="inline-flex size-5 items-center justify-center rounded-full text-[var(--sx-neutral-600)] hover:bg-white hover:text-[var(--sx-danger-500)]"
                 >
                   <X className="size-3" strokeWidth={2.25} aria-hidden="true" />
                 </button>
@@ -564,13 +564,13 @@ function UploadStep({
       ) : null}
 
       {compact ? null : (
-      <div className="flex flex-col gap-2 border-t border-[#F0EEF5] pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 border-t border-[var(--sx-neutral-100)] pt-4 sm:flex-row sm:items-center sm:justify-between">
         <Switch
           checked={autoProcess}
           onCheckedChange={onAutoProcessChange}
           label="Auto Process Resumes"
         />
-        <p className="text-xs text-[#6B6B80] sm:text-right">
+        <p className="text-xs text-[var(--sx-neutral-600)] sm:text-right">
           Automatically extract candidate details and skills.
         </p>
       </div>
@@ -593,16 +593,16 @@ function UploadingStep({
   const shown = Math.min(uploadedMb, totalMb)
 
   return (
-    <div className="rounded-xl bg-[#EEF2FA] px-4 py-4 sm:px-5 sm:py-5">
+    <div className="rounded-xl bg-white px-4 py-4 sm:px-5 sm:py-5 border border-line">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-bold text-[#2D2061]">
+          <p className="text-sm font-bold text-[var(--sx-neutral-900)]">
             File uploading in progress
           </p>
-          <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#6B6B80]">
+          <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[var(--sx-neutral-600)]">
             {shown} MB of {totalMb} MB •
             <Loader2
-              className="size-3.5 animate-spin text-[#2D2061]"
+              className="size-3.5 animate-spin text-[var(--sx-neutral-900)]"
               aria-hidden="true"
             />
             Uploading...
@@ -612,14 +612,14 @@ function UploadingStep({
           type="button"
           onClick={onCancel}
           aria-label="Cancel upload"
-          className="inline-flex size-7 items-center justify-center rounded-full border border-[#D5D2E2] bg-white text-[#6B6B80] hover:text-[#2D2061]"
+          className="inline-flex size-7 items-center justify-center rounded-full border border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]"
         >
           <X className="size-3.5" strokeWidth={2.5} />
         </button>
       </div>
-      <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#D9DEEA]">
+      <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--sx-neutral-200)]">
         <div
-          className="h-full rounded-full bg-[#2D2061] transition-[width] duration-150"
+          className="h-full rounded-full bg-[var(--sx-neutral-900)] transition-[width] duration-150"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -665,8 +665,8 @@ function ReviewStep({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#F0EEF5] px-5 py-3 sm:px-6">
-        <p className="text-sm text-[#2D2061]">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--sx-neutral-100)] px-5 py-3 sm:px-6">
+        <p className="text-sm text-[var(--sx-neutral-900)]">
           Uploaded File :{' '}
           <span className="font-bold">{uploadedLabel}</span>
         </p>
@@ -676,7 +676,7 @@ function ReviewStep({
               type="button"
               variant="outline"
               onClick={onUploadMore}
-              className="!h-8 !rounded-md border-[#2D2061] px-3 text-xs font-semibold text-[#2D2061]"
+              className="!h-8 !rounded-md border-[var(--sx-neutral-900)] px-3 text-xs font-semibold text-[var(--sx-neutral-900)]"
             >
               <Plus className="size-3.5" strokeWidth={2.5} />
               Upload More
@@ -685,7 +685,7 @@ function ReviewStep({
           <button
             type="button"
             onClick={onClearAll}
-            className="text-sm font-semibold text-[#1A6FD0] hover:underline"
+            className="text-sm font-semibold text-[var(--sx-info-500)] hover:underline"
           >
             Clear All
           </button>
@@ -720,7 +720,7 @@ function ReviewStep({
 
       <div
         className={cn(
-          'grid min-h-0 flex-1 overflow-hidden border-t border-[#F0EEF5]',
+          'grid min-h-0 flex-1 overflow-hidden border-t border-[var(--sx-neutral-100)]',
           isBulk
             ? showForm
               ? 'grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)_18rem]'
@@ -774,19 +774,19 @@ function StatusTabButton({
 }) {
   const palette = {
     review: {
-      active: 'bg-[#F5A524] text-white border-[#F5A524]',
-      idle: 'border-[#F5A524] bg-white text-[#F5A524]',
-      caret: 'border-t-[#F5A524]',
+      active: 'bg-[var(--sx-warning-500)] text-white border-[var(--sx-warning-500)]',
+      idle: 'border-[var(--sx-warning-500)] bg-white text-[var(--sx-warning-500)]',
+      caret: 'border-t-[var(--sx-warning-500)]',
     },
     success: {
-      active: 'bg-[#22A45A] text-white border-[#22A45A]',
-      idle: 'border-[#22A45A] bg-white text-[#22A45A]',
-      caret: 'border-t-[#22A45A]',
+      active: 'bg-[var(--sx-success-500)] text-white border-[var(--sx-success-500)]',
+      idle: 'border-[var(--sx-success-500)] bg-white text-[var(--sx-success-500)]',
+      caret: 'border-t-[var(--sx-success-500)]',
     },
     failed: {
-      active: 'bg-[#E53935] text-white border-[#E53935]',
-      idle: 'border-[#E53935] bg-white text-[#E53935]',
-      caret: 'border-t-[#E53935]',
+      active: 'bg-[var(--sx-danger-500)] text-white border-[var(--sx-danger-500)]',
+      idle: 'border-[var(--sx-danger-500)] bg-white text-[var(--sx-danger-500)]',
+      caret: 'border-t-[var(--sx-danger-500)]',
     },
   }[tone]
 
@@ -825,9 +825,9 @@ function FileListColumn({
   onSelect: (id: string) => void
 }) {
   return (
-    <div className="min-h-0 overflow-y-auto border-b border-[#F0EEF5] lg:border-b-0 lg:border-r">
+    <div className="min-h-0 overflow-y-auto border-b border-[var(--sx-neutral-100)] lg:border-b-0 lg:border-r">
       {items.length === 0 ? (
-        <p className="px-4 py-8 text-center text-sm text-[#6B6B80]">
+        <p className="px-4 py-8 text-center text-sm text-[var(--sx-neutral-600)]">
           No files in this status.
         </p>
       ) : (
@@ -840,18 +840,18 @@ function FileListColumn({
               onClick={() => onSelect(item.id)}
               className={cn(
                 'relative flex w-full items-start gap-2.5 px-3 py-3 text-left',
-                active ? 'bg-[#F4F4F7]' : 'hover:bg-[#FAFAFC]',
+                active ? 'bg-[var(--sx-neutral-50)]' : 'hover:bg-[var(--sx-neutral-50)]',
               )}
             >
               <StatusIcon status={statusTab} />
               <span className="min-w-0">
-                <span className="block truncate text-xs font-semibold text-[#2D2061]">
+                <span className="block truncate text-xs font-semibold text-[var(--sx-neutral-900)]">
                   {item.fileName}
                 </span>
                 <span
                   className={cn(
                     'mt-0.5 block text-[11px] leading-snug',
-                    statusTab === 'success' ? 'text-[#22A45A]' : 'text-[#E53935]',
+                    statusTab === 'success' ? 'text-[var(--sx-success-500)]' : 'text-[var(--sx-danger-500)]',
                   )}
                 >
                   {item.message}
@@ -859,7 +859,7 @@ function FileListColumn({
               </span>
               {active ? (
                 <span
-                  className="absolute right-0 top-1/2 hidden size-0 -translate-y-1/2 translate-x-full border-y-8 border-l-8 border-y-transparent border-l-[#F4F4F7] lg:block"
+                  className="absolute right-0 top-1/2 hidden size-0 -translate-y-1/2 translate-x-full border-y-8 border-l-8 border-y-transparent border-l-[var(--sx-neutral-50)] lg:block"
                   aria-hidden="true"
                 />
               ) : null}
@@ -875,14 +875,14 @@ function StatusIcon({ status }: { status: ImportResultStatus }) {
   switch (status) {
     case 'success':
       return (
-        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#22A45A] text-white">
+        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--sx-success-500)] text-white">
           <Check className="size-3" strokeWidth={3} />
         </span>
       )
     case 'needsReview':
     case 'failed':
       return (
-        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E53935] text-white">
+        <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--sx-danger-500)] text-white">
           <CircleAlert className="size-3" strokeWidth={2.5} />
         </span>
       )
@@ -901,10 +901,10 @@ function PreviewColumn({
   fileName: string
 }) {
   return (
-    <div className="flex min-h-[22rem] min-w-0 flex-col border-b border-[#F0EEF5] bg-[#F7F7FA] lg:border-b-0 lg:border-r">
+    <div className="flex min-h-[22rem] min-w-0 flex-col border-b border-[var(--sx-neutral-100)] bg-[var(--sx-neutral-50)] lg:border-b-0 lg:border-r">
       {available ? (
         <>
-          <div className="flex shrink-0 items-center gap-2 border-b border-[#E8E6F0] bg-[#EFEFF3] px-2 py-1.5 text-[#5C5878]">
+          <div className="flex shrink-0 items-center gap-2 border-b border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-100)] px-2 py-1.5 text-[var(--sx-neutral-600)]">
             <Search className="size-3.5" />
             <span className="text-[11px] tabular-nums">1 of 2</span>
             <Minus className="size-3.5" />
@@ -920,7 +920,7 @@ function PreviewColumn({
           </div>
         </>
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-[#6B6B80]">
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-[var(--sx-neutral-600)]">
           <Folder className="size-14" strokeWidth={1.25} />
           <p className="text-sm font-medium">No Preview Available</p>
         </div>
@@ -932,28 +932,28 @@ function PreviewColumn({
 function ResumePreview({ nameFromFile }: { nameFromFile: string }) {
   const display = nameFromFile.split(/[-_.]/)[0] || 'John Huber'
   return (
-    <article className="mx-auto max-w-[28rem] bg-white p-6 shadow-[0_1px_8px_rgba(45,32,97,0.08)]">
-      <h3 className="text-lg font-bold text-[#1A1A2E]">John Huber</h3>
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#5B4B9E]">
+    <article className="mx-auto max-w-[28rem] bg-white p-6 shadow-[0_1px_8px_rgba(22,22,22,0.08)]">
+      <h3 className="text-lg font-bold text-[var(--sx-neutral-900)]">John Huber</h3>
+      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--sx-primary-600)]">
         UX Designer
       </p>
-      <p className="mt-2 text-[11px] text-[#6B6B80]">
+      <p className="mt-2 text-[11px] text-[var(--sx-neutral-600)]">
         New York, NY · 8905550401 · Parsed from {display}
       </p>
-      <p className="mt-4 text-[11px] font-bold uppercase text-[#6B6B80]">
+      <p className="mt-4 text-[11px] font-bold uppercase text-[var(--sx-neutral-600)]">
         Summary
       </p>
-      <p className="mt-1 text-xs leading-relaxed text-[#3D3A52]">
+      <p className="mt-1 text-xs leading-relaxed text-[var(--sx-neutral-700)]">
         Product-minded UX designer with experience across research, interaction
         design, and design systems. Currently at Real Vision Group, New York.
       </p>
-      <p className="mt-4 text-[11px] font-bold uppercase text-[#6B6B80]">
+      <p className="mt-4 text-[11px] font-bold uppercase text-[var(--sx-neutral-600)]">
         Experience
       </p>
-      <p className="mt-1 text-xs font-semibold text-[#2D2061]">
+      <p className="mt-1 text-xs font-semibold text-[var(--sx-neutral-900)]">
         Real Vision Group — UX Designer
       </p>
-      <p className="text-[11px] text-[#6B6B80]">New York · 2022 — Present</p>
+      <p className="text-[11px] text-[var(--sx-neutral-600)]">New York · 2022 — Present</p>
     </article>
   )
 }
@@ -1038,7 +1038,7 @@ function DetailsForm({
         onToggle={() => setEmploymentOpen((v) => !v)}
       />
       {employmentOpen ? (
-        <p className="py-3 text-xs text-[#6B6B80]">
+        <p className="py-3 text-xs text-[var(--sx-neutral-600)]">
           No employment records extracted.
         </p>
       ) : null}
@@ -1049,14 +1049,14 @@ function DetailsForm({
             <Button
               type="button"
               onClick={onMerge}
-              className="!h-9 !rounded-md !bg-[#7C5CDB] px-4 text-sm font-semibold text-white hover:!bg-[#6B4EC8]"
+              className="!h-9 !rounded-md !bg-[var(--sx-primary-600)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-primary-700)]"
             >
               Merge
             </Button>
             <Button
               type="button"
               onClick={onNew}
-              className="!h-9 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-9 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               New
             </Button>
@@ -1064,7 +1064,7 @@ function DetailsForm({
               type="button"
               variant="outline"
               onClick={onSkip}
-              className="!h-9 !rounded-md border-[#d5d2e2] px-4 text-sm font-semibold text-[#2D2061]"
+              className="!h-9 !rounded-md border-[var(--sx-neutral-300)] px-4 text-sm font-semibold text-[var(--sx-neutral-900)]"
             >
               Skip
             </Button>
@@ -1074,14 +1074,14 @@ function DetailsForm({
             <Button
               type="button"
               variant="outline"
-              className="!h-9 !rounded-md border-[#2D2061] px-4 text-sm font-semibold text-[#2D2061]"
+              className="!h-9 !rounded-md border-[var(--sx-neutral-900)] px-4 text-sm font-semibold text-[var(--sx-neutral-900)]"
             >
               Cancel
             </Button>
             <Button
               type="button"
               onClick={onSave}
-              className="!h-9 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-9 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Save
             </Button>
@@ -1105,7 +1105,7 @@ function AccordionHeader({
     <button
       type="button"
       onClick={onToggle}
-      className="flex w-full items-center justify-between rounded-md bg-[#F2F1F6] px-3 py-2 text-left text-sm font-bold text-[#2D2061]"
+      className="flex w-full items-center justify-between rounded-md bg-[var(--sx-neutral-100)] px-3 py-2 text-left text-sm font-bold text-[var(--sx-neutral-900)]"
     >
       {title}
       {open ? (

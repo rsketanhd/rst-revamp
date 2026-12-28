@@ -6,7 +6,7 @@ import { Button, ThreeDotsMenu, toast } from '../ui'
 import { HubAvatar } from './HubAvatar'
 
 const OUTLINE_ACTION_CLASS =
-  '!h-9 !rounded-md border-[#D5D2E2] px-3 text-[13px] font-semibold text-[#2D2061]'
+  '!h-9 !rounded-md border-[var(--sx-neutral-300)] px-3 text-[13px] font-semibold text-[var(--sx-neutral-900)]'
 
 export type ConversationHeaderProps = {
   conversation: HubConversation
@@ -68,7 +68,7 @@ export function ConversationHeader({
   ]
 
   return (
-    <header className="shrink-0 border-b border-[#EEEAF5] bg-white">
+    <header className="shrink-0 border-b border-[var(--sx-neutral-100)] bg-white">
       {/* Compact WhatsApp-style bar — mobile / tablet */}
       <div className="flex items-center gap-2 px-2 py-2.5 lg:hidden">
         {onBack ? (
@@ -76,7 +76,7 @@ export function ConversationHeader({
             type="button"
             onClick={onBack}
             aria-label="Back to conversations"
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[#2D2061] hover:bg-[#F4F2F8]"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-100)]"
           >
             <ArrowLeft className="size-5" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -84,16 +84,16 @@ export function ConversationHeader({
         <HubAvatar name={conversation.candidateName} size="md" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <h2 className="truncate text-[15px] font-semibold text-[#1A1A2E]">
+            <h2 className="truncate text-[15px] font-semibold text-[var(--sx-neutral-900)]">
               {conversation.candidateName}
             </h2>
             {conversation.matchPercent != null ? (
-              <span className="shrink-0 rounded-full bg-[#E7F8EE] px-1.5 py-0.5 text-[10px] font-bold text-[#178A45]">
+              <span className="shrink-0 rounded-full bg-[var(--sx-success-50)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--sx-success-600)]">
                 {conversation.matchPercent}%
               </span>
             ) : null}
           </div>
-          <p className="truncate text-[12px] text-[#8B8B9E]">
+          <p className="truncate text-[12px] text-[var(--sx-neutral-500)]">
             {conversation.assignedTo
               ? `Assigned to ${conversation.assignedTo}`
               : 'Unassigned'}
@@ -116,35 +116,35 @@ export function ConversationHeader({
             <HubAvatar name={conversation.candidateName} size="lg" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[16px] font-semibold tracking-tight text-[#1A1A2E]">
+                <h2 className="text-[16px] font-semibold tracking-tight text-[var(--sx-neutral-900)]">
                   {conversation.candidateName}
                 </h2>
                 {conversation.matchPercent != null ? (
-                  <span className="rounded-full bg-[#E7F8EE] px-2 py-0.5 text-[11px] font-bold text-[#178A45]">
+                  <span className="rounded-full bg-[var(--sx-success-50)] px-2 py-0.5 text-[11px] font-bold text-[var(--sx-success-600)]">
                     {conversation.matchPercent}% match
                   </span>
                 ) : null}
               </div>
-              <p className="mt-0.5 text-[13px] text-[#5C5870]">
+              <p className="mt-0.5 text-[13px] text-[var(--sx-neutral-600)]">
                 {conversation.jobTitle}
                 {conversation.company ? ` · ${conversation.company}` : ''}
               </p>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 self-start text-[12px] text-[#5C5870]">
+          <div className="flex shrink-0 items-center gap-2 self-start text-[12px] text-[var(--sx-neutral-600)]">
             {conversation.assignedTo ? (
               <>
                 <span>
                   Assigned to{' '}
-                  <span className="font-semibold text-[#2D2061]">
+                  <span className="font-semibold text-[var(--sx-neutral-900)]">
                     {conversation.assignedTo}
                   </span>
                 </span>
                 <HubAvatar name={conversation.assignedTo} size="sm" />
               </>
             ) : (
-              <span className="rounded-full bg-[#FFF1E6] px-2.5 py-1 text-[11px] font-semibold text-[#C2410C]">
+              <span className="rounded-full bg-[var(--sx-neutral-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-warning-600)]">
                 Unassigned
               </span>
             )}
@@ -194,7 +194,7 @@ export function ConversationHeader({
       </div>
 
       {/* Mobile tags strip */}
-      <div className="border-t border-[#F3F1F8] px-3 py-2 lg:hidden">
+      <div className="border-t border-[var(--sx-neutral-100)] px-3 py-2 lg:hidden">
         <TagRow
           tags={conversation.tags}
           availableTags={availableTags}
@@ -219,7 +219,7 @@ function TagRow({
 }) {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <span className="text-[11px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+      <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
         Tags
       </span>
       {tags.map((tag) => (
@@ -228,7 +228,7 @@ function TagRow({
           type="button"
           title={`Remove ${tag}`}
           onClick={() => onRemoveTag(tag)}
-          className="rounded-full bg-[#EEF0F8] px-2.5 py-1 text-[12px] font-medium text-[#2D2061] hover:bg-[#E4E1F2]"
+          className="rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-1 text-[12px] font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-200)]"
         >
           {tag}
         </button>
@@ -244,7 +244,7 @@ function TagRow({
             label: tag,
             onSelect: () => onAddTag(tag),
           }))}
-          triggerClassName="!size-auto !h-7 !rounded-full !px-2.5 !text-[12px] !font-semibold !text-[#2D2061] hover:!bg-[#F4F2F8]"
+          triggerClassName="!size-auto !h-7 !rounded-full !px-2.5 !text-[12px] !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-100)]"
         >
           <span className="inline-flex items-center gap-1">
             <Plus className="size-3.5" strokeWidth={2} aria-hidden="true" />

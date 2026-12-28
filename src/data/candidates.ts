@@ -41,18 +41,18 @@ export const PORTAL_ACCESS_META: Record<
 > = {
   'not-registered': {
     label: 'Not Registered/Not Invited',
-    className: 'bg-[#FFF4D6] text-[#B45309]',
-    dotClassName: 'bg-[#F5A524]',
+    className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+    dotClassName: 'bg-[var(--sx-warning-500)]',
   },
   invited: {
     label: 'Invited (15 Sep 2026)',
-    className: 'bg-[#F3EEFF] text-[#6941C6]',
-    dotClassName: 'bg-[#7F56D9]',
+    className: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+    dotClassName: 'bg-[var(--sx-primary-600)]',
   },
   registered: {
     label: 'Registered & Active',
-    className: 'bg-[#E7F8EF] text-[#027A48]',
-    dotClassName: 'bg-[#12B76A]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+    dotClassName: 'bg-[var(--sx-success-500)]',
   },
 }
 

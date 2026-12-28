@@ -48,11 +48,11 @@ export const TELEPHONIC_KIND_META: Record<
 > = {
   assessment: {
     label: 'Assessment',
-    className: 'bg-[#FCE7F3] text-[#BE185D]',
+    className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
   },
   'pre-screening': {
     label: 'Pre-screening',
-    className: 'bg-[#DBEAFE] text-[#1D4ED8]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]',
   },
 }
 
@@ -62,23 +62,23 @@ export const TELEPHONIC_CALL_STATUS_META: Record<
 > = {
   completed: {
     label: 'Completed',
-    className: 'bg-[#E6F6EC] text-[#15803D]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
   },
   'in-progress': {
     label: 'In progress',
-    className: 'bg-[#E6F0FB] text-[#1A6FD0]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
   },
   scheduled: {
     label: 'Scheduled',
-    className: 'bg-[#F3F0FA] text-[#5B4B9E]',
+    className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-primary-600)]',
   },
   failed: {
     label: 'Failed',
-    className: 'bg-[#FDECEC] text-[#C62828]',
+    className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
   },
   'no-answer': {
     label: 'No answer',
-    className: 'bg-[#F0F0F3] text-[#5C5C6B]',
+    className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
   },
 }
 

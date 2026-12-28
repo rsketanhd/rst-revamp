@@ -144,7 +144,7 @@ export function UsageReportPage() {
       <div>
         <Link
           to="/reports#leadership-reports"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2D2061] transition-colors hover:text-[#241a52]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
         >
           <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
           Go Back to Reports
@@ -156,7 +156,7 @@ export function UsageReportPage() {
         subtitle="Your workspace's feature consumption against its plan limits. Read-only — limits are managed by Recruitment Smart."
       />
 
-      <div className="shrink-0 rounded-xl bg-[#F2F1F6] px-4 py-4 sm:px-5">
+      <div className="shrink-0 rounded-xl bg-white px-4 py-4 sm:px-5 border border-line">
         <div className="grid gap-4 sm:grid-cols-3">
           <ReportDateRangeField
             id="usage-range"
@@ -186,7 +186,7 @@ export function UsageReportPage() {
         title="Usage Log"
         toolbar={
           <>
-            <p className="text-[13px] text-[#6B6B80]">
+            <p className="text-[13px] text-[var(--sx-neutral-600)]">
               Every consumption event, newest first. Filter by date range and
               feature, and download the full record.
             </p>
@@ -194,7 +194,7 @@ export function UsageReportPage() {
               type="button"
               onClick={exportUsage}
               disabled={events.length === 0}
-              className="!h-10 shrink-0 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 shrink-0 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               <Download className="size-4" strokeWidth={1.75} aria-hidden="true" />
               Download CSV
@@ -224,21 +224,21 @@ export function UsageReportPage() {
       </ReportChartPanel>
 
       {/* Sensitive data access log */}
-      <section className="shrink-0 overflow-hidden rounded-xl border border-[#E4E1EE] bg-white">
+      <section className="shrink-0 overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white">
         <button
           type="button"
           onClick={() => setSensitiveOpen((open) => !open)}
           aria-expanded={sensitiveOpen}
-          className="flex w-full items-start justify-between gap-3 bg-[#F7F6FA] px-4 py-3.5 text-left sm:px-5"
+          className="flex w-full items-start justify-between gap-3 bg-white px-4 py-3.5 text-left sm:px-5"
         >
           <span>
-            <span className="flex items-center gap-2 text-base font-bold text-[#2D2061]">
+            <span className="flex items-center gap-2 text-base font-bold text-[var(--sx-neutral-900)]">
               Sensitive data access log
-              <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#6B6B80] ring-1 ring-inset ring-[#E8E6F0]">
+              <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--sx-neutral-600)] ring-1 ring-inset ring-[var(--sx-neutral-200)]">
                 {formatCount(sensitive.length)}
               </span>
             </span>
-            <span className="mt-0.5 block text-[13px] text-[#6B6B80]">
+            <span className="mt-0.5 block text-[13px] text-[var(--sx-neutral-600)]">
               Who opened offer compensation, candidate PII, internal notes,
               rejection reasons or interview assessments — one entry per person,
               item and 10 minutes.
@@ -246,7 +246,7 @@ export function UsageReportPage() {
           </span>
           <ChevronDown
             className={cn(
-              'mt-1 size-4 shrink-0 text-[#6B6B80] transition-transform duration-200',
+              'mt-1 size-4 shrink-0 text-[var(--sx-neutral-600)] transition-transform duration-200',
               sensitiveOpen && 'rotate-180',
             )}
             strokeWidth={2}
@@ -254,14 +254,14 @@ export function UsageReportPage() {
           />
         </button>
         <Collapse open={sensitiveOpen}>
-          <div className="flex flex-col gap-4 border-t border-[#ECEAF3] p-4 sm:p-5">
+          <div className="flex flex-col gap-4 border-t border-[var(--sx-neutral-100)] p-4 sm:p-5">
             <div className="flex justify-end">
               <Button
                 type="button"
                 variant="outline"
                 onClick={exportSensitive}
                 disabled={sensitive.length === 0}
-                className="!h-10 !rounded-md !border-[#d5d2e2] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+                className="!h-10 !rounded-md !border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
               >
                 <Download className="size-4" strokeWidth={1.75} aria-hidden="true" />
                 Download CSV
@@ -287,7 +287,7 @@ export function UsageReportPage() {
                         <UserCell user={entry.user} />
                       </DataTableTd>
                       <DataTableTd>
-                        <span className="inline-flex rounded-full bg-[#EFEBFB] px-2.5 py-1 text-[12px] font-semibold text-[#2D2061]">
+                        <span className="inline-flex rounded-full bg-[var(--sx-primary-50)] px-2.5 py-1 text-[12px] font-semibold text-[var(--sx-neutral-900)]">
                           {entry.itemType}
                         </span>
                       </DataTableTd>
@@ -307,8 +307,8 @@ export function UsageReportPage() {
 function UserCell({ user }: { user: UsageUser }) {
   return (
     <span className="flex flex-col">
-      <span className="font-medium text-[#2A2740]">{user.name}</span>
-      {user.email ? <span className="text-[12px] text-[#8B8B9E]">{user.email}</span> : null}
+      <span className="font-medium text-[var(--sx-neutral-900)]">{user.name}</span>
+      {user.email ? <span className="text-[12px] text-[var(--sx-neutral-500)]">{user.email}</span> : null}
     </span>
   )
 }
@@ -335,7 +335,7 @@ function UsageRow({ event }: { event: UsageEvent }) {
         <span
           className={cn(
             'inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none tracking-[0.04em]',
-            event.breach ? 'bg-[#FDECEC] text-[#C62828]' : 'bg-[#F0F0F3] text-[#5C5C6B]',
+            event.breach ? 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]' : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
           )}
         >
           {event.breach ? 'YES' : 'NO'}

@@ -35,11 +35,11 @@ export const ONE_WAY_TYPE_META: Record<
 > = {
   skill: {
     label: 'Skill Based',
-    className: 'bg-[#5B9FF5] text-white',
+    className: 'bg-[var(--sx-info-500)] text-white',
   },
   competency: {
     label: 'Competency Based',
-    className: 'bg-[#9B8AD4] text-white',
+    className: 'bg-[var(--sx-primary-400)] text-white',
   },
 }
 
@@ -178,23 +178,23 @@ export const ONE_WAY_INVITE_STATUS_META: Record<
 > = {
   invited: {
     label: 'Invited',
-    className: 'text-[#1A6FD0]',
+    className: 'text-[var(--sx-info-500)]',
   },
   completed: {
     label: 'Completed',
-    className: 'text-[#15803D]',
+    className: 'text-[var(--sx-success-600)]',
   },
   incomplete: {
     label: 'Incomplete',
-    className: 'text-[#B45309]',
+    className: 'text-[var(--sx-warning-600)]',
   },
   expired: {
     label: 'Expired',
-    className: 'text-[#6B6B80]',
+    className: 'text-[var(--sx-neutral-600)]',
   },
   cancelled: {
     label: 'Cancelled',
-    className: 'text-[#DC2626]',
+    className: 'text-[var(--sx-danger-500)]',
   },
 }
 

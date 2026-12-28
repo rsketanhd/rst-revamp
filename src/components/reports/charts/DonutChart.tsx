@@ -80,7 +80,7 @@ export function DonutChart({
           x={cx}
           y={cy - 3}
           textAnchor="middle"
-          fill="#2D2061"
+          fill="#161616"
           style={{ fontSize: 22, fontWeight: 700 }}
         >
           {centerValue}
@@ -89,7 +89,7 @@ export function DonutChart({
           x={cx}
           y={cy + 12}
           textAnchor="middle"
-          fill="#8B8B9E"
+          fill="#756d64"
           style={{ fontSize: 8, fontWeight: 600, letterSpacing: '0.04em' }}
         >
           {centerLabel.toUpperCase()}
@@ -101,7 +101,7 @@ export function DonutChart({
         {slices.map((slice) => (
           <span
             key={slice.id}
-            className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#5C5878]"
+            className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[var(--sx-neutral-600)]"
           >
             <span
               className="size-1.5 rounded-full"

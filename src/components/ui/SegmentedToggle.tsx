@@ -31,7 +31,7 @@ export function SegmentedToggle<T extends string>({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        'inline-flex shrink-0 rounded-full border border-[#E0DFE8] bg-white p-0.5',
+        'inline-flex shrink-0 rounded-full border border-[var(--sx-neutral-200)] bg-white p-0.5',
         disabled && 'opacity-50',
         className,
       )}
@@ -47,8 +47,8 @@ export function SegmentedToggle<T extends string>({
             className={cn(
               'inline-flex h-7 items-center justify-center rounded-full px-3 text-[11px] font-semibold whitespace-nowrap transition-colors',
               active
-                ? 'bg-[#2D2061] text-white shadow-sm'
-                : 'bg-transparent text-[#6B6B80] hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-neutral-900)] text-white shadow-sm'
+                : 'bg-transparent text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
             )}
           >
             {option.label}

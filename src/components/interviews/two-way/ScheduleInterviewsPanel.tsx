@@ -114,14 +114,14 @@ export function ScheduleInterviewsPanel({
       onClose={onClose}
       title={set ? `Schedule Interviews · ${set.jobTitle}` : 'Schedule Interviews'}
       widthClassName="w-full max-w-[36rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
@@ -129,7 +129,7 @@ export function ScheduleInterviewsPanel({
             type="button"
             onClick={handleSend}
             disabled={total === 0 || overLimit || noRounds}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52] disabled:opacity-50"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:opacity-50"
           >
             {total > 0
               ? `Send ${total} ${total === 1 ? 'Invite' : 'Invites'}`
@@ -140,12 +140,12 @@ export function ScheduleInterviewsPanel({
     >
       <div className="flex flex-col gap-6">
         {!set ? null : noRounds ? (
-          <p className="rounded-xl border border-dashed border-[#E0DDEA] bg-[#FAFAFC] px-4 py-6 text-center text-sm text-[#8B8B9E]">
+          <p className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-4 py-6 text-center text-sm text-[var(--sx-neutral-500)]">
             This interview set has no rounds yet. Edit the set to add rounds before scheduling.
           </p>
         ) : (
           <>
-            <p className="text-[13px] leading-relaxed text-[#6B6B80]">
+            <p className="text-[13px] leading-relaxed text-[var(--sx-neutral-600)]">
               Candidates receive a booking link for the selected round. Panel availability and
               slot rules come from that round&apos;s configuration. Up to {MAX_INVITES} at a
               time.
@@ -163,14 +163,14 @@ export function ScheduleInterviewsPanel({
             />
 
             {selectedRound ? (
-              <p className="text-xs text-[#6B6B80]">
+              <p className="text-xs text-[var(--sx-neutral-600)]">
                 {selectedRound.meetingPlatform} · {selectedRound.durationMins} minutes
                 {selectedRound.aiJoins ? ' · Two-Way AI joins' : ''}
               </p>
             ) : null}
 
             <section className="flex flex-col gap-2">
-              <h3 className="text-[13px] font-medium text-[#2D2061]">Candidates on file</h3>
+              <h3 className="text-[13px] font-medium text-[var(--sx-neutral-900)]">Candidates on file</h3>
               <SearchSelect
                 value={selectedIds}
                 onChange={setSelectedIds}
@@ -180,7 +180,7 @@ export function ScheduleInterviewsPanel({
             </section>
 
             <section className="flex flex-col gap-3">
-              <h3 className="text-[13px] font-medium text-[#2D2061]">Or invite by email</h3>
+              <h3 className="text-[13px] font-medium text-[var(--sx-neutral-900)]">Or invite by email</h3>
               <ul className="flex flex-col gap-3">
                 {rows.map((row, index) => {
                   const error = showErrors ? rowError(row) : undefined
@@ -206,12 +206,12 @@ export function ScheduleInterviewsPanel({
                           type="button"
                           onClick={() => removeRow(row.id)}
                           aria-label={`Remove candidate ${index + 1}`}
-                          className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[#A0A0B2] transition-colors hover:bg-[#F5F4FA] hover:text-[#E53935]"
+                          className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-400)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                         >
                           <X className="size-4" strokeWidth={2} aria-hidden="true" />
                         </button>
                       </div>
-                      {error ? <p className="text-xs text-[#E53935]">{error}</p> : null}
+                      {error ? <p className="text-xs text-[var(--sx-danger-500)]">{error}</p> : null}
                     </li>
                   )
                 })}
@@ -221,13 +221,13 @@ export function ScheduleInterviewsPanel({
                 variant="outline"
                 onClick={() => setRows((current) => [...current, newRow()])}
                 disabled={total >= MAX_INVITES}
-                className="!h-10 w-fit !rounded-md border-[#E4E1EE] bg-white px-4 text-sm font-medium text-[#1A1A2E] hover:bg-[#f7f6fb]"
+                className="!h-10 w-fit !rounded-md border-[var(--sx-neutral-200)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
               >
                 <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
                 Add another candidate
               </Button>
               {overLimit ? (
-                <p className="text-xs font-medium text-[#E53935]">
+                <p className="text-xs font-medium text-[var(--sx-danger-500)]">
                   You can invite up to {MAX_INVITES} candidates at a time.
                 </p>
               ) : null}

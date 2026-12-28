@@ -268,7 +268,7 @@ export function SearchSelect({
             <span
               key={item}
               data-measure-chip
-              className="inline-flex max-w-[12rem] items-center gap-1 rounded-full bg-[#2D2061] px-2.5 py-0.5 text-xs font-medium text-white"
+              className="inline-flex max-w-[12rem] items-center gap-1 rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-0.5 text-xs font-medium text-white"
             >
               <span className="truncate">{labelByValue.get(item) ?? item}</span>
               <span className="inline-flex size-4 shrink-0" />
@@ -280,8 +280,8 @@ export function SearchSelect({
       <div
         ref={fieldRef}
         className={cn(
-          'flex min-h-11 w-full items-center gap-1.5 rounded-md border border-[#ddd9e8] bg-white px-2.5 py-1.5',
-          'transition-colors focus-within:border-[#2D2061] focus-within:ring-2 focus-within:ring-[#2D2061]/10',
+          'flex min-h-11 w-full items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1.5',
+          'transition-colors focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10',
           disabled && 'cursor-not-allowed opacity-60',
         )}
         onClick={() => {
@@ -291,7 +291,7 @@ export function SearchSelect({
         }}
       >
         <Search
-          className="ml-0.5 size-4 shrink-0 text-[#6B6B80]"
+          className="ml-0.5 size-4 shrink-0 text-[var(--sx-neutral-600)]"
           aria-hidden="true"
         />
 
@@ -299,7 +299,7 @@ export function SearchSelect({
           {visibleValues.map((item) => (
             <span
               key={item}
-              className="inline-flex max-w-[10rem] shrink-0 items-center gap-1 rounded-full bg-[#2D2061] px-2.5 py-0.5 text-xs font-medium text-white"
+              className="inline-flex max-w-[10rem] shrink-0 items-center gap-1 rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-0.5 text-xs font-medium text-white"
             >
               <span className="truncate">{labelByValue.get(item) ?? item}</span>
               <button
@@ -325,7 +325,7 @@ export function SearchSelect({
                 disabled={disabled}
                 aria-expanded={moreOpen}
                 aria-label={`${overflowCount} more selected`}
-                className="inline-flex h-[1.375rem] items-center rounded-full bg-[#EDEAF8] px-2 text-xs font-semibold text-[#2D2061] transition-colors hover:bg-[#E0DCF0]"
+                className="inline-flex h-[1.375rem] items-center rounded-full bg-[var(--sx-primary-50)] px-2 text-xs font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-200)]"
                 onClick={(event) => {
                   event.stopPropagation()
                   setMoreOpen((current) => !current)
@@ -339,10 +339,10 @@ export function SearchSelect({
                 <div
                   ref={morePanelRef}
                   role="list"
-                  className="absolute left-0 top-full z-30 mt-1.5 min-w-[14rem] max-w-[18rem] overflow-hidden rounded-lg border border-[#E4E1EE] bg-white py-1 shadow-[0_8px_24px_rgba(26,22,56,0.14)]"
+                  className="absolute left-0 top-full z-30 mt-1.5 min-w-[14rem] max-w-[18rem] overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.14)]"
                   onClick={(event) => event.stopPropagation()}
                 >
-                  <p className="border-b border-[#F0EEF5] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.05em] text-[#6B6B80]">
+                  <p className="border-b border-[var(--sx-neutral-100)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-600)]">
                     {overflowCount} more selected
                   </p>
                   <ul className="max-h-48 overflow-y-auto py-0.5">
@@ -352,16 +352,16 @@ export function SearchSelect({
                         <li
                           key={item}
                           role="listitem"
-                          className="flex items-center gap-2 px-2.5 py-1.5 hover:bg-[#F7F6FA]"
+                          className="flex items-center gap-2 px-2.5 py-1.5 hover:bg-[var(--sx-neutral-50)]"
                         >
-                          <span className="min-w-0 flex-1 truncate text-xs font-medium text-[#2D2061]">
+                          <span className="min-w-0 flex-1 truncate text-xs font-medium text-[var(--sx-neutral-900)]">
                             {label}
                           </span>
                           <button
                             type="button"
                             disabled={disabled}
                             aria-label={`Remove ${label}`}
-                            className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[#6B6B80] hover:bg-[#EDEAF8] hover:text-[#2D2061]"
+                            className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[var(--sx-neutral-600)] hover:bg-[var(--sx-primary-50)] hover:text-[var(--sx-neutral-900)]"
                             onClick={() => removeValue(item)}
                           >
                             <X className="size-3" strokeWidth={2.25} />
@@ -381,7 +381,7 @@ export function SearchSelect({
             value={query}
             disabled={disabled}
             placeholder={value.length === 0 ? placeholder : ''}
-            className="min-w-[6rem] flex-1 border-0 bg-transparent py-1 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
+            className="min-w-[6rem] flex-1 border-0 bg-transparent py-1 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)]"
             role="combobox"
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
@@ -407,12 +407,12 @@ export function SearchSelect({
           id={listboxId}
           role="listbox"
           className={cn(
-            'absolute left-0 right-0 z-20 mt-1 max-h-48 overflow-y-auto rounded-md border border-[#ddd9e8] bg-white py-1 shadow-[0_8px_24px_rgba(26,22,56,0.12)]',
+            'absolute left-0 right-0 z-20 mt-1 max-h-48 overflow-y-auto rounded-md border border-[var(--sx-neutral-300)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.12)]',
             listClassName,
           )}
         >
           {filtered.length === 0 ? (
-            <li className="px-3 py-2.5 text-sm text-[#6B6B80]">No results</li>
+            <li className="px-3 py-2.5 text-sm text-[var(--sx-neutral-600)]">No results</li>
           ) : (
             filtered.map((option, index) => {
               const active = index === highlightIndex
@@ -423,8 +423,8 @@ export function SearchSelect({
                     className={cn(
                       'flex w-full px-3 py-2 text-left text-sm transition-colors',
                       active
-                        ? 'bg-[#2D2061] text-white'
-                        : 'text-[#2D2061] hover:bg-[#f4f2fa]',
+                        ? 'bg-[var(--sx-neutral-900)] text-white'
+                        : 'text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-100)]',
                     )}
                     onMouseEnter={() => setHighlightIndex(index)}
                     onClick={() => addValue(option.value)}

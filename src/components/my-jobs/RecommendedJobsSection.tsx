@@ -30,20 +30,20 @@ export function RecommendedJobsSection({
 
   return (
     <section
-      className={cn('rounded-xl bg-[#F4F5FB] px-4 py-3.5 sm:px-5', className)}
+      className={cn('rounded-xl bg-white px-4 py-3.5 sm:px-5 border border-line', className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-          <h2 className="text-sm font-bold text-[#2D2061]">
+          <h2 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Recommended for you
           </h2>
-          <p className="text-xs text-[#8B8B9E] sm:text-sm">
+          <p className="text-xs text-[var(--sx-neutral-500)] sm:text-sm">
             {matchCount} jobs match your resume and preferences
           </p>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="text-xs text-[#6B6B80] sm:text-sm">{toggleLabel}</span>
+          <span className="text-xs text-[var(--sx-neutral-600)] sm:text-sm">{toggleLabel}</span>
           <Switch
             checked={expanded}
             onCheckedChange={onExpandedChange}

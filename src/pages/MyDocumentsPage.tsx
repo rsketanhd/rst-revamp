@@ -77,11 +77,11 @@ export function MyDocumentsPage() {
       <MyDocumentsFiltersBar typeId={typeId} onTypeChange={setTypeId} />
 
       {filteredDocuments.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-[#FAFAFC] px-6 py-12 text-center">
-          <p className="text-sm font-semibold text-[#2D2061]">
+        <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
             No documents found
           </p>
-          <p className="mt-1 text-sm text-[#8B8B9E]">
+          <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
             Try a different document type or upload a file.
           </p>
         </div>

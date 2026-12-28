@@ -21,9 +21,9 @@ export function RecommendedJobs({ jobs }: RecommendedJobsProps) {
           const match = getMatchScoreMeta(job.resumeMatchScore)
           return (
             <li key={job.id}>
-              <article className="flex h-full flex-col rounded-xl border border-[#E8E6F0] bg-white px-4 py-3.5">
+              <article className="flex h-full flex-col rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-sm font-bold leading-snug text-[#2D2061]">
+                  <h3 className="text-sm font-bold leading-snug text-[var(--sx-neutral-900)]">
                     {job.title}
                   </h3>
                   <span
@@ -33,16 +33,16 @@ export function RecommendedJobs({ jobs }: RecommendedJobsProps) {
                     {match.score}%
                   </span>
                 </div>
-                <p className="mt-1 line-clamp-2 text-xs text-[#8B8B9E]">
+                <p className="mt-1 line-clamp-2 text-xs text-[var(--sx-neutral-500)]">
                   {job.company} · {job.workMode}
                 </p>
-                <p className="mt-2 text-[11px] text-[#A0A0B2]">{job.postedAgo}</p>
+                <p className="mt-2 text-[11px] text-[var(--sx-neutral-400)]">{job.postedAgo}</p>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => navigate('/my-jobs')}
-                  className="mt-3 !h-8 !rounded-md border-[#D5D2E2] px-3 text-xs font-semibold text-[#2D2061]"
+                  className="mt-3 !h-8 !rounded-md border-[var(--sx-neutral-300)] px-3 text-xs font-semibold text-[var(--sx-neutral-900)]"
                 >
                   Apply
                 </Button>

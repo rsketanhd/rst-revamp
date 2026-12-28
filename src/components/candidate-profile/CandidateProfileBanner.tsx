@@ -55,11 +55,11 @@ export function CandidateProfileBanner({
   }
 
   return (
-    <section className="shrink-0 overflow-hidden rounded-xl bg-[linear-gradient(100deg,#D45B86_0%,#8E3D78_38%,#3A2A6A_68%,#1B1744_100%)] text-white shadow-[0_8px_24px_rgba(45,32,97,0.12)]">
+    <section className="shrink-0 overflow-hidden rounded-xl bg-[var(--sx-bg-inverse)] text-white shadow-[0_8px_24px_rgba(22,22,22,0.12)]">
       <div className="flex min-h-[8.5rem] flex-col gap-4 px-4 py-5 sm:min-h-[10.5rem] sm:gap-5 sm:px-6 sm:py-7 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <span
-            className="inline-flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-[#F3D5C4] text-base font-semibold text-[#6B3A4A] sm:size-[5.5rem] sm:text-2xl"
+            className="inline-flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-[var(--sx-warning-200)] text-base font-semibold text-[var(--sx-danger-700)] sm:size-[5.5rem] sm:text-2xl"
             aria-hidden="true"
           >
             {initials}
@@ -69,7 +69,7 @@ export function CandidateProfileBanner({
               <h1 className="text-xl font-semibold tracking-tight sm:text-[1.75rem]">
                 {identity.name}
               </h1>
-              <span className="rounded-full bg-[#D7E7FF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1A6FD0]">
+              <span className="rounded-full bg-[var(--sx-info-50)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--sx-info-500)]">
                 New
               </span>
             </div>
@@ -104,7 +104,7 @@ export function CandidateProfileBanner({
                 type="button"
                 aria-expanded={tagsOpen}
                 onClick={() => setTagsOpen((current) => !current)}
-                className="rounded-full bg-[#2A2158] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[#241a4e]"
+                className="rounded-full bg-[var(--sx-neutral-900)] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[var(--sx-neutral-800)]"
               >
                 {hiddenCount > 0 ? `+${hiddenCount} more • Manage` : 'Manage'}
               </button>
@@ -128,7 +128,7 @@ export function CandidateProfileBanner({
             <select
               value={status}
               onChange={(event) => onStatusChange(event.target.value)}
-              className="h-9 w-full min-w-0 appearance-none rounded-md border border-white/15 bg-white px-3 text-[13px] font-medium text-[#2A2740] outline-none sm:min-w-[11rem]"
+              className="h-9 w-full min-w-0 appearance-none rounded-md border border-white/15 bg-white px-3 text-[13px] font-medium text-[var(--sx-neutral-900)] outline-none sm:min-w-[11rem]"
             >
               {PROFILE_STATUS_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -142,7 +142,7 @@ export function CandidateProfileBanner({
             variant="outline"
             size="sm"
             onClick={onSendMail}
-            className="!h-9 w-full !rounded-md border-white/20 bg-white px-4 text-[13px] font-semibold text-[#2D2061] hover:bg-[#F7F6FB] sm:w-auto"
+            className="!h-9 w-full !rounded-md border-white/20 bg-white px-4 text-[13px] font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] sm:w-auto"
           >
             Send Mail
           </Button>
@@ -241,22 +241,22 @@ function ManageTagsOverlay({
           : { top: -9999, left: -9999, visibility: 'hidden' }
       }
       className={cn(
-        'fixed z-[110] w-[min(18rem,calc(100vw-1rem))] rounded-xl border border-[#E8E6F0] bg-white p-3',
-        'shadow-[0_12px_40px_rgba(26,26,46,0.16)]',
+        'fixed z-[110] w-[min(18rem,calc(100vw-1rem))] rounded-xl border border-[var(--sx-neutral-200)] bg-white p-3',
+        'shadow-[0_12px_40px_rgba(22,22,22,0.16)]',
       )}
     >
       <div className="flex flex-wrap gap-2">
         {tags.map((tag) => (
           <span
             key={tag}
-            className="inline-flex items-center gap-1 rounded-full bg-[#F3F0FA] px-2.5 py-1 text-[13px] font-medium text-[#6E6A86]"
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-1 text-[13px] font-medium text-[var(--sx-neutral-600)]"
           >
             {tag}
             <button
               type="button"
               aria-label={`Remove ${tag}`}
               onClick={() => onRemove(tag)}
-              className="text-[#8B879E] hover:text-[#2D2061]"
+              className="text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
             >
               <X className="size-3" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -275,7 +275,7 @@ function ManageTagsOverlay({
           onChange={(event) => onDraftChange(event.target.value)}
           placeholder="Add a tag and press Enter"
           aria-label="Add a tag"
-          className="h-10 w-full rounded-lg border border-[#E4E1EC] px-3 text-[13px] text-[#2A2740] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061]"
+          className="h-10 w-full rounded-lg border border-[var(--sx-neutral-200)] px-3 text-[13px] text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)]"
         />
       </form>
     </div>,

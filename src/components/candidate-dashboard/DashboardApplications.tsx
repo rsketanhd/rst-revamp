@@ -36,17 +36,17 @@ function ApplicationCard({ application }: { application: MyApplication }) {
   )
 
   return (
-    <article className="rounded-xl border border-[#E8E6F0] bg-white px-4 py-4 sm:px-5">
+    <article className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:px-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate text-sm font-bold text-[#2D2061]">
+          <h3 className="truncate text-sm font-bold text-[var(--sx-neutral-900)]">
             {application.jobTitle}
           </h3>
-          <p className="mt-0.5 truncate text-xs text-[#8B8B9E]">
+          <p className="mt-0.5 truncate text-xs text-[var(--sx-neutral-500)]">
             {application.location} · {application.jobType}
           </p>
         </div>
-        <span className="shrink-0 rounded-md bg-[#EEF0FB] px-2 py-1 text-[11px] font-semibold text-[#2D2061]">
+        <span className="shrink-0 rounded-md bg-[var(--sx-neutral-100)] px-2 py-1 text-[11px] font-semibold text-[var(--sx-neutral-900)]">
           {applicationStageLabel(application.currentStageId)}
         </span>
       </div>
@@ -63,7 +63,7 @@ function ApplicationCard({ application }: { application: MyApplication }) {
         ))}
       </ol>
 
-      <div className="mt-3 flex items-center justify-between gap-3 text-[11px] text-[#8B8B9E] sm:text-xs">
+      <div className="mt-3 flex items-center justify-between gap-3 text-[11px] text-[var(--sx-neutral-500)] sm:text-xs">
         <p>Applied {application.dateApplied}</p>
         <p className="truncate">Last update {application.lastUpdated}</p>
       </div>
@@ -91,7 +91,7 @@ function StageStep({
           aria-hidden="true"
           className={cn(
             'absolute top-3 right-1/2 left-0 h-0.5',
-            index <= currentIndex ? 'bg-[#1F8A4C]' : 'bg-[#E4E1EE]',
+            index <= currentIndex ? 'bg-[var(--sx-success-600)]' : 'bg-[var(--sx-neutral-200)]',
           )}
         />
       ) : null}
@@ -100,7 +100,7 @@ function StageStep({
           aria-hidden="true"
           className={cn(
             'absolute top-3 right-0 left-1/2 h-0.5',
-            index < currentIndex ? 'bg-[#1F8A4C]' : 'bg-[#E4E1EE]',
+            index < currentIndex ? 'bg-[var(--sx-success-600)]' : 'bg-[var(--sx-neutral-200)]',
           )}
         />
       )}
@@ -117,7 +117,7 @@ function StageStep({
           <span className="size-2 rounded-full bg-white" />
         ) : null}
       </span>
-      <span className="mt-1.5 px-0.5 text-[10px] font-medium leading-tight text-[#5C5878] sm:text-[11px]">
+      <span className="mt-1.5 px-0.5 text-[10px] font-medium leading-tight text-[var(--sx-neutral-600)] sm:text-[11px]">
         {shortStageLabel(stageId)}
       </span>
     </li>
@@ -136,11 +136,11 @@ function stageVisual(index: number, currentIndex: number): StageVisual {
 function stageCircleClass(visual: StageVisual): string {
   switch (visual) {
     case 'done':
-      return 'bg-[#1F8A4C] text-white'
+      return 'bg-[var(--sx-success-600)] text-white'
     case 'current':
-      return 'bg-[#2D2061] text-white ring-4 ring-[#EEF0FB]'
+      return 'bg-[var(--sx-neutral-900)] text-white ring-4 ring-[var(--sx-neutral-100)]'
     case 'upcoming':
-      return 'border border-[#D9D6E5] bg-white'
+      return 'border border-[var(--sx-neutral-300)] bg-white'
     default: {
       const _exhaustive: never = visual
       return _exhaustive

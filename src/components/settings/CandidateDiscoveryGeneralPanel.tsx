@@ -70,11 +70,11 @@ export function CandidateDiscoveryGeneralPanel() {
             description={
               <>
                 Just for you — each recruiter keeps their own.{' '}
-                <span className="font-semibold text-[#2D2061]">Strict</span>{' '}
+                <span className="font-semibold text-[var(--sx-neutral-900)]">Strict</span>{' '}
                 excludes non-matching candidates,{' '}
-                <span className="font-semibold text-[#2D2061]">Flexible</span>{' '}
+                <span className="font-semibold text-[var(--sx-neutral-900)]">Flexible</span>{' '}
                 only ranks them,{' '}
-                <span className="font-semibold text-[#2D2061]">Ignore</span>{' '}
+                <span className="font-semibold text-[var(--sx-neutral-900)]">Ignore</span>{' '}
                 leaves the parameter out.
               </>
             }
@@ -142,14 +142,14 @@ export function CandidateDiscoveryGeneralPanel() {
               title="Location"
               description="Restrict results to the search location's radius."
             >
-              <div className="flex flex-wrap items-center gap-3 rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-3">
+              <div className="flex flex-wrap items-center gap-3 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3">
                 <Switch
                   checked={locationFilterOn}
                   onCheckedChange={setLocationFilterOn}
                   aria-label="Filtering by location radius"
                   className="!gap-0"
                 />
-                <span className="text-sm font-medium text-[#2D2061]">
+                <span className="text-sm font-medium text-[var(--sx-neutral-900)]">
                   Filtering by location radius
                 </span>
               </div>
@@ -178,7 +178,7 @@ export function CandidateDiscoveryGeneralPanel() {
                 options={PREFERENCE_OPTIONS}
               />
               {skillsMode === 'strict' ? (
-                <div className="flex flex-wrap items-center gap-2 text-sm text-[#6B6B80]">
+                <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--sx-neutral-600)]">
                   <span>Top</span>
                   <input
                     type="number"
@@ -189,7 +189,7 @@ export function CandidateDiscoveryGeneralPanel() {
                       setRequiredSkillsCount(event.target.value)
                     }
                     aria-label="Number of required skills"
-                    className="h-9 w-14 rounded-lg border border-[#D5D2E2] bg-white px-2 text-center text-sm font-semibold text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                    className="h-9 w-14 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-2 text-center text-sm font-semibold text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                   />
                   <span>skills are required — the rest rank as preferences</span>
                 </div>
@@ -223,14 +223,14 @@ export function CandidateDiscoveryGeneralPanel() {
                     {includeCompanies.map((company) => (
                       <span
                         key={company}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E1EE] bg-white px-2.5 py-1 text-xs font-medium text-[#2D2061]"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-neutral-200)] bg-white px-2.5 py-1 text-xs font-medium text-[var(--sx-neutral-900)]"
                       >
                         {company}
                         <button
                           type="button"
                           aria-label={`Remove ${company}`}
                           onClick={() => removeCompany(company)}
-                          className="text-[#8B8B9E] hover:text-[#2D2061]"
+                          className="text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
                         >
                           <X className="size-3" strokeWidth={2.5} />
                         </button>
@@ -250,7 +250,7 @@ export function CandidateDiscoveryGeneralPanel() {
                   }}
                   placeholder="Add company + Enter"
                   aria-label="Add include company"
-                  className="h-10 w-full max-w-md rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-10 w-full max-w-md rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
               </div>
             </PreferenceField>
@@ -284,19 +284,19 @@ export function CandidateDiscoveryGeneralPanel() {
             </PreferenceField>
           </SettingsBlock>
 
-          <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+          <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
             <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-sm font-bold text-[#1F1F2E]">
+                  <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                     Workspace policy
                   </h3>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#E8E4F8] px-2.5 py-1 text-[11px] font-semibold text-[#4C3A8A]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-primary-600)]">
                     <Lock className="size-3" strokeWidth={2.25} aria-hidden="true" />
                     Admin only — applies to everyone
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+                <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                   Tenant-wide settings that affect sourcing cost and contact
                   usage for the whole workspace.
                 </p>
@@ -335,7 +335,7 @@ export function CandidateDiscoveryGeneralPanel() {
               title="Fetch limit"
               description="Candidates returned per search — each returned profile spends a sourcing credit."
             >
-              <div className="flex flex-wrap items-center gap-2 text-sm text-[#6B6B80]">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--sx-neutral-600)]">
                 <input
                   type="number"
                   min={1}
@@ -343,7 +343,7 @@ export function CandidateDiscoveryGeneralPanel() {
                   value={fetchLimit}
                   onChange={(event) => setFetchLimit(event.target.value)}
                   aria-label="Candidates per search"
-                  className="h-9 w-16 rounded-lg border border-[#D5D2E2] bg-white px-2 text-center text-sm font-semibold text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                  className="h-9 w-16 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-2 text-center text-sm font-semibold text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                 />
                 <span>candidates per search</span>
               </div>
@@ -351,11 +351,11 @@ export function CandidateDiscoveryGeneralPanel() {
           </div>
         </div>
 
-        <aside className="h-fit rounded-[8px] border border-[#C9D8F5] bg-[#EAF1FE] p-5 xl:sticky xl:top-4">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+        <aside className="h-fit rounded-[8px] border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] p-5 xl:sticky xl:top-4">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             What your searches will do
           </h3>
-          <p className="mt-0.5 text-xs text-[#5B7BB8]">
+          <p className="mt-0.5 text-xs text-[var(--sx-info-500)]">
             A plain-language summary of the current settings.
           </p>
           <ul className="mt-4 space-y-2.5">
@@ -375,13 +375,13 @@ export function CandidateDiscoveryGeneralPanel() {
                 key={item.label}
                 className={cn(
                   'flex gap-2 text-xs leading-relaxed',
-                  item.active ? 'text-[#2F5AA8]' : 'text-[#8BA0C8]',
+                  item.active ? 'text-[var(--sx-info-600)]' : 'text-[var(--sx-info-500)]',
                 )}
               >
                 <span
                   className={cn(
                     'mt-1.5 size-1.5 shrink-0 rounded-full',
-                    item.active ? 'bg-[#2F5AA8]' : 'border border-[#8BA0C8] bg-transparent',
+                    item.active ? 'bg-[var(--sx-info-600)]' : 'border border-[var(--sx-info-500)] bg-transparent',
                   )}
                   aria-hidden="true"
                 />
@@ -399,7 +399,7 @@ export function CandidateDiscoveryGeneralPanel() {
         <Button
           type="button"
           onClick={handleSave}
-          className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Save Settings
         </Button>
@@ -436,9 +436,9 @@ function PreferenceField({
   children: ReactNode
 }) {
   return (
-    <div className="border-b border-dashed border-[#E4E1EE] py-4 last:border-b-0 last:pb-0 first:pt-0">
-      <p className="text-sm font-semibold text-[#2D2061]">{title}</p>
-      <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[#8B8B9E]">
+    <div className="border-b border-dashed border-[var(--sx-neutral-200)] py-4 last:border-b-0 last:pb-0 first:pt-0">
+      <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{title}</p>
+      <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
         {description}
       </p>
       <div className="mt-3 flex flex-col gap-2.5">{children}</div>
@@ -475,14 +475,14 @@ function ChoiceGroup<T extends string>({
             className={cn(
               'rounded-[8px] border px-3.5 py-3 text-left transition-colors',
               selected
-                ? 'border-[#2D2061] bg-white'
-                : 'border-[#E4E1EE] bg-white hover:border-[#2D2061]/40',
+                ? 'border-[var(--sx-neutral-900)] bg-white'
+                : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-neutral-900)]/40',
             )}
           >
-            <span className="block text-sm font-semibold text-[#2D2061]">
+            <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
               {option.title}
             </span>
-            <span className="mt-0.5 block text-xs leading-relaxed text-[#8B8B9E]">
+            <span className="mt-0.5 block text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               {option.description}
             </span>
           </button>

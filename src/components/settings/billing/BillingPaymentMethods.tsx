@@ -63,21 +63,21 @@ export function BillingPaymentMethods() {
           {[defaultCard, ...cards.filter((card) => card.id !== defaultCardId)].map((card) => {
             const isDefault = card.id === defaultCardId
             return (
-              <li key={card.id} className="flex flex-wrap items-center gap-4 rounded-lg border border-[#E4E1EE] p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#EDEAF6] text-[#2D2061]">
+              <li key={card.id} className="flex flex-wrap items-center gap-4 rounded-lg border border-[var(--sx-neutral-200)] p-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]">
                   <CreditCard className="size-5" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1 basis-52">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-sm font-bold text-[#1A1A2E]">{cardName(card)}</h4>
+                    <h4 className="text-sm font-bold text-[var(--sx-neutral-900)]">{cardName(card)}</h4>
                     {isDefault ? <Tag tone="green">Default</Tag> : null}
                     {isCardExpiringSoon(card) ? <Tag tone="amber">Expires soon</Tag> : null}
                   </div>
-                  <p className="mt-1 text-sm text-[#6B6B80] [overflow-wrap:anywhere]">
+                  <p className="mt-1 text-sm text-[var(--sx-neutral-600)] [overflow-wrap:anywhere]">
                     {card.nickname}. Expires {formatCardExpiry(card.expires)}
                   </p>
                   {isDefault ? (
-                    <p className="mt-0.5 text-sm text-[#6B6B80]">Pays for your {plan.name} plan and credit purchases</p>
+                    <p className="mt-0.5 text-sm text-[var(--sx-neutral-600)]">Pays for your {plan.name} plan and credit purchases</p>
                   ) : null}
                 </div>
                 {isDefault ? (
@@ -97,7 +97,7 @@ export function BillingPaymentMethods() {
                       type="button"
                       aria-label={`Remove ${cardName(card)}`}
                       onClick={() => setRemoving(card)}
-                      className="h-10 rounded-md px-3 text-sm font-semibold text-[#A32A1E] transition-colors hover:bg-[#FDECEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A32A1E]/30"
+                      className="h-10 rounded-md px-3 text-sm font-semibold text-[var(--sx-danger-600)] transition-colors hover:bg-[var(--sx-danger-50)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-danger-600)]/30"
                     >
                       Remove
                     </button>
@@ -107,7 +107,7 @@ export function BillingPaymentMethods() {
             )
           })}
         </ul>
-        <p className="mt-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-[#6B6B80]">
+        <p className="mt-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-[var(--sx-neutral-600)]">
           <Lock className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           Stripe stores your card details. Recruitment Smart never sees them. To remove your default card, make another
           card the default first.
@@ -117,13 +117,13 @@ export function BillingPaymentMethods() {
       <Section title="Next payment">
         <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-sm text-[#6B6B80]">
-              <span className="text-2xl font-bold tabular-nums text-[#1A1A2E]">
+            <p className="text-sm text-[var(--sx-neutral-600)]">
+              <span className="text-2xl font-bold tabular-nums text-[var(--sx-neutral-900)]">
                 {formatMoney(getRenewalAmount(billing))}
               </span>{' '}
               {cancelled ? null : 'before tax'}
             </p>
-            <p className="mt-1 text-sm text-[#6B6B80]">
+            <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
               {cancelled
                 ? `Your ${plan.name} plan ends on ${renewal}. You will not be charged again.`
                 : `${nextPlan.name}, ${seatsLabel(nextSeats)}. Taken from ${cardName(defaultCard)} on ${renewal}.`}

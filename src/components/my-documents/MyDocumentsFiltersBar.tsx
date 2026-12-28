@@ -44,7 +44,7 @@ export function MyDocumentsFiltersBar({
         type="button"
         disabled={!hasFilter}
         onClick={() => onTypeChange('')}
-        className="px-1 text-sm font-medium text-[#2D2061] transition-colors hover:text-[#241a52] disabled:cursor-default disabled:text-[#A0A0B2]"
+        className="px-1 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] disabled:cursor-default disabled:text-[var(--sx-neutral-400)]"
       >
         Clear
       </button>

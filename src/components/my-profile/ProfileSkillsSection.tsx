@@ -34,17 +34,17 @@ export function ProfileSkillsSection({
 
   return (
     <section className={PROFILE_SECTION_CLASS}>
-      <h3 className="text-sm font-bold uppercase tracking-[0.04em] text-[#2D2061]">
+      <h3 className="text-sm font-bold uppercase tracking-[0.04em] text-[var(--sx-neutral-900)]">
         Skills
       </h3>
 
       <div className="mt-4">
         <label
           htmlFor="profile-skills-input"
-          className="text-sm font-medium text-[#2D2061]"
+          className="text-sm font-medium text-[var(--sx-neutral-900)]"
         >
           Skills (Max {PROFILE_MAX_SKILLS}){' '}
-          <span className="text-[#E85D4C]" aria-hidden="true">
+          <span className="text-[var(--sx-danger-500)]" aria-hidden="true">
             *
           </span>
         </label>
@@ -67,21 +67,21 @@ export function ProfileSkillsSection({
               }
             }}
             className={cn(
-              'h-11 min-w-0 flex-1 rounded-md border border-[#D5D2E2] bg-white px-3.5 text-sm text-[#2D2061]',
-              'placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:outline-none focus:ring-2 focus:ring-[#2D2061]/10',
-              error && 'border-[#E85D4C] focus:border-[#E85D4C] focus:ring-[#E85D4C]/10',
+              'h-11 min-w-0 flex-1 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3.5 text-sm text-[var(--sx-neutral-900)]',
+              'placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:outline-none focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
+              error && 'border-[var(--sx-danger-500)] focus:border-[var(--sx-danger-500)] focus:ring-[var(--sx-danger-500)]/10',
             )}
           />
           <Button
             type="button"
-            className="!h-11 !rounded-md bg-[#2D2061] px-6 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-11 !rounded-md bg-[var(--sx-action)] px-6 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             onClick={handleAdd}
           >
             Add
           </Button>
         </div>
 
-        {error ? <p className="mt-1.5 text-xs text-[#E85D4C]">{error}</p> : null}
+        {error ? <p className="mt-1.5 text-xs text-[var(--sx-danger-500)]">{error}</p> : null}
       </div>
 
       {skills.length > 0 ? (
@@ -89,14 +89,14 @@ export function ProfileSkillsSection({
           {skills.map((skill) => (
             <span
               key={skill}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#E8E6F0] px-3 py-1.5 text-sm font-medium text-[#2D2061]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--sx-neutral-200)] px-3 py-1.5 text-sm font-medium text-[var(--sx-neutral-900)]"
             >
               {skill}
               <button
                 type="button"
                 onClick={() => onRemove(skill)}
                 aria-label={`Remove ${skill}`}
-                className="inline-flex size-4 items-center justify-center rounded-full text-[#5C5878] transition-colors hover:bg-white hover:text-[#2D2061]"
+                className="inline-flex size-4 items-center justify-center rounded-full text-[var(--sx-neutral-600)] transition-colors hover:bg-white hover:text-[var(--sx-neutral-900)]"
               >
                 <X className="size-3" strokeWidth={2} aria-hidden="true" />
               </button>

@@ -172,18 +172,18 @@ export function OneWayCompetencyPanel() {
       title="Competency Settings"
       description="Create global competencies with a title and description, and turn default ones on or off. Enabled competencies can be used in every job and round."
     >
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-bold text-[#2D2061]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Global competencies
               </h3>
-              <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-[#E8E7EE] px-2 py-0.5 text-[11px] font-bold text-[#6B6B80]">
+              <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-[var(--sx-neutral-200)] px-2 py-0.5 text-[11px] font-bold text-[var(--sx-neutral-600)]">
                 {competencies.length}
               </span>
             </div>
-            <p className="mt-1 whitespace-nowrap text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-1 whitespace-nowrap text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Available to every job and round. Rounds pick 3 to 6 of these; AI
               writes about two questions for each.
             </p>
@@ -191,7 +191,7 @@ export function OneWayCompetencyPanel() {
           <Button
             type="button"
             onClick={openCreate}
-            className="!h-9 !rounded-[8px] !bg-[#2D2061] !px-3.5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-9 !rounded-[8px] !bg-[var(--sx-action)] !px-3.5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             Create New
@@ -279,15 +279,15 @@ function CompetencyCard({
   return (
     <article
       className={cn(
-        'flex w-full items-start justify-between gap-4 rounded-[8px] border border-[#E4E1EE] bg-white p-4',
+        'flex w-full items-start justify-between gap-4 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4',
         !competency.enabled && 'opacity-70',
       )}
     >
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 flex flex-wrap items-center gap-2">
-          <h4 className="text-sm font-bold text-[#1A1A2E]">{competency.title}</h4>
+          <h4 className="text-sm font-bold text-[var(--sx-neutral-900)]">{competency.title}</h4>
           {competency.isDefault ? (
-            <span className="rounded-full bg-[#F0EFF4] px-2 py-0.5 text-[10px] font-semibold text-[#6B6B80]">
+            <span className="rounded-full bg-[var(--sx-neutral-100)] px-2 py-0.5 text-[10px] font-semibold text-[var(--sx-neutral-600)]">
               Default
             </span>
           ) : (
@@ -313,7 +313,7 @@ function CompetencyCard({
             />
           )}
         </div>
-        <p className="text-xs leading-relaxed text-[#6B6B80]">
+        <p className="text-xs leading-relaxed text-[var(--sx-neutral-600)]">
           {competency.description}
         </p>
       </div>

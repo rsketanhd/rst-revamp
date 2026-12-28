@@ -51,19 +51,19 @@ export function PersonalizationTextarea({
         onChange={(e) => onChange(e.target.value)}
       />
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-xs text-[#6B6B80]">Personalization</span>
+        <span className="mr-1 text-xs text-[var(--sx-neutral-600)]">Personalization</span>
         {PERSONALIZATION_TOKENS.map((token) => (
           <button
             key={token}
             type="button"
             onClick={() => insertToken(token)}
-            className="inline-flex h-6 items-center rounded border border-[#D8C8F5] bg-[#F7F2FF] px-2 text-[11px] font-medium text-[#7C3AED] transition-colors hover:bg-[#EDE3FD]"
+            className="inline-flex h-6 items-center rounded border border-[var(--sx-primary-200)] bg-[var(--sx-neutral-50)] px-2 text-[11px] font-medium text-[var(--sx-primary-600)] transition-colors hover:bg-[var(--sx-primary-50)]"
           >
             {token}
           </button>
         ))}
       </div>
-      <p className="text-xs italic text-[#8B8B9E]">{helperText}</p>
+      <p className="text-xs italic text-[var(--sx-neutral-500)]">{helperText}</p>
     </div>
   )
 }

@@ -2,10 +2,10 @@ export type MyJobFitLevel = 'excellent' | 'good' | 'fair' | 'low'
 
 /** Palette colors from the match score gradient design. */
 export const MATCH_SCORE_COLORS: Record<MyJobFitLevel, string> = {
-  excellent: '#008000',
-  good: '#008080',
-  fair: '#D4AF37',
-  low: '#E57373',
+  excellent: '#1f7a50',
+  good: '#1f7a50',
+  fair: '#f2b544',
+  low: '#c9294b',
 }
 
 export type MatchScoreMeta = {

@@ -99,7 +99,7 @@ export function TwoWayInterviewSetsPage() {
           <Button
             type="button"
             onClick={() => navigate('/e2e-interviews/two-way/interview-sets/new')}
-            className="!h-10 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Configure Interview Set
           </Button>
@@ -109,7 +109,7 @@ export function TwoWayInterviewSetsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -119,7 +119,7 @@ export function TwoWayInterviewSetsPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by job title or requisition ID"
             aria-label="Search by job title or requisition ID"
-            className="h-10 w-full rounded-md border border-[#E0DDEA] bg-white py-2 pl-10 pr-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-10 w-full rounded-md border border-[var(--sx-neutral-200)] bg-white py-2 pl-10 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
         </div>
         <SegmentedControl
@@ -145,11 +145,11 @@ export function TwoWayInterviewSetsPage() {
         ))}
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-white px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-[#2D2061]">
+          <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               No {status} interview sets found
             </p>
-            <p className="mt-1 text-sm text-[#8B8B9E]">
+            <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
               Adjust your search or configure a new interview set.
             </p>
           </div>
@@ -209,13 +209,13 @@ function InterviewSetCard({
   ]
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:px-5 sm:py-4">
+    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:px-5 sm:py-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onOpen}
-            className="text-left text-sm font-bold text-[#2D2061] transition-colors hover:text-[#241a52] sm:text-base"
+            className="text-left text-sm font-bold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] sm:text-base"
           >
             {set.jobTitle}
           </button>
@@ -228,11 +228,11 @@ function InterviewSetCard({
             {statusMeta.label}
           </span>
           {aiBadge ? (
-            <span className="inline-flex h-6 items-center rounded-full bg-[#FDE7EF] px-2.5 text-[11px] font-semibold text-[#C2185B]">
+            <span className="inline-flex h-6 items-center rounded-full bg-[var(--sx-danger-50)] px-2.5 text-[11px] font-semibold text-[var(--sx-danger-500)]">
               {aiBadge}
             </span>
           ) : null}
-          <span className="text-xs text-[#8B8B9E]">
+          <span className="text-xs text-[var(--sx-neutral-500)]">
             {set.jobReqId}, {set.location}, updated {set.updatedOn}
           </span>
         </div>
@@ -258,8 +258,8 @@ function InterviewSetCard({
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 text-sm font-medium text-[#2D2061]">{value}</p>
+      <p className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}</p>
+      <p className="mt-0.5 text-sm font-medium text-[var(--sx-neutral-900)]">{value}</p>
     </div>
   )
 }

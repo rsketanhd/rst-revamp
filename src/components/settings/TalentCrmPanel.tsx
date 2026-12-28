@@ -127,20 +127,20 @@ export function TalentCrmPanel() {
         {tab === 'stages' ? (
           <div className="flex flex-col gap-8 pt-1">
             <section>
-              <h3 className="mb-3 text-sm font-bold text-[#1F1F2E]">
+              <h3 className="mb-3 text-sm font-bold text-[var(--sx-neutral-900)]">
                 Talent CRM stages
               </h3>
-              <ul className="divide-y divide-[#ECEAF3] rounded-lg border border-[#E8E6F0]">
+              <ul className="divide-y divide-[var(--sx-neutral-100)] rounded-lg border border-[var(--sx-neutral-200)]">
                 {TALENT_CRM_STAGES.map((stage) => (
                   <li
                     key={stage.id}
                     className="flex items-center justify-between gap-3 px-4 py-3.5"
                   >
-                    <span className="text-sm font-medium text-[#2A2740]">
+                    <span className="text-sm font-medium text-[var(--sx-neutral-900)]">
                       {stage.name}
                     </span>
                     {stage.alwaysShown ? (
-                      <span className="inline-flex shrink-0 rounded-full bg-[#F0EEF5] px-2.5 py-1 text-[11px] font-medium text-[#6B6B80]">
+                      <span className="inline-flex shrink-0 rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-1 text-[11px] font-medium text-[var(--sx-neutral-600)]">
                         Always shown
                       </span>
                     ) : null}
@@ -150,14 +150,14 @@ export function TalentCrmPanel() {
             </section>
 
             <section>
-              <h3 className="text-sm font-bold text-[#1F1F2E]">ATS stages</h3>
-              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#8B8B9E]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">ATS stages</h3>
+              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 Enable a stage to count every candidate in it. Sub-stages are
                 optional — candidates outside an enabled sub-stage still count
                 at the stage.
               </p>
 
-              <ul className="mt-3 divide-y divide-[#ECEAF3] rounded-lg border border-[#E8E6F0]">
+              <ul className="mt-3 divide-y divide-[var(--sx-neutral-100)] rounded-lg border border-[var(--sx-neutral-200)]">
                 {atsStages.map((stage) => {
                   const expanded = Boolean(expandedIds[stage.id])
                   const hasSubs = stage.subStages.length > 0
@@ -174,12 +174,12 @@ export function TalentCrmPanel() {
                       onDragEnd={handleDragEnd}
                       className={cn(
                         'bg-white transition-shadow',
-                        isDragging && 'opacity-70 ring-2 ring-inset ring-[#2D2061]/20',
+                        isDragging && 'opacity-70 ring-2 ring-inset ring-[var(--sx-neutral-900)]/20',
                       )}
                     >
                       <div className="flex items-center gap-2 px-3 py-3.5 sm:px-4">
                         <span
-                          className="inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[#B0ACC4] active:cursor-grabbing"
+                          className="inline-flex size-7 shrink-0 cursor-grab items-center justify-center text-[var(--sx-neutral-400)] active:cursor-grabbing"
                           aria-hidden="true"
                         >
                           <GripVertical className="size-4" strokeWidth={1.75} />
@@ -190,7 +190,7 @@ export function TalentCrmPanel() {
                           aria-expanded={expanded}
                           aria-label={`${expanded ? 'Collapse' : 'Expand'} ${stage.name}`}
                           onClick={() => toggleExpanded(stage.id)}
-                          className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+                          className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
                         >
                           {expanded ? (
                             <ChevronDown className="size-4" strokeWidth={2} />
@@ -204,9 +204,9 @@ export function TalentCrmPanel() {
                           onClick={() => toggleExpanded(stage.id)}
                           className="min-w-0 flex-1 text-left"
                         >
-                          <p className="text-sm font-semibold text-[#2A2740]">
+                          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                             {stage.name}{' '}
-                            <span className="font-medium text-[#8B8B9E]">
+                            <span className="font-medium text-[var(--sx-neutral-500)]">
                               ({stage.count})
                             </span>
                           </p>
@@ -214,9 +214,9 @@ export function TalentCrmPanel() {
                       </div>
 
                       {expanded ? (
-                        <div className="border-t border-[#F0EEF5] bg-[#FAFAFC] px-4 py-3 sm:pl-16">
+                        <div className="border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:pl-16">
                           <div className="mb-2 flex items-center justify-between gap-3">
-                            <span className="text-xs font-medium text-[#6B6B80]">
+                            <span className="text-xs font-medium text-[var(--sx-neutral-600)]">
                               Count candidates in this stage
                             </span>
                             <Switch
@@ -233,7 +233,7 @@ export function TalentCrmPanel() {
                                   key={sub.id}
                                   className="flex items-center justify-between gap-3 py-2"
                                 >
-                                  <span className="text-sm text-[#3D3A52]">
+                                  <span className="text-sm text-[var(--sx-neutral-700)]">
                                     {sub.name}
                                   </span>
                                   <Switch
@@ -246,7 +246,7 @@ export function TalentCrmPanel() {
                               ))}
                             </ul>
                           ) : (
-                            <p className="text-xs text-[#8B8B9E]">
+                            <p className="text-xs text-[var(--sx-neutral-500)]">
                               No sub-stages configured.
                             </p>
                           )}
@@ -262,12 +262,12 @@ export function TalentCrmPanel() {
 
         {tab === 'badges' ? (
           <div className="flex flex-col gap-5 pt-1">
-            <div className="flex items-start justify-between gap-4 border-b border-[#ECEAF3] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--sx-neutral-100)] pb-4">
               <div className="min-w-0">
-                <h3 className="text-sm font-bold text-[#1F1F2E]">
+                <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                   Automatic Badging
                 </h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+                <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                   When on, candidates are badged automatically based on the
                   rules below.
                 </p>
@@ -277,11 +277,11 @@ export function TalentCrmPanel() {
                 checked={automaticBadging}
                 onChange={(e) => setAutomaticBadging(e.target.checked)}
                 aria-label="Enable automatic badging"
-                className="mt-0.5 size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                className="mt-0.5 size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
               />
             </div>
 
-            <ul className="divide-y divide-[#ECEAF3]">
+            <ul className="divide-y divide-[var(--sx-neutral-100)]">
               {rules.map((rule) => (
                 <li
                   key={rule.id}
@@ -289,17 +289,17 @@ export function TalentCrmPanel() {
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-sm font-bold text-[#1F1F2E]">
+                      <h4 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                         {rule.badge}
                       </h4>
-                      <span className="inline-flex rounded-full bg-[#F0EEF5] px-2.5 py-0.5 text-[11px] font-medium text-[#6B6B80]">
+                      <span className="inline-flex rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sx-neutral-600)]">
                         {rule.ruleType}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#8B8B9E]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--sx-neutral-500)]">
                       {rule.description}
                     </p>
-                    <p className="mt-2 text-xs font-medium text-[#5C5878]">
+                    <p className="mt-2 text-xs font-medium text-[var(--sx-neutral-600)]">
                       {formatBadgedCount(rule.badgedCount)}
                     </p>
                   </div>
@@ -309,7 +309,7 @@ export function TalentCrmPanel() {
                       type="button"
                       aria-label={`Edit ${rule.badge}`}
                       onClick={() => setEditingRuleId(rule.id)}
-                      className="inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F2F1F6] hover:text-[#2D2061]"
+                      className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
                     >
                       <Pencil className="size-4" strokeWidth={1.75} />
                     </button>
@@ -317,7 +317,7 @@ export function TalentCrmPanel() {
                       type="button"
                       aria-label={`Delete ${rule.badge}`}
                       onClick={() => setPendingDelete(rule)}
-                      className="inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#FDF2F2] hover:text-[#E53935]"
+                      className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                     >
                       <Trash2 className="size-4" strokeWidth={1.75} />
                     </button>

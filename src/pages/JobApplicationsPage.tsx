@@ -251,7 +251,7 @@ export function JobApplicationsPage() {
           <DataTableTd key={columnId} strong>
             <Link
               to={`/jobs/${job?.code ?? jobCode}/applications/${applicant.id}`}
-              className="font-semibold text-[#2D2061] hover:underline"
+              className="font-semibold text-[var(--sx-neutral-900)] hover:underline"
             >
               {applicant.name}
             </Link>
@@ -277,7 +277,7 @@ export function JobApplicationsPage() {
         )
       case 'suitability':
         return (
-          <DataTableTd key={columnId} className="font-semibold text-[#12B76A]">
+          <DataTableTd key={columnId} className="font-semibold text-[var(--sx-success-500)]">
             {applicant.suitability}%
           </DataTableTd>
         )
@@ -311,7 +311,7 @@ export function JobApplicationsPage() {
   if (!job) {
     return (
       <PageContainer contentClassName="items-center justify-center">
-        <p className="text-sm font-medium text-[#2D2061]">Job not found.</p>
+        <p className="text-sm font-medium text-[var(--sx-neutral-900)]">Job not found.</p>
         <Button
           type="button"
           variant="outline"
@@ -332,7 +332,7 @@ export function JobApplicationsPage() {
           <button
             type="button"
             onClick={() => navigate('/jobs')}
-            className="inline-flex items-center gap-1 text-[13px] font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+            className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
           >
             <ArrowLeft
               className="size-3.5 shrink-0"
@@ -345,24 +345,24 @@ export function JobApplicationsPage() {
             className="mt-1"
             title={`${job.title} Applications`}
             subtitle={
-              <dl className="flex flex-col gap-1 text-sm text-[#6B6B80] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1 sm:gap-y-1">
+              <dl className="flex flex-col gap-1 text-sm text-[var(--sx-neutral-600)] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1 sm:gap-y-1">
                 <div className="min-w-0">
                   <dt className="inline">Job ID : </dt>
-                  <dd className="inline font-medium text-[#2D2061]">{job.code}</dd>
+                  <dd className="inline font-medium text-[var(--sx-neutral-900)]">{job.code}</dd>
                 </div>
-                <span className="hidden text-[#C8C5D6] sm:inline" aria-hidden="true">
+                <span className="hidden text-[var(--sx-neutral-300)] sm:inline" aria-hidden="true">
                   •
                 </span>
                 <div className="min-w-0">
                   <dt className="inline">Location : </dt>
-                  <dd className="inline font-medium text-[#2D2061]">{job.location}</dd>
+                  <dd className="inline font-medium text-[var(--sx-neutral-900)]">{job.location}</dd>
                 </div>
-                <span className="hidden text-[#C8C5D6] sm:inline" aria-hidden="true">
+                <span className="hidden text-[var(--sx-neutral-300)] sm:inline" aria-hidden="true">
                   •
                 </span>
                 <div className="min-w-0">
                   <dt className="inline">Skills : </dt>
-                  <dd className="inline font-medium text-[#2D2061]">
+                  <dd className="inline font-medium text-[var(--sx-neutral-900)]">
                     Programming, Problem Solving
                   </dd>
                 </div>
@@ -378,10 +378,10 @@ export function JobApplicationsPage() {
               variant="outline"
               size="sm"
               onClick={() => setAddCandidateOpen(true)}
-              className="w-full !gap-2.5 !rounded-lg !border-[#C9B8F2] !bg-[#FAF7FF] !pr-1.5 !text-[#2D2061] hover:!bg-[#F3EEFE] sm:w-auto"
+              className="w-full !gap-2.5 !rounded-lg !border-[var(--sx-primary-200)] !bg-[var(--sx-neutral-50)] !pr-1.5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-primary-50)] sm:w-auto"
             >
               Add/Fetch Candidate
-              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#8E2DB5] to-[#D6336C] px-2.5 py-1 text-xs font-semibold leading-none text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[image:var(--sx-gradient-brand)] px-2.5 py-1 text-xs font-semibold leading-none text-white">
                 <Sparkles className="size-3" strokeWidth={2.25} aria-hidden="true" />
                 AI
               </span>
@@ -391,7 +391,7 @@ export function JobApplicationsPage() {
               variant="outline"
               size="sm"
               onClick={() => setEditJobOpen(true)}
-              className="w-full !rounded-md border-[#d5d2e2] bg-white text-[#2D2061] sm:w-auto"
+              className="w-full !rounded-md border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] sm:w-auto"
             >
               <SquarePen className="size-3.5" aria-hidden="true" />
               Edit Job
@@ -404,7 +404,7 @@ export function JobApplicationsPage() {
                 aria-haspopup="menu"
                 aria-expanded={shareOpen}
                 onClick={() => setShareOpen((open) => !open)}
-                className="w-full !rounded-md border-[#d5d2e2] bg-white text-[#2D2061] sm:w-auto"
+                className="w-full !rounded-md border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] sm:w-auto"
               >
                 <Share2 className="size-3.5" aria-hidden="true" />
                 Share Job
@@ -426,7 +426,7 @@ export function JobApplicationsPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -439,10 +439,10 @@ export function JobApplicationsPage() {
             }}
             placeholder="Type here to search"
             aria-label="Search applications"
-            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pl-11 pr-12 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <span
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sx-info-500)]"
             aria-hidden="true"
           >
             <Send className="size-4" strokeWidth={1.75} />
@@ -486,7 +486,7 @@ export function JobApplicationsPage() {
             label: 'Select All',
             onChange: toggleAll,
           }}
-          className="border-[#e0dde8] bg-[#F2F1F6] shadow-none"
+          className="border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-100)] shadow-none"
         />
       ) : null}
 
@@ -516,7 +516,7 @@ export function JobApplicationsPage() {
               checked={allPageSelected}
               onChange={(e) => toggleAll(e.target.checked)}
               aria-label="Select all applicants on this page"
-              className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+              className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
             />
           </DataTableTh>
           {visibleColumns.map(renderHeader)}
@@ -533,7 +533,7 @@ export function JobApplicationsPage() {
                   checked={Boolean(selected[applicant.id])}
                   onChange={() => toggleOne(applicant.id)}
                   aria-label={`Select ${applicant.name}`}
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 />
               </DataTableTd>
               {visibleColumns.map((column) =>

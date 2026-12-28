@@ -49,15 +49,15 @@ const CAREER_TABS: Array<{ value: CareerTab; label: string }> = [
 const HOSTED_BADGE: StatusPillOption = {
   value: 'hosted',
   label: 'Hosted by Recruitment Smart',
-  className: 'bg-[#E6F6EC] text-[#15803D]',
-  dotClassName: 'bg-[#15803D]',
+  className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+  dotClassName: 'bg-[var(--sx-success-600)]',
 }
 
 const SAVED_BADGE: StatusPillOption = {
   value: 'saved',
   label: 'Saved',
-  className: 'bg-[#E6F6EC] text-[#15803D]',
-  dotClassName: 'bg-[#15803D]',
+  className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+  dotClassName: 'bg-[var(--sx-success-600)]',
 }
 
 const CAREERS_URL = 'https://rst10-test.sniperai.com/careers'
@@ -93,7 +93,7 @@ const PREVIEW_JOBS = [
 function InfoTip({ content }: { content: string }) {
   return (
     <Tooltip content={content}>
-      <span className="inline-flex text-[#8B8B9E] hover:text-[#2D2061]">
+      <span className="inline-flex text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]">
         <CircleHelp className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
         <span className="sr-only">{content}</span>
       </span>
@@ -116,11 +116,11 @@ function SectionTitle({
     <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
         <div className="flex items-center gap-1.5">
-          <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
           {tip ? <InfoTip content={tip} /> : null}
         </div>
         {description ? (
-          <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             {description}
           </p>
         ) : null}
@@ -148,8 +148,8 @@ function HostOption({
       className={cn(
         'rounded-[8px] border px-4 py-3.5 transition-colors',
         selected
-          ? 'border-[#2D2061] bg-white'
-          : 'border-[#E4E1EE] bg-white hover:border-[#2D2061]/40',
+          ? 'border-[var(--sx-neutral-900)] bg-white'
+          : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-neutral-900)]/40',
       )}
     >
       <button
@@ -161,8 +161,8 @@ function HostOption({
           className={cn(
             'mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border',
             selected
-              ? 'border-[#2D2061] bg-[#2D2061]'
-              : 'border-[#C8C5D6] bg-white',
+              ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)]'
+              : 'border-[var(--sx-neutral-300)] bg-white',
           )}
           aria-hidden="true"
         >
@@ -171,10 +171,10 @@ function HostOption({
           ) : null}
         </span>
         <span className="min-w-0">
-          <span className="block text-sm font-semibold text-[#2D2061]">
+          <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
             {title}
           </span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-[#8B8B9E]">
+          <span className="mt-0.5 block text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             {description}
           </span>
         </span>
@@ -190,24 +190,24 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-[#F3F2F7]',
+        'overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white',
         isMobile && 'mx-auto max-w-[22rem]',
       )}
     >
-      <div className="flex items-center gap-2 border-b border-[#E4E1EE] bg-white px-3 py-2">
+      <div className="flex items-center gap-2 border-b border-[var(--sx-neutral-200)] bg-white px-3 py-2">
         <div className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#F5A5A5]" />
-          <span className="size-2.5 rounded-full bg-[#F5D78E]" />
-          <span className="size-2.5 rounded-full bg-[#A8DDB5]" />
+          <span className="size-2.5 rounded-full bg-[var(--sx-danger-200)]" />
+          <span className="size-2.5 rounded-full bg-[var(--sx-warning-200)]" />
+          <span className="size-2.5 rounded-full bg-[var(--sx-success-200)]" />
         </div>
-        <div className="min-w-0 flex-1 truncate rounded-md bg-[#F5F4FA] px-2.5 py-1 text-[11px] text-[#6B6B80]">
+        <div className="min-w-0 flex-1 truncate rounded-md bg-[var(--sx-neutral-50)] px-2.5 py-1 text-[11px] text-[var(--sx-neutral-600)]">
           {CAREERS_URL}
         </div>
       </div>
 
-      <div className="max-h-[34rem] overflow-y-auto bg-[#F7F6FA]">
+      <div className="max-h-[34rem] overflow-y-auto bg-white">
         <header className="flex items-center justify-between gap-3 bg-white px-4 py-3">
-          <span className="text-sm font-bold text-[#2D2061]">
+          <span className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Recruitment Smart
           </span>
           <button
@@ -219,7 +219,7 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
           </button>
         </header>
 
-        <section className="bg-[#2D2061] px-5 py-8 text-white">
+        <section className="bg-[var(--sx-neutral-900)] px-5 py-8 text-white">
           <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-white/70">
             We&apos;re hiring
           </p>
@@ -239,15 +239,15 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
           </button>
         </section>
 
-        <div className="space-y-2 bg-[#ECEAF3] px-3 py-3">
+        <div className="space-y-2 bg-white px-3 py-3">
           <div className="flex flex-wrap gap-2 rounded-lg bg-white p-2.5 shadow-sm">
-            <span className="h-8 min-w-[7rem] flex-1 rounded-md border border-[#E4E1EE] bg-[#FAFAFC] px-2 text-[11px] leading-8 text-[#8B8B9E]">
+            <span className="h-8 min-w-[7rem] flex-1 rounded-md border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-2 text-[11px] leading-8 text-[var(--sx-neutral-500)]">
               Job title or keyword
             </span>
-            <span className="h-8 min-w-[5rem] rounded-md border border-[#E4E1EE] bg-[#FAFAFC] px-2 text-[11px] leading-8 text-[#8B8B9E]">
+            <span className="h-8 min-w-[5rem] rounded-md border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-2 text-[11px] leading-8 text-[var(--sx-neutral-500)]">
               Location
             </span>
-            <span className="inline-flex h-8 items-center rounded-md bg-[#2D2061] px-3 text-[11px] font-semibold text-white">
+            <span className="inline-flex h-8 items-center rounded-md bg-[var(--sx-neutral-900)] px-3 text-[11px] font-semibold text-white">
               Search Jobs
             </span>
           </div>
@@ -256,7 +256,7 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
               (filter) => (
                 <span
                   key={filter}
-                  className="rounded-full border border-[#D5D2E2] bg-white px-2.5 py-1 text-[10px] font-medium text-[#5C5878]"
+                  className="rounded-full border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1 text-[10px] font-medium text-[var(--sx-neutral-600)]"
                 >
                   {filter}
                 </span>
@@ -278,15 +278,15 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
                 className={cn(
                   'rounded-lg border px-3 py-2.5',
                   job.selected
-                    ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                    : 'border-[#E4E1EE] bg-white text-[#2A2740]',
+                    ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                    : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)]',
                 )}
               >
                 <p className="text-xs font-semibold">{job.title}</p>
                 <p
                   className={cn(
                     'mt-1 text-[10px]',
-                    job.selected ? 'text-white/75' : 'text-[#8B8B9E]',
+                    job.selected ? 'text-white/75' : 'text-[var(--sx-neutral-500)]',
                   )}
                 >
                   {job.id} · {job.experience} · {job.location}
@@ -294,7 +294,7 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
                 <p
                   className={cn(
                     'mt-0.5 text-[10px]',
-                    job.selected ? 'text-white/60' : 'text-[#A0A0B2]',
+                    job.selected ? 'text-white/60' : 'text-[var(--sx-neutral-400)]',
                   )}
                 >
                   {job.date}
@@ -304,29 +304,29 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
           </ul>
 
           {!isMobile ? (
-            <div className="rounded-lg border border-[#E4E1EE] bg-white p-3.5">
+            <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-white p-3.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h5 className="text-sm font-bold text-[#2D2061]">
+                  <h5 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                     Senior Frontend Engineer
                   </h5>
-                  <p className="mt-0.5 text-[11px] text-[#8B8B9E]">
+                  <p className="mt-0.5 text-[11px] text-[var(--sx-neutral-500)]">
                     JOB-1042 · London, UK · Full-time
                   </p>
                 </div>
                 <button
                   type="button"
-                  className="shrink-0 rounded-md bg-[#2D2061] px-2.5 py-1.5 text-[11px] font-semibold text-white"
+                  className="shrink-0 rounded-md bg-[var(--sx-neutral-900)] px-2.5 py-1.5 text-[11px] font-semibold text-white"
                 >
                   Apply Now
                 </button>
               </div>
-              <div className="mt-3 space-y-2 text-[11px] leading-relaxed text-[#4A4A5A]">
+              <div className="mt-3 space-y-2 text-[11px] leading-relaxed text-[var(--sx-neutral-700)]">
                 <p>
                   You will own product-facing UI, partner with design, and raise
                   the bar for frontend quality.
                 </p>
-                <p className="font-semibold text-[#2D2061]">
+                <p className="font-semibold text-[var(--sx-neutral-900)]">
                   Key Responsibilities
                 </p>
                 <ul className="list-disc space-y-0.5 pl-4">
@@ -334,7 +334,7 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
                   <li>Collaborate across product and design</li>
                   <li>Improve performance and reliability</li>
                 </ul>
-                <p className="font-semibold text-[#2D2061]">Requirements</p>
+                <p className="font-semibold text-[var(--sx-neutral-900)]">Requirements</p>
                 <ul className="list-disc space-y-0.5 pl-4">
                   <li>5+ years frontend experience</li>
                   <li>Strong TypeScript and React skills</li>
@@ -344,12 +344,12 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
           ) : null}
         </div>
 
-        <footer className="border-t border-[#E4E1EE] bg-white px-4 py-4">
-          <div className="rounded-lg bg-[#F5F3FB] px-3 py-3 text-center">
-            <p className="text-xs font-semibold text-[#2D2061]">
+        <footer className="border-t border-[var(--sx-neutral-200)] bg-white px-4 py-4">
+          <div className="rounded-lg bg-white px-3 py-3 text-center border border-line">
+            <p className="text-xs font-semibold text-[var(--sx-neutral-900)]">
               Join our talent community
             </p>
-            <p className="mt-0.5 text-[10px] text-[#8B8B9E]">
+            <p className="mt-0.5 text-[10px] text-[var(--sx-neutral-500)]">
               Get updates when new roles open.
             </p>
             <button
@@ -360,7 +360,7 @@ function CareersLivePreview({ mode }: { mode: PreviewMode }) {
               Join now
             </button>
           </div>
-          <p className="mt-3 text-center text-[10px] text-[#A0A0B2]">
+          <p className="mt-3 text-center text-[10px] text-[var(--sx-neutral-400)]">
             Powered by Recruitment Smart
           </p>
         </footer>
@@ -377,10 +377,10 @@ function LivePreviewPanel({
   onPreviewModeChange: (mode: PreviewMode) => void
 }) {
   return (
-    <aside className="rounded-[8px] border border-[#E4E1EE] bg-white p-4 sm:p-5 xl:sticky xl:top-4 xl:self-start">
+    <aside className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5 xl:sticky xl:top-4 xl:self-start">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-bold text-[#2D2061]">Live Preview</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Live Preview</h3>
           <StatusPillBadge option={SAVED_BADGE} />
         </div>
         <SegmentedControl
@@ -393,7 +393,7 @@ function LivePreviewPanel({
           ]}
         />
       </div>
-      <div className="mb-2 flex items-center gap-1.5 text-[11px] text-[#8B8B9E]">
+      <div className="mb-2 flex items-center gap-1.5 text-[11px] text-[var(--sx-neutral-500)]">
         {previewMode === 'desktop' ? (
           <Monitor className="size-3.5" strokeWidth={1.75} />
         ) : (
@@ -417,7 +417,7 @@ function PageLinkTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-[8px] bg-[#F8F9FB] px-5 py-4 sm:px-6 sm:py-5">
+      <div className="rounded-[8px] bg-white px-5 py-4 sm:px-6 sm:py-5 border border-line">
         <SectionTitle
           title="Where candidates find your jobs"
           tip="Choose whether candidates use the Recruitment Smart hosted careers page or an embed on your site."
@@ -430,17 +430,17 @@ function PageLinkTab() {
             selected={hostMode === 'hosted'}
             onSelect={() => setHostMode('hosted')}
           >
-            <div className="flex items-center gap-2 rounded-lg border border-[#D5D2E2] bg-white px-3 py-2">
+            <div className="flex items-center gap-2 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 py-2">
               <input
                 readOnly
                 value={CAREERS_URL}
                 aria-label="Careers page URL"
-                className="min-w-0 flex-1 bg-transparent text-sm text-[#2D2061] outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-[var(--sx-neutral-900)] outline-none"
               />
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F5F4FA] hover:text-[#2D2061]"
+                className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
                 aria-label="Copy careers page link"
               >
                 <Copy className="size-4" strokeWidth={1.75} />
@@ -449,7 +449,7 @@ function PageLinkTab() {
                 href={CAREERS_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F5F4FA] hover:text-[#2D2061]"
+                className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
                 aria-label="Open careers page"
               >
                 <ExternalLink className="size-4" strokeWidth={1.75} />
@@ -462,7 +462,7 @@ function PageLinkTab() {
             selected={hostMode === 'embed'}
             onSelect={() => setHostMode('embed')}
           >
-            <p className="text-xs text-[#8B8B9E]">
+            <p className="text-xs text-[var(--sx-neutral-500)]">
               Embed snippet and domain mapping will appear here once
               integration is enabled.
             </p>
@@ -470,17 +470,17 @@ function PageLinkTab() {
         </div>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] px-5 py-4 sm:px-6 sm:py-5">
+      <div className="rounded-[8px] bg-white px-5 py-4 sm:px-6 sm:py-5 border border-line">
         <SectionTitle
           title="Publishing"
           tip="When off, the careers page is hidden from candidates."
         />
-        <div className="flex items-center justify-between gap-4 rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-3.5">
+        <div className="flex items-center justify-between gap-4 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#2D2061]">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               Publish careers page
             </p>
-            <p className="mt-0.5 text-xs text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
               Make the page visible to candidates on the public link.
             </p>
           </div>
@@ -493,16 +493,16 @@ function PageLinkTab() {
         </div>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] px-5 py-4 sm:px-6 sm:py-5">
+      <div className="rounded-[8px] bg-white px-5 py-4 sm:px-6 sm:py-5 border border-line">
         <SectionTitle
           title="Activity from your careers page"
           description="Applications and visits from this careers page will show here."
         />
-        <div className="rounded-[8px] border border-dashed border-[#D5D2E2] bg-white px-4 py-8 text-center">
-          <p className="text-sm font-medium text-[#6B6B80]">
+        <div className="rounded-[8px] border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 py-8 text-center">
+          <p className="text-sm font-medium text-[var(--sx-neutral-600)]">
             No activity yet
           </p>
-          <p className="mt-1 text-xs text-[#8B8B9E]">
+          <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">
             Publish your page and share the link to start seeing visits and
             applications.
           </p>
@@ -524,7 +524,7 @@ function PlaceholderTab({
   return (
     <SettingsBlock title={title} description={description}>
       {children ?? (
-        <p className="text-sm text-[#6B6B80]">
+        <p className="text-sm text-[var(--sx-neutral-600)]">
           Configure {title.toLowerCase()} options here. Details follow the same
           careers settings pattern as Page link.
         </p>
@@ -553,17 +553,17 @@ function SettingRow({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-start justify-between gap-3 border-b border-[#ECEAF3] py-3.5 last:border-b-0 last:pb-0 first:pt-0',
+        'flex flex-wrap items-start justify-between gap-3 border-b border-[var(--sx-neutral-100)] py-3.5 last:border-b-0 last:pb-0 first:pt-0',
         className,
       )}
     >
       <div className="min-w-0 max-w-md">
         <div className="flex items-center gap-1.5">
-          <p className="text-sm font-semibold text-[#2D2061]">{label}</p>
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{label}</p>
           {tip ? <InfoTip content={tip} /> : null}
         </div>
         {description ? (
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             {description}
           </p>
         ) : null}
@@ -594,9 +594,9 @@ function CountedInput({
 }) {
   const count = value.length
   const sharedClass = cn(
-    'w-full rounded-lg border border-[#D5D2E2] bg-white text-sm text-[#2D2061]',
-    'outline-none placeholder:text-[#A0A0B2]',
-    'focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+    'w-full rounded-lg border border-[var(--sx-neutral-300)] bg-white text-sm text-[var(--sx-neutral-900)]',
+    'outline-none placeholder:text-[var(--sx-neutral-400)]',
+    'focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
   )
 
   return (
@@ -624,7 +624,7 @@ function CountedInput({
       )}
       <span
         className={cn(
-          'pointer-events-none absolute right-3 text-[11px] tabular-nums text-[#8B8B9E]',
+          'pointer-events-none absolute right-3 text-[11px] tabular-nums text-[var(--sx-neutral-500)]',
           multiline ? 'bottom-2.5' : 'top-1/2 -translate-y-1/2',
         )}
       >
@@ -734,12 +734,12 @@ function HeroBannerTab() {
             <button
               type="button"
               onClick={() => bgInputRef.current?.click()}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-dashed border-[#C8C5D6] bg-white px-4 text-sm font-semibold text-[#2D2061] transition-colors hover:border-[#2D2061] hover:bg-[#F7F6FA]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
               Upload
             </button>
-            <p className="text-right text-[11px] text-[#8B8B9E]">
+            <p className="text-right text-[11px] text-[var(--sx-neutral-500)]">
               {bgImageName
                 ? bgImageName
                 : 'No file chosen — using the default background'}
@@ -753,7 +753,7 @@ function HeroBannerTab() {
         >
           <label className="inline-flex items-center gap-2">
             <span
-              className="size-8 shrink-0 overflow-hidden rounded-md border border-[#D5D2E2]"
+              className="size-8 shrink-0 overflow-hidden rounded-md border border-[var(--sx-neutral-300)]"
               style={{ backgroundColor: overlayColour }}
             >
               <input
@@ -768,7 +768,7 @@ function HeroBannerTab() {
               type="text"
               value={overlayColour}
               onChange={(event) => setOverlayColour(event.target.value)}
-              className="h-10 w-28 rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm uppercase text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-10 w-28 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm uppercase text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
               aria-label="Overlay colour hex"
             />
           </label>
@@ -788,26 +788,26 @@ function HeroBannerTab() {
                 setOverlayStrength(Number(event.target.value))
               }
               aria-label="Overlay strength"
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[#2D2061]"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[var(--sx-neutral-900)]"
               style={{
-                background: `linear-gradient(to right, #2D2061 0%, #2D2061 ${overlayStrength}%, #E4E1EE ${overlayStrength}%, #E4E1EE 100%)`,
+                background: `linear-gradient(to right, #e4472b 0%, #e4472b ${overlayStrength}%, #ede4d3 ${overlayStrength}%, #ede4d3 100%)`,
               }}
             />
-            <span className="w-10 shrink-0 text-right text-sm font-medium tabular-nums text-[#2D2061]">
+            <span className="w-10 shrink-0 text-right text-sm font-medium tabular-nums text-[var(--sx-neutral-900)]">
               {overlayStrength}%
             </span>
           </div>
         </SettingRow>
       </SettingsBlock>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-bold text-[#1F1F2E]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 AI resume section
               </h3>
-              <span className="text-xs text-[#8B8B9E]">
+              <span className="text-xs text-[var(--sx-neutral-500)]">
                 Shown inside the banner.
               </span>
             </div>
@@ -824,7 +824,7 @@ function HeroBannerTab() {
           <div className="flex flex-col gap-1">
             <div
               role="status"
-              className="mb-3 rounded-lg border border-[#C9D8F5] bg-[#EAF1FE] px-3.5 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+              className="mb-3 rounded-lg border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-3.5 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
             >
               On. Candidates upload a resume from the banner; it starts the
               application to the newest job (or the job they&apos;re viewing)
@@ -862,7 +862,7 @@ function HeroBannerTab() {
             </SettingRow>
           </div>
         ) : (
-          <p className="text-sm text-[#6B6B80]">
+          <p className="text-sm text-[var(--sx-neutral-600)]">
             Turn on to show the AI resume upload block inside the hero banner.
           </p>
         )}
@@ -957,7 +957,7 @@ function LayoutIcon({ layout }: { layout: ListingLayout }) {
       return (
         <svg
           viewBox="0 0 56 40"
-          className="h-10 w-14 text-[#2D2061]"
+          className="h-10 w-14 text-[var(--sx-neutral-900)]"
           aria-hidden="true"
           fill="none"
         >
@@ -1039,7 +1039,7 @@ function LayoutIcon({ layout }: { layout: ListingLayout }) {
       return (
         <svg
           viewBox="0 0 56 40"
-          className="h-10 w-14 text-[#2D2061]"
+          className="h-10 w-14 text-[var(--sx-neutral-900)]"
           aria-hidden="true"
           fill="none"
         >
@@ -1063,7 +1063,7 @@ function LayoutIcon({ layout }: { layout: ListingLayout }) {
       return (
         <svg
           viewBox="0 0 56 40"
-          className="h-10 w-14 text-[#2D2061]"
+          className="h-10 w-14 text-[var(--sx-neutral-900)]"
           aria-hidden="true"
           fill="none"
         >
@@ -1107,12 +1107,12 @@ function LayoutOptionCard({
       className={cn(
         'flex flex-col items-center gap-2.5 rounded-[8px] border-2 bg-white px-3 py-4 transition-colors',
         selected
-          ? 'border-[#2D2061]'
-          : 'border-[#E4E1EE] hover:border-[#2D2061]/40',
+          ? 'border-[var(--sx-neutral-900)]'
+          : 'border-[var(--sx-neutral-200)] hover:border-[var(--sx-neutral-900)]/40',
       )}
     >
       <LayoutIcon layout={layout} />
-      <span className="text-sm font-semibold text-[#2D2061]">{label}</span>
+      <span className="text-sm font-semibold text-[var(--sx-neutral-900)]">{label}</span>
     </button>
   )
 }
@@ -1171,7 +1171,7 @@ function JobListingTab() {
         <Tooltip content="Split view suits browsing with job details open. Card grid works well for many roles. Compact list fits high-volume listings.">
           <button
             type="button"
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
           >
             <CircleHelp
               className="size-3.5"
@@ -1182,7 +1182,7 @@ function JobListingTab() {
           </button>
         </Tooltip>
 
-        <div className="mt-4 border-t border-[#ECEAF3] pt-1">
+        <div className="mt-4 border-t border-[var(--sx-neutral-100)] pt-1">
           <SettingRow
             label="Default sort"
             tip="Initial sort order when candidates open the careers page."
@@ -1246,7 +1246,7 @@ function JobListingTab() {
         </div>
       </SettingsBlock>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <SectionTitle
           title="Job card details"
           tip="Choose which fields appear on each job card in the listing."
@@ -1412,14 +1412,14 @@ function SearchFiltersTab() {
         </SettingRow>
       </SettingsBlock>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-sm font-bold text-[#1F1F2E]">Filters</h3>
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Filters</h3>
               <InfoTip content="Filter chips shown under the search bar on the careers page." />
             </div>
-            <p className="mt-0.5 text-xs text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
               Choose which filters candidates can use to narrow open roles.
             </p>
           </div>
@@ -1564,12 +1564,12 @@ function HeaderTab() {
             <button
               type="button"
               onClick={() => logoInputRef.current?.click()}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-dashed border-[#C8C5D6] bg-white px-4 text-sm font-semibold text-[#2D2061] transition-colors hover:border-[#2D2061] hover:bg-[#F7F6FA]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
               Upload
             </button>
-            <p className="text-right text-[11px] text-[#8B8B9E]">
+            <p className="text-right text-[11px] text-[var(--sx-neutral-500)]">
               {logoName
                 ? logoName
                 : 'No file chosen — company name is shown as text'}
@@ -1587,10 +1587,10 @@ function HeaderTab() {
               value={companyName}
               maxLength={COMPANY_NAME_MAX}
               onChange={(event) => setCompanyName(event.target.value)}
-              className="h-10 w-full rounded-lg border border-[#D5D2E2] bg-white py-2 pl-3 pr-14 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-10 w-full rounded-lg border border-[var(--sx-neutral-300)] bg-white py-2 pl-3 pr-14 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
               aria-label="Company name"
             />
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] tabular-nums text-[#8B8B9E]">
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] tabular-nums text-[var(--sx-neutral-500)]">
               {companyName.length} / {COMPANY_NAME_MAX}
             </span>
           </div>
@@ -1608,12 +1608,12 @@ function HeaderTab() {
               value={logoHeight}
               onChange={(event) => setLogoHeight(Number(event.target.value))}
               aria-label="Logo height"
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#E4E1EE] accent-[#2D2061]"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--sx-neutral-200)] accent-[var(--sx-neutral-900)]"
               style={{
-                background: `linear-gradient(to right, #2D2061 0%, #2D2061 ${heightPercent}%, #E4E1EE ${heightPercent}%, #E4E1EE 100%)`,
+                background: `linear-gradient(to right, #e4472b 0%, #e4472b ${heightPercent}%, #ede4d3 ${heightPercent}%, #ede4d3 100%)`,
               }}
             />
-            <span className="w-10 shrink-0 text-right text-sm font-medium tabular-nums text-[#2D2061]">
+            <span className="w-10 shrink-0 text-right text-sm font-medium tabular-nums text-[var(--sx-neutral-900)]">
               {logoHeight}px
             </span>
           </div>
@@ -1628,22 +1628,22 @@ function HeaderTab() {
             value={logoLink}
             onChange={(event) => setLogoLink(event.target.value)}
             placeholder="https://www.yourcompany.com"
-            className="h-10 w-full max-w-xs rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-10 w-full max-w-xs rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
             aria-label="Logo link URL"
           />
         </SettingRow>
       </SettingsBlock>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-sm font-bold text-[#1F1F2E]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Navigation links
               </h3>
               <InfoTip content="Turn on to show custom navigation links in the careers header." />
             </div>
-            <p className="mt-0.5 text-xs text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
               Keep the careers page feeling like part of your website.
             </p>
           </div>
@@ -1655,7 +1655,7 @@ function HeaderTab() {
           />
         </div>
         {navLinksOn && navLinks.length > 0 ? (
-          <ul className="mb-3 divide-y divide-[#ECEAF3]">
+          <ul className="mb-3 divide-y divide-[var(--sx-neutral-100)]">
             {navLinks.map((link) => (
               <li
                 key={link.id}
@@ -1673,7 +1673,7 @@ function HeaderTab() {
                       ),
                     )
                   }
-                  className="h-9 min-w-[8rem] flex-1 rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061]"
+                  className="h-9 min-w-[8rem] flex-1 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)]"
                   aria-label="Link label"
                 />
                 <input
@@ -1688,7 +1688,7 @@ function HeaderTab() {
                       ),
                     )
                   }
-                  className="h-9 min-w-[10rem] flex-[1.4] rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061]"
+                  className="h-9 min-w-[10rem] flex-[1.4] rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)]"
                   aria-label="Link URL"
                 />
               </li>
@@ -1698,7 +1698,7 @@ function HeaderTab() {
         <button
           type="button"
           onClick={handleAddNavLink}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
         >
           <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
           Add link
@@ -1718,7 +1718,7 @@ function HeaderTab() {
                 title: 'Careers Page',
               })
             }
-            className="text-sm font-semibold text-[#2D2061] hover:underline"
+            className="text-sm font-semibold text-[var(--sx-neutral-900)] hover:underline"
           >
             Manage
           </button>
@@ -1760,7 +1760,7 @@ function HeaderTab() {
         >
           <label className="inline-flex items-center gap-2">
             <span
-              className="size-8 shrink-0 overflow-hidden rounded-md border border-[#D5D2E2]"
+              className="size-8 shrink-0 overflow-hidden rounded-md border border-[var(--sx-neutral-300)]"
               style={{ backgroundColor: headerBg }}
             >
               <input
@@ -1775,7 +1775,7 @@ function HeaderTab() {
               type="text"
               value={headerBg}
               onChange={(event) => setHeaderBg(event.target.value)}
-              className="h-10 w-28 rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm uppercase text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-10 w-28 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm uppercase text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
               aria-label="Header background hex"
             />
           </label>
@@ -1882,7 +1882,7 @@ function ColorField({
   return (
     <label className="inline-flex items-center gap-2">
       <span
-        className="size-8 shrink-0 overflow-hidden rounded-md border border-[#D5D2E2]"
+        className="size-8 shrink-0 overflow-hidden rounded-md border border-[var(--sx-neutral-300)]"
         style={{ backgroundColor: pickerValue }}
       >
         <input
@@ -1897,7 +1897,7 @@ function ColorField({
         type="text"
         value={normalized.toUpperCase()}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-28 rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm uppercase text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+        className="h-10 w-28 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm uppercase text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
         aria-label={`${ariaLabel} hex`}
       />
     </label>
@@ -1908,7 +1908,7 @@ function InfoCallout({ children }: { children: ReactNode }) {
   return (
     <div
       role="status"
-      className="rounded-[8px] border border-[#C9D8F5] bg-[#EAF1FE] px-4 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+      className="rounded-[8px] border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-4 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
     >
       {children}
     </div>
@@ -1954,16 +1954,16 @@ function TalentCommunityTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-sm font-bold text-[#2D2061]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Talent community
               </h3>
               <InfoTip content="Capture interested candidates who want to hear about future roles." />
             </div>
-            <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Capture interested candidates even when no job fits today.
             </p>
           </div>
@@ -1991,9 +1991,9 @@ function TalentCommunityTab() {
             />
           </SettingRow>
 
-          <div className="border-b border-[#ECEAF3] py-3.5">
+          <div className="border-b border-[var(--sx-neutral-100)] py-3.5">
             <div className="mb-3 flex items-center gap-1.5">
-              <p className="text-sm font-semibold text-[#2D2061]">
+              <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                 Where the button appears
               </p>
               <InfoTip content="Choose which surfaces show the talent community CTA." />
@@ -2028,7 +2028,7 @@ function TalentCommunityTab() {
                           { title: 'See it' },
                         )
                       }
-                      className="text-xs font-semibold text-[#2D2061] underline-offset-2 hover:underline"
+                      className="text-xs font-semibold text-[var(--sx-neutral-900)] underline-offset-2 hover:underline"
                     >
                       See it
                     </button>
@@ -2068,7 +2068,7 @@ function TalentCommunityTab() {
 
       <div
         className={cn(
-          'rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6',
+          'rounded-[8px] bg-white p-5 sm:p-6 border border-line',
           !enabled && 'pointer-events-none opacity-50',
         )}
       >
@@ -2078,15 +2078,15 @@ function TalentCommunityTab() {
           description="Keep it short — every extra field lowers signups."
         />
 
-        <div className="border-b border-[#ECEAF3] pb-3.5">
-          <p className="mb-2.5 text-sm font-semibold text-[#2D2061]">
+        <div className="border-b border-[var(--sx-neutral-100)] pb-3.5">
+          <p className="mb-2.5 text-sm font-semibold text-[var(--sx-neutral-900)]">
             Always required
           </p>
           <div className="flex flex-wrap gap-2">
             {REQUIRED_SIGNUP_FIELDS.map((field) => (
               <span
                 key={field}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#F0D9C8] bg-[#FFF7F0] px-2.5 py-1 text-xs font-medium text-[#9A5B2E]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-warning-200)] bg-[var(--sx-neutral-50)] px-2.5 py-1 text-xs font-medium text-[var(--sx-warning-600)]"
               >
                 <Lock className="size-3" strokeWidth={2.25} aria-hidden="true" />
                 {field}
@@ -2096,7 +2096,7 @@ function TalentCommunityTab() {
         </div>
 
         <div className="py-3.5">
-          <p className="mb-2.5 text-sm font-semibold text-[#2D2061]">
+          <p className="mb-2.5 text-sm font-semibold text-[var(--sx-neutral-900)]">
             Optional fields
           </p>
           <div className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
@@ -2123,7 +2123,7 @@ function TalentCommunityTab() {
 
       <div
         className={cn(
-          'rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6',
+          'rounded-[8px] bg-white p-5 sm:p-6 border border-line',
           !enabled && 'pointer-events-none opacity-50',
         )}
       >
@@ -2133,13 +2133,13 @@ function TalentCommunityTab() {
           label="Source recorded as"
           tip="How talent community signups are tagged in candidate source."
         >
-          <div className="w-full max-w-md rounded-lg border border-[#E4E1EE] bg-white px-3 py-2.5 text-sm text-[#6B6B80]">
+          <div className="w-full max-w-md rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 text-sm text-[var(--sx-neutral-600)]">
             Career Site / Talent Community
           </div>
         </SettingRow>
 
         <SettingRow label="Existing candidates">
-          <p className="max-w-md text-right text-sm leading-relaxed text-[#6B6B80] sm:text-left">
+          <p className="max-w-md text-right text-sm leading-relaxed text-[var(--sx-neutral-600)] sm:text-left">
             Enriched, not duplicated. Repeat signups are skipped and the
             candidate sees a friendly confirmation.
           </p>
@@ -2156,7 +2156,7 @@ function TalentCommunityTab() {
 
       <div
         className={cn(
-          'rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6',
+          'rounded-[8px] bg-white p-5 sm:p-6 border border-line',
           !enabled && 'pointer-events-none opacity-50',
         )}
       >
@@ -2213,14 +2213,14 @@ function TalentCommunityTab() {
             value={privacyUrl}
             onChange={(event) => setPrivacyUrl(event.target.value)}
             aria-label="Privacy policy link"
-            className="h-10 w-full max-w-md rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-10 w-full max-w-md rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
         </SettingRow>
       </div>
 
       <div
         className={cn(
-          'rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6',
+          'rounded-[8px] bg-white p-5 sm:p-6 border border-line',
           !enabled && 'pointer-events-none opacity-50',
         )}
       >
@@ -2287,7 +2287,7 @@ function AppearanceTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <SectionTitle
           title="Theme & appearance"
           tip="Colours, type, and corner radius applied across the careers page."
@@ -2296,7 +2296,7 @@ function AppearanceTab() {
               type="button"
               variant="outline"
               onClick={handleResetToBrand}
-              className="!h-9 !rounded-md !border-[#D5D2E2] !px-3.5 !text-sm !font-semibold !text-[#2D2061] hover:!bg-white"
+              className="!h-9 !rounded-md !border-[var(--sx-neutral-300)] !px-3.5 !text-sm !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-white"
             >
               Reset to brand
             </Button>
@@ -2368,8 +2368,8 @@ function AppearanceTab() {
         className={cn(
           'rounded-[8px] px-4 py-3 text-xs leading-relaxed',
           lightColourWarning
-            ? 'border border-[#F5D0D0] bg-[#FEF2F2] text-[#B42318]'
-            : 'border border-[#C9D8F5] bg-[#EAF1FE] text-[#2F5AA8]',
+            ? 'border border-[var(--sx-danger-200)] bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]'
+            : 'border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] text-[var(--sx-info-600)]',
         )}
       >
         {lightColourWarning
@@ -2403,7 +2403,7 @@ export function JobsCareerPagePanel() {
                 title: 'Careers Page',
               })
             }
-            className="!h-10 !rounded-md !border-[#2D2061] !px-4 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-4 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             <Eye className="size-4" strokeWidth={1.75} aria-hidden="true" />
             Preview Full Page
@@ -2411,7 +2411,7 @@ export function JobsCareerPagePanel() {
           <Button
             type="button"
             onClick={() => window.open(CAREERS_URL, '_blank', 'noopener')}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             <ExternalLink
               className="size-4"

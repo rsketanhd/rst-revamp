@@ -284,12 +284,12 @@ export function hubInitials(name: string): string {
 }
 
 const AVATAR_TONES = [
-  'bg-[#F3D5C4] text-[#6B3A4A]',
-  'bg-[#D7E7FF] text-[#1A4F8C]',
-  'bg-[#E4F5E8] text-[#1B6B3A]',
-  'bg-[#F3EEFF] text-[#5B3A9E]',
-  'bg-[#FFF0D6] text-[#8A5A12]',
-  'bg-[#FFE4EC] text-[#9B2C4A]',
+  'bg-[var(--sx-warning-200)] text-[var(--sx-danger-700)]',
+  'bg-[var(--sx-info-50)] text-[var(--sx-info-700)]',
+  'bg-[var(--sx-success-50)] text-[var(--sx-success-700)]',
+  'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+  'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  'bg-[var(--sx-danger-50)] text-[var(--sx-danger-700)]',
 ] as const
 
 export function hubAvatarTone(seed: string): string {
@@ -314,20 +314,20 @@ export function hubStatusMeta(
     case 'open':
       return {
         label: topicCount > 1 ? `Open · ${topicCount} topics` : 'Open',
-        className: 'text-[#178A45]',
-        dotClassName: 'bg-[#12B76A]',
+        className: 'text-[var(--sx-success-600)]',
+        dotClassName: 'bg-[var(--sx-success-500)]',
       }
     case 'awaiting':
       return {
         label: 'Awaiting candidate',
-        className: 'text-[#C2410C]',
-        dotClassName: 'bg-[#F97316]',
+        className: 'text-[var(--sx-warning-600)]',
+        dotClassName: 'bg-[var(--sx-warning-500)]',
       }
     case 'closed':
       return {
         label: 'Closed',
-        className: 'text-[#8B8B9E]',
-        dotClassName: 'bg-[#A0A0B2]',
+        className: 'text-[var(--sx-neutral-500)]',
+        dotClassName: 'bg-[var(--sx-neutral-400)]',
       }
     default: {
       const exhaustive: never = status

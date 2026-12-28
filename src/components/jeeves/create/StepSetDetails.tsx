@@ -32,13 +32,13 @@ export function StepSetDetails({ value, onChange, nameError }: Props) {
             placeholder="For example, Default prescreen"
             error={nameError}
           />
-          <p className="mt-1.5 text-xs text-[#8B8B9E]">
+          <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">
             • recruiters see this name; candidates don&apos;t
           </p>
         </div>
 
         <fieldset className="flex flex-col">
-          <legend className="text-sm font-medium text-[#2D2061]">Set Type</legend>
+          <legend className="text-sm font-medium text-[var(--sx-neutral-900)]">Set Type</legend>
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:gap-8">
             {SET_TYPE_OPTIONS.map((option) => (
               <label
@@ -54,13 +54,13 @@ export function StepSetDetails({ value, onChange, nameError }: Props) {
                     if (option.value === value.kind) return
                     onChange(defaultsForKind(option.value))
                   }}
-                  className="mt-0.5 size-4 shrink-0 accent-[#2D2061]"
+                  className="mt-0.5 size-4 shrink-0 accent-[var(--sx-neutral-900)]"
                 />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-[#2D2061]">
+                  <span className="block text-sm font-medium text-[var(--sx-neutral-900)]">
                     {option.label}
                   </span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-[#8B8B9E]">
+                  <span className="mt-0.5 block text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                     {option.description}
                   </span>
                 </span>
@@ -77,7 +77,7 @@ export function StepSetDetails({ value, onChange, nameError }: Props) {
             onChange={(e) => onChange({ isDefault: e.target.checked })}
             label="Make this the Default set"
           />
-          <p className="mt-1.5 pl-6 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-1.5 pl-6 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             {`The Default set is used for every chat unless a recruiter or a trigger picks another one. Currently '${CURRENT_DEFAULT_SET_NAME}'.`}
           </p>
         </div>

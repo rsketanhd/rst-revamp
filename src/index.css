@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* SparXs design system: tokens, DM Sans and the Tailwind colour scale */
+@import "sparxs-ui/tokens.css";
+@import "sparxs-ui/tailwind.css";
 
 /* Explicit device ranges (use with Tailwind’s sm/md/lg; handy for one-off tweaks) */
 @custom-variant mobile (@media (max-width: 639px));
@@ -6,25 +9,24 @@
 @custom-variant desktop (@media (min-width: 1024px));
 
 @theme {
-  /* App-wide typeface — use `font-sans` / inherit for all upcoming screens */
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* This app's own colour names, pointed at the SparXs tokens */
+  --color-brand-950: var(--sx-neutral-900);
+  --color-brand-900: var(--sx-neutral-900);
+  --color-brand-800: var(--sx-neutral-900);
+  --color-brand-700: var(--sx-neutral-700);
+  --color-brand-100: var(--sx-neutral-100);
 
-  --color-brand-950: #17163a;
-  --color-brand-900: #1e1c4a;
-  --color-brand-800: #232354;
-  --color-brand-700: #2d2b5e;
-  --color-brand-100: #eef0fb;
+  --color-accent-500: var(--sx-text-brand);
+  --color-accent-400: var(--sx-action);
 
-  --color-accent-500: #e85a6b;
-  --color-accent-400: #f26d7d;
-
-  --color-ink: #1a1a2e;
-  --color-muted: #6b7280;
-  --color-subtle: #6b7280;
-  --color-line: #e5e7eb;
-  --color-line-strong: #d1d5db;
-  --color-surface: #ffffff;
-  --color-surface-soft: #f8f9fc;
+  --color-ink: var(--sx-text);
+  --color-muted: var(--sx-text-secondary);
+  --color-subtle: var(--sx-text-muted);
+  --color-line: var(--sx-border);
+  --color-line-strong: var(--sx-border-strong);
+  --color-page: var(--sx-bg-card); /* content area is white on every screen */
+  --color-surface: var(--sx-bg-card);
+  --color-surface-soft: var(--sx-bg-surface);
 
   --spacing-form: 1.25rem;
   --radius-control: 0.5rem;
@@ -55,7 +57,7 @@
     margin: 0;
     font-family: inherit;
     color: var(--color-ink);
-    background: var(--color-surface);
+    background: var(--color-page);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     padding: env(safe-area-inset-top) env(safe-area-inset-right)
@@ -145,14 +147,27 @@
   a,
   [role='tab'] {
     transition-property: color, background-color, border-color, box-shadow,
-      opacity, scale;
-    transition-duration: 160ms;
-    transition-timing-function: ease-out;
+      filter, opacity, scale;
+    transition-duration: 240ms;
+    transition-timing-function: var(--sx-motion-ease);
   }
 
   button:not(:disabled):active,
   a:active {
-    scale: 0.97;
+    scale: 0.985;
+  }
+}
+
+/* Main buttons get lighter on hover (the SparXs default goes darker) */
+:root {
+  --sx-action-hover: color-mix(in srgb, var(--sx-action) 88%, white);
+}
+
+/* ...with a soft glow. The focus ring is also a box-shadow, so leave it alone. */
+@media (hover: hover) {
+  :is(button, a)[class*='--sx-action-hover']:hover:not(:disabled, :focus-visible) {
+    box-shadow: 0 4px 12px -4px
+      color-mix(in srgb, var(--sx-action) 40%, transparent);
   }
 }
 

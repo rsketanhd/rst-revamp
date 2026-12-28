@@ -172,7 +172,7 @@ export function LoginPage() {
       <AuthLayout marketing={<MarketingPanel />}>
         <div className="flex min-h-full flex-col px-6 py-5 sm:px-10 lg:px-16">
           <div className="flex items-center justify-between gap-4">
-            <BrandLogo className="justify-start" imgClassName="h-8 sm:h-9" />
+            <BrandLogo className="justify-start" />
             <HelpButton onClick={() => setIsHelpOpen(true)} />
           </div>
 

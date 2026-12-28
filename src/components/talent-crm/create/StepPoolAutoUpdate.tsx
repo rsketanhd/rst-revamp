@@ -62,7 +62,7 @@ export function StepPoolAutoUpdate({
               value={value.experienceMin}
               onChange={(experienceMin) => onChange({ experienceMin })}
             />
-            <span className="text-sm font-medium text-[#8B8B9E]">To</span>
+            <span className="text-sm font-medium text-[var(--sx-neutral-500)]">To</span>
             <ExperienceInput
               aria-label="Maximum years of experience"
               value={value.experienceMax}
@@ -110,7 +110,7 @@ export function StepPoolAutoUpdate({
                       jobRadius: 'within 900 km',
                     })
                   }
-                  className="!h-8 shrink-0 !rounded-md !border-[#2D2061]/30 !px-3 !text-xs !font-semibold !text-[#2D2061] hover:!bg-white"
+                  className="!h-8 shrink-0 !rounded-md !border-[var(--sx-neutral-900)]/30 !px-3 !text-xs !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-white"
                 >
                   Apply
                 </Button>
@@ -133,10 +133,10 @@ function FieldLabel({
   required?: boolean
 }) {
   return (
-    <span className="text-xs font-medium text-[#2D2061]">
+    <span className="text-xs font-medium text-[var(--sx-neutral-900)]">
       {children}
       {required ? (
-        <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+        <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
           *
         </span>
       ) : null}
@@ -165,9 +165,9 @@ function ExperienceInput({
         onChange(Number.isFinite(next) ? Math.max(0, next) : 0)
       }}
       className={cn(
-        'h-11 w-20 rounded-md border border-[#ddd9e8] bg-white px-3 text-sm tabular-nums text-[#2D2061]',
-        'outline-none transition-colors placeholder:text-[#A0A0B2]',
-        'focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+        'h-11 w-20 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm tabular-nums text-[var(--sx-neutral-900)]',
+        'outline-none transition-colors placeholder:text-[var(--sx-neutral-400)]',
+        'focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
       )}
     />
   )
@@ -181,13 +181,13 @@ function InfoBanner({
   action?: ReactNode
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-lg bg-[#F0ECF8] px-4 py-3">
+    <div className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 border border-line">
       <Sparkles
-        className="size-4 shrink-0 text-[#7B6BA8]"
+        className="size-4 shrink-0 text-[var(--sx-primary-600)]"
         strokeWidth={1.75}
         aria-hidden="true"
       />
-      <p className="min-w-0 flex-1 text-sm font-medium text-[#5B4A9A]">
+      <p className="min-w-0 flex-1 text-sm font-medium text-[var(--sx-primary-600)]">
         {children}
       </p>
       {action}

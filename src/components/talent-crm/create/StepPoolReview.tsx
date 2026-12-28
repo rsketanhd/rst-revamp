@@ -73,7 +73,7 @@ export function StepPoolReview({
               type="button"
               onClick={onEditDetails}
               aria-label="Edit talent pool details"
-              className="inline-flex size-8 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F5F4F8]"
+              className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
             >
               <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -132,9 +132,9 @@ function ReviewCard({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-xl border border-[#E8E6F0] bg-white p-4 sm:p-5">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
         {action}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">{children}</div>
@@ -153,8 +153,8 @@ function ReviewField({
 }) {
   return (
     <div className={wide ? 'min-w-0 sm:col-span-2' : 'min-w-0'}>
-      <p className="text-xs text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 whitespace-pre-wrap text-sm font-semibold text-[#1a1a2e]">
+      <p className="text-xs text-[var(--sx-neutral-500)]">{label}</p>
+      <p className="mt-0.5 whitespace-pre-wrap text-sm font-semibold text-[var(--sx-neutral-900)]">
         {value}
       </p>
     </div>

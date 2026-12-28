@@ -38,7 +38,7 @@ export const ResumeUploadSection = forwardRef<
   return (
     <section
       className={cn(
-        'flex flex-col gap-4 rounded-lg border border-dashed border-[#D5D2E2] bg-[#F5F6FF] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5',
+        'flex flex-col gap-4 rounded-lg border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5',
         className,
       )}
     >
@@ -52,16 +52,16 @@ export const ResumeUploadSection = forwardRef<
       />
 
       <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
-        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(45,32,97,0.08)]">
+        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(22,22,22,0.08)]">
           {fileName ? (
             <FileText
-              className="size-5 text-[#C9A84C]"
+              className="size-5 text-[var(--sx-warning-500)]"
               strokeWidth={1.75}
               aria-hidden="true"
             />
           ) : (
             <Upload
-              className="size-5 text-[#C9A84C]"
+              className="size-5 text-[var(--sx-warning-500)]"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -71,15 +71,15 @@ export const ResumeUploadSection = forwardRef<
         <div className="min-w-0">
           {fileName ? (
             <>
-              <h2 className="text-base font-bold text-[#2D2061]">Uploaded Resume</h2>
-              <p className="mt-0.5 truncate text-sm text-[#8B8B9E]">{fileName}</p>
+              <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">Uploaded Resume</h2>
+              <p className="mt-0.5 truncate text-sm text-[var(--sx-neutral-500)]">{fileName}</p>
             </>
           ) : (
             <>
-              <h2 className="text-base font-bold text-[#2D2061]">
+              <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">
                 No resume uploaded
               </h2>
-              <p className="mt-0.5 text-sm leading-snug text-[#8B8B9E]">
+              <p className="mt-0.5 text-sm leading-snug text-[var(--sx-neutral-500)]">
                 Your job matches are running without your profile — results stay
                 generic until you upload.
               </p>
@@ -93,7 +93,7 @@ export const ResumeUploadSection = forwardRef<
           <button
             type="button"
             onClick={onRemove}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#2D2061] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#241a52] sm:min-w-[8.75rem]"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-[var(--sx-action)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--sx-action-hover)] sm:min-w-[8.75rem]"
           >
             Remove
           </button>
@@ -101,13 +101,13 @@ export const ResumeUploadSection = forwardRef<
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#2D2061] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#241a52] sm:min-w-[8.75rem]"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-[var(--sx-action)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--sx-action-hover)] sm:min-w-[8.75rem]"
           >
             Upload Resume
           </button>
         )}
         {!fileName ? (
-          <p className="mt-1.5 text-center text-xs text-[#A0A0B2] sm:text-right">
+          <p className="mt-1.5 text-center text-xs text-[var(--sx-neutral-400)] sm:text-right">
             PDF · DOCX up to 5 MB
           </p>
         ) : null}

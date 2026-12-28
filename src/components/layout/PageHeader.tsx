@@ -37,7 +37,7 @@ export function PageHeader({
       <div className="min-w-0">
         <h1
           className={cn(
-            'text-[1.375rem] font-bold leading-tight tracking-tight text-[#2D2061] sm:text-[1.5rem]',
+            'text-[1.375rem] font-bold leading-tight tracking-tight text-[var(--sx-neutral-900)] sm:text-[1.5rem]',
             titleClassName,
           )}
         >
@@ -45,7 +45,7 @@ export function PageHeader({
         </h1>
         <div
           className={cn(
-            'mt-0.5 text-sm font-normal text-[#6B6B80]',
+            'mt-0.5 text-sm font-normal text-[var(--sx-neutral-600)]',
             subtitleClassName,
           )}
         >

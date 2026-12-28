@@ -25,23 +25,23 @@ export const JOBS_DRAFT_NAV_STATE = { status: 'draft' } as const
 const JOB_STATUS_META: Record<JobStatus, JobStatusMeta> = {
   active: {
     label: 'Active',
-    className: 'bg-[#E7F8ED] text-[#15803D]',
-    dotClassName: 'bg-[#15803D]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+    dotClassName: 'bg-[var(--sx-success-600)]',
   },
   draft: {
     label: 'Draft',
-    className: 'bg-[#F3F2F7] text-[#626889]',
-    dotClassName: 'bg-[#8B8B9E]',
+    className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
+    dotClassName: 'bg-[var(--sx-neutral-500)]',
   },
   closed: {
     label: 'Closed',
-    className: 'bg-[#FDECEC] text-[#C0392B]',
-    dotClassName: 'bg-[#C0392B]',
+    className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
+    dotClassName: 'bg-[var(--sx-danger-500)]',
   },
   expired: {
     label: 'Expired',
-    className: 'bg-[#FFF0E0] text-[#D97706]',
-    dotClassName: 'bg-[#D97706]',
+    className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-500)]',
+    dotClassName: 'bg-[var(--sx-warning-500)]',
   },
 }
 

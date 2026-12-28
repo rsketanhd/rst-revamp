@@ -74,10 +74,10 @@ export function SignInPreview({ settings, provider }: { settings: SsoSettings; p
                 aria-pressed={persona === item.value}
                 onClick={() => setPersona(item.value)}
                 className={cn(
-                  'h-10 rounded-md border px-3 text-sm font-semibold text-[#2D2061] transition-colors',
+                  'h-10 rounded-md border px-3 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors',
                   persona === item.value
-                    ? 'border-[#2D2061] bg-[#F6F4FD]'
-                    : 'border-[#D5D2E2] bg-white hover:bg-[#F7F6FA]',
+                    ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-50)]'
+                    : 'border-[var(--sx-neutral-300)] bg-white hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
                 {item.label}
@@ -85,8 +85,8 @@ export function SignInPreview({ settings, provider }: { settings: SsoSettings; p
             ))}
           </div>
           <div className="mt-4 text-sm" aria-live="polite">
-            <p className="font-semibold text-[#1A1A2E]">{screen.title}</p>
-            <p className="mt-0.5 text-[#6B6B80]">{screen.text}</p>
+            <p className="font-semibold text-[var(--sx-neutral-900)]">{screen.title}</p>
+            <p className="mt-0.5 text-[var(--sx-neutral-600)]">{screen.text}</p>
           </div>
         </div>
 
@@ -98,10 +98,10 @@ export function SignInPreview({ settings, provider }: { settings: SsoSettings; p
               <PreviewButton>Sign in</PreviewButton>
             </>
           ) : null}
-          {screen.password && screen.sso ? <p className="text-center text-[#6B6B80]">or</p> : null}
+          {screen.password && screen.sso ? <p className="text-center text-[var(--sx-neutral-600)]">or</p> : null}
           {screen.sso ? <PreviewButton outline={screen.password}>Sign in with {name}</PreviewButton> : null}
           {!screen.password && !screen.sso ? (
-            <p className="rounded-md bg-[#FFF8E8] px-3 py-2.5 text-[#92400E]">
+            <p className="rounded-md bg-[var(--sx-warning-50)] px-3 py-2.5 text-[var(--sx-warning-700)]">
               There is no account for this email. Ask your admin for an invite.
             </p>
           ) : null}

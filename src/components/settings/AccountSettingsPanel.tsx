@@ -164,14 +164,14 @@ export function AccountSettingsPanel() {
           description={account.email}
           action={
             account.emailVerified ? (
-              <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#21A54E] px-3.5 text-sm font-semibold text-white">
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--sx-success-500)] px-3.5 text-sm font-semibold text-white">
                 Verified
                 <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
               </span>
             ) : (
               <Button
                 type="button"
-                className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+                className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
                 onClick={() => setVerifyEmailOpen(true)}
               >
                 Verify
@@ -186,7 +186,7 @@ export function AccountSettingsPanel() {
           action={
             <Button
               type="button"
-              className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
               onClick={() => setChangePasswordOpen(true)}
             >
               Change
@@ -202,7 +202,7 @@ export function AccountSettingsPanel() {
               <Button
                 type="button"
                 variant="outline"
-                className="!h-9 !rounded-md border-[#2D2061] px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#F5F6FF]"
+                className="!h-9 !rounded-md border-[var(--sx-neutral-900)] px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                 onClick={() => openTwoFactorModal('disable')}
               >
                 Disable
@@ -210,7 +210,7 @@ export function AccountSettingsPanel() {
             ) : (
               <Button
                 type="button"
-                className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+                className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
                 onClick={() => openTwoFactorModal('enable')}
               >
                 Enable
@@ -225,7 +225,7 @@ export function AccountSettingsPanel() {
           action={
             <Button
               type="button"
-              className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
               onClick={() => setDeactivateOpen(true)}
             >
               Deactivate
@@ -239,7 +239,7 @@ export function AccountSettingsPanel() {
           action={
             <Button
               type="button"
-              className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
               onClick={() => setDeleteOpen(true)}
             >
               Delete
@@ -253,9 +253,9 @@ export function AccountSettingsPanel() {
         onClose={resetVerifyEmailModal}
         title="Verify Email Address"
       >
-        <p className="text-sm text-[#5c5878]">
+        <p className="text-sm text-[var(--sx-neutral-600)]">
           We will send a verification code to{' '}
-          <span className="font-semibold text-[#2D2061]">{account.email}</span>.
+          <span className="font-semibold text-[var(--sx-neutral-900)]">{account.email}</span>.
         </p>
 
         {codeSent ? (
@@ -288,7 +288,7 @@ export function AccountSettingsPanel() {
           {codeSent ? (
             <Button
               type="button"
-              className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
               onClick={handleVerifyEmail}
             >
               Verify
@@ -296,7 +296,7 @@ export function AccountSettingsPanel() {
           ) : (
             <Button
               type="button"
-              className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
               onClick={handleSendVerificationCode}
             >
               Send code
@@ -372,7 +372,7 @@ export function AccountSettingsPanel() {
           </Button>
           <Button
             type="button"
-            className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             onClick={handleChangePassword}
           >
             Update password
@@ -389,7 +389,7 @@ export function AccountSettingsPanel() {
             : 'Disable Two-Factor Authentication'
         }
       >
-        <p className="text-sm text-[#5c5878]">
+        <p className="text-sm text-[var(--sx-neutral-600)]">
           {twoFactorMode === 'enable'
             ? 'Two-factor authentication adds an extra verification step when you sign in. Are you sure you want to enable it?'
             : 'Disabling two-factor authentication will remove the extra sign-in verification step. Are you sure you want to disable it?'}
@@ -405,7 +405,7 @@ export function AccountSettingsPanel() {
           </Button>
           <Button
             type="button"
-            className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             onClick={handleTwoFactorConfirm}
           >
             {twoFactorMode === 'enable' ? 'Enable' : 'Disable'}
@@ -418,7 +418,7 @@ export function AccountSettingsPanel() {
         onClose={() => setDeactivateOpen(false)}
         title="Deactivate Account"
       >
-        <p className="text-sm text-[#5c5878]">
+        <p className="text-sm text-[var(--sx-neutral-600)]">
           Your profile will be hidden and activity paused until you sign in
           again. You can reactivate your account at any time by logging back in.
         </p>
@@ -433,7 +433,7 @@ export function AccountSettingsPanel() {
           </Button>
           <Button
             type="button"
-            className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             onClick={handleDeactivate}
           >
             Deactivate
@@ -449,10 +449,10 @@ export function AccountSettingsPanel() {
         }}
         title="Delete Account"
       >
-        <p className="text-sm text-[#5c5878]">
+        <p className="text-sm text-[var(--sx-neutral-600)]">
           This will permanently remove your profile and job applications. This
           action cannot be undone. Type{' '}
-          <span className="font-semibold text-[#2D2061]">
+          <span className="font-semibold text-[var(--sx-neutral-900)]">
             {DELETE_CONFIRMATION}
           </span>{' '}
           to confirm.
@@ -482,7 +482,7 @@ export function AccountSettingsPanel() {
           </Button>
           <Button
             type="button"
-            className="!h-9 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52] disabled:cursor-not-allowed disabled:opacity-50"
+            className="!h-9 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)] disabled:cursor-not-allowed disabled:opacity-50"
             disabled={deleteConfirmation.trim() !== DELETE_CONFIRMATION}
             onClick={handleDeleteAccount}
           >

@@ -104,7 +104,7 @@ export function ConfigureColumnsPanel({
             variant="outline"
             size="md"
             onClick={handleCancel}
-            className="!h-10 !min-w-[5.5rem] !rounded-md border-[#2D2061] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
@@ -113,7 +113,7 @@ export function ConfigureColumnsPanel({
             variant="primary"
             size="md"
             onClick={handleApply}
-            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Apply Now
           </Button>
@@ -160,15 +160,15 @@ export function ConfigureColumnsPanel({
                 setOverId(null)
               }}
               className={cn(
-                'flex items-center gap-3 rounded-md border border-[#E4E1EE] bg-white px-3 py-2.5 transition-colors',
+                'flex items-center gap-3 rounded-md border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 transition-colors',
                 !column.locked && 'cursor-grab active:cursor-grabbing',
                 isDragging && 'opacity-50',
-                isOver && 'border-[#2D2061] bg-[#f7f6fb]',
+                isOver && 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-50)]',
               )}
             >
               <span
                 className={cn(
-                  'inline-flex shrink-0 text-[#6B6B80]',
+                  'inline-flex shrink-0 text-[var(--sx-neutral-600)]',
                   column.locked && 'opacity-40',
                 )}
                 aria-hidden="true"
@@ -182,10 +182,10 @@ export function ConfigureColumnsPanel({
                   checked={column.visible}
                   disabled={column.required}
                   onChange={() => toggleVisible(column.id)}
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061] disabled:cursor-not-allowed"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)] disabled:cursor-not-allowed"
                   aria-label={`Show ${column.label} column`}
                 />
-                <span className="truncate text-sm font-medium text-[#2D2061]">
+                <span className="truncate text-sm font-medium text-[var(--sx-neutral-900)]">
                   {column.label}
                 </span>
               </label>

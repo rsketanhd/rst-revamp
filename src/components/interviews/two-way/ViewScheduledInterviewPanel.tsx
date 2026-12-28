@@ -17,26 +17,26 @@ const STATUS_PILL: Record<ScheduledInterviewStatus, StatusPillOption> = {
   completed: {
     value: 'completed',
     label: 'Completed',
-    className: 'bg-[#E6F6EC] text-[#15803D]',
-    dotClassName: 'bg-[#15803D]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+    dotClassName: 'bg-[var(--sx-success-600)]',
   },
   scheduled: {
     value: 'scheduled',
     label: 'Scheduled',
-    className: 'bg-[#FDE7EF] text-[#C2185B]',
-    dotClassName: 'bg-[#C2185B]',
+    className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
+    dotClassName: 'bg-[var(--sx-danger-500)]',
   },
   invited: {
     value: 'invited',
     label: 'Invited',
-    className: 'bg-[#E8EEFC] text-[#2F5BD3]',
-    dotClassName: 'bg-[#2F5BD3]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-600)]',
+    dotClassName: 'bg-[var(--sx-info-600)]',
   },
   cancelled: {
     value: 'cancelled',
     label: 'Cancelled',
-    className: 'bg-[#FDECEC] text-[#D92D20]',
-    dotClassName: 'bg-[#D92D20]',
+    className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
+    dotClassName: 'bg-[var(--sx-danger-500)]',
   },
 }
 
@@ -44,26 +44,26 @@ const RESULT_PILL: Record<ScheduledInterviewResult, StatusPillOption> = {
   selected: {
     value: 'selected',
     label: 'Selected',
-    className: 'bg-[#E6F6EC] text-[#15803D]',
-    dotClassName: 'bg-[#15803D]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+    dotClassName: 'bg-[var(--sx-success-600)]',
   },
   awaiting: {
     value: 'awaiting',
     label: 'Awaiting',
-    className: 'bg-[#FDF3D7] text-[#B7791F]',
-    dotClassName: 'bg-[#B7791F]',
+    className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+    dotClassName: 'bg-[var(--sx-warning-600)]',
   },
   rejected: {
     value: 'rejected',
     label: 'Rejected',
-    className: 'bg-[#FDECEC] text-[#D92D20]',
-    dotClassName: 'bg-[#D92D20]',
+    className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
+    dotClassName: 'bg-[var(--sx-danger-500)]',
   },
 }
 
 const PANEL_COLORS: Record<string, string> = {
-  'Hiring Manager': 'bg-[#15A05B]',
-  Recruiter: 'bg-[#5BC8D6]',
+  'Hiring Manager': 'bg-[var(--sx-success-500)]',
+  Recruiter: 'bg-[var(--sx-success-200)]',
 }
 
 /**
@@ -85,7 +85,7 @@ export function ViewScheduledInterviewPanel({
           type="button"
           variant="outline"
           onClick={onClose}
-          className="!h-10 !rounded-md !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+          className="!h-10 !rounded-md !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
         >
           Close
         </Button>
@@ -100,11 +100,11 @@ function InterviewDetailsBody({ interview }: { interview: ScheduledInterview }) 
   return (
     <div className="flex flex-col gap-5">
       <section>
-        <p className="text-[11px] font-semibold tracking-[0.06em] text-[#9A98A8] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.06em] text-[var(--sx-neutral-400)] uppercase">
           Candidate
         </p>
-        <p className="mt-1 text-base font-bold text-[#1A1A2E]">{interview.candidate}</p>
-        <p className="mt-0.5 text-sm text-[#6B6B80]">{interview.email}</p>
+        <p className="mt-1 text-base font-bold text-[var(--sx-neutral-900)]">{interview.candidate}</p>
+        <p className="mt-0.5 text-sm text-[var(--sx-neutral-600)]">{interview.email}</p>
       </section>
 
       <DetailGrid
@@ -125,25 +125,25 @@ function InterviewDetailsBody({ interview }: { interview: ScheduledInterview }) 
 
       <section className="flex flex-wrap items-center gap-3">
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold tracking-[0.06em] text-[#9A98A8] uppercase">
+          <p className="mb-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--sx-neutral-400)] uppercase">
             Status
           </p>
           <StatusPillBadge option={STATUS_PILL[interview.status]} />
           {interview.statusNote ? (
-            <p className="mt-1 text-xs text-[#6B6B80]">{interview.statusNote}</p>
+            <p className="mt-1 text-xs text-[var(--sx-neutral-600)]">{interview.statusNote}</p>
           ) : null}
           {interview.cancelledBy ? (
-            <p className="mt-0.5 text-xs text-[#6B6B80]">Cancelled by {interview.cancelledBy}</p>
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-600)]">Cancelled by {interview.cancelledBy}</p>
           ) : null}
         </div>
         {interview.result ? (
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold tracking-[0.06em] text-[#9A98A8] uppercase">
+            <p className="mb-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--sx-neutral-400)] uppercase">
               Result
             </p>
             <StatusPillBadge option={RESULT_PILL[interview.result]} />
             {interview.ratedSummary || interview.aiFit != null ? (
-              <p className="mt-1 text-xs text-[#6B6B80]">
+              <p className="mt-1 text-xs text-[var(--sx-neutral-600)]">
                 {[
                   interview.ratedSummary,
                   interview.aiFit != null ? `AI fit ${interview.aiFit}%` : null,
@@ -157,25 +157,25 @@ function InterviewDetailsBody({ interview }: { interview: ScheduledInterview }) 
       </section>
 
       {interview.rescheduleRequested ? (
-        <p className="rounded-lg bg-[#FFF7ED] px-3 py-2 text-xs font-medium text-[#C2610C]">
+        <p className="rounded-lg bg-white px-3 py-2 text-xs font-medium text-[var(--sx-warning-600)] border border-line">
           Candidate requested a reschedule.
         </p>
       ) : null}
 
       <section>
-        <p className="text-[11px] font-semibold tracking-[0.06em] text-[#9A98A8] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.06em] text-[var(--sx-neutral-400)] uppercase">
           Panel
         </p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {INTERVIEW_PANEL.map((member) => (
             <li
               key={member}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E8E6F0] bg-white px-2.5 py-1 text-xs font-semibold text-[#2A2740]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--sx-neutral-200)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--sx-neutral-900)]"
             >
               <span
                 className={cn(
                   'inline-flex size-6 items-center justify-center rounded-full text-[10px] font-bold text-white',
-                  PANEL_COLORS[member] ?? 'bg-[#6B6B80]',
+                  PANEL_COLORS[member] ?? 'bg-[var(--sx-neutral-600)]',
                 )}
                 aria-hidden="true"
               >
@@ -194,11 +194,11 @@ function DetailGrid({ items }: { items: Array<{ label: string; value: string }> 
   return (
     <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {items.map((item) => (
-        <div key={item.label} className="rounded-lg bg-[#F7F8FB] px-3 py-2.5">
-          <dt className="text-[11px] font-semibold tracking-[0.04em] text-[#9A98A8] uppercase">
+        <div key={item.label} className="rounded-lg bg-white px-3 py-2.5 border border-line">
+          <dt className="text-[11px] font-semibold tracking-[0.04em] text-[var(--sx-neutral-400)] uppercase">
             {item.label}
           </dt>
-          <dd className="mt-1 text-sm font-medium text-[#1A1A2E]">{item.value}</dd>
+          <dd className="mt-1 text-sm font-medium text-[var(--sx-neutral-900)]">{item.value}</dd>
         </div>
       ))}
     </dl>

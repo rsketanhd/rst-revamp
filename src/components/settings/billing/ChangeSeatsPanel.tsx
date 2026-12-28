@@ -91,7 +91,7 @@ function ChangeSeatsForm({ onClose }: { onClose: () => void }) {
           setError('')
         }}
       />
-      <dl className="mt-4 divide-y divide-[#E8E6F0]">
+      <dl className="mt-4 divide-y divide-[var(--sx-neutral-200)]">
         <SummaryRow label="Seats now">{current}</SummaryRow>
         {inRange ? (
           <>
@@ -106,7 +106,7 @@ function ChangeSeatsForm({ onClose }: { onClose: () => void }) {
         ) : null}
       </dl>
       {more && inRange ? (
-        <p className="mt-2 text-xs text-[#6B6B80]">
+        <p className="mt-2 text-xs text-[var(--sx-neutral-600)]">
           Today&apos;s charge covers the added seats until {renewal}.
         </p>
       ) : null}

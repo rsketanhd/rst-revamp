@@ -773,12 +773,12 @@ export function getTalentPoolRows(filters: TalentCrmFiltersState): TalentPoolRep
 export type SourcingSlice = { id: string; label: string; value: number; color: string }
 
 const SOURCE_WEIGHTS: Array<{ id: string; label: string; weight: number; color: string }> = [
-  { id: 'database', label: 'Candidate database', weight: 46, color: '#2D2061' },
-  { id: 'auto-update', label: 'Auto update', weight: 22, color: '#6D5BD0' },
-  { id: 'applications', label: 'Job applications', weight: 15, color: '#9B8CE8' },
-  { id: 'referral', label: 'Referral', weight: 8, color: '#C4B8F5' },
-  { id: 'import', label: 'LinkedIn import', weight: 5, color: '#E08AB0' },
-  { id: 'others', label: 'Others', weight: 4, color: '#C9C6D6' },
+  { id: 'database', label: 'Candidate database', weight: 46, color: '#161616' },
+  { id: 'auto-update', label: 'Auto update', weight: 22, color: '#c63c23' },
+  { id: 'applications', label: 'Job applications', weight: 15, color: '#ec6a50' },
+  { id: 'referral', label: 'Referral', weight: 8, color: '#f6c3b3' },
+  { id: 'import', label: 'LinkedIn import', weight: 5, color: '#f0b9c3' },
+  { id: 'others', label: 'Others', weight: 4, color: '#ded2be' },
 ]
 
 /** Where pool candidates first entered the Talent CRM — top 5 sources plus Others. */

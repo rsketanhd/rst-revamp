@@ -62,11 +62,11 @@ export type CampaignDetail = {
 }
 
 const FUNNEL_COLORS = {
-  sent: '#6B7280',
-  delivered: '#3B59E9',
-  opened: '#0EA5E9',
-  clicked: '#8B5CF6',
-  replied: '#10B981',
+  sent: '#5e5850',
+  delivered: '#c63c23',
+  opened: '#2f76c7',
+  clicked: '#e4472b',
+  replied: '#2e9e6b',
 } as const
 
 const FUNNEL_LABELS: Record<CampaignFunnelStage['key'], string> = {

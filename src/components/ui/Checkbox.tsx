@@ -31,7 +31,7 @@ export function Checkbox({
           className={cn(
             'mt-0.5 size-4 shrink-0 rounded border-line text-brand-800',
             'focus:ring-2 focus:ring-brand-800/20 focus:ring-offset-0',
-            'accent-brand-800',
+            'accent-[var(--sx-action)]',
             error && 'outline outline-1 outline-accent-500',
           )}
           aria-invalid={error ? true : undefined}
@@ -41,7 +41,7 @@ export function Checkbox({
         <span className="text-sm leading-snug text-ink">{label}</span>
       </label>
       {error ? (
-        <p id={`${inputId}-error`} className="pl-6 text-xs text-[#C2334A]">
+        <p id={`${inputId}-error`} className="pl-6 text-xs text-[var(--sx-danger-500)]">
           {error}
         </p>
       ) : null}

@@ -18,6 +18,7 @@ import {
   Select,
   ThreeDotsMenu,
   toast,
+  MetricCard,
 } from '../components/ui'
 import { ClientsFiltersPanel } from '../components/clients/ClientsFiltersPanel'
 import { AddEndClientPanel } from '../components/clients/AddEndClientPanel'
@@ -325,19 +326,9 @@ export function ClientsPage() {
         subtitle="Manage client accounts, contacts, and relationships."
       />
 
-      <div className="mb-5 grid grid-cols-1 gap-2.5 sm:mb-6 sm:grid-cols-2 sm:gap-3 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-2 xl:grid-cols-4">
         {statCards.map((stat) => (
-          <div
-            key={stat.label}
-            className="flex items-center justify-between gap-3 rounded-lg bg-[#F7F7F9] px-3 py-3 shadow-[0_1px_3px_rgba(45,32,97,0.05)] sm:px-4 sm:py-3.5"
-          >
-            <p className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#626889] sm:text-[11px]">
-              {stat.label}
-            </p>
-            <p className="text-[1.25rem] font-bold leading-none tabular-nums text-[#706BB0] sm:text-[1.5rem]">
-              {formatClientStat(stat.value)}
-            </p>
-          </div>
+          <MetricCard key={stat.label} label={stat.label} value={formatClientStat(stat.value)} />
         ))}
       </div>
 
@@ -355,7 +346,7 @@ export function ClientsPage() {
         <Button
           type="button"
           onClick={primaryAction}
-          className="!bg-[#2D2061] hover:!bg-[#241a52] sm:min-w-[8.5rem]"
+          className="!bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)] sm:min-w-[8.5rem]"
         >
           {ctaLabel}
         </Button>
@@ -364,7 +355,7 @@ export function ClientsPage() {
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             aria-hidden="true"
           />
           <input
@@ -372,12 +363,12 @@ export function ClientsPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search"
-            className="h-11 w-full rounded-lg border border-[#E0DDE8] bg-white py-2 pl-10 pr-11 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-lg border border-[var(--sx-neutral-200)] bg-white py-2 pl-10 pr-11 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <button
             type="button"
             aria-label="Submit search"
-            className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-[#5B8DEF] transition-colors hover:bg-[#F0F5FF]"
+            className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-[var(--sx-info-500)] transition-colors hover:bg-[var(--sx-info-50)]"
           >
             <Send className="size-4" aria-hidden="true" />
           </button>
@@ -519,7 +510,7 @@ function ClientsTable({
             <DataTableRow
               key={row.id}
               className={cn(
-                index % 2 === 1 && 'bg-[#F7F7F9] hover:bg-[#F2F1F6]',
+                index % 2 === 1 && 'bg-[var(--sx-neutral-50)] hover:bg-[var(--sx-neutral-100)]',
               )}
             >
               <DataTableTd strong>{row.name}</DataTableTd>
@@ -611,7 +602,7 @@ function EndClientsTable({
             <DataTableRow
               key={row.id}
               className={cn(
-                index % 2 === 1 && 'bg-[#F7F7F9] hover:bg-[#F2F1F6]',
+                index % 2 === 1 && 'bg-[var(--sx-neutral-50)] hover:bg-[var(--sx-neutral-100)]',
               )}
             >
               <DataTableTd strong>{row.subsidiary}</DataTableTd>
@@ -686,7 +677,7 @@ function IndustriesTable({
             <DataTableRow
               key={row.id}
               className={cn(
-                index % 2 === 1 && 'bg-[#F7F7F9] hover:bg-[#F2F1F6]',
+                index % 2 === 1 && 'bg-[var(--sx-neutral-50)] hover:bg-[var(--sx-neutral-100)]',
               )}
             >
               <DataTableTd strong>#{row.code}</DataTableTd>

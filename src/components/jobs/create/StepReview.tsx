@@ -115,7 +115,7 @@ export function StepReview({
           />
         </div>
       ) : (
-        <div className="mb-6 rounded-xl border border-[#e4e1ee] px-4 py-3.5">
+        <div className="mb-6 rounded-xl border border-[var(--sx-neutral-200)] px-4 py-3.5">
           <Switch
             label="Visible on Career Page"
             description="When enabled, this job will appear on your public careers page and candidates can apply."
@@ -135,8 +135,8 @@ export function StepReview({
           <ReviewField label="Job Title" value={text(value.jobTitle)} />
         </div>
         <div className="mt-4">
-          <p className="text-xs text-[#6B6B80]">Job Description</p>
-          <p className="mt-1 whitespace-pre-wrap text-sm font-semibold leading-relaxed text-[#1a1a2e]">
+          <p className="text-xs text-[var(--sx-neutral-600)]">Job Description</p>
+          <p className="mt-1 whitespace-pre-wrap text-sm font-semibold leading-relaxed text-[var(--sx-neutral-900)]">
             {text(value.jobDescription)}
           </p>
         </div>
@@ -144,7 +144,7 @@ export function StepReview({
 
       {/* 2. Job Details */}
       <ReviewSection title="Job Details">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">
           Location & Eligibility
         </p>
         <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -173,7 +173,7 @@ export function StepReview({
           <ReviewField label="Job Type" value={text(value.jobType)} />
         </div>
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">
           Organization
         </p>
         <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -194,7 +194,7 @@ export function StepReview({
           />
         </div>
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">
           Classification
         </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -225,41 +225,41 @@ export function StepReview({
           }
         />
         {value.criteria.length === 0 ? (
-          <p className="text-sm text-[#6B6B80]">No scoring criteria set.</p>
+          <p className="text-sm text-[var(--sx-neutral-600)]">No scoring criteria set.</p>
         ) : (
           <div className="flex flex-col gap-3">
             {value.criteria.map((item) => (
               <div
                 key={item.id}
-                className="rounded-lg border border-[#eceaf3] bg-[#FAFAFC] px-3.5 py-3"
+                className="rounded-lg border border-[var(--sx-neutral-100)] bg-white px-3.5 py-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold text-[#2D2061]">
+                    <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                       {item.label}
                     </p>
                     {item.badge ? (
-                      <span className="rounded bg-[#E8E4F5] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#5B4B9E]">
+                      <span className="rounded bg-[var(--sx-neutral-200)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--sx-primary-600)]">
                         {item.badge}
                       </span>
                     ) : null}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-[#6B6B80]">
+                  <div className="flex items-center gap-3 text-xs text-[var(--sx-neutral-600)]">
                     <span>
                       Source:{' '}
-                      <span className="font-semibold text-[#2D2061]">
+                      <span className="font-semibold text-[var(--sx-neutral-900)]">
                         {item.source === 'new' ? 'Accept New' : 'Keep Existing'}
                       </span>
                     </span>
                     <span>
                       Weight:{' '}
-                      <span className="font-semibold text-[#2D2061]">
+                      <span className="font-semibold text-[var(--sx-neutral-900)]">
                         {item.weight}%
                       </span>
                     </span>
                   </div>
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#1a1a2e]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--sx-neutral-900)]">
                   {criteriaText(item)}
                 </p>
               </div>
@@ -267,16 +267,16 @@ export function StepReview({
           </div>
         )}
         <div className="mt-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#6B6B80]">
+          <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">
             Penalty criteria
           </p>
           {value.penaltyCriteria.length === 0 ? (
-            <p className="mt-1.5 text-sm text-[#6B6B80]">None</p>
+            <p className="mt-1.5 text-sm text-[var(--sx-neutral-600)]">None</p>
           ) : (
             <div className="mt-2 flex flex-col gap-2">
               {value.penaltyCriteria.map((item) => (
-                <p key={item.id} className="text-sm text-[#1a1a2e]">
-                  <span className="font-semibold text-[#2D2061]">
+                <p key={item.id} className="text-sm text-[var(--sx-neutral-900)]">
+                  <span className="font-semibold text-[var(--sx-neutral-900)]">
                     {item.label}
                   </span>
                   {' — '}
@@ -331,7 +331,7 @@ export function StepReview({
 
         {value.rsPlusEnabled ? (
           <div className="mb-5">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">
               RS Plus Filters
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -356,7 +356,7 @@ export function StepReview({
 
         {value.linkedInEnabled ? (
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">
               LinkedIn Filters
             </p>
             <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -376,7 +376,7 @@ export function StepReview({
 
             {hasAllFilterValues(value.linkedInAllFilters) ? (
               <>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#6B6B80]">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">
                   LinkedIn All Filters
                 </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -427,7 +427,7 @@ export function StepReview({
         ) : null}
 
         {!value.rsPlusEnabled && !value.linkedInEnabled ? (
-          <p className="text-sm text-[#6B6B80]">No job board sources selected.</p>
+          <p className="text-sm text-[var(--sx-neutral-600)]">No job board sources selected.</p>
         ) : null}
       </ReviewSection>
     </div>

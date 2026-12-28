@@ -212,7 +212,7 @@ export function ConfigureInterviewSetPage() {
   }
 
   return (
-    <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-white">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-page">
       <AppTopBar />
 
       {success ? (
@@ -235,13 +235,13 @@ export function ConfigureInterviewSetPage() {
           />
         </div>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col bg-white">
+        <div className="flex min-h-0 flex-1 flex-col bg-page">
           <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8">
-            <header className="shrink-0 border-b border-[#eceaf3] bg-white pb-3">
+            <header className="shrink-0 border-b border-[var(--sx-neutral-100)] bg-page pb-3">
               <button
                 type="button"
                 onClick={() => navigate(LIST_PATH)}
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+                className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
               >
                 <ArrowLeft className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
                 Go Back
@@ -258,7 +258,7 @@ export function ConfigureInterviewSetPage() {
             </header>
 
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
-              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[#eceaf3] bg-white pt-3 pb-2 lg:w-[15rem] lg:border-b-0 lg:border-r lg:border-[#E4E3EC] lg:pt-3 xl:w-[15.75rem]">
+              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[var(--sx-neutral-100)] bg-white pt-3 pb-2 lg:w-[15rem] lg:border-b-0 lg:border-r lg:border-[var(--sx-neutral-200)] lg:pt-3 xl:w-[15.75rem]">
                 <StepsWizard
                   steps={STEPS}
                   currentStep={step}
@@ -305,22 +305,22 @@ export function ConfigureInterviewSetPage() {
                   <div key="rounds" className="animate-fade-up">
                     <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h2 className="text-lg font-bold text-[#2D2061]">Rounds</h2>
-                        <p className="mt-0.5 text-sm text-[#8B8B9E]">
+                        <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Rounds</h2>
+                        <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
                           Each round has its own panel, slot rules and status mapping.
                         </p>
                       </div>
                       <Button
                         type="button"
                         onClick={() => setRoundPanel('new')}
-                        className="!h-10 shrink-0 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+                        className="!h-10 shrink-0 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
                       >
                         Create new round
                       </Button>
                     </div>
 
                     {rounds.length === 0 ? (
-                      <p className="rounded-xl border border-[#E4E1EE] bg-white px-4 py-4 text-sm text-[#6B6B80]">
+                      <p className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 text-sm text-[var(--sx-neutral-600)]">
                         No rounds yet. Create the first round.
                       </p>
                     ) : null}
@@ -352,7 +352,7 @@ export function ConfigureInterviewSetPage() {
                         ))}
                       </ol>
                     ) : null}
-                    <p className="mt-5 text-xs leading-relaxed text-[#6B6B80]">
+                    <p className="mt-5 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
                       Enable Two-Way AI on a round to have Jeeves join it; its interview plan and
                       summary are set in Interviews › Set up two-way after you save.
                     </p>
@@ -362,7 +362,7 @@ export function ConfigureInterviewSetPage() {
                 {step === 2 ? (
                   <div key="review" className="animate-fade-up">
                     <StepHeader title="Review" description="Check the interview set before saving." />
-                    <section className="mb-4 rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+                    <section className="mb-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
                       <ReviewSectionHeader title="Panel details" onEdit={() => goTo(0)} />
                       <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <ReviewField label="Job" value={jobTitle || '—'} />
@@ -370,22 +370,22 @@ export function ConfigureInterviewSetPage() {
                         <ReviewField label="Rounds" value={String(rounds.length)} />
                       </dl>
                     </section>
-                    <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+                    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
                       <ReviewSectionHeader title="Rounds" onEdit={() => goTo(1)} />
                       <ol className="flex flex-col gap-2">
                         {rounds.map((round, index) => (
                           <li
                             key={round.id}
-                            className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[#F5F5F8] px-3 py-2.5 text-sm"
+                            className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-white px-3 py-2.5 text-sm border border-line"
                           >
-                            <span className="font-semibold text-[#1A1A2E]">
+                            <span className="font-semibold text-[var(--sx-neutral-900)]">
                               {String(index + 1).padStart(2, '0')}. {round.name || 'Untitled round'}
                             </span>
-                            <span className="text-[#6B6B80]">
+                            <span className="text-[var(--sx-neutral-600)]">
                               {round.meetingPlatform} · {round.durationMins} minutes
                             </span>
                             {round.aiJoins ? (
-                              <span className="inline-flex rounded-full bg-[#FDE7EF] px-2 py-0.5 text-[11px] font-semibold text-[#C2185B]">
+                              <span className="inline-flex rounded-full bg-[var(--sx-danger-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-danger-500)]">
                                 Two-Way AI
                               </span>
                             ) : null}
@@ -399,20 +399,20 @@ export function ConfigureInterviewSetPage() {
             </div>
           </div>
 
-          <footer className="z-30 shrink-0 border-t border-[#eceaf3] bg-white px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+          <footer className="z-30 shrink-0 border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
             <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-end sm:gap-3">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => (step === 0 ? navigate(LIST_PATH) : setStep(step - 1))}
-                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] border-[#2D2061]/40 text-[#2D2061] hover:bg-[#f7f6fb]"
+                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] border-[var(--sx-neutral-900)]/40 text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
               >
                 Previous
               </Button>
               <Button
                 type="button"
                 onClick={handleContinue}
-                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] !bg-[#2D2061] hover:!bg-[#241a52]"
+                className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
               >
                 {step >= LAST_STEP ? 'Save' : 'Continue'}
               </Button>
@@ -435,8 +435,8 @@ export function ConfigureInterviewSetPage() {
 function ReviewField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-medium text-[#8B8B9E]">{label}</dt>
-      <dd className="mt-1 text-sm font-semibold text-[#2D2061]">{value}</dd>
+      <dt className="text-xs font-medium text-[var(--sx-neutral-500)]">{label}</dt>
+      <dd className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">{value}</dd>
     </div>
   )
 }
@@ -445,13 +445,13 @@ function ReviewField({ label, value }: { label: string; value: string }) {
 function ReviewSectionHeader({ title, onEdit }: { title: string; onEdit: () => void }) {
   return (
     <header className="mb-3 flex items-center justify-between gap-3">
-      <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
+      <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
       <button
         type="button"
         onClick={onEdit}
         aria-label={`Edit ${title.toLowerCase()}`}
         title={`Edit ${title.toLowerCase()}`}
-        className="inline-flex size-8 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F5F4FA]"
+        className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
       >
         <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
       </button>

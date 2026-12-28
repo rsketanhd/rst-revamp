@@ -40,11 +40,11 @@ export function Textarea({
           {label ? (
             <label
               htmlFor={fieldId}
-              className="text-xs font-medium text-[#2D2061]"
+              className="text-xs font-medium text-[var(--sx-neutral-900)]"
             >
               {label}
               {requiredMark ? (
-                <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+                <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
                   *
                 </span>
               ) : null}
@@ -60,10 +60,10 @@ export function Textarea({
         id={fieldId}
         rows={rows}
         className={cn(
-          'w-full resize-y rounded-md border border-[#ddd9e8] bg-white px-3 py-2.5 text-sm text-[#2D2061]',
-          'placeholder:text-[#6B6B80]',
-          'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
-          error && '!border-[#E53935] focus:ring-[#E53935]/15',
+          'w-full resize-y rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 py-2.5 text-sm text-[var(--sx-neutral-900)]',
+          'placeholder:text-[var(--sx-neutral-600)]',
+          'outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
+          error && '!border-[var(--sx-danger-500)] focus:ring-[var(--sx-danger-500)]/15',
           className,
         )}
         aria-invalid={error ? true : undefined}
@@ -78,12 +78,12 @@ export function Textarea({
       />
 
       {helperText && !error ? (
-        <p id={`${fieldId}-help`} className="text-xs text-[#6B6B80]">
+        <p id={`${fieldId}-help`} className="text-xs text-[var(--sx-neutral-600)]">
           {helperText}
         </p>
       ) : null}
       {error ? (
-        <p id={`${fieldId}-error`} className="text-xs text-[#E53935]">
+        <p id={`${fieldId}-error`} className="text-xs text-[var(--sx-danger-500)]">
           {error}
         </p>
       ) : null}

@@ -298,7 +298,7 @@ export function OfferApprovalRulePanel({
         />
 
         <div>
-          <p className="mb-2 text-xs font-medium text-[#2D2061]">
+          <p className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">
             When does it apply?
           </p>
           <Checkbox
@@ -310,15 +310,15 @@ export function OfferApprovalRulePanel({
             }
           />
           {!form.allOffers ? (
-            <div className="mt-3 rounded-[8px] border border-[#E4E1EE] bg-white p-4">
-              <p className="text-xs leading-relaxed text-[#8B8B9E]">
+            <div className="mt-3 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4">
+              <p className="text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 Conditions use the offer&apos;s legal entity, total package,
                 department and employment type, and the job&apos;s fields. Within
                 a condition, any of its values will do.
               </p>
 
               <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                <p className="text-sm font-semibold text-[#2D2061]">Match</p>
+                <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">Match</p>
                 <SegmentedControl
                   aria-label="Condition match mode"
                   value={form.matchMode}
@@ -327,22 +327,22 @@ export function OfferApprovalRulePanel({
                   className="w-fit"
                 />
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="mt-2 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 {form.matchMode === 'and'
                   ? "The rule applies only when every condition holds. It's one setting for the whole rule; AND and OR can't be mixed."
                   : "The rule applies when any condition holds. It's one setting for the whole rule; AND and OR can't be mixed."}
               </p>
 
               {form.conditions.length === 0 ? (
-                <p className="mt-4 text-sm text-[#8B8B9E]">No conditions yet.</p>
+                <p className="mt-4 text-sm text-[var(--sx-neutral-500)]">No conditions yet.</p>
               ) : (
                 <ul className="mt-4 flex flex-col gap-2">
                   {form.conditions.map((condition) => (
                     <li
                       key={condition.id}
-                      className="flex items-center justify-between gap-3 rounded-[8px] border border-[#E4E1EE] bg-[#F8F9FB] px-3 py-2"
+                      className="flex items-center justify-between gap-3 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-3 py-2"
                     >
-                      <p className="text-sm font-medium text-[#2D2061]">
+                      <p className="text-sm font-medium text-[var(--sx-neutral-900)]">
                         {condition.label}
                       </p>
                       <button
@@ -356,7 +356,7 @@ export function OfferApprovalRulePanel({
                             ),
                           }))
                         }
-                        className="text-xs font-semibold text-[#8B8B9E] transition-colors hover:text-[#C44B4B]"
+                        className="text-xs font-semibold text-[var(--sx-neutral-500)] transition-colors hover:text-[var(--sx-danger-500)]"
                       >
                         Remove
                       </button>
@@ -371,7 +371,7 @@ export function OfferApprovalRulePanel({
                   aria-expanded={conditionMenuOpen}
                   aria-haspopup="listbox"
                   onClick={() => setConditionMenuOpen((prev) => !prev)}
-                  className="flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border border-[#D5D2E2] bg-white px-3 text-left text-sm text-[#6B6B80] transition-colors hover:border-[#2D2061] hover:text-[#2D2061]"
+                  className="flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border border-[var(--sx-neutral-300)] bg-white px-3 text-left text-sm text-[var(--sx-neutral-600)] transition-colors hover:border-[var(--sx-neutral-900)] hover:text-[var(--sx-neutral-900)]"
                 >
                   <span>Add a condition...</span>
                   <ChevronDown
@@ -387,7 +387,7 @@ export function OfferApprovalRulePanel({
                   <ul
                     role="listbox"
                     aria-label="Condition fields"
-                    className="absolute left-0 right-0 z-10 mt-1 max-h-48 overflow-auto rounded-[8px] border border-[#E4E1EE] bg-white py-1 shadow-[0_8px_24px_rgba(45,32,97,0.12)]"
+                    className="absolute left-0 right-0 z-10 mt-1 max-h-48 overflow-auto rounded-[8px] border border-[var(--sx-neutral-200)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.12)]"
                   >
                     {CONDITION_FIELD_OPTIONS.map((option) => (
                       <li key={option.value} role="option">
@@ -396,7 +396,7 @@ export function OfferApprovalRulePanel({
                           onClick={() =>
                             addCondition(option.value, option.label)
                           }
-                          className="flex w-full px-3 py-2 text-left text-sm text-[#2D2061] transition-colors hover:bg-[#F5F4FA]"
+                          className="flex w-full px-3 py-2 text-left text-sm text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                         >
                           {option.label}
                         </button>
@@ -410,8 +410,8 @@ export function OfferApprovalRulePanel({
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-[#2D2061]">Approval levels</p>
-          <p className="mt-1 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">Approval levels</p>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Levels run in order. Approvers need permission to approve offers.
             Whether they can approve their own submission is set in Settings →
             Approvals → General.
@@ -421,10 +421,10 @@ export function OfferApprovalRulePanel({
             {form.levels.map((level, index) => (
               <div
                 key={level.id}
-                className="rounded-[8px] border border-[#E4E1EE] bg-[#F8F9FB] p-4"
+                className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4"
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#2D2061]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     Level {index + 1}
                   </p>
                   <div className="w-full max-w-[12rem]">
@@ -443,7 +443,7 @@ export function OfferApprovalRulePanel({
                   </div>
                 </div>
 
-                <p className="mb-2 text-xs font-medium text-[#2D2061]">Roles</p>
+                <p className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">Roles</p>
                 <div className="mb-4 flex flex-wrap gap-x-5 gap-y-2">
                   <Checkbox
                     id={`offer-rule-role-collab-${level.id}`}
@@ -532,17 +532,17 @@ export function OfferApprovalRulePanel({
             type="button"
             variant="outline"
             onClick={addLevel}
-            className="mt-3 !h-9 !rounded-md !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="mt-3 !h-9 !rounded-md !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             Add level
           </Button>
         </div>
 
         <div>
-          <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+          <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
             Resolved chain
           </p>
-          <div className="rounded-[8px] border border-[#E4E1EE] bg-[#F5F2FC] px-4 py-3 text-sm leading-relaxed text-[#2D2061]">
+          <div className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3 text-sm leading-relaxed text-[var(--sx-neutral-900)]">
             <p>{offerAppliesToLabel(form)}</p>
             {form.levels.map((level, index) => {
               const mode = level.mode === 'any-one' ? 'any one' : 'all'
@@ -562,7 +562,7 @@ export function OfferApprovalRulePanel({
             <p
               key={message}
               className={cn(
-                'mt-2 rounded-[8px] border border-[#F5C2C2] bg-[#FFF5F5] px-3 py-2 text-xs font-medium text-[#C44B4B]',
+                'mt-2 rounded-[8px] border border-[var(--sx-danger-200)] bg-white px-3 py-2 text-xs font-medium text-[var(--sx-danger-500)]',
               )}
             >
               {message}

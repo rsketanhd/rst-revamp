@@ -364,12 +364,12 @@ export function CandidatesPage() {
           <DataTableTd key={columnId}>
             <Link
               to={`/candidates/${candidate.id}`}
-              className="font-semibold text-[#2D2061] hover:underline"
+              className="font-semibold text-[var(--sx-neutral-900)] hover:underline"
             >
               {candidate.name}
             </Link>
             {blockedIds.has(candidate.id) ? (
-              <span className="ml-2 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[11px] font-semibold text-[#B42318]">
+              <span className="ml-2 rounded-full bg-[var(--sx-danger-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-danger-600)]">
                 Blocked
               </span>
             ) : null}
@@ -386,7 +386,7 @@ export function CandidatesPage() {
               href={candidate.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="text-[13px] font-medium text-[#1A6FD0] underline-offset-2 hover:underline"
+              className="text-[13px] font-medium text-[var(--sx-info-500)] underline-offset-2 hover:underline"
             >
               {candidate.linkedin}
             </a>
@@ -450,7 +450,7 @@ export function CandidatesPage() {
             describing a role, use{' '}
             <Link
               to="/candidate-discovery"
-              className="font-medium text-[#2D2061] underline underline-offset-2"
+              className="font-medium text-[var(--sx-neutral-900)] underline underline-offset-2"
             >
               Candidate Discovery
             </Link>
@@ -463,7 +463,7 @@ export function CandidatesPage() {
             variant="outline"
             size="md"
             onClick={() => setImportOpen(true)}
-            className="!h-10 w-full shrink-0 !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb] sm:w-auto"
+            className="!h-10 w-full shrink-0 !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] sm:w-auto"
           >
             <Upload className="size-4" strokeWidth={2} aria-hidden="true" />
             Upload Resume
@@ -474,7 +474,7 @@ export function CandidatesPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#6B6B80]"
+            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -487,10 +487,10 @@ export function CandidatesPage() {
             }}
             placeholder="Search name, ID, designation, skill or city"
             aria-label="Search candidates"
-            className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pl-11 pr-12 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <span
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sx-info-500)]"
             aria-hidden="true"
           >
             <Send className="size-4" strokeWidth={1.75} />
@@ -513,7 +513,7 @@ export function CandidatesPage() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[#2D2061]">
+        <p className="text-sm text-[var(--sx-neutral-900)]">
           “<span className="font-bold tabular-nums">{totalFound}</span> Candidates found”
         </p>
         <ScopeToggle
@@ -568,7 +568,7 @@ export function CandidatesPage() {
               checked={allPageSelected}
               onChange={(event) => toggleAll(event.target.checked)}
               aria-label="Select all candidates on this page"
-              className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+              className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
             />
           </DataTableTh>
           {visibleColumns.map((column) => (
@@ -595,7 +595,7 @@ export function CandidatesPage() {
                   checked={Boolean(selected[candidate.id])}
                   onChange={() => toggleOne(candidate.id)}
                   aria-label={`Select ${candidate.name}`}
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                 />
               </DataTableTd>
               {visibleColumns.map((column) =>
@@ -613,7 +613,7 @@ export function CandidatesPage() {
 
           {pageRows.length === 0 ? (
             <DataTableEmpty colSpan={colSpan}>
-              <p className="font-semibold text-[#2D2061]">
+              <p className="font-semibold text-[var(--sx-neutral-900)]">
                 No candidates match your search or filters
               </p>
               <p className="mt-1">
@@ -627,7 +627,7 @@ export function CandidatesPage() {
                     type="button"
                     variant="outline"
                     onClick={clearAllFilters}
-                    className="!h-9 !rounded-md !border-[#2D2061]/40 !text-[#2D2061]"
+                    className="!h-9 !rounded-md !border-[var(--sx-neutral-900)]/40 !text-[var(--sx-neutral-900)]"
                   >
                     Clear all filters
                   </Button>
@@ -635,7 +635,7 @@ export function CandidatesPage() {
                 <Link
                   to="/candidate-discovery"
                   state={query.trim() ? { prompt: query.trim() } : undefined}
-                  className="inline-flex h-9 items-center rounded-md bg-[#2D2061] px-4 text-sm font-medium text-white transition-colors hover:bg-[#241a52]"
+                  className="inline-flex h-9 items-center rounded-md bg-[var(--sx-action)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--sx-action-hover)]"
                 >
                   {query.trim()
                     ? `Search “${query.trim()}” in Candidate Discovery`
@@ -695,7 +695,7 @@ function ScopeToggle({
     <div
       role="group"
       aria-label="Candidate scope"
-      className="inline-flex rounded-full border border-[#e0ddea] bg-white p-0.5 shadow-[0_1px_2px_rgba(45,32,97,0.04)]"
+      className="inline-flex rounded-full border border-[var(--sx-neutral-200)] bg-white p-0.5 shadow-[0_1px_2px_rgba(22,22,22,0.04)]"
     >
       {options.map((option) => {
         const active = option.value === value
@@ -707,8 +707,8 @@ function ScopeToggle({
             className={cn(
               'rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors',
               active
-                ? 'bg-[#2D2061] text-white'
-                : 'text-[#2D2061]/70 hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-neutral-900)] text-white'
+                : 'text-[var(--sx-neutral-900)]/70 hover:text-[var(--sx-neutral-900)]',
             )}
           >
             {option.label}

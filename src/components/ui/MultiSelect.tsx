@@ -43,10 +43,10 @@ export function MultiSelect({
   return (
     <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
       {label ? (
-        <span id={labelId} className="text-xs font-medium text-[#2D2061]">
+        <span id={labelId} className="text-xs font-medium text-[var(--sx-neutral-900)]">
           {label}
           {requiredMark ? (
-            <span className="ml-0.5 text-[#E53935]" aria-hidden="true">
+            <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
               *
             </span>
           ) : null}
@@ -61,7 +61,7 @@ export function MultiSelect({
         disabled={disabled}
       />
       {helperText ? (
-        <div className="text-xs text-[#6B6B80]">{helperText}</div>
+        <div className="text-xs text-[var(--sx-neutral-600)]">{helperText}</div>
       ) : null}
     </div>
   )

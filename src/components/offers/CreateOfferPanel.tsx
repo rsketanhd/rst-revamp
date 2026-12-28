@@ -23,9 +23,9 @@ export type CreateOfferPanelProps = {
 const LAST_STEP = CREATE_OFFER_STEPS.length - 1
 
 const SECONDARY_FOOTER_CLASS =
-  '!h-10 !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]'
+  '!h-10 !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]'
 const PRIMARY_FOOTER_CLASS =
-  '!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]'
+  '!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]'
 
 function primaryFooterLabel(isLastStep: boolean, isEdit: boolean): string {
   if (!isLastStep) return 'Next'

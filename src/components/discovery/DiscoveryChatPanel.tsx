@@ -47,15 +47,15 @@ export function DiscoveryChatPanel({
   }
 
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col border-r border-[#ECEAF3] bg-white lg:max-w-[22rem] lg:shrink-0 xl:max-w-[24rem]">
-      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[#ECEAF3] px-4 py-3">
-        <p className="min-w-0 truncate text-sm font-semibold text-[#2D2061]">
+    <aside className="flex h-full min-h-0 w-full flex-col border-r border-[var(--sx-neutral-100)] bg-white lg:max-w-[22rem] lg:shrink-0 xl:max-w-[24rem]">
+      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--sx-neutral-100)] px-4 py-3">
+        <p className="min-w-0 truncate text-sm font-semibold text-[var(--sx-neutral-900)]">
           {title}
         </p>
         <button
           type="button"
           aria-label="Chat options"
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F7F6FA]"
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)]"
         >
           <MoreVertical className="size-4" strokeWidth={2} />
         </button>
@@ -71,8 +71,8 @@ export function DiscoveryChatPanel({
             className={cn(
               'rounded-xl px-3.5 py-2.5 text-sm leading-relaxed',
               message.role === 'user'
-                ? 'bg-[#F0EEF5] text-[#2A2740]'
-                : 'border border-[#EDEAF5] bg-white text-[#4A4760]',
+                ? 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]'
+                : 'border border-[var(--sx-neutral-100)] bg-white text-[var(--sx-neutral-700)]',
             )}
           >
             {message.content}
@@ -80,8 +80,8 @@ export function DiscoveryChatPanel({
         ))}
       </div>
 
-      <div className="shrink-0 border-t border-[#ECEAF3] p-3">
-        <div className="rounded-xl border border-[#E4E1EE] bg-white">
+      <div className="shrink-0 border-t border-[var(--sx-neutral-100)] p-3">
+        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white">
           <textarea
             value={draft}
             maxLength={MAX_CHARS}
@@ -94,14 +94,14 @@ export function DiscoveryChatPanel({
             }}
             rows={3}
             placeholder="Type or speak"
-            className="w-full resize-none border-0 bg-transparent px-3 pt-3 text-sm text-[#2D2061] outline-none placeholder:text-[#6B6B80]"
+            className="w-full resize-none border-0 bg-transparent px-3 pt-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)]"
           />
           <div className="flex items-center justify-between px-2.5 pb-2.5">
-            <div className="flex items-center gap-2 text-[#6B6B80]">
+            <div className="flex items-center gap-2 text-[var(--sx-neutral-600)]">
               <button
                 type="button"
                 aria-label="Voice input"
-                className="inline-flex size-8 items-center justify-center rounded-md hover:bg-[#F7F6FA] hover:text-[#2D2061]"
+                className="inline-flex size-8 items-center justify-center rounded-md hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
               >
                 <Mic className="size-4" strokeWidth={1.75} />
               </button>
@@ -114,7 +114,7 @@ export function DiscoveryChatPanel({
               onClick={handleSend}
               disabled={!draft.trim()}
               aria-label="Send message"
-              className="inline-flex size-8 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F7F6FA] disabled:opacity-40"
+              className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)] disabled:opacity-40"
             >
               <SendHorizontal className="size-4" strokeWidth={2} />
             </button>
@@ -127,9 +127,9 @@ export function DiscoveryChatPanel({
           onClick={onOpenFilters}
           icon={<Filter className="size-4" strokeWidth={2} aria-hidden="true" />}
           className={cn(
-            'mt-3 !h-10 !border-transparent !bg-[#2D2061] !font-semibold !text-white !shadow-none hover:!bg-[#241a52]',
+            'mt-3 !h-10 !border-transparent !bg-[var(--sx-action)] !font-semibold !text-white !shadow-none hover:!bg-[var(--sx-action-hover)]',
             filterCount > 0 &&
-              '[&>span:last-child]:!bg-white [&>span:last-child]:!text-[#2D2061]',
+              '[&>span:last-child]:!bg-white [&>span:last-child]:!text-[var(--sx-neutral-900)]',
           )}
         />
       </div>

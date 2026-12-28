@@ -33,11 +33,11 @@ const TAG_META: Record<
 > = {
   candidate: {
     label: 'Candidate',
-    className: 'bg-[#EDE8F8] text-[#5B4B9E]',
+    className: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
   },
   jobs: {
     label: 'Jobs',
-    className: 'bg-[#FFF0E0] text-[#D97706]',
+    className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-500)]',
   },
 }
 
@@ -174,13 +174,13 @@ export function NotificationConfigPanel() {
       title="Notification Config"
       description="Operational Recruitment Trigger"
     >
-      <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
         {/* Column headers */}
-        <div className="hidden border-b border-[#ECEAF3] bg-white px-4 py-3 sm:grid sm:grid-cols-[minmax(0,1fr)_10rem_7.5rem] sm:items-end sm:gap-4 lg:grid-cols-[minmax(0,1fr)_11rem_8.5rem] lg:px-5">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+        <div className="hidden border-b border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:grid sm:grid-cols-[minmax(0,1fr)_10rem_7.5rem] sm:items-end sm:gap-4 lg:grid-cols-[minmax(0,1fr)_11rem_8.5rem] lg:px-5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
             Operational Recruitment Trigger
           </p>
-          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
             Preconfigured Frequency
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -197,8 +197,8 @@ export function NotificationConfigPanel() {
 
         {groups.map((group) => (
           <div key={group.id}>
-            <div className="bg-[#F2F1F6] px-4 py-2.5 lg:px-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#2D2061]">
+            <div className="bg-white px-4 py-2.5 lg:px-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--sx-neutral-900)]">
                 {group.title}
               </p>
             </div>
@@ -208,15 +208,15 @@ export function NotificationConfigPanel() {
                 <li
                   key={trigger.id}
                   className={cn(
-                    'border-b border-[#ECEAF3] px-4 py-4 last:border-b-0 lg:px-5',
-                    index % 2 === 1 && 'bg-[#FAFAFC]',
+                    'border-b border-[var(--sx-neutral-100)] px-4 py-4 last:border-b-0 lg:px-5',
+                    index % 2 === 1 && 'bg-[var(--sx-neutral-50)]',
                   )}
                 >
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_10rem_7.5rem] sm:items-center sm:gap-4 lg:grid-cols-[minmax(0,1fr)_11rem_8.5rem]">
                     {/* Trigger copy + tags */}
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-sm font-semibold text-[#1A1A2E]">
+                        <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                           {trigger.title}
                         </p>
                         {trigger.tags.map((tag) => (
@@ -231,14 +231,14 @@ export function NotificationConfigPanel() {
                           </span>
                         ))}
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#8B8B9E]">
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                         {trigger.description}
                       </p>
                     </div>
 
                     {/* Frequency */}
                     <div className="flex sm:justify-center">
-                      <span className="inline-flex rounded-full bg-[#ECEAF3] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#5C5878]">
+                      <span className="inline-flex rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--sx-neutral-600)]">
                         {FREQUENCY_META[trigger.frequency]}
                       </span>
                     </div>
@@ -246,7 +246,7 @@ export function NotificationConfigPanel() {
                     {/* Channel checkboxes */}
                     <div className="grid grid-cols-2 gap-2">
                       <div className="flex items-center justify-center gap-2 sm:justify-center">
-                        <span className="text-xs text-[#6B6B80] sm:hidden">
+                        <span className="text-xs text-[var(--sx-neutral-600)] sm:hidden">
                           App Bell
                         </span>
                         <ChannelCheckbox
@@ -263,7 +263,7 @@ export function NotificationConfigPanel() {
                         />
                       </div>
                       <div className="flex items-center justify-center gap-2 sm:justify-center">
-                        <span className="text-xs text-[#6B6B80] sm:hidden">
+                        <span className="text-xs text-[var(--sx-neutral-600)] sm:hidden">
                           SMTP Email
                         </span>
                         <ChannelCheckbox
@@ -287,11 +287,11 @@ export function NotificationConfigPanel() {
           </div>
         ))}
 
-        <div className="flex justify-end border-t border-[#ECEAF3] px-4 py-4 lg:px-5">
+        <div className="flex justify-end border-t border-[var(--sx-neutral-100)] px-4 py-4 lg:px-5">
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save Preferences
           </Button>
@@ -310,10 +310,10 @@ function ChannelHeader({
 }) {
   return (
     <div className="flex flex-col items-center gap-1 text-center">
-      <span className="inline-flex size-7 items-center justify-center rounded-md bg-[#F2F1F6] text-[#2D2061]">
+      <span className="inline-flex size-7 items-center justify-center rounded-md bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]">
         {icon}
       </span>
-      <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#8B8B9E]">
+      <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[var(--sx-neutral-500)]">
         {label}
       </span>
     </div>
@@ -339,8 +339,8 @@ function ChannelCheckbox({
       className={cn(
         'inline-flex size-5 items-center justify-center rounded border transition-colors',
         checked
-          ? 'border-[#2D2061] bg-[#2D2061] text-white'
-          : 'border-[#C8C5D6] bg-white text-transparent hover:border-[#2D2061]/50',
+          ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+          : 'border-[var(--sx-neutral-300)] bg-white text-transparent hover:border-[var(--sx-neutral-900)]/50',
       )}
     >
       <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
@@ -352,7 +352,7 @@ function AppBellIcon() {
   return (
     <span className="relative inline-flex">
       <Bell className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
-      <span className="absolute -right-1 -top-0.5 inline-flex size-2.5 items-center justify-center rounded-full bg-[#15803D]">
+      <span className="absolute -right-1 -top-0.5 inline-flex size-2.5 items-center justify-center rounded-full bg-[var(--sx-success-600)]">
         <Check className="size-1.5 text-white" strokeWidth={4} aria-hidden="true" />
       </span>
     </span>

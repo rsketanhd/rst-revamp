@@ -14,7 +14,7 @@ export type StatusPillOption = {
   label: string
   /** Tailwind classes for pill bg/text */
   className: string
-  /** Tailwind class for the leading dot, e.g. `bg-[#1A6FD0]` */
+  /** Tailwind class for the leading dot, e.g. `bg-[var(--sx-info-500)]` */
   dotClassName: string
 }
 
@@ -89,14 +89,14 @@ export function StatusPillOptionButton({
         onClick={onSelect}
         className={cn(
           'flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors',
-          'hover:bg-[#F7F6FA] focus-visible:bg-[#F7F6FA] focus-visible:outline-none',
-          selected && 'bg-[#FAFAFC]',
+          'hover:bg-[var(--sx-neutral-50)] focus-visible:bg-[var(--sx-neutral-50)] focus-visible:outline-none',
+          selected && 'bg-[var(--sx-neutral-50)]',
         )}
       >
         <StatusPillBadge option={option} />
         {selected ? (
           <Check
-            className="size-4 shrink-0 text-[#1A6FD0]"
+            className="size-4 shrink-0 text-[var(--sx-info-500)]"
             strokeWidth={2.5}
             aria-hidden="true"
           />
@@ -234,14 +234,14 @@ export function StatusPillSelect({
                 : { top: -9999, left: -9999, visibility: 'hidden' as const }
             }
             className={cn(
-              'fixed z-[100] w-[min(17.5rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-[#E8E6F0] bg-white',
-              'shadow-[0_12px_40px_rgba(26,26,46,0.16)]',
+              'fixed z-[100] w-[min(17.5rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white',
+              'shadow-[0_12px_40px_rgba(22,22,22,0.16)]',
             )}
           >
-            <header className="flex items-center justify-between gap-3 border-b border-[#ECEAF3] px-4 py-3">
+            <header className="flex items-center justify-between gap-3 border-b border-[var(--sx-neutral-100)] px-4 py-3">
               <h2
                 id={titleId}
-                className="text-[15px] font-semibold tracking-tight text-[#2A2740]"
+                className="text-[15px] font-semibold tracking-tight text-[var(--sx-neutral-900)]"
               >
                 {panelTitle}
               </h2>
@@ -249,7 +249,7 @@ export function StatusPillSelect({
                 type="button"
                 onClick={closePanel}
                 aria-label="Close"
-                className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F5F4F8] hover:text-[#2A2740] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2061]/25"
+                className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25"
               >
                 <X className="size-4" strokeWidth={2} aria-hidden="true" />
               </button>
@@ -280,12 +280,12 @@ export function StatusPillSelect({
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={toggleOpen}
-        className="inline-flex max-w-full cursor-pointer rounded-full outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#2D2061]/30"
+        className="inline-flex max-w-full cursor-pointer rounded-full outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/30"
       >
         {current ? (
           <StatusPillBadge option={current} showChevron />
         ) : (
-          <span className="text-[12px] text-[#6B6B80]">Select status</span>
+          <span className="text-[12px] text-[var(--sx-neutral-600)]">Select status</span>
         )}
       </button>
       {panel}

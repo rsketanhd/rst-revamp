@@ -187,7 +187,7 @@ export function TelephonicInterviewPage() {
           <Button
             type="button"
             onClick={() => navigate('/telephonic-interview/sets/new')}
-            className="!h-10 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Create Interview Set
           </Button>
@@ -215,7 +215,7 @@ export function TelephonicInterviewPage() {
       />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <p className="text-sm text-[#2D2061]/80">
+        <p className="text-sm text-[var(--sx-neutral-900)]/80">
           <span className="font-semibold tabular-nums">
             &quot;{String(totalFound).padStart(2, '0')}{' '}
             {mainTab === 'sets' ? 'Sets' : 'Interviews'} found&quot;
@@ -246,7 +246,7 @@ export function TelephonicInterviewPage() {
 
       <div className="relative min-w-0">
         <Search
-          className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+          className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
           strokeWidth={1.75}
           aria-hidden="true"
         />
@@ -261,10 +261,10 @@ export function TelephonicInterviewPage() {
             mainTab === 'sets' ? 'Search sets' : 'Search interviews'
           }
           aria-label={mainTab === 'sets' ? 'Search sets' : 'Search interviews'}
-          className="h-11 w-full rounded-[5px] border border-[#E0DDEA] bg-white py-2 pl-11 pr-12 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          className="h-11 w-full rounded-[5px] border border-[var(--sx-neutral-200)] bg-white py-2 pl-11 pr-12 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
         />
         <span
-          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#5B8DEF]"
+          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--sx-info-500)]"
           aria-hidden="true"
         >
           <Send className="size-4" strokeWidth={1.75} />
@@ -317,11 +317,11 @@ export function TelephonicInterviewPage() {
             ))}
 
         {rows.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-white px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-[#2D2061]">
+          <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
               No {mainTab === 'sets' ? 'sets' : 'interviews'} found
             </p>
-            <p className="mt-1 text-sm text-[#8B8B9E]">
+            <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
               Adjust filters or create a new interview set.
             </p>
           </div>
@@ -353,13 +353,13 @@ function SetCard({
     set.calls > 0 ? Math.round((set.callsCompleted / set.calls) * 100) : 0
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:px-5 sm:py-4">
+    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:px-5 sm:py-4">
       <div className="flex gap-3">
         <input
           type="checkbox"
           checked={selected}
           onChange={onSelectChange}
-          className="mt-1 size-4 shrink-0 rounded border-line accent-[#2D2061]"
+          className="mt-1 size-4 shrink-0 rounded border-line accent-[var(--sx-neutral-900)]"
           aria-label={`Select ${set.name}`}
         />
 
@@ -370,7 +370,7 @@ function SetCard({
                 <button
                   type="button"
                   onClick={onOpen}
-                  className="text-left text-sm font-bold text-[#2D2061] transition-colors hover:text-[#241a52] hover:underline sm:text-base"
+                  className="text-left text-sm font-bold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] hover:underline sm:text-base"
                 >
                   {set.name}
                 </button>
@@ -382,16 +382,16 @@ function SetCard({
                 >
                   {TELEPHONIC_KIND_META[set.kind].label}
                 </span>
-                <span className="inline-flex h-6 items-center rounded-full bg-[#F0F0F3] px-2.5 text-[11px] font-semibold text-[#5C5C6B]">
+                <span className="inline-flex h-6 items-center rounded-full bg-[var(--sx-neutral-100)] px-2.5 text-[11px] font-semibold text-[var(--sx-neutral-600)]">
                   {set.language}
                 </span>
                 {set.isDefault ? (
-                  <span className="inline-flex h-6 items-center rounded-full bg-[#DBEAFE] px-2.5 text-[11px] font-semibold text-[#1D4ED8]">
+                  <span className="inline-flex h-6 items-center rounded-full bg-[var(--sx-info-50)] px-2.5 text-[11px] font-semibold text-[var(--sx-info-600)]">
                     Default
                   </span>
                 ) : null}
               </div>
-              <p className="mt-1 text-xs text-[#8B8B9E]">
+              <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">
                 Saved {set.savedAt} by {set.savedBy}
               </p>
             </div>
@@ -406,16 +406,16 @@ function SetCard({
 
           <div className="mt-3">
             <div className="mb-1.5 flex items-center justify-between gap-3 text-[11px]">
-              <span className="font-medium text-[#4A4A60]">
+              <span className="font-medium text-[var(--sx-neutral-700)]">
                 {set.callsCompleted} of {set.calls} calls completed
               </span>
-              <span className="font-semibold tabular-nums text-[#2D2061]">
+              <span className="font-semibold tabular-nums text-[var(--sx-neutral-900)]">
                 {progress}%
               </span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-[#EEEDF5]">
+            <div className="h-1.5 overflow-hidden rounded-full bg-[var(--sx-neutral-100)]">
               <div
-                className="h-full rounded-full bg-[#15A05B]"
+                className="h-full rounded-full bg-[var(--sx-success-500)]"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -454,13 +454,13 @@ function CallCard({
   const status = TELEPHONIC_CALL_STATUS_META[call.status]
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:px-5 sm:py-4">
+    <article className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:px-5 sm:py-4">
       <div className="flex gap-3">
         <input
           type="checkbox"
           checked={selected}
           onChange={onSelectChange}
-          className="mt-1 size-4 shrink-0 rounded border-line accent-[#2D2061]"
+          className="mt-1 size-4 shrink-0 rounded border-line accent-[var(--sx-neutral-900)]"
           aria-label={`Select ${call.candidateName}`}
         />
 
@@ -470,7 +470,7 @@ function CallCard({
               <button
                 type="button"
                 onClick={onOpen}
-                className="text-left text-sm font-bold text-[#2D2061] transition-colors hover:text-[#241a52] hover:underline sm:text-base"
+                className="text-left text-sm font-bold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] hover:underline sm:text-base"
               >
                 {call.candidateName}
               </button>
@@ -490,7 +490,7 @@ function CallCard({
               >
                 {status.label}
               </span>
-              <span className="text-xs text-[#8B8B9E]">{call.setName}</span>
+              <span className="text-xs text-[var(--sx-neutral-500)]">{call.setName}</span>
             </div>
 
             <ThreeDotsMenu
@@ -516,8 +516,8 @@ function CallCard({
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium text-[#8B8B9E]">{label}</p>
-      <p className="mt-0.5 truncate text-sm font-medium text-[#2D2061]">
+      <p className="text-[11px] font-medium text-[var(--sx-neutral-500)]">{label}</p>
+      <p className="mt-0.5 truncate text-sm font-medium text-[var(--sx-neutral-900)]">
         {value}
       </p>
     </div>

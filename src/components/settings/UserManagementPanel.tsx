@@ -29,6 +29,7 @@ import {
   ThreeDotsMenu,
   toast,
   type SortDirection,
+  MetricCard,
 } from '../ui'
 import { SettingsPanel } from './SettingsPanel'
 import { InviteUserPanel } from './InviteUserPanel'
@@ -131,14 +132,14 @@ export function UserManagementPanel() {
               type="button"
               variant="outline"
               onClick={() => setImportOpen(true)}
-              className="!h-10 !rounded-md border-[#2D2061] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-10 !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               Import User
             </Button>
             <Button
               type="button"
               onClick={() => setInviteOpen(true)}
-              className="!h-10 !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Invite User
             </Button>
@@ -148,17 +149,7 @@ export function UserManagementPanel() {
         {/* Summary stats */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {statCards.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex items-center justify-between gap-3 rounded-lg bg-[#F7F7F9] px-4 py-3.5"
-            >
-              <p className="text-[11px] font-medium uppercase tracking-[0.05em] text-[#626889]">
-                {stat.label}
-              </p>
-              <p className="text-[1.5rem] font-bold leading-none tabular-nums text-[#2D2061]">
-                {formatUserStat(stat.value)}
-              </p>
-            </div>
+            <MetricCard key={stat.label} label={stat.label} value={formatUserStat(stat.value)} />
           ))}
         </div>
 
@@ -166,7 +157,7 @@ export function UserManagementPanel() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
               strokeWidth={2}
               aria-hidden="true"
             />
@@ -175,12 +166,12 @@ export function UserManagementPanel() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by User Name, Role"
-              className="h-11 w-full rounded-md border border-[#ddd9e8] bg-white py-2 pl-10 pr-11 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white py-2 pl-10 pr-11 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
               aria-label="Search by user name or role"
             />
             <button
               type="button"
-              className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F2F1F6]"
+              className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-100)]"
               aria-label="Submit search"
               onClick={() => undefined}
             >
@@ -192,7 +183,7 @@ export function UserManagementPanel() {
             label="Filter"
             count={activeFilterCount}
             onClick={() => setFiltersOpen(true)}
-            className="!rounded-md !border-[#ddd9e8] !font-semibold !shadow-none"
+            className="!rounded-md !border-[var(--sx-neutral-300)] !font-semibold !shadow-none"
           />
         </div>
 
@@ -201,7 +192,7 @@ export function UserManagementPanel() {
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-[#E0DDEA] bg-white px-3.5 text-sm font-semibold text-[#2D2061] transition-colors hover:bg-[#F7F6FA]"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-[var(--sx-neutral-200)] bg-white px-3.5 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
           >
             <Download className="size-4" strokeWidth={2} aria-hidden="true" />
             Download Users
@@ -209,7 +200,7 @@ export function UserManagementPanel() {
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-[#E0DDEA] bg-white px-3.5 text-sm font-semibold text-[#2D2061] transition-colors hover:bg-[#F7F6FA]"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-[var(--sx-neutral-200)] bg-white px-3.5 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
           >
             <Share2 className="size-4" strokeWidth={2} aria-hidden="true" />
             Share User List
@@ -265,7 +256,7 @@ export function UserManagementPanel() {
               sorted.map((user) => (
                 <DataTableRow
                   key={user.id}
-                  className="border-b border-[#F0EEF5] last:border-b-0"
+                  className="border-b border-[var(--sx-neutral-100)] last:border-b-0"
                 >
                   <DataTableTd strong>{user.name}</DataTableTd>
                   <DataTableTd muted>{user.email}</DataTableTd>

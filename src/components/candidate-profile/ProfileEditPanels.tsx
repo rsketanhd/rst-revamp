@@ -56,7 +56,7 @@ function panelFooter(onCancel: () => void, submitLabel: string, onSubmit: () => 
         variant="outline"
         size="md"
         onClick={onCancel}
-        className="!h-10 !min-w-[5.5rem] !rounded-md border-[#2D2061] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+        className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
       >
         Cancel
       </Button>
@@ -65,7 +65,7 @@ function panelFooter(onCancel: () => void, submitLabel: string, onSubmit: () => 
         variant="primary"
         size="md"
         onClick={onSubmit}
-        className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+        className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
       >
         {submitLabel}
       </Button>

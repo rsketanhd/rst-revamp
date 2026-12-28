@@ -27,7 +27,7 @@ import {
   UserRoundCog,
   Users,
 } from 'lucide-react'
-import logo from '../../assets/Logo.png'
+import { Logo } from 'sparxs-ui'
 import { getUserRole, setAuthenticated, type UserRole } from '../../lib/auth'
 import { clearAuthEmail } from '../../lib/copilot'
 import { cn } from '../../lib/cn'
@@ -324,7 +324,7 @@ export function SideNavigation({
   return (
     <aside
       className={cn(
-        'flex h-full flex-col border-r border-line bg-[#f0f0f4]',
+        'flex h-full flex-col border-r border-line bg-surface-soft',
         drawerMode
           ? 'fixed inset-y-0 left-0 z-[90] w-[17.5rem] max-w-[min(17.5rem,85vw)]'
           : cn(
@@ -341,19 +341,15 @@ export function SideNavigation({
     >
       <div
         className={cn(
-          'relative flex h-shell-header shrink-0 items-center overflow-visible border-b border-[#e4e4ea] px-3',
+          'relative flex h-shell-header shrink-0 items-center overflow-visible border-b border-[var(--sx-neutral-200)] px-3',
           collapsed ? 'justify-center' : 'px-4',
         )}
       >
-        <img
-          src={logo}
-          alt="Recruitment SMART"
-          className={cn(
-            'transition-all duration-300',
-            collapsed
-              ? 'h-9 w-9 object-cover object-left'
-              : 'h-9 w-auto max-w-[11.5rem] object-contain object-left',
-          )}
+        {/* The SVG has a fixed size of its own, so make it follow `height`. */}
+        <Logo
+          type={collapsed ? 'mark' : 'full'}
+          height={20}
+          className="inline-flex shrink-0 [&_svg]:h-full [&_svg]:w-auto"
         />
 
         {!drawerMode ? (
@@ -419,7 +415,7 @@ export function SideNavigation({
         )}
       >
         {collapsed ? (
-          <div className="mb-0.5 h-px w-8 bg-[#d8d8e0]" aria-hidden="true" />
+          <div className="mb-0.5 h-px w-8 bg-[var(--sx-neutral-300)]" aria-hidden="true" />
         ) : null}
         {aiCopilotVisible ? (
           <button
@@ -428,7 +424,7 @@ export function SideNavigation({
             title={collapsed ? 'AI Copilot' : undefined}
             className={cn(
               'inline-flex items-center text-sm font-semibold text-white shadow-sm',
-              'rounded-lg bg-gradient-to-r from-[#7c5cff] to-[#3b82f6]',
+              'rounded-lg bg-[image:var(--sx-gradient-brand)]',
               'transition-all duration-300 hover:brightness-105',
               collapsed
                 ? 'size-10 justify-center gap-0 p-0'
@@ -438,7 +434,7 @@ export function SideNavigation({
             <span
               className={cn(
                 'inline-flex shrink-0 items-center justify-center rounded-full bg-white/20 text-[10px] font-bold tracking-wide',
-                collapsed ? 'size-5' : 'size-6',
+                'size-5',
               )}
             >
               AI
@@ -463,7 +459,7 @@ export function SideNavigation({
           <LogOut
             className={cn(
               'shrink-0',
-              collapsed ? 'size-5' : 'size-[1.15rem]',
+              'size-4',
             )}
             strokeWidth={1.75}
             aria-hidden="true"
@@ -476,7 +472,7 @@ export function SideNavigation({
 }
 
 function navIcon(Icon: LucideIcon): ReactNode {
-  return <Icon className="size-[1.15rem]" strokeWidth={1.75} />
+  return <Icon className="size-4" strokeWidth={1.75} />
 }
 
 function navSectionsForRole(role: UserRole): NavSection[] {
@@ -495,9 +491,9 @@ function navSectionsForRole(role: UserRole): NavSection[] {
 function logoutToneClass(role: UserRole): string {
   switch (role) {
     case 'candidate':
-      return 'bg-[#C44B7A] hover:bg-[#B03F6C]'
+      return 'bg-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-800)]'
     case 'recruiter':
-      return 'bg-[#6b5b95] hover:bg-[#5d4f84]'
+      return 'bg-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-800)]'
     default: {
       const _exhaustive: never = role
       return _exhaustive
@@ -514,10 +510,10 @@ function isGroupRouteActive(item: NavItem, pathname: string): boolean {
 
 function navItemBaseClass(collapsed: boolean): string {
   return cn(
-    'group flex items-center text-[14px] font-medium text-[#2D2061]',
+    'group flex items-center text-[14px] font-medium text-[var(--sx-neutral-900)]',
     'transition-colors duration-200',
     'rounded-lg',
-    'hover:bg-[#2D2061] hover:text-white',
+    'hover:bg-[var(--sx-bg-hover)]',
     collapsed
       ? 'size-10 justify-center gap-0 p-0'
       : 'w-full min-h-10 gap-2.5 px-2.5 py-2',
@@ -526,8 +522,7 @@ function navItemBaseClass(collapsed: boolean): string {
 
 function navItemActiveClass(collapsed: boolean): string {
   return cn(
-    'bg-[#2D2061] text-white shadow-none',
-    'hover:bg-[#2D2061] hover:text-white',
+    '!bg-[var(--sx-bg-selected)] font-semibold !text-[var(--sx-text-brand)] shadow-none',
     collapsed && 'size-10',
   )
 }
@@ -535,16 +530,16 @@ function navItemActiveClass(collapsed: boolean): string {
 function groupTriggerClass(selected: boolean, open: boolean): string {
   if (selected) {
     return cn(
-      'bg-[#2D2061] text-white hover:bg-[#2D2061]',
+      'bg-[var(--sx-bg-selected)] !font-semibold text-[var(--sx-text-brand)]',
       open ? 'rounded-t-lg rounded-b-none' : 'rounded-lg',
     )
   }
-  return cn('rounded-lg text-[#2D2061]', 'hover:bg-[#2D2061] hover:text-white')
+  return cn('rounded-lg text-ink', 'hover:bg-[var(--sx-bg-hover)]')
 }
 
 function NavItemGlyph({ icon }: { icon: ReactNode }) {
   return (
-    <span className="inline-flex size-[1.15rem] shrink-0 items-center justify-center">
+    <span className="inline-flex size-4 shrink-0 items-center justify-center">
       {icon}
     </span>
   )
@@ -554,7 +549,7 @@ function SectionDivider({ collapsed }: { collapsed: boolean }) {
   if (collapsed) {
     return (
       <div
-        className="mx-auto my-2.5 h-px w-8 bg-[#d8d8e0]"
+        className="mx-auto my-2.5 h-px w-8 bg-[var(--sx-neutral-300)]"
         aria-hidden="true"
       />
     )
@@ -631,7 +626,7 @@ function NavGroupItem({
         <span className="min-w-0 flex-1 truncate text-left">{item.label}</span>
         <ChevronDown
           className={cn(
-            'size-4 shrink-0 transition-transform duration-300',
+            'size-3.5 shrink-0 transition-transform duration-300',
             isGroupOpen && 'rotate-180',
           )}
           aria-hidden="true"
@@ -665,10 +660,10 @@ function NavGroupItem({
                     tabIndex={isGroupOpen ? undefined : -1}
                     className={({ isActive }) =>
                       cn(
-                        'flex min-h-9 items-center truncate py-2 pl-10 pr-3 text-[14px] transition-colors',
+                        'flex min-h-9 items-center truncate py-2 pl-9 pr-3 text-[14px] transition-colors',
                         isActive
-                          ? 'font-semibold text-[#2D2061]'
-                          : 'font-medium text-[#6B7280] hover:text-[#2D2061]',
+                          ? 'font-semibold text-[var(--sx-text-brand)]'
+                          : 'font-medium text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
                       )
                     }
                   >
@@ -738,8 +733,8 @@ function CollapsedGroupFlyout({
     cn(
       'flex min-h-8 items-center rounded-md px-2.5 py-1.5 text-[14px] transition-colors',
       isActive
-        ? 'bg-[#F1F0F7] font-semibold text-[#2D2061]'
-        : 'font-medium text-[#4B5563] hover:bg-[#F7F6FA] hover:text-[#2D2061]',
+        ? 'bg-[var(--sx-neutral-100)] font-semibold text-[var(--sx-neutral-900)]'
+        : 'font-medium text-[var(--sx-neutral-700)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]',
     )
 
   return (
@@ -770,19 +765,19 @@ function CollapsedGroupFlyout({
               onFocus={show}
               onBlur={hideSoon}
               style={{ top: pos.top, left: pos.left }}
-              className="fixed z-[90] w-60 origin-left animate-scale-in rounded-xl bg-white p-2 shadow-[0_10px_32px_rgba(26,22,56,0.16)] ring-1 ring-black/5"
+              className="fixed z-[90] w-60 origin-left animate-scale-in rounded-xl bg-white p-2 shadow-[0_10px_32px_rgba(22,22,22,0.16)] ring-1 ring-black/5"
             >
-              <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B6B80]">
+              <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-600)]">
                 {item.label}
               </p>
               <ul className="flex flex-col gap-0.5">
                 {item.children?.map((child) =>
                   child.children?.length ? (
                     <li key={child.id}>
-                      <p className="px-2.5 pb-1 pt-2 text-[14px] font-semibold text-[#2D2061]">
+                      <p className="px-2.5 pb-1 pt-2 text-[14px] font-semibold text-[var(--sx-neutral-900)]">
                         {child.label}
                       </p>
-                      <ul className="ml-3.5 border-l border-[#D5D2E2] pl-2">
+                      <ul className="ml-3.5 border-l border-[var(--sx-neutral-300)] pl-2">
                         {child.children.map((grandchild) => (
                           <li key={grandchild.id}>
                             <NavLink to={grandchild.to} role="menuitem" className={linkClass}>
@@ -827,10 +822,10 @@ function NavSubGroup({ child }: { child: NavChild }) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex min-h-9 w-full items-center gap-2 py-2 pl-10 pr-3 text-left text-[14px] transition-colors',
+          'flex min-h-9 w-full items-center gap-2 py-2 pl-9 pr-3 text-left text-[14px] transition-colors',
           routeActive
-            ? 'font-semibold text-[#2D2061]'
-            : 'font-medium text-[#6B7280] hover:text-[#2D2061]',
+            ? 'font-semibold text-[var(--sx-text-brand)]'
+            : 'font-medium text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
         )}
       >
         <span className="min-w-0 flex-1 truncate">{child.label}</span>
@@ -850,7 +845,7 @@ function NavSubGroup({ child }: { child: NavChild }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute left-0 top-0 w-px bg-[#D5D2E2]',
+                    'absolute left-0 top-0 w-px bg-[var(--sx-neutral-300)]',
                     last ? 'h-1/2' : 'h-full',
                   )}
                 />
@@ -861,8 +856,8 @@ function NavSubGroup({ child }: { child: NavChild }) {
                     cn(
                       'group/tree relative flex min-h-8 items-center gap-2 truncate py-1.5 pl-3 pr-3 text-[14px] transition-colors',
                       isActive
-                        ? 'font-semibold text-[#2D2061]'
-                        : 'font-medium text-[#6B7280] hover:text-[#2D2061]',
+                        ? 'font-semibold text-[var(--sx-text-brand)]'
+                        : 'font-medium text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
                     )
                   }
                 >
@@ -871,15 +866,15 @@ function NavSubGroup({ child }: { child: NavChild }) {
                       {/* elbow connector */}
                       <span
                         aria-hidden="true"
-                        className="absolute left-0 top-1/2 h-px w-2 bg-[#D5D2E2]"
+                        className="absolute left-0 top-1/2 h-px w-2 bg-[var(--sx-neutral-300)]"
                       />
                       <span
                         aria-hidden="true"
                         className={cn(
                           'size-1.5 shrink-0 rounded-full transition-colors',
                           isActive
-                            ? 'bg-[#2D2061]'
-                            : 'bg-[#C5C2D3] group-hover/tree:bg-[#2D2061]',
+                            ? 'bg-[var(--sx-neutral-900)]'
+                            : 'bg-[var(--sx-neutral-300)] group-hover/tree:bg-[var(--sx-neutral-900)]',
                         )}
                       />
                       <span className="truncate">{grandchild.label}</span>
@@ -922,7 +917,7 @@ function NavLeafLink({
         <>
           <span className="min-w-0 flex-1 truncate">{item.label}</span>
           {item.badge ? (
-            <span className="rounded bg-[#C44FA8] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
+            <span className="rounded bg-peach px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary-800">
               {item.badge}
             </span>
           ) : null}

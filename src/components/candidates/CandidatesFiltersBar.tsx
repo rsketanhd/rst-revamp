@@ -39,7 +39,7 @@ export function CandidatesFiltersBar({
   return (
     <div
       className={cn(
-        'rounded-xl bg-[#F2F1F6] px-4 py-4 sm:px-5 sm:py-4',
+        'rounded-xl bg-white px-4 py-4 sm:px-5 sm:py-4 border border-line',
         className,
       )}
     >
@@ -67,7 +67,7 @@ export function CandidatesFiltersBar({
         </div>
 
         <div className="flex shrink-0 flex-col gap-2">
-          <span className="text-xs font-medium text-[#5c5878]">
+          <span className="text-xs font-medium text-[var(--sx-neutral-600)]">
             CV Relevancy
           </span>
           <div className="flex h-11 items-center">
@@ -99,7 +99,7 @@ export function CandidatesFiltersBar({
           label="More Filters"
           count={moreFilterCount}
           onClick={onMoreFilters}
-          className="!h-11 !rounded-md !border-[#2D2061] !font-semibold"
+          className="!h-11 !rounded-md !border-[var(--sx-neutral-900)] !font-semibold"
         />
       </div>
     </div>

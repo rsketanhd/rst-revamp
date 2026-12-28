@@ -40,7 +40,7 @@ export function InterviewPlanPage() {
   if (!plan) {
     return (
       <PageContainer>
-        <p className="text-sm text-[#5C5870]">This interview plan could not be found.</p>
+        <p className="text-sm text-[var(--sx-neutral-600)]">This interview plan could not be found.</p>
         <Button
           type="button"
           variant="outline"
@@ -62,18 +62,18 @@ export function InterviewPlanPage() {
       <button
         type="button"
         onClick={() => navigate(LIST_PATH)}
-        className="inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-[#5C5870] transition-colors hover:text-[#2D2061]"
+        className="inline-flex w-fit items-center gap-1.5 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
       >
         <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
         Go Back
       </button>
 
       {/* Candidate banner — same gradient as the candidate profile banner */}
-      <section className="overflow-hidden rounded-xl bg-[linear-gradient(100deg,#D45B86_0%,#8E3D78_38%,#3A2A6A_68%,#1B1744_100%)] text-white shadow-[0_8px_24px_rgba(45,32,97,0.12)]">
+      <section className="overflow-hidden rounded-xl bg-[var(--sx-bg-inverse)] text-white shadow-[0_8px_24px_rgba(22,22,22,0.12)]">
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="flex min-w-0 items-center gap-4">
             <span
-              className="inline-flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-[#F3D5C4] text-xl font-semibold text-[#6B3A4A]"
+              className="inline-flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-[var(--sx-warning-200)] text-xl font-semibold text-[var(--sx-danger-700)]"
               aria-hidden="true"
             >
               {interview.candidate.charAt(0)}
@@ -110,16 +110,16 @@ export function InterviewPlanPage() {
                   key={c.label}
                   className="grid grid-cols-[minmax(0,1fr)_2.5rem] items-center gap-x-2 gap-y-1 text-xs sm:grid-cols-[9.5rem_minmax(0,1fr)_2.5rem] sm:gap-3"
                 >
-                  <span className="truncate text-[#4A4760] sm:col-auto">
+                  <span className="truncate text-[var(--sx-neutral-700)] sm:col-auto">
                     {c.label}
                   </span>
-                  <span className="col-span-2 h-1.5 overflow-hidden rounded-full bg-[#EEEDF5] sm:col-span-1 sm:col-auto">
+                  <span className="col-span-2 h-1.5 overflow-hidden rounded-full bg-[var(--sx-neutral-100)] sm:col-span-1 sm:col-auto">
                     <span
-                      className="block h-full rounded-full bg-[#15A05B]"
+                      className="block h-full rounded-full bg-[var(--sx-success-500)]"
                       style={{ width: `${c.score}%` }}
                     />
                   </span>
-                  <span className="row-start-1 col-start-2 text-right font-bold tabular-nums text-[#1A1A2E] sm:col-start-auto sm:row-start-auto">
+                  <span className="row-start-1 col-start-2 text-right font-bold tabular-nums text-[var(--sx-neutral-900)] sm:col-start-auto sm:row-start-auto">
                     {c.score}%
                   </span>
                 </li>
@@ -144,7 +144,7 @@ export function InterviewPlanPage() {
                 key={skill.name}
                 className={cn(
                   'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium',
-                  skill.matched ? 'bg-[#E6F6EC] text-[#15803D]' : 'bg-[#F0EFF4] text-[#6B6B80]',
+                  skill.matched ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]' : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
                 )}
               >
                 {skill.matched ? (
@@ -160,18 +160,18 @@ export function InterviewPlanPage() {
         </Card>
 
         <Card title="Resume Summary" icon={<ScrollText className="size-4" strokeWidth={1.75} />}>
-          <p className="text-sm leading-relaxed text-[#4A4760]">{plan.resumeSummary}</p>
+          <p className="text-sm leading-relaxed text-[var(--sx-neutral-700)]">{plan.resumeSummary}</p>
         </Card>
       </div>
 
       {/* Job information */}
       <SectionTitle icon={<Briefcase className="size-4" strokeWidth={1.75} />}>Job Information</SectionTitle>
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-[9rem_minmax(0,1fr)]">
-          <dt className="text-[#8B8B9E]">Description</dt>
-          <dd className="text-[#1A1A2E]">{plan.jobDescription}</dd>
-          <dt className="text-[#8B8B9E]">Job Requirement</dt>
-          <dd className="text-[#1A1A2E]">{plan.jobRequirement}</dd>
+          <dt className="text-[var(--sx-neutral-500)]">Description</dt>
+          <dd className="text-[var(--sx-neutral-900)]">{plan.jobDescription}</dd>
+          <dt className="text-[var(--sx-neutral-500)]">Job Requirement</dt>
+          <dd className="text-[var(--sx-neutral-900)]">{plan.jobRequirement}</dd>
         </dl>
       </section>
 
@@ -179,7 +179,7 @@ export function InterviewPlanPage() {
       <SectionTitle icon={<CircleHelp className="size-4" strokeWidth={1.75} />}>
         AI-Generated Question Bank
       </SectionTitle>
-      <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
         <SettingsUnderlineTabs
           aria-label="Question categories"
           value={category}
@@ -189,7 +189,7 @@ export function InterviewPlanPage() {
             label: `${QUESTION_CATEGORY_LABELS[key]} (${plan.questions[key].length})`,
           }))}
         />
-        <ol key={category} className="mt-4 flex animate-fade-up list-decimal flex-col gap-2 pl-5 text-sm text-[#1A1A2E] marker:text-[#8B8B9E]">
+        <ol key={category} className="mt-4 flex animate-fade-up list-decimal flex-col gap-2 pl-5 text-sm text-[var(--sx-neutral-900)] marker:text-[var(--sx-neutral-500)]">
           {plan.questions[category].map((question) => (
             <li key={question} className="pl-1">
               <QuestionText text={question} />
@@ -203,8 +203,8 @@ export function InterviewPlanPage() {
 
 function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <h2 className="-mb-1 flex items-center gap-2 text-base font-semibold text-[#2D2061]">
-      <span className="text-[#6D5BD0]" aria-hidden="true">
+    <h2 className="-mb-1 flex items-center gap-2 text-base font-semibold text-[var(--sx-neutral-900)]">
+      <span className="text-[var(--sx-primary-600)]" aria-hidden="true">
         {icon}
       </span>
       {children}
@@ -214,9 +214,9 @@ function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode
 
 function Card({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-[#E4E1EE] bg-white p-4 sm:p-5">
-      <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#1A1A2E]">
-        <span className="text-[#6D5BD0]" aria-hidden="true">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
+      <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
+        <span className="text-[var(--sx-primary-600)]" aria-hidden="true">
           {icon}
         </span>
         {title}
@@ -242,12 +242,12 @@ function ListBlock({
       <p
         className={cn(
           'rounded-md px-3 py-2 text-sm font-semibold',
-          tone === 'green' ? 'bg-[#E6F6EC] text-[#15803D]' : 'bg-[#F0EFF4] text-[#4A4760]',
+          tone === 'green' ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]' : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-700)]',
         )}
       >
         {heading}
       </p>
-      <ul className="mt-2 flex list-disc flex-col gap-1 pl-8 text-sm text-[#4A4760]">
+      <ul className="mt-2 flex list-disc flex-col gap-1 pl-8 text-sm text-[var(--sx-neutral-700)]">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -267,13 +267,13 @@ function ScoreRing({ value, label }: { value: number; label: string }) {
       className="relative size-32 shrink-0"
     >
       <svg viewBox="0 0 100 100" className="size-full -rotate-90">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#EEEDF5" strokeWidth="10" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#f6f1e7" strokeWidth="10" />
         <circle
           cx="50"
           cy="50"
           r={r}
           fill="none"
-          stroke="#15A05B"
+          stroke="#2e9e6b"
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -281,8 +281,8 @@ function ScoreRing({ value, label }: { value: number; label: string }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[11px] text-[#8B8B9E]">{label}</span>
-        <span className="text-2xl font-bold tabular-nums text-[#1F1B4D]">{value}%</span>
+        <span className="text-[11px] text-[var(--sx-neutral-500)]">{label}</span>
+        <span className="text-2xl font-bold tabular-nums text-[var(--sx-neutral-800)]">{value}%</span>
       </div>
     </div>
   )
@@ -294,7 +294,7 @@ function QuestionText({ text }: { text: string }) {
   if (!match || !VISTA_VALUES.includes(match[1])) return <>{text}</>
   return (
     <>
-      <span className="font-bold text-[#141E4F]">{match[1]}:</span> {match[2]}
+      <span className="font-bold text-[var(--sx-neutral-900)]">{match[1]}:</span> {match[2]}
     </>
   )
 }

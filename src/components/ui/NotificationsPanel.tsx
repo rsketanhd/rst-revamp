@@ -32,7 +32,7 @@ type Coords = { top: number; left: number }
 
 const PANEL_GAP = 8
 const VIEWPORT_PAD = 8
-const HEADER_BG = '#4A4E7B'
+const HEADER_BG = '#8a2816'
 
 /**
  * Top-bar notifications dropdown — list + empty states match product design.
@@ -142,7 +142,7 @@ export function NotificationsPanel({
       role="dialog"
       aria-label="Notifications"
       className={cn(
-        'fixed z-[120] flex w-[min(22.5rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-lg border border-[#E0E0E8] bg-white shadow-[0_8px_28px_rgba(40,40,70,0.18)]',
+        'fixed z-[120] flex w-[min(22.5rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white shadow-[0_8px_28px_rgba(22,22,22,0.18)]',
         isEmpty ? 'min-h-[16rem]' : 'max-h-[min(28rem,calc(100vh-2rem))]',
         className,
       )}
@@ -192,43 +192,43 @@ export function NotificationsPanel({
       {isEmpty ? (
         <div className="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center">
           <span
-            className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[#E8EAF2]"
+            className="mb-4 inline-flex size-14 items-center justify-center rounded-full bg-[var(--sx-neutral-200)]"
             aria-hidden="true"
           >
-            <Bell className="size-6 text-[#4A4E7B]" strokeWidth={1.5} />
+            <Bell className="size-6 text-[var(--sx-primary-600)]" strokeWidth={1.5} />
           </span>
-          <p className="text-base font-bold text-[#2A2A38]">No Notification!</p>
-          <p className="mt-1.5 max-w-[14rem] text-sm leading-snug text-[#6B6B80]">
+          <p className="text-base font-bold text-[var(--sx-neutral-900)]">No Notification!</p>
+          <p className="mt-1.5 max-w-[14rem] text-sm leading-snug text-[var(--sx-neutral-600)]">
             Notifications about your activity will show up here!
           </p>
         </div>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
           {visible.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-[#6B6B80]">
+            <p className="px-4 py-8 text-center text-sm text-[var(--sx-neutral-600)]">
               No unread notifications.
             </p>
           ) : (
-            <ul className="divide-y divide-[#EEEDF3]">
+            <ul className="divide-y divide-[var(--sx-neutral-100)]">
               {visible.map((item) => (
                 <li
                   key={item.id}
                   className={cn(
                     'relative flex items-start gap-2 px-3.5 py-3.5',
-                    !item.read && 'bg-[#EEF0F9]',
+                    !item.read && 'bg-[var(--sx-neutral-100)]',
                   )}
                 >
                   {!item.read ? (
                     <span
-                      className="absolute left-1.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-[#4A4E7B]"
+                      className="absolute left-1.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-[var(--sx-primary-800)]"
                       aria-hidden="true"
                     />
                   ) : null}
                   <div className={cn('min-w-0 flex-1', !item.read && 'pl-1.5')}>
-                    <p className="text-sm leading-snug text-[#2A2A38] [&_strong]:font-bold [&_strong]:text-[#1E1E2C]">
+                    <p className="text-sm leading-snug text-[var(--sx-neutral-900)] [&_strong]:font-bold [&_strong]:text-[var(--sx-neutral-900)]">
                       {item.message}
                     </p>
-                    <p className="mt-1 text-xs text-[#9B9BAA]">{item.timeLabel}</p>
+                    <p className="mt-1 text-xs text-[var(--sx-neutral-400)]">{item.timeLabel}</p>
                   </div>
                   <div className="relative shrink-0">
                     <button
@@ -240,19 +240,19 @@ export function NotificationsPanel({
                           id === item.id ? null : item.id,
                         )
                       }
-                      className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] hover:bg-black/5 hover:text-[#2D2061]"
+                      className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-black/5 hover:text-[var(--sx-neutral-900)]"
                     >
                       <MoreVertical className="size-4" strokeWidth={1.75} />
                     </button>
                     {menuOpenId === item.id ? (
                       <div
                         role="menu"
-                        className="absolute right-0 top-full z-10 mt-0.5 min-w-[9rem] overflow-hidden rounded-md border border-[#E4E1EE] bg-white py-1 shadow-md"
+                        className="absolute right-0 top-full z-10 mt-0.5 min-w-[9rem] overflow-hidden rounded-md border border-[var(--sx-neutral-200)] bg-white py-1 shadow-md"
                       >
                         <button
                           type="button"
                           role="menuitem"
-                          className="block w-full px-3 py-1.5 text-left text-xs font-medium text-[#2D2061] hover:bg-[#F5F5F8]"
+                          className="block w-full px-3 py-1.5 text-left text-xs font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                           onClick={() => markRead(item.id, !item.read)}
                         >
                           {item.read ? 'Mark as unread' : 'Mark as read'}
@@ -260,7 +260,7 @@ export function NotificationsPanel({
                         <button
                           type="button"
                           role="menuitem"
-                          className="block w-full px-3 py-1.5 text-left text-xs font-medium text-[#C23B4A] hover:bg-[#FDF2F3]"
+                          className="block w-full px-3 py-1.5 text-left text-xs font-medium text-[var(--sx-danger-500)] hover:bg-[var(--sx-neutral-50)]"
                           onClick={() => removeNotification(item.id)}
                         >
                           Remove
@@ -272,7 +272,7 @@ export function NotificationsPanel({
               ))}
             </ul>
           )}
-          <p className="border-t border-[#EEEDF3] px-4 py-3 text-center text-xs text-[#A8A8B8]">
+          <p className="border-t border-[var(--sx-neutral-100)] px-4 py-3 text-center text-xs text-[var(--sx-neutral-400)]">
             No more notifications to show.
           </p>
         </div>

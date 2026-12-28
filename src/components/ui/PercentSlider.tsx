@@ -28,19 +28,19 @@ const TONE_STYLES: Record<
   { fill: string; tip: string; caret: string; thumb: string; focus: string; shadow: string }
 > = {
   success: {
-    fill: 'bg-[#22A45A]',
-    tip: 'bg-[#22A45A]',
-    caret: 'border-t-[#22A45A]',
-    thumb: 'bg-[#22A45A]',
-    focus: 'focus-visible:ring-[#22A45A]/40',
+    fill: 'bg-[var(--sx-success-500)]',
+    tip: 'bg-[var(--sx-success-500)]',
+    caret: 'border-t-[var(--sx-success-500)]',
+    thumb: 'bg-[var(--sx-success-500)]',
+    focus: 'focus-visible:ring-[var(--sx-success-500)]/40',
     shadow: 'shadow-[0_1px_3px_rgba(34,164,90,0.45)]',
   },
   danger: {
-    fill: 'bg-[#D92D20]',
-    tip: 'bg-[#D92D20]',
-    caret: 'border-t-[#D92D20]',
-    thumb: 'bg-[#D92D20]',
-    focus: 'focus-visible:ring-[#D92D20]/40',
+    fill: 'bg-[var(--sx-danger-500)]',
+    tip: 'bg-[var(--sx-danger-500)]',
+    caret: 'border-t-[var(--sx-danger-500)]',
+    thumb: 'bg-[var(--sx-danger-500)]',
+    focus: 'focus-visible:ring-[var(--sx-danger-500)]/40',
     shadow: 'shadow-[0_1px_3px_rgba(217,45,32,0.45)]',
   },
 }
@@ -141,7 +141,7 @@ export function PercentSlider({
         onPointerDown={onTrackPointerDown}
       >
         {/* Track */}
-        <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#E6E8EE]" />
+        <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[var(--sx-neutral-200)]" />
         <div
           className={cn(
             'absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full',

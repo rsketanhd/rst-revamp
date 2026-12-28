@@ -79,14 +79,14 @@ export function OfferConfirmActionPanel({
             type="button"
             variant="outline"
             onClick={handleCancel}
-            className="!h-10 !min-w-[5.5rem] !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleConfirm}
-            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Confirm
           </Button>
@@ -96,15 +96,15 @@ export function OfferConfirmActionPanel({
       {offer ? (
         <div className="flex flex-col gap-5">
           <div>
-            <p className="text-base font-bold text-[#1a1a2e]">
+            <p className="text-base font-bold text-[var(--sx-neutral-900)]">
               {offer.candidateName}
             </p>
-            <p className="mt-0.5 text-sm text-[#8B8B9E]">{offer.job}</p>
+            <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">{offer.job}</p>
           </div>
 
-          <div className="rounded-lg bg-[#FDE8DC] px-4 py-3">
-            <p className="text-sm font-bold text-[#B42318]">{copy.cautionTitle}</p>
-            <p className="mt-1 text-sm leading-relaxed text-[#C2410C]">
+          <div className="rounded-lg bg-[var(--sx-warning-50)] px-4 py-3">
+            <p className="text-sm font-bold text-[var(--sx-danger-600)]">{copy.cautionTitle}</p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--sx-warning-600)]">
               {copy.cautionBody}
             </p>
           </div>

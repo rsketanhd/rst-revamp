@@ -103,14 +103,14 @@ export function ApprovalsGeneralPanel() {
       >
         <div className="overflow-x-auto">
           <div className="min-w-[28rem]">
-            <div className="grid grid-cols-[minmax(0,1.4fr)_6.5rem_6.5rem] gap-3 border-b border-[#E4E1EE] pb-2 sm:grid-cols-[minmax(0,1fr)_7.5rem_7.5rem]">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+            <div className="grid grid-cols-[minmax(0,1.4fr)_6.5rem_6.5rem] gap-3 border-b border-[var(--sx-neutral-200)] pb-2 sm:grid-cols-[minmax(0,1fr)_7.5rem_7.5rem]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Decision
               </p>
-              <p className="text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Jobs
               </p>
-              <p className="text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8B9E]">
+              <p className="text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sx-neutral-500)]">
                 Offers
               </p>
             </div>
@@ -119,13 +119,13 @@ export function ApprovalsGeneralPanel() {
               {commentRows.map((row) => (
                 <li
                   key={row.id}
-                  className="grid grid-cols-[minmax(0,1.4fr)_6.5rem_6.5rem] items-center gap-3 border-b border-dashed border-[#E4E1EE] py-3.5 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_7.5rem_7.5rem]"
+                  className="grid grid-cols-[minmax(0,1.4fr)_6.5rem_6.5rem] items-center gap-3 border-b border-dashed border-[var(--sx-neutral-200)] py-3.5 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_7.5rem_7.5rem]"
                 >
                   <div className="min-w-0 pr-2">
-                    <p className="text-sm font-semibold text-[#2D2061]">
+                    <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                       {row.label}
                     </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                       {row.description}
                     </p>
                   </div>
@@ -162,9 +162,9 @@ export function ApprovalsGeneralPanel() {
             </ul>
           </div>
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-[#8B8B9E]">
+        <p className="mt-4 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           Approvers see this in View Job and View Offer, for example:{' '}
-          <span className="font-medium text-[#6B6B80]">
+          <span className="font-medium text-[var(--sx-neutral-600)]">
             &quot;Your decision · a comment is required for every decision&quot;
           </span>
           .
@@ -199,8 +199,8 @@ export function ApprovalsGeneralPanel() {
                   className={cn(
                     'mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border',
                     selected
-                      ? 'border-[#2D2061] bg-[#2D2061]'
-                      : 'border-[#C8C5D6] bg-white',
+                      ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)]'
+                      : 'border-[var(--sx-neutral-300)] bg-white',
                   )}
                   aria-hidden="true"
                 >
@@ -209,10 +209,10 @@ export function ApprovalsGeneralPanel() {
                   ) : null}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#2D2061]">
+                  <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {option.title}
                   </span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-[#8B8B9E]">
+                  <span className="mt-0.5 block text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                     {option.description}
                   </span>
                 </span>
@@ -227,12 +227,12 @@ export function ApprovalsGeneralPanel() {
         description="Approvers and submitters always get a bell notification. Emails use the templates in Settings → Messaging → Email Templates → Approvals. Offer approval emails are set in Offer Settings → Team Notifications."
       >
         <ul className="flex flex-col">
-          <li className="flex items-start justify-between gap-4 border-b border-dashed border-[#E4E1EE] py-3.5 first:pt-0 last:border-b-0 last:pb-0">
+          <li className="flex items-start justify-between gap-4 border-b border-dashed border-[var(--sx-neutral-200)] py-3.5 first:pt-0 last:border-b-0 last:pb-0">
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#2D2061]">
+              <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                 Approval requested
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 To each approver when a job waits for their decision, and to the
                 escalation approver.
               </p>
@@ -244,12 +244,12 @@ export function ApprovalsGeneralPanel() {
               className="!gap-0 shrink-0"
             />
           </li>
-          <li className="flex items-start justify-between gap-4 border-b border-dashed border-[#E4E1EE] py-3.5 first:pt-0 last:border-b-0 last:pb-0">
+          <li className="flex items-start justify-between gap-4 border-b border-dashed border-[var(--sx-neutral-200)] py-3.5 first:pt-0 last:border-b-0 last:pb-0">
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#2D2061]">
+              <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                 Approval decision
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                 To the person who submitted the job when it&apos;s approved,
                 sent back for changes or rejected.
               </p>
@@ -268,7 +268,7 @@ export function ApprovalsGeneralPanel() {
         <Button
           type="button"
           onClick={handleSave}
-          className="!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+          className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
         >
           Save
         </Button>

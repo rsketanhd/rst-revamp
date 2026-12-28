@@ -21,12 +21,12 @@ export function ProfileFold({
   headerClassName?: string
 }) {
   return (
-    <section className={cn('overflow-hidden rounded-xl border border-[#E8E6F0] bg-white', className)}>
+    <section className={cn('overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white', className)}>
       <div className={cn('flex items-center gap-2 px-4 py-3', headerClassName)}>
         <button
           type="button"
           onClick={onToggle}
-          className="min-w-0 flex-1 text-left text-[15px] font-semibold text-[#1A1A2E]"
+          className="min-w-0 flex-1 text-left text-[15px] font-semibold text-[var(--sx-neutral-900)]"
         >
           {title}
         </button>
@@ -36,7 +36,7 @@ export function ProfileFold({
           onClick={onToggle}
           aria-expanded={open}
           aria-label={open ? `Collapse ${title}` : `Expand ${title}`}
-          className="inline-flex size-7 items-center justify-center text-[#6B6B80]"
+          className="inline-flex size-7 items-center justify-center text-[var(--sx-neutral-600)]"
         >
           <ChevronRight
             className={cn('size-4 transition-transform duration-200', open && 'rotate-90')}

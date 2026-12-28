@@ -49,13 +49,13 @@ import {
 const TOAST_TITLE = 'Pre-Interview Set'
 
 const OUTLINE_ACTION_CLASS =
-  '!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3 !text-xs !font-semibold !text-[#2D2061]'
+  '!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3 !text-xs !font-semibold !text-[var(--sx-neutral-900)]'
 
 const SUGGEST_JOB_BUTTON_CLASS =
-  '!h-9 !rounded-[8px] !border-[#D5D2E2] !bg-[#F0EDF8] !px-3 !text-xs !font-semibold !text-[#2D2061] hover:!bg-[#E8E4F4]'
+  '!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !bg-[var(--sx-neutral-100)] !px-3 !text-xs !font-semibold !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-200)]'
 
 const PRIMARY_ACTION_CLASS =
-  '!h-9 !rounded-[8px] !bg-[#2D2061] !px-3 !text-xs !font-semibold text-white hover:!bg-[#241a52] disabled:!opacity-50'
+  '!h-9 !rounded-[8px] !bg-[var(--sx-action)] !px-3 !text-xs !font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:!opacity-50'
 
 type QuestionDraft = Omit<PreInterviewQuestion, 'id'>
 
@@ -301,16 +301,16 @@ export function StepSetQuestions({ value, onChange }: Props) {
         className={cn(
           'mb-5 flex flex-wrap items-start gap-2 rounded-[8px] border px-3.5 py-3 text-xs leading-relaxed',
           banner.tone === 'assessment'
-            ? 'border-[#F3D0DC] bg-[#FCEEF3] text-[#8B3A55]'
-            : 'border-[#E4DEF5] bg-[#F3F0FA] text-[#4C3D8A]',
+            ? 'border-[var(--sx-danger-200)] bg-[var(--sx-danger-50)] text-[var(--sx-danger-700)]'
+            : 'border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-100)] text-[var(--sx-primary-600)]',
         )}
       >
         <span
           className={cn(
             'inline-flex shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold',
             banner.tone === 'assessment'
-              ? 'bg-[#F3D0DC] text-[#9B2C4A]'
-              : 'bg-[#E4DEF5] text-[#2D2061]',
+              ? 'bg-[var(--sx-danger-200)] text-[var(--sx-danger-700)]'
+              : 'bg-[var(--sx-neutral-200)] text-[var(--sx-neutral-900)]',
           )}
         >
           {banner.tag}
@@ -330,7 +330,7 @@ export function StepSetQuestions({ value, onChange }: Props) {
 
       <div className="mb-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-sm font-bold text-[#2D2061]">
+          <h4 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             {isAssessment ? 'Assessment questions' : 'Chatbot questions'}
           </h4>
           <div className="relative flex flex-wrap items-center gap-2">
@@ -359,7 +359,7 @@ export function StepSetQuestions({ value, onChange }: Props) {
                     <div
                       role="menu"
                       aria-label="Suggest from a job"
-                      className="absolute right-full top-1/2 z-30 mr-2 w-56 -translate-y-1/2 rounded-md border border-[#E4E1EE] bg-white py-1 shadow-[0_8px_24px_rgba(45,32,97,0.14)]"
+                      className="absolute right-full top-1/2 z-30 mr-2 w-56 -translate-y-1/2 rounded-md border border-[var(--sx-neutral-200)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.14)]"
                     >
                       {SUGGEST_FROM_JOB_OPTIONS.map((jobTitle) => (
                         <button
@@ -367,14 +367,14 @@ export function StepSetQuestions({ value, onChange }: Props) {
                           type="button"
                           role="menuitem"
                           onClick={() => suggestFromJob(jobTitle)}
-                          className="block w-full px-3.5 py-2 text-left text-sm text-[#2D2061] hover:bg-[#F7F6FB]"
+                          className="block w-full px-3.5 py-2 text-left text-sm text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                         >
                           {jobTitle}
                         </button>
                       ))}
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-full top-1/2 -ml-px size-0 -translate-y-1/2 border-y-[7px] border-l-[8px] border-y-transparent border-l-[#E4E1EE]"
+                        className="pointer-events-none absolute left-full top-1/2 -ml-px size-0 -translate-y-1/2 border-y-[7px] border-l-[8px] border-y-transparent border-l-[var(--sx-neutral-200)]"
                       />
                       <span
                         aria-hidden="true"
@@ -406,13 +406,13 @@ export function StepSetQuestions({ value, onChange }: Props) {
                     />
                   </Button>
                   {standardMenuOpen ? (
-                    <div className="absolute right-0 z-20 mt-1 w-72 rounded-[8px] border border-[#E4E1EE] bg-white p-1 shadow-lg">
+                    <div className="absolute right-0 z-20 mt-1 w-72 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-1 shadow-lg">
                       {STANDARD_QUESTIONS.map((item) => (
                         <button
                           key={item.text}
                           type="button"
                           onClick={() => addStandardQuestion(item)}
-                          className="block w-full rounded-md px-3 py-2 text-left text-xs text-[#2D2061] hover:bg-[#F7F8FB]"
+                          className="block w-full rounded-md px-3 py-2 text-left text-xs text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                         >
                           {item.text}
                         </button>
@@ -435,11 +435,11 @@ export function StepSetQuestions({ value, onChange }: Props) {
         </div>
 
         {value.questions.length === 0 ? (
-          <div className="rounded-[8px] border border-dashed border-[#E0DDEA] bg-white">
-            <p className="px-4 py-8 text-center text-sm text-[#8B8B9E]">
+          <div className="rounded-[8px] border border-dashed border-[var(--sx-neutral-200)] bg-white">
+            <p className="px-4 py-8 text-center text-sm text-[var(--sx-neutral-500)]">
               No questions yet. Use Add Question.
             </p>
-            <div className="border-t border-[#EEEDF3] bg-[#F7F8FB] px-4 py-2.5 text-[11px] text-[#8B8B9E]">
+            <div className="border-t border-[var(--sx-neutral-100)] bg-white px-4 py-2.5 text-[11px] text-[var(--sx-neutral-500)]">
               {questionsSummary}
             </div>
           </div>
@@ -460,16 +460,16 @@ export function StepSetQuestions({ value, onChange }: Props) {
                 />
               ))}
             </ul>
-            <p className="text-[11px] text-[#8B8B9E]">{questionsSummary}</p>
+            <p className="text-[11px] text-[var(--sx-neutral-500)]">{questionsSummary}</p>
           </div>
         )}
       </div>
 
       {isAssessment ? (
-        <div className="mb-5 rounded-[10px] border border-[#E4E1EE] bg-white p-4 sm:p-5">
+        <div className="mb-5 rounded-[10px] border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div>
-              <h4 className="mb-3 text-sm font-bold text-[#2D2061]">Pass mark</h4>
+              <h4 className="mb-3 text-sm font-bold text-[var(--sx-neutral-900)]">Pass mark</h4>
               <Checkbox
                 id="require-pass-mark"
                 checked={value.requirePassMark}
@@ -495,13 +495,13 @@ export function StepSetQuestions({ value, onChange }: Props) {
                       ),
                     })
                   }
-                  className="h-10 w-20 rounded-md border border-[#ddd9e8] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10 disabled:opacity-50"
+                  className="h-10 w-20 rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10 disabled:opacity-50"
                 />
-                <span className="text-sm text-[#6B6B80]">% to pass</span>
+                <span className="text-sm text-[var(--sx-neutral-600)]">% to pass</span>
               </div>
             </div>
             <div>
-              <h4 className="mb-3 text-sm font-bold text-[#2D2061]">
+              <h4 className="mb-3 text-sm font-bold text-[var(--sx-neutral-900)]">
                 If below the pass mark
               </h4>
               <Select
@@ -604,17 +604,17 @@ export function StepSetQuestions({ value, onChange }: Props) {
               }
             />
             {typeHint ? (
-              <p className="mt-1.5 text-xs text-[#8B8B9E]">{typeHint}</p>
+              <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">{typeHint}</p>
             ) : null}
           </div>
 
           {!isAssessment ? (
             <>
               <div>
-                <p className="mb-1.5 text-xs font-medium text-[#2D2061]">
+                <p className="mb-1.5 text-xs font-medium text-[var(--sx-neutral-900)]">
                   Saved to
                 </p>
-                <p className="text-sm leading-relaxed text-[#6B6B80]">
+                <p className="text-sm leading-relaxed text-[var(--sx-neutral-600)]">
                   Chat answers only (a column in the Jeeves AI list).
                 </p>
               </div>
@@ -631,7 +631,7 @@ export function StepSetQuestions({ value, onChange }: Props) {
                   }
                   disabled={draft.type !== 'yes-no'}
                 />
-                <p className="mt-1.5 text-xs text-[#8B8B9E]">
+                <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">
                   What happens after a knockout is set in Settings &gt; Jeeves AI
                   &gt; General.
                 </p>
@@ -689,9 +689,9 @@ function QuestionCard({
     question.text.trim() || (isAssessment ? 'New question' : 'Untitled question')
 
   return (
-    <li className="rounded-[10px] border border-[#E4E1EE] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(45,32,97,0.04)]">
+    <li className="rounded-[10px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(22,22,22,0.04)]">
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#EEEDF3] text-[11px] font-semibold text-[#6B6B80]">
+        <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[11px] font-semibold text-[var(--sx-neutral-600)]">
           {index + 1}
         </span>
 
@@ -701,8 +701,8 @@ function QuestionCard({
               className={cn(
                 'min-w-0 flex-1 text-sm font-medium',
                 question.text.trim()
-                  ? 'text-[#1A1A2E]'
-                  : 'text-[#8B8B9E]',
+                  ? 'text-[var(--sx-neutral-900)]'
+                  : 'text-[var(--sx-neutral-500)]',
               )}
             >
               {title}
@@ -710,17 +710,17 @@ function QuestionCard({
             <div className="flex shrink-0 flex-wrap items-center gap-1.5">
               {isAssessment ? (
                 <>
-                  <span className="rounded-full bg-[#F0EFF4] px-2.5 py-0.5 text-[10px] font-semibold text-[#6B6B80]">
+                  <span className="rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--sx-neutral-600)]">
                     {ASSESSMENT_KIND_LABEL[question.assessmentKind]}
                   </span>
                   {isScoredAssessmentKind(question.assessmentKind) ? (
-                    <span className="rounded-full bg-[#E7F6EF] px-2.5 py-0.5 text-[10px] font-semibold text-[#1F7A54]">
+                    <span className="rounded-full bg-[var(--sx-success-50)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--sx-success-600)]">
                       {question.points} pts
                     </span>
                   ) : null}
                 </>
               ) : (
-                <span className="rounded-full bg-[#F0EFF4] px-2.5 py-0.5 text-[10px] font-semibold text-[#6B6B80]">
+                <span className="rounded-full bg-[var(--sx-neutral-100)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--sx-neutral-600)]">
                   {QUESTION_TYPE_LABEL[question.type]}
                 </span>
               )}
@@ -786,18 +786,18 @@ function MessageField({
       />
       {showFieldTokens ? (
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-medium text-[#8B8B9E]">Fields:</span>
+          <span className="text-[11px] font-medium text-[var(--sx-neutral-500)]">Fields:</span>
           {FIELD_TOKENS.map((token) => (
             <button
               key={token}
               type="button"
               onClick={() => onInsertToken(token)}
-              className="rounded-md bg-[#F0EFF4] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#2D2061] hover:bg-[#E4E1EE]"
+              className="rounded-md bg-[var(--sx-neutral-100)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-200)]"
             >
               {token}
             </button>
           ))}
-          <span className="text-[11px] text-[#8B8B9E]">
+          <span className="text-[11px] text-[var(--sx-neutral-500)]">
             The job comes from where the set is sent.
           </span>
         </div>
@@ -824,7 +824,7 @@ function IconAction({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F0EFF4] hover:text-[#2D2061]',
+        'inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]',
         disabled && 'cursor-not-allowed opacity-40 hover:bg-transparent',
       )}
     >

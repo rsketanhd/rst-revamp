@@ -462,7 +462,7 @@ export function JeevesAiQuestionSetsPanel() {
         <div
           role="tablist"
           aria-label="Question library type"
-          className="mb-4 grid grid-cols-1 gap-2 border-b border-[#E8E6F0] sm:grid-cols-2"
+          className="mb-4 grid grid-cols-1 gap-2 border-b border-[var(--sx-neutral-200)] sm:grid-cols-2"
         >
           <LibraryTab
             active={libraryKind === 'prescreen'}
@@ -487,25 +487,25 @@ export function JeevesAiQuestionSetsPanel() {
               className={cn(
                 'min-w-[14rem] max-w-sm flex-1 rounded-[8px] border bg-white px-4 py-3 text-left transition-colors',
                 selected?.id === set.id
-                  ? 'border-[#2D2061] ring-2 ring-[#2D2061]/15'
-                  : 'border-[#E4E1EE] hover:border-[#C9C6D6]',
+                  ? 'border-[var(--sx-neutral-900)] ring-2 ring-[var(--sx-neutral-900)]/15'
+                  : 'border-[var(--sx-neutral-200)] hover:border-[var(--sx-neutral-300)]',
               )}
             >
               <div className="mb-1 flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold text-[#1A1A2E]">{set.name}</span>
+                <span className="text-sm font-bold text-[var(--sx-neutral-900)]">{set.name}</span>
                 {set.isDefault ? (
-                  <span className="rounded-full bg-[#E8F1FE] px-2 py-0.5 text-[10px] font-semibold text-[#2F6FD6]">
+                  <span className="rounded-full bg-[var(--sx-info-50)] px-2 py-0.5 text-[10px] font-semibold text-[var(--sx-info-500)]">
                     Default
                   </span>
                 ) : null}
               </div>
-              <p className="text-[11px] leading-relaxed text-[#8B8B9E]">{metaLine(set)}</p>
+              <p className="text-[11px] leading-relaxed text-[var(--sx-neutral-500)]">{metaLine(set)}</p>
             </button>
           ))}
           <button
             type="button"
             onClick={handleNewSet}
-            className="flex min-w-[12rem] max-w-sm flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-dashed border-[#C9C6D6] bg-[#FCFCFE] px-4 py-3 text-sm font-semibold text-[#2D2061] hover:border-[#2D2061] hover:bg-white"
+            className="flex min-w-[12rem] max-w-sm flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-dashed border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-50)] px-4 py-3 text-sm font-semibold text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-900)] hover:bg-white"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             {libraryKind === 'prescreen' ? 'New chat prescreen' : 'New assessment'}
@@ -525,7 +525,7 @@ export function JeevesAiQuestionSetsPanel() {
                   title: 'Preview chat',
                 })
               }
-              className="!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3.5 !text-[#2D2061]"
+              className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3.5 !text-[var(--sx-neutral-900)]"
             >
               <Play className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
               Preview chat
@@ -543,7 +543,7 @@ export function JeevesAiQuestionSetsPanel() {
 
           <div
             role="note"
-            className="mb-5 rounded-[8px] border border-[#D6E4F7] bg-[#EEF5FC] px-3.5 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+            className="mb-5 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-3.5 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
           >
             {selected.kind === 'prescreen'
               ? "Chat prescreen · Scored questions aren't available here — create an assessment for skill checks."
@@ -551,7 +551,7 @@ export function JeevesAiQuestionSetsPanel() {
           </div>
 
           <div className="mb-5">
-            <p className="mb-1.5 text-xs font-medium text-[#2D2061]">
+            <p className="mb-1.5 text-xs font-medium text-[var(--sx-neutral-900)]">
               Intro / greeting message
             </p>
             <Textarea
@@ -562,13 +562,13 @@ export function JeevesAiQuestionSetsPanel() {
               rows={4}
             />
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-medium text-[#8B8B9E]">Fields:</span>
+              <span className="text-[11px] font-medium text-[var(--sx-neutral-500)]">Fields:</span>
               {FIELD_TOKENS.map((token) => (
                 <button
                   key={token}
                   type="button"
                   onClick={() => insertToken(token)}
-                  className="rounded-md bg-[#F0EFF4] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#2D2061] hover:bg-[#E4E1EE]"
+                  className="rounded-md bg-[var(--sx-neutral-100)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-200)]"
                 >
                   {token}
                 </button>
@@ -578,7 +578,7 @@ export function JeevesAiQuestionSetsPanel() {
 
           <div className="mb-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h4 className="text-sm font-bold text-[#1A1A2E]">Chatbot questions</h4>
+              <h4 className="text-sm font-bold text-[var(--sx-neutral-900)]">Chatbot questions</h4>
               <div className="relative flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
@@ -589,7 +589,7 @@ export function JeevesAiQuestionSetsPanel() {
                       { title: 'Suggest from a job' },
                     )
                   }
-                  className="!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3 !text-xs !font-semibold !text-[#2D2061]"
+                  className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3 !text-xs !font-semibold !text-[var(--sx-neutral-900)]"
                 >
                   <Plus className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
                   Suggest from a job
@@ -599,19 +599,19 @@ export function JeevesAiQuestionSetsPanel() {
                     type="button"
                     variant="outline"
                     onClick={() => setStandardMenuOpen((open) => !open)}
-                    className="!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3 !text-xs !font-semibold !text-[#2D2061]"
+                    className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3 !text-xs !font-semibold !text-[var(--sx-neutral-900)]"
                   >
                     <Plus className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
                     Add standard question…
                   </Button>
                   {standardMenuOpen ? (
-                    <div className="absolute right-0 z-20 mt-1 w-72 rounded-[8px] border border-[#E4E1EE] bg-white p-1 shadow-lg">
+                    <div className="absolute right-0 z-20 mt-1 w-72 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-1 shadow-lg">
                       {STANDARD_QUESTIONS.map((item) => (
                         <button
                           key={item.text}
                           type="button"
                           onClick={() => addStandardQuestion(item)}
-                          className="block w-full rounded-md px-3 py-2 text-left text-xs text-[#2D2061] hover:bg-[#F7F8FB]"
+                          className="block w-full rounded-md px-3 py-2 text-left text-xs text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                         >
                           {item.text}
                         </button>
@@ -623,7 +623,7 @@ export function JeevesAiQuestionSetsPanel() {
                   type="button"
                   onClick={openAddQuestion}
                   disabled={atLimit}
-                  className="!h-9 !rounded-[8px] !bg-[#2D2061] !px-3 !text-xs !font-semibold text-white hover:!bg-[#241a52] disabled:!opacity-50"
+                  className="!h-9 !rounded-[8px] !bg-[var(--sx-action)] !px-3 !text-xs !font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:!opacity-50"
                 >
                   <Plus className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
                   Add Question
@@ -631,13 +631,13 @@ export function JeevesAiQuestionSetsPanel() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+            <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
               {selected.questions.length === 0 ? (
-                <p className="px-4 py-6 text-sm text-[#8B8B9E]">
+                <p className="px-4 py-6 text-sm text-[var(--sx-neutral-500)]">
                   No questions yet. Add a question to get started.
                 </p>
               ) : (
-                <ul className="divide-y divide-[#EEEDF3]">
+                <ul className="divide-y divide-[var(--sx-neutral-100)]">
                   {selected.questions.map((question, index) => (
                     <QuestionRow
                       key={question.id}
@@ -655,7 +655,7 @@ export function JeevesAiQuestionSetsPanel() {
                   ))}
                 </ul>
               )}
-              <div className="border-t border-[#EEEDF3] bg-[#F7F8FB] px-4 py-2.5 text-[11px] text-[#8B8B9E]">
+              <div className="border-t border-[var(--sx-neutral-100)] bg-white px-4 py-2.5 text-[11px] text-[var(--sx-neutral-500)]">
                 Showing {selected.questions.length} questions total · {enabledCount}{' '}
                 switched on · limit {QUESTION_LIMIT}
               </div>
@@ -663,7 +663,7 @@ export function JeevesAiQuestionSetsPanel() {
           </div>
 
           <div className="mb-5">
-            <p className="mb-2 text-sm font-bold text-[#1A1A2E]">
+            <p className="mb-2 text-sm font-bold text-[var(--sx-neutral-900)]">
               Closing / thank-you messages
             </p>
             <div className="flex flex-col gap-3">
@@ -680,7 +680,7 @@ export function JeevesAiQuestionSetsPanel() {
                     type="button"
                     aria-label={`Remove closing message ${index + 1}`}
                     onClick={() => removeClosing(index)}
-                    className="absolute right-2 top-2 rounded-md p-1 text-[#8B8B9E] hover:bg-[#F0EFF4] hover:text-[#2D2061]"
+                    className="absolute right-2 top-2 rounded-md p-1 text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]"
                   >
                     <X className="size-3.5" strokeWidth={2.25} />
                   </button>
@@ -689,7 +689,7 @@ export function JeevesAiQuestionSetsPanel() {
               <button
                 type="button"
                 onClick={addClosing}
-                className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-[#2D2061] hover:underline"
+                className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-[var(--sx-neutral-900)] hover:underline"
               >
                 <Plus className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
                 Add closing message
@@ -701,7 +701,7 @@ export function JeevesAiQuestionSetsPanel() {
             <Button
               type="button"
               onClick={handleSave}
-              className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Save
             </Button>
@@ -768,8 +768,8 @@ export function JeevesAiQuestionSetsPanel() {
             }
             placeholder={DEFAULT_MAPPING}
           />
-          <div className="flex items-center justify-between gap-3 rounded-[8px] bg-[#F8F9FB] px-3 py-2.5">
-            <span className="text-sm font-medium text-[#2D2061]">Switched on</span>
+          <div className="flex items-center justify-between gap-3 rounded-[8px] bg-white px-3 py-2.5 border border-line">
+            <span className="text-sm font-medium text-[var(--sx-neutral-900)]">Switched on</span>
             <Switch
               checked={questionForm.enabled}
               onCheckedChange={(enabled) =>
@@ -818,16 +818,16 @@ function QuestionRow({
         !question.enabled && 'opacity-60',
       )}
     >
-      <span className="mt-0.5 w-5 shrink-0 text-xs font-bold text-[#8B8B9E]">
+      <span className="mt-0.5 w-5 shrink-0 text-xs font-bold text-[var(--sx-neutral-500)]">
         {index + 1}.
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-[#2D2061]">{question.text}</p>
+        <p className="text-sm font-medium text-[var(--sx-neutral-900)]">{question.text}</p>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-[#F0EFF4] px-2 py-0.5 text-[10px] font-semibold text-[#6B6B80]">
+          <span className="rounded-full bg-[var(--sx-neutral-100)] px-2 py-0.5 text-[10px] font-semibold text-[var(--sx-neutral-600)]">
             {QUESTION_TYPE_LABEL[question.type]}
           </span>
-          <span className="rounded-full bg-[#E8F1FE] px-2 py-0.5 text-[10px] font-semibold text-[#2F6FD6]">
+          <span className="rounded-full bg-[var(--sx-info-50)] px-2 py-0.5 text-[10px] font-semibold text-[var(--sx-info-500)]">
             {question.mapping}
           </span>
         </div>
@@ -883,18 +883,18 @@ function LibraryTab({
       onClick={onClick}
       className={cn(
         'border-b-2 px-1 pb-3 text-left transition-colors',
-        active ? 'border-[#2D2061]' : 'border-transparent hover:border-[#D5D2E2]',
+        active ? 'border-[var(--sx-neutral-900)]' : 'border-transparent hover:border-[var(--sx-neutral-300)]',
       )}
     >
       <span
         className={cn(
           'block text-sm',
-          active ? 'font-semibold text-[#2D2061]' : 'font-medium text-[#8B8B9E]',
+          active ? 'font-semibold text-[var(--sx-neutral-900)]' : 'font-medium text-[var(--sx-neutral-500)]',
         )}
       >
         {title}
       </span>
-      <span className="mt-0.5 block text-xs leading-relaxed text-[#8B8B9E]">
+      <span className="mt-0.5 block text-xs leading-relaxed text-[var(--sx-neutral-500)]">
         {description}
       </span>
     </button>
@@ -919,7 +919,7 @@ function IconAction({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F0EFF4] hover:text-[#2D2061]',
+        'inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-100)] hover:text-[var(--sx-neutral-900)]',
         disabled && 'cursor-not-allowed opacity-40 hover:bg-transparent',
       )}
     >

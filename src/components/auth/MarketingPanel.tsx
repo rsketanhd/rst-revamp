@@ -202,9 +202,9 @@ function BackgroundOrbits() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       <div className="absolute -left-24 top-1/4 size-[28rem] rounded-full border border-white/10" />
       <div className="absolute -left-8 top-[18%] size-[34rem] rounded-full border border-white/10" />
-      <div className="absolute left-10 top-[12%] size-[40rem] rounded-full border border-fuchsia-300/15" />
-      <div className="absolute -right-32 bottom-0 size-[26rem] rounded-full bg-fuchsia-500/10 blur-3xl" />
-      <div className="absolute left-1/3 top-0 size-72 rounded-full bg-indigo-400/10 blur-3xl" />
+      <div className="absolute left-10 top-[12%] size-[40rem] rounded-full border border-primary-500/40" />
+      <div className="absolute -right-32 bottom-0 size-[26rem] rounded-full bg-primary-500/10 blur-3xl" />
+      <div className="absolute left-1/3 top-0 size-72 rounded-full bg-primary-500/10 blur-3xl" />
     </div>
   )
 }

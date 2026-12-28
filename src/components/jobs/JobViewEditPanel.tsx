@@ -125,8 +125,8 @@ export function JobViewEditPanel({
       className={cn(
         '!h-10 !min-w-[6.5rem] !rounded-md px-4 text-sm',
         showApprovalFooter
-          ? '!border-[#d5d2e2] bg-white font-medium text-[#2D2061] hover:bg-[#f7f6fb]'
-          : 'bg-[#2D2061] font-semibold text-white hover:bg-[#241a52]',
+          ? '!border-[var(--sx-neutral-300)] bg-white font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]'
+          : 'bg-[var(--sx-action)] font-semibold text-white hover:bg-[var(--sx-action-hover)]',
       )}
     >
       <SquarePen className="size-3.5" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function JobViewEditPanel({
                   type="button"
                   variant="outline"
                   onClick={() => handleDecision('request-changes')}
-                  className="!h-10 !rounded-md !border-[#D5D2E2] !text-[#2D2061]"
+                  className="!h-10 !rounded-md !border-[var(--sx-neutral-300)] !text-[var(--sx-neutral-900)]"
                 >
                   Request changes
                 </Button>
@@ -164,7 +164,7 @@ export function JobViewEditPanel({
                   type="button"
                   variant="outline"
                   onClick={() => handleDecision('reject')}
-                  className="!h-10 !rounded-md !border-[#F5C2C2] !text-[#C44B4B] hover:!bg-[#FFF5F5]"
+                  className="!h-10 !rounded-md !border-[var(--sx-danger-200)] !text-[var(--sx-danger-500)] hover:!bg-[var(--sx-neutral-50)]"
                 >
                   Reject
                 </Button>
@@ -185,7 +185,7 @@ export function JobViewEditPanel({
                   variant="outline"
                   size="md"
                   onClick={handleClose}
-                  className="!h-10 !min-w-[5.5rem] !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+                  className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                 >
                   Close
                 </Button>
@@ -200,7 +200,7 @@ export function JobViewEditPanel({
               variant="outline"
               size="md"
               onClick={handleCancelEdit}
-              className="!h-10 !min-w-[5.5rem] !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               Cancel
             </Button>
@@ -209,7 +209,7 @@ export function JobViewEditPanel({
               variant="primary"
               size="md"
               onClick={handleSave}
-              className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+              className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
             >
               Save Changes
             </Button>
@@ -230,19 +230,19 @@ export function JobViewEditPanel({
                   if (approvalCommentError) setApprovalCommentError(undefined)
                 }}
               />
-              <section className="overflow-hidden rounded-[10px] border border-[#E4E1EE] bg-white">
+              <section className="overflow-hidden rounded-[10px] border border-[var(--sx-neutral-200)] bg-white">
                 <button
                   type="button"
                   onClick={() => setJobDetailsOpen((prev) => !prev)}
                   aria-expanded={jobDetailsOpen}
                   className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left sm:px-5"
                 >
-                  <span className="text-sm font-semibold text-[#2D2061]">
+                  <span className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     Job Details
                   </span>
                   <ChevronRight
                     className={cn(
-                      'size-4 shrink-0 text-[#6B6B80] transition-transform duration-200',
+                      'size-4 shrink-0 text-[var(--sx-neutral-600)] transition-transform duration-200',
                       jobDetailsOpen && 'rotate-90',
                     )}
                     strokeWidth={2}
@@ -250,7 +250,7 @@ export function JobViewEditPanel({
                   />
                 </button>
                 <Collapse open={jobDetailsOpen}>
-                  <div className="border-t border-[#E4E1EE] px-4 pb-5 pt-4 sm:px-5">
+                  <div className="border-t border-[var(--sx-neutral-200)] px-4 pb-5 pt-4 sm:px-5">
                     <StepReview
                       value={form}
                       onChange={patchForm}

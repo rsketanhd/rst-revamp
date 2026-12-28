@@ -24,16 +24,16 @@ export function ProfileStrengthCard({ profile }: ProfileStrengthCardProps) {
   if (dismissed) return null
 
   return (
-    <section className="rounded-xl border border-[#E8E6F0] bg-white px-4 py-4">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4">
       <div className="flex items-start justify-between gap-3">
-        <h2 className="text-base font-bold text-[#2D2061]">Profile strength</h2>
+        <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">Profile strength</h2>
         <button
           type="button"
           onClick={() => {
             sessionStorage.setItem(STRENGTH_DISMISS_KEY, '1')
             setDismissed(true)
           }}
-          className="text-xs font-medium text-[#8B8B9E] hover:text-[#2D2061]"
+          className="text-xs font-medium text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
         >
           Dismiss
         </button>
@@ -42,8 +42,8 @@ export function ProfileStrengthCard({ profile }: ProfileStrengthCardProps) {
       <div className="mt-4 flex items-center gap-3">
         <StrengthRing percent={percent} />
         <div className="min-w-0">
-          <p className="text-sm font-bold text-[#2D2061]">{strengthLabel(percent)}</p>
-          <p className="mt-0.5 text-xs leading-snug text-[#8B8B9E]">
+          <p className="text-sm font-bold text-[var(--sx-neutral-900)]">{strengthLabel(percent)}</p>
+          <p className="mt-0.5 text-xs leading-snug text-[var(--sx-neutral-500)]">
             Add open items so recruiters can see a fuller profile.
           </p>
         </div>
@@ -52,13 +52,13 @@ export function ProfileStrengthCard({ profile }: ProfileStrengthCardProps) {
       <ul className="mt-4 flex flex-col gap-2.5">
         {rows.map((row) => (
           <li key={row.id} className="flex items-center justify-between gap-3">
-            <span className="inline-flex min-w-0 items-center gap-2 text-sm text-[#2D2061]">
+            <span className="inline-flex min-w-0 items-center gap-2 text-sm text-[var(--sx-neutral-900)]">
               <span
                 className={cn(
                   'grid size-4 shrink-0 place-items-center rounded-full',
                   row.done
-                    ? 'bg-[#E8F6EE] text-[#15803D]'
-                    : 'bg-[#FDECEC] text-[#C44B7A]',
+                    ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
+                    : 'bg-[var(--sx-danger-50)] text-[var(--sx-primary-600)]',
                 )}
               >
                 {row.done ? (
@@ -73,7 +73,7 @@ export function ProfileStrengthCard({ profile }: ProfileStrengthCardProps) {
               <button
                 type="button"
                 onClick={() => navigate('/my-profile')}
-                className="shrink-0 text-xs font-semibold text-[#2D2061] hover:underline"
+                className="shrink-0 text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
               >
                 Add
               </button>
@@ -101,11 +101,11 @@ function StrengthRing({ percent }: { percent: number }) {
     <div
       className="grid size-16 shrink-0 place-items-center rounded-full"
       style={{
-        background: `conic-gradient(#2D2061 ${degrees}deg, #E8E6F0 0deg)`,
+        background: `conic-gradient(#161616 ${degrees}deg, #ede4d3 0deg)`,
       }}
       aria-hidden="true"
     >
-      <span className="grid size-[3.15rem] place-items-center rounded-full bg-white text-sm font-bold text-[#2D2061]">
+      <span className="grid size-[3.15rem] place-items-center rounded-full bg-white text-sm font-bold text-[var(--sx-neutral-900)]">
         {percent}%
       </span>
     </div>

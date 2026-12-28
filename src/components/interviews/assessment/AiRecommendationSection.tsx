@@ -19,10 +19,10 @@ export type AiRecommendationSectionProps = {
 /** Red below 50%, amber below 75%, green from 75%. */
 function scoreTone(percent: number) {
   if (percent < 50)
-    return { stroke: '#DC2626', text: 'text-[#C62828]', tag: 'bg-[#FDECEC] text-[#C62828]' }
+    return { stroke: '#c9294b', text: 'text-[var(--sx-danger-500)]', tag: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]' }
   if (percent < 75)
-    return { stroke: '#F59E0B', text: 'text-[#B45309]', tag: 'bg-[#FFF4E0] text-[#B45309]' }
-  return { stroke: '#16A34A', text: 'text-[#15803D]', tag: 'bg-[#E8F8EF] text-[#15803D]' }
+    return { stroke: '#f2b544', text: 'text-[var(--sx-warning-600)]', tag: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]' }
+  return { stroke: '#2e9e6b', text: 'text-[var(--sx-success-600)]', tag: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]' }
 }
 
 /** Splits a paragraph into sentences so each can be shown as a bullet. */
@@ -79,14 +79,14 @@ export function AiRecommendationSection({
   }
 
   return (
-    <section className="rounded-xl border border-[#E8E6F0] bg-[#F8FAFC] p-4 sm:p-5">
+    <section className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-bold text-[#2D2061]">
+        <h2 className="text-base font-bold text-[var(--sx-neutral-900)]">
           AI Recommendation and Overall Assessment
         </h2>
         <div className="flex items-center gap-2">
           <StarRating value={ai.overallStars} size="sm" />
-          <span className="text-[13px] font-semibold tabular-nums text-[#2D2061]">
+          <span className="text-[13px] font-semibold tabular-nums text-[var(--sx-neutral-900)]">
             {ai.overallStars}/5
           </span>
           <VoteButton
@@ -106,7 +106,7 @@ export function AiRecommendationSection({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-col gap-5 rounded-xl border border-[#E8E6F0] bg-white p-4 sm:flex-row sm:items-center sm:p-5">
+      <div className="mt-4 flex flex-col gap-5 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4 sm:flex-row sm:items-center sm:p-5">
         {/* Overall AI score ring */}
         <div className="flex shrink-0 flex-col items-center gap-1.5 self-center">
           <ScoreRing
@@ -118,7 +118,7 @@ export function AiRecommendationSection({
 
         {/* Verdict + recommendation */}
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] text-[#6B6B80]">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] text-[var(--sx-neutral-600)]">
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold',
@@ -128,17 +128,17 @@ export function AiRecommendationSection({
               <span aria-hidden className="size-1.5 rounded-full bg-current" />
               Suitability Score {suitability}%
             </span>
-            <span aria-hidden className="size-1 rounded-full bg-[#C9C6D6]" />
+            <span aria-hidden className="size-1 rounded-full bg-[var(--sx-neutral-300)]" />
             <span>
               {answered} of {total} questions answered
             </span>
           </div>
-          <ul className="mt-2.5 max-w-3xl list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-[#3D3A4F] marker:text-[#8B8B9E]">
+          <ul className="mt-2.5 max-w-3xl list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-[var(--sx-neutral-700)] marker:text-[var(--sx-neutral-500)]">
             {shownPoints.map((point) => (
               <li key={point.key}>
                 {point.label ? (
                   <>
-                    <span className="font-semibold text-[#1F1D4F]">
+                    <span className="font-semibold text-[var(--sx-neutral-900)]">
                       {point.label}:
                     </span>{' '}
                   </>
@@ -152,7 +152,7 @@ export function AiRecommendationSection({
               type="button"
               onClick={() => setShowAllPoints((open) => !open)}
               aria-expanded={showAllPoints}
-              className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-[#6D5BD0] transition-colors hover:text-[#2D2061]"
+              className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--sx-primary-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
             >
               {showAllPoints ? 'Show Less' : `Show More (${hiddenCount})`}
               <ChevronDown
@@ -172,14 +172,14 @@ export function AiRecommendationSection({
           <button
             type="button"
             onClick={onViewAllQuestions}
-            className="h-11 rounded-xl border border-[#2D2061] bg-white px-5 text-sm font-semibold text-[#2D2061] transition-colors hover:bg-[#F4F3F8]"
+            className="h-11 rounded-xl border border-[var(--sx-neutral-900)] bg-white px-5 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
           >
             View answers ({total})
           </button>
           <Tooltip content={SCORING_HELP} side="bottom" align="end" maxWidth={280}>
             <button
               type="button"
-              className="text-[12px] text-[#4B4A66] underline underline-offset-2 hover:text-[#2D2061]"
+              className="text-[12px] text-[var(--sx-neutral-700)] underline underline-offset-2 hover:text-[var(--sx-neutral-900)]"
             >
               How is this scored?
             </button>
@@ -209,7 +209,7 @@ function ScoreRing({
       aria-label={`Overall AI score ${clamped}%`}
     >
       <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90">
-        <circle cx="40" cy="40" r={radius} fill="none" stroke="#EDEAF6" strokeWidth="7" />
+        <circle cx="40" cy="40" r={radius} fill="none" stroke="#f6f1e7" strokeWidth="7" />
         <circle
           cx="40"
           cy="40"
@@ -223,7 +223,7 @@ function ScoreRing({
         />
       </svg>
       <div className="relative text-center leading-none">
-        <p className="text-[11px] font-medium text-[#6B6B80]">Overall</p>
+        <p className="text-[11px] font-medium text-[var(--sx-neutral-600)]">Overall</p>
         <p className={cn('mt-1 text-[20px] font-bold tabular-nums', textClass)}>
           {clamped}%
         </p>
@@ -252,8 +252,8 @@ function VoteButton({
       className={cn(
         'grid size-8 place-items-center rounded-full border transition-colors',
         active
-          ? 'border-[#2D2061] bg-[#2D2061] text-white'
-          : 'border-[#E0DDEA] bg-white text-[#2D2061] hover:bg-[#F4F3F8]',
+          ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+          : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
       )}
     >
       {children}

@@ -23,12 +23,12 @@ export function GroupedVerticalBarChart({
   seriesA = {
     key: 'application',
     label: 'Application',
-    color: '#2D2061',
+    color: '#161616',
   },
   seriesB = {
     key: 'recommendation',
     label: 'Recommendation',
-    color: '#C45B8C',
+    color: '#c9294b',
   },
   barThickness = 7,
   className,
@@ -75,7 +75,7 @@ export function GroupedVerticalBarChart({
           y={pad.top + innerH / 2}
           textAnchor="middle"
           transform={`rotate(-90 12 ${pad.top + innerH / 2})`}
-          fill="#8B8B9E"
+          fill="#756d64"
           style={{ fontSize: axisFont }}
         >
           {yLabel}
@@ -90,14 +90,14 @@ export function GroupedVerticalBarChart({
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke="#E8E6F0"
+                stroke="#ede4d3"
                 strokeWidth={1}
               />
               <text
                 x={pad.left - 6}
                 y={y + 2.5}
                 textAnchor="end"
-                fill="#8B8B9E"
+                fill="#756d64"
                 style={{ fontSize: axisFont }}
               >
                 {tick}
@@ -128,7 +128,7 @@ export function GroupedVerticalBarChart({
                 x={aX + barThickness / 2}
                 y={aY - 4}
                 textAnchor="middle"
-                fill="#6B6B80"
+                fill="#5e5850"
                 style={{ fontSize: valueFont }}
               >
                 {aVal}
@@ -145,7 +145,7 @@ export function GroupedVerticalBarChart({
                 x={bX + barThickness / 2}
                 y={bY - 4}
                 textAnchor="middle"
-                fill="#6B6B80"
+                fill="#5e5850"
                 style={{ fontSize: valueFont }}
               >
                 {bVal}
@@ -154,7 +154,7 @@ export function GroupedVerticalBarChart({
                 x={center}
                 y={height - 14}
                 textAnchor="middle"
-                fill="#5C5878"
+                fill="#5e5850"
                 style={{ fontSize: axisFont }}
               >
                 {item.month}
@@ -165,7 +165,7 @@ export function GroupedVerticalBarChart({
       </svg>
 
       <div className="mt-1.5 flex flex-wrap items-center justify-center gap-4">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5C5878]">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--sx-neutral-600)]">
           <span
             className="size-2 rounded-full"
             style={{ backgroundColor: seriesB.color }}
@@ -173,7 +173,7 @@ export function GroupedVerticalBarChart({
           />
           {seriesB.label}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5C5878]">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--sx-neutral-600)]">
           <span
             className="size-2 rounded-full"
             style={{ backgroundColor: seriesA.color }}

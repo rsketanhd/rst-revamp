@@ -39,27 +39,27 @@ export const OFFER_STATUS_META: Record<
 > = {
   accepted: {
     label: 'ACCEPTED',
-    className: 'bg-[#E7F6EC] text-[#1B7A3D]',
+    className: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
   },
   sent: {
     label: 'SENT',
-    className: 'bg-[#E6F0FB] text-[#1A6FD0]',
+    className: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
   },
   withdrawn: {
     label: 'WITHDRAWN',
-    className: 'bg-[#FBEBDC] text-[#C05621]',
+    className: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
   },
   declined: {
     label: 'DECLINED',
-    className: 'bg-[#FDECEC] text-[#C62828]',
+    className: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
   },
   expired: {
     label: 'EXPIRED',
-    className: 'bg-[#E8EEF4] text-[#5B6B7C]',
+    className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
   },
   draft: {
     label: 'DRAFT',
-    className: 'bg-[#F0F0F3] text-[#5C5C6B]',
+    className: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
   },
 }
 

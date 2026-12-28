@@ -59,9 +59,9 @@ export type CreateCustomAvatarPanelProps = {
 }
 
 const PRIMARY_FOOTER_CLASS =
-  '!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]'
+  '!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]'
 const SECONDARY_FOOTER_CLASS =
-  '!h-10 !min-w-[6.5rem] !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]'
+  '!h-10 !min-w-[6.5rem] !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]'
 
 /**
  * Avatar Settings → Create Custom Avatar.
@@ -224,7 +224,7 @@ function AvatarStepBody({
     case 'upload':
       return (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-[#5C5870]">Upload your avatar as a photo or video.</p>
+          <p className="text-sm text-[var(--sx-neutral-600)]">Upload your avatar as a photo or video.</p>
           <Input
             id="custom-avatar-name"
             label="Avatar Name"
@@ -233,7 +233,7 @@ function AvatarStepBody({
             onChange={(event) => onNameChange(event.target.value)}
           />
           <div>
-            <p className="text-sm font-medium text-[#2D2061]">Avatar Image / Video</p>
+            <p className="text-sm font-medium text-[var(--sx-neutral-900)]">Avatar Image / Video</p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <input
                 ref={avatarInputRef}
@@ -250,15 +250,15 @@ function AvatarStepBody({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="!h-9 !rounded-md border-[#2D2061] text-[#2D2061]"
+                className="!h-9 !rounded-md border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)]"
                 onClick={() => avatarInputRef.current?.click()}
               >
                 Choose File
               </Button>
-              <span className="min-w-0 truncate text-sm text-[#6B6B80]">{draft.fileName}</span>
+              <span className="min-w-0 truncate text-sm text-[var(--sx-neutral-600)]">{draft.fileName}</span>
             </div>
-            {fileError ? <p className="mt-2 text-xs text-[#E53935]">{fileError}</p> : null}
-            <ul className="mt-3 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[#8B8B9E]">
+            {fileError ? <p className="mt-2 text-xs text-[var(--sx-danger-500)]">{fileError}</p> : null}
+            <ul className="mt-3 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               <li>Maximum 25MB file size is allowed.</li>
               <li>Only images (JPEG, PNG, WebP) or video (MP4, WebM, MOV) files are supported.</li>
             </ul>
@@ -268,7 +268,7 @@ function AvatarStepBody({
     case 'voice':
       return (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-[#5C5870]">
+          <p className="text-sm text-[var(--sx-neutral-600)]">
             Choose a predefined voice or upload a custom voice for your avatar.
           </p>
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -307,12 +307,12 @@ function AvatarStepBody({
               <button
                 type="button"
                 onClick={() => voiceInputRef.current?.click()}
-                className="mb-2 text-sm font-semibold text-[#2D2061] hover:underline"
+                className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)] hover:underline"
               >
                 Upload Custom Voice
               </button>
               {draft.customVoiceName ? (
-                <p className="text-xs text-[#8B8B9E]">{draft.customVoiceName}</p>
+                <p className="text-xs text-[var(--sx-neutral-500)]">{draft.customVoiceName}</p>
               ) : null}
             </div>
           </div>
@@ -324,7 +324,7 @@ function AvatarStepBody({
                   key={voice.id}
                   className={cn(
                     'flex cursor-pointer items-start gap-3 rounded-lg border bg-white px-3 py-3',
-                    selected ? 'border-[#2D2061]' : 'border-[#E4E1EE]',
+                    selected ? 'border-[var(--sx-neutral-900)]' : 'border-[var(--sx-neutral-200)]',
                   )}
                 >
                   <input
@@ -333,11 +333,11 @@ function AvatarStepBody({
                     value={voice.id}
                     checked={selected}
                     onChange={() => onPatch({ voiceId: voice.id })}
-                    className="mt-1 accent-[#2D2061]"
+                    className="mt-1 accent-[var(--sx-neutral-900)]"
                   />
                   <span>
-                    <span className="block text-sm font-semibold text-[#1A1A2E]">{voice.name}</span>
-                    <span className="block text-xs text-[#8B8B9E]">{voice.model}</span>
+                    <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">{voice.name}</span>
+                    <span className="block text-xs text-[var(--sx-neutral-500)]">{voice.model}</span>
                   </span>
                 </label>
               )
@@ -348,14 +348,14 @@ function AvatarStepBody({
     case 'preview':
       return (
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-[#5C5870]">
+          <p className="text-sm text-[var(--sx-neutral-600)]">
             Preview your avatar with the selected voice before creating it.
           </p>
-          <div className="overflow-hidden rounded-lg border border-[#E4E1EE] bg-white">
-            <p className="border-b border-[#ECEAF3] px-3 py-2 text-xs text-[#6B6B80]">
+          <div className="overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white">
+            <p className="border-b border-[var(--sx-neutral-100)] px-3 py-2 text-xs text-[var(--sx-neutral-600)]">
               New Avatar Preview: {draft.fileName}
             </p>
-            <div className="relative flex aspect-video items-center justify-center bg-[#1C1C1C]">
+            <div className="relative flex aspect-video items-center justify-center bg-[var(--sx-neutral-900)]">
               {draft.fileKind === 'image' && draft.fileUrl ? (
                 <img src={draft.fileUrl} alt="" className="size-full object-cover" />
               ) : null}
@@ -363,7 +363,7 @@ function AvatarStepBody({
                 <video src={draft.fileUrl} controls className="size-full object-contain" />
               ) : null}
               {draft.fileKind === 'none' ? (
-                <span className="inline-flex size-12 items-center justify-center rounded-full bg-white/90 text-[#2D2061]">
+                <span className="inline-flex size-12 items-center justify-center rounded-full bg-white/90 text-[var(--sx-neutral-900)]">
                   <Play className="size-5 translate-x-0.5" fill="currentColor" aria-hidden="true" />
                 </span>
               ) : null}

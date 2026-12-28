@@ -77,7 +77,7 @@ export function ProfileTabsPanel({
             variant="outline"
             size="md"
             onClick={handleCancel}
-            className="!h-10 !min-w-[5.5rem] !rounded-md border-[#2D2061] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="!h-10 !min-w-[5.5rem] !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
@@ -86,7 +86,7 @@ export function ProfileTabsPanel({
             variant="primary"
             size="md"
             onClick={handleApply}
-            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[#2D2061] px-4 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !min-w-[6.5rem] !rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Apply Now
           </Button>
@@ -126,13 +126,13 @@ export function ProfileTabsPanel({
                 setOverId(null)
               }}
               className={cn(
-                'flex cursor-grab items-center gap-3 rounded-md border border-[#E4E1EE] bg-white px-3 py-2.5 active:cursor-grabbing',
+                'flex cursor-grab items-center gap-3 rounded-md border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 active:cursor-grabbing',
                 isDragging && 'opacity-50',
-                isOver && 'border-[#2D2061] bg-[#f7f6fb]',
+                isOver && 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-50)]',
               )}
             >
               <Move
-                className="size-4 shrink-0 text-[#8B8B9E]"
+                className="size-4 shrink-0 text-[var(--sx-neutral-500)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -141,10 +141,10 @@ export function ProfileTabsPanel({
                   type="checkbox"
                   checked={tab.visible}
                   onChange={() => toggleVisible(tab.id)}
-                  className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                  className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                   aria-label={`Show ${tab.label}`}
                 />
-                <span className="truncate text-sm font-medium text-[#2D2061]">
+                <span className="truncate text-sm font-medium text-[var(--sx-neutral-900)]">
                   {tab.label}
                 </span>
               </label>
@@ -162,7 +162,7 @@ export function ProfileTabMenuButton({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="Configure profile tabs"
-      className="inline-flex size-8 shrink-0 items-center justify-center text-[#3A364C] transition-colors hover:text-[#2D2061]"
+      className="inline-flex size-8 shrink-0 items-center justify-center text-[var(--sx-neutral-800)] transition-colors hover:text-[var(--sx-neutral-900)]"
     >
       <svg
         width="22"
@@ -178,7 +178,7 @@ export function ProfileTabMenuButton({ onClick }: { onClick: () => void }) {
           height="19.8"
           rx="4.6"
           fill="#FFFFFF"
-          stroke="#D5D2E2"
+          stroke="#ded2be"
           strokeWidth="1.4"
         />
         <rect

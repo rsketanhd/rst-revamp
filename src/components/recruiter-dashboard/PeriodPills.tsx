@@ -28,7 +28,7 @@ export function PeriodPills<T extends string>({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        'inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-[#F4F5F8] p-1',
+        'inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-[var(--sx-neutral-50)] p-1',
         className,
       )}
     >
@@ -42,8 +42,8 @@ export function PeriodPills<T extends string>({
             className={cn(
               'rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3',
               active
-                ? 'bg-[#2D2061] text-white shadow-sm'
-                : 'text-[#6B6B80] hover:bg-white hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-neutral-900)] text-white shadow-sm'
+                : 'text-[var(--sx-neutral-600)] hover:bg-white hover:text-[var(--sx-neutral-900)]',
             )}
           >
             {option.label}

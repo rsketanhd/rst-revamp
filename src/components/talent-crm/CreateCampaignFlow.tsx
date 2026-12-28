@@ -28,9 +28,9 @@ const TOAST_TITLE = 'Campaigns'
 const WIZARD_PATH = '/talent-crm/campaigns/new'
 
 const outlineBtnClass =
-  '!h-10 !rounded-md !border-[#2D2061]/40 !px-4 !text-[#2D2061] hover:!bg-[#F7F6FA]'
+  '!h-10 !rounded-md !border-[var(--sx-neutral-900)]/40 !px-4 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]'
 const primaryBtnClass =
-  '!h-10 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]'
+  '!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]'
 
 /**
  * Create Campaign — prompt panel → similar campaigns panel → wizard.
@@ -121,7 +121,7 @@ export function CreateCampaignFlow({
       onClose={onClose}
       title="Create Campaign"
       width="60%"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         isMatches ? (
           <>

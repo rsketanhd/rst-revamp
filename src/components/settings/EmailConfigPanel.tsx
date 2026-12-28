@@ -157,7 +157,7 @@ export function EmailConfigPanel() {
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save Preferences
           </Button>
@@ -182,16 +182,16 @@ export function EmailConfigPanel() {
               <button
                 type="button"
                 onClick={handleGenerateWithAi}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
               >
                 <Sparkles className="size-3.5" strokeWidth={2} aria-hidden="true" />
                 Generate with AI
               </button>
             </div>
 
-            <div className="overflow-hidden rounded-md border border-[#ddd9e8] bg-white focus-within:border-[#2D2061] focus-within:ring-2 focus-within:ring-[#2D2061]/10">
+            <div className="overflow-hidden rounded-md border border-[var(--sx-neutral-300)] bg-white focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10">
               {/* Formatting toolbar */}
-              <div className="flex flex-wrap items-center gap-0.5 border-b border-[#E8E6F0] bg-[#F7F6FA] px-2 py-1.5">
+              <div className="flex flex-wrap items-center gap-0.5 border-b border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-2 py-1.5">
                 <ToolbarButton
                   label="Bold"
                   onClick={() => wrapSelection('**', '**')}
@@ -269,11 +269,11 @@ export function EmailConfigPanel() {
                   setBody(truncate(e.target.value, MAX_BODY_LENGTH))
                 }
                 rows={7}
-                className="block w-full resize-y border-0 bg-white px-3.5 py-3 text-sm leading-relaxed text-[#2D2061] outline-none placeholder:text-[#A0A0B2]"
+                className="block w-full resize-y border-0 bg-white px-3.5 py-3 text-sm leading-relaxed text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)]"
                 placeholder="Write your email body…"
               />
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E8E6F0] bg-white px-3 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sx-neutral-200)] bg-white px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <div ref={tokenMenuRef} className="relative">
                     <button
@@ -282,21 +282,21 @@ export function EmailConfigPanel() {
                         setTokenMenuOpen((open) => !open)
                         setEmojiMenuOpen(false)
                       }}
-                      className="inline-flex h-8 items-center gap-1 rounded-md border border-[#E0DDEA] bg-white px-2.5 text-xs font-semibold text-[#2D2061] transition-colors hover:bg-[#F7F6FA]"
+                      className="inline-flex h-8 items-center gap-1 rounded-md border border-[var(--sx-neutral-200)] bg-white px-2.5 text-xs font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                     >
                       + Insert Token
                     </button>
                     {tokenMenuOpen ? (
                       <ul
                         role="menu"
-                        className="absolute bottom-full left-0 z-20 mb-1 min-w-[11rem] overflow-hidden rounded-lg border border-[#E4E1EE] bg-white py-1 shadow-[0_8px_24px_rgba(26,26,46,0.12)]"
+                        className="absolute bottom-full left-0 z-20 mb-1 min-w-[11rem] overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.12)]"
                       >
                         {INSERT_TOKENS.map((token) => (
                           <li key={token.id} role="none">
                             <button
                               type="button"
                               role="menuitem"
-                              className="flex w-full px-3 py-2 text-left text-xs font-medium text-[#2A2740] hover:bg-[#F7F6FA]"
+                              className="flex w-full px-3 py-2 text-left text-xs font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                               onClick={() => {
                                 insertAtCursor(token.token)
                                 setTokenMenuOpen(false)
@@ -317,18 +317,18 @@ export function EmailConfigPanel() {
                         setEmojiMenuOpen((open) => !open)
                         setTokenMenuOpen(false)
                       }}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E0DDEA] bg-white px-2.5 text-xs font-semibold text-[#2D2061] transition-colors hover:bg-[#F7F6FA]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--sx-neutral-200)] bg-white px-2.5 text-xs font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                     >
                       <Smile className="size-3.5" strokeWidth={2} aria-hidden="true" />
                       Emoji
                     </button>
                     {emojiMenuOpen ? (
-                      <div className="absolute bottom-full left-0 z-20 mb-1 grid grid-cols-4 gap-1 rounded-lg border border-[#E4E1EE] bg-white p-2 shadow-[0_8px_24px_rgba(26,26,46,0.12)]">
+                      <div className="absolute bottom-full left-0 z-20 mb-1 grid grid-cols-4 gap-1 rounded-lg border border-[var(--sx-neutral-200)] bg-white p-2 shadow-[0_8px_24px_rgba(22,22,22,0.12)]">
                         {EMOJIS.map((emoji) => (
                           <button
                             key={emoji}
                             type="button"
-                            className="size-8 rounded-md text-base hover:bg-[#F7F6FA]"
+                            className="size-8 rounded-md text-base hover:bg-[var(--sx-neutral-50)]"
                             onClick={() => {
                               insertAtCursor(emoji)
                               setEmojiMenuOpen(false)
@@ -342,7 +342,7 @@ export function EmailConfigPanel() {
                   </div>
                 </div>
 
-                <p className="text-xs font-medium tabular-nums text-[#8B8B9E]">
+                <p className="text-xs font-medium tabular-nums text-[var(--sx-neutral-500)]">
                   {body.length} / {MAX_BODY_LENGTH}
                 </p>
               </div>
@@ -369,7 +369,7 @@ function ToolbarButton({
       title={label}
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-7 items-center justify-center rounded text-[#4A4760] transition-colors hover:bg-white hover:text-[#2D2061]"
+      className="inline-flex size-7 items-center justify-center rounded text-[var(--sx-neutral-700)] transition-colors hover:bg-white hover:text-[var(--sx-neutral-900)]"
     >
       {children}
     </button>
@@ -377,7 +377,7 @@ function ToolbarButton({
 }
 
 function ToolbarDivider() {
-  return <span className="mx-0.5 h-4 w-px shrink-0 bg-[#D5D2E2]" aria-hidden="true" />
+  return <span className="mx-0.5 h-4 w-px shrink-0 bg-[var(--sx-neutral-300)]" aria-hidden="true" />
 }
 
 function truncate(value: string, max: number) {

@@ -44,7 +44,7 @@ export function SettingsUnderlineTabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        'relative flex items-center gap-6 border-b border-[#E8E6F0]',
+        'relative flex items-center gap-6 border-b border-[var(--sx-neutral-200)]',
         className,
       )}
     >
@@ -60,8 +60,8 @@ export function SettingsUnderlineTabs<T extends string>({
             className={cn(
               'pb-2.5 text-sm',
               active
-                ? 'font-semibold text-[#2D2061]'
-                : 'font-medium text-[#8B8B9E] hover:text-[#2D2061]',
+                ? 'font-semibold text-[var(--sx-neutral-900)]'
+                : 'font-medium text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]',
             )}
           >
             {option.label}
@@ -71,7 +71,7 @@ export function SettingsUnderlineTabs<T extends string>({
       {indicator ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-[#2D2061] transition-[left,width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+          className="pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-[var(--sx-neutral-900)] transition-[left,width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
           style={{ left: indicator.left, width: indicator.width }}
         />
       ) : null}

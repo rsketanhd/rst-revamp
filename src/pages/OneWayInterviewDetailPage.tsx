@@ -286,16 +286,16 @@ export function OneWayInterviewDetailPage() {
         <button
           type="button"
           onClick={() => navigate('/e2e-interviews/one-way')}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2D2061] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-900)] hover:underline"
         >
           <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
           Back to Interviews
         </button>
-        <div className="rounded-xl border border-dashed border-[#E0DDEA] bg-white px-6 py-12 text-center">
-          <p className="text-sm font-semibold text-[#2D2061]">
+        <div className="rounded-xl border border-dashed border-[var(--sx-neutral-200)] bg-white px-6 py-12 text-center">
+          <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
             Interview not found
           </p>
-          <p className="mt-1 text-sm text-[#8B8B9E]">
+          <p className="mt-1 text-sm text-[var(--sx-neutral-500)]">
             This one-way interview may have been removed.
           </p>
         </div>
@@ -335,7 +335,7 @@ export function OneWayInterviewDetailPage() {
       <button
         type="button"
         onClick={() => navigate('/e2e-interviews/one-way')}
-        className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#2D2061] transition-colors hover:text-[#241a52]"
+        className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
       >
         <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
         Back to Interviews
@@ -350,14 +350,14 @@ export function OneWayInterviewDetailPage() {
               type="button"
               variant="outline"
               onClick={() => setTemplatesOpen(true)}
-              className="!h-10 !rounded-md border-[#2D2061] bg-white px-4 text-sm font-semibold text-[#2D2061] hover:bg-[#f7f6fb]"
+              className="!h-10 !rounded-md border-[var(--sx-neutral-900)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
             >
               View Templates
             </Button>
             <Button
               type="button"
               onClick={() => setInviteOpen(true)}
-              className="!h-10 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Invite Candidates
             </Button>
@@ -377,7 +377,7 @@ export function OneWayInterviewDetailPage() {
           }}
         />
 
-        <section className="flex min-w-0 flex-col gap-4 rounded-xl border border-[#E4E1EE] bg-white p-4">
+        <section className="flex min-w-0 flex-col gap-4 rounded-xl border border-[var(--sx-neutral-200)] bg-white p-4">
       {/* Status tabs — full-width equal segments */}
       <div
         className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6 lg:gap-2.5"
@@ -401,14 +401,14 @@ export function OneWayInterviewDetailPage() {
               className={cn(
                 'relative inline-flex h-11 w-full items-center justify-center rounded-md border px-2 text-sm font-semibold transition-colors sm:px-3',
                 active
-                  ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                  : 'border-[#E0DDEA] bg-white text-[#2D2061] hover:bg-[#f7f6fb]',
+                  ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                  : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
               )}
             >
               {tab.label}({count})
               {active ? (
                 <span
-                  className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-[#2D2061]"
+                  className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-[var(--sx-neutral-900)]"
                   aria-hidden="true"
                 />
               ) : null}
@@ -421,7 +421,7 @@ export function OneWayInterviewDetailPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
             strokeWidth={2}
             aria-hidden="true"
           />
@@ -434,14 +434,14 @@ export function OneWayInterviewDetailPage() {
             }}
             placeholder="Search by Template Name, Type"
             className={cn(
-              'h-11 w-full rounded-md border border-[#ddd9e8] bg-white py-2 pl-10 pr-11 text-sm text-[#2D2061]',
-              'placeholder:text-[#A0A0B2] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+              'h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white py-2 pl-10 pr-11 text-sm text-[var(--sx-neutral-900)]',
+              'placeholder:text-[var(--sx-neutral-400)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
             )}
           />
           <button
             type="button"
             aria-label="Search"
-            className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-[#2D2061] hover:bg-[#F5F4FA]"
+            className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -450,7 +450,7 @@ export function OneWayInterviewDetailPage() {
           label="Filter"
           count={filterCount}
           onClick={() => setFiltersOpen(true)}
-          className="!h-11 !rounded-md !border-[#d5d2e2] !font-semibold"
+          className="!h-11 !rounded-md !border-[var(--sx-neutral-300)] !font-semibold"
         />
       </div>
 
@@ -484,7 +484,7 @@ export function OneWayInterviewDetailPage() {
               checked={allPageSelected}
               onChange={(e) => toggleAll(e.target.checked)}
               aria-label="Select all on this page"
-              className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+              className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
             />
           </DataTableTh>
           {tableColumns.map(([key, label]) => (
@@ -515,7 +515,7 @@ export function OneWayInterviewDetailPage() {
             pageRows.map((invite, index) => (
               <DataTableRow
                 key={invite.id}
-                className={index % 2 === 1 ? 'bg-[#FAFAFC]' : undefined}
+                className={index % 2 === 1 ? 'bg-[var(--sx-neutral-50)]' : undefined}
               >
                 <DataTableTd checkbox>
                   <input
@@ -523,7 +523,7 @@ export function OneWayInterviewDetailPage() {
                     checked={Boolean(selected[invite.id])}
                     onChange={() => toggleOne(invite.id)}
                     aria-label={`Select ${invite.name}`}
-                    className="size-4 shrink-0 rounded border-[#C8C5D6] accent-[#2D2061]"
+                    className="size-4 shrink-0 rounded border-[var(--sx-neutral-300)] accent-[var(--sx-neutral-900)]"
                   />
                 </DataTableTd>
                 <DataTableTd strong>{invite.name}</DataTableTd>
@@ -559,7 +559,7 @@ export function OneWayInterviewDetailPage() {
                         onClick={() =>
                           handleRowAction('viewAssessment', invite)
                         }
-                        className="text-[13px] font-semibold text-[#5B4B9E] transition-colors hover:text-[#2D2061] hover:underline"
+                        className="text-[13px] font-semibold text-[var(--sx-primary-600)] transition-colors hover:text-[var(--sx-neutral-900)] hover:underline"
                       >
                         View Assessment
                       </button>
@@ -670,7 +670,7 @@ function InviteFilterPanel({
             type="button"
             variant="outline"
             onClick={() => setDraft(EMPTY_FILTERS)}
-            className="!h-10 !rounded-md border-[#d5d2e2] text-[#2D2061]"
+            className="!h-10 !rounded-md border-[var(--sx-neutral-300)] text-[var(--sx-neutral-900)]"
           >
             Reset
           </Button>
@@ -680,7 +680,7 @@ function InviteFilterPanel({
               onApply(draft)
               onClose()
             }}
-            className="!h-10 !rounded-md !bg-[#2D2061] text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Apply
           </Button>

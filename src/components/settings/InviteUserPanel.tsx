@@ -98,7 +98,7 @@ export function InviteUserPanel({
           type="button"
           fullWidth
           onClick={handleSubmit}
-          className="!h-11 !rounded-md bg-[#2D2061] text-sm font-semibold text-white hover:bg-[#241a52]"
+          className="!h-11 !rounded-md bg-[var(--sx-action)] text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
         >
           Send Invitee
         </Button>
@@ -154,10 +154,10 @@ export function InviteUserPanel({
                 if (!e.currentTarget.value) e.currentTarget.type = 'text'
               }}
               onChange={(e) => updateField('joiningDate', e.target.value)}
-              className="h-11 w-full rounded-md border border-[#ddd9e8] bg-white px-3.5 pr-10 text-sm text-[#2D2061] outline-none transition-colors placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3.5 pr-10 text-sm text-[var(--sx-neutral-900)] outline-none transition-colors placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
             />
             <CalendarDays
-              className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+              className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
               aria-hidden="true"
             />
           </div>

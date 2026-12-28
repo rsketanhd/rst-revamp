@@ -213,15 +213,15 @@ export function StepInterviewRounds({
       <div className="flex min-h-full flex-col">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-[#2D2061]">Interview Rounds</h2>
-            <p className="mt-0.5 text-sm text-[#8B8B9E]">
+            <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">Interview Rounds</h2>
+            <p className="mt-0.5 text-sm text-[var(--sx-neutral-500)]">
               Create and configure rounds and assign a template to each round.
             </p>
           </div>
           <Button
             type="button"
             onClick={() => setDetails({ mode: 'add' })}
-            className="!h-10 shrink-0 !rounded-md !bg-[#2D2061] px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 shrink-0 !rounded-md !bg-[var(--sx-action)] px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             Add Round
@@ -229,14 +229,14 @@ export function StepInterviewRounds({
         </div>
 
         {rounds.length === 0 ? (
-          <div className="flex min-h-[14rem] flex-col items-center justify-center rounded-xl border border-dashed border-[#DAD6E6] px-4 py-12 text-center">
+          <div className="flex min-h-[14rem] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--sx-neutral-300)] px-4 py-12 text-center">
             <Layers
-              className="mb-3 size-10 text-[#C5C5D2]"
+              className="mb-3 size-10 text-[var(--sx-neutral-300)]"
               strokeWidth={1.25}
               aria-hidden="true"
             />
-            <p className="text-sm font-medium text-[#A0A0B2]">No rounds added yet</p>
-            <p className="mt-1 text-xs text-[#A0A0B2]">
+            <p className="text-sm font-medium text-[var(--sx-neutral-400)]">No rounds added yet</p>
+            <p className="mt-1 text-xs text-[var(--sx-neutral-400)]">
               Click Add Round to create the first round.
             </p>
           </div>
@@ -257,8 +257,8 @@ export function StepInterviewRounds({
                   key={round.id}
                   onDragOver={(e) => handleRoundDragOver(e, round.id)}
                   className={cn(
-                    'overflow-hidden rounded-xl border border-[#E4E1EE] bg-white',
-                    dragRoundId === round.id && 'opacity-70 ring-2 ring-[#2D2061]/20',
+                    'overflow-hidden rounded-xl border border-[var(--sx-neutral-200)] bg-white',
+                    dragRoundId === round.id && 'opacity-70 ring-2 ring-[var(--sx-neutral-900)]/20',
                   )}
                 >
                   {/* Round row */}
@@ -269,38 +269,38 @@ export function StepInterviewRounds({
                         onDragStart={() => setDragRoundId(round.id)}
                         onDragEnd={() => setDragRoundId(null)}
                         title="Drag to reorder"
-                        className="inline-flex cursor-grab text-[#C5C2D3] active:cursor-grabbing"
+                        className="inline-flex cursor-grab text-[var(--sx-neutral-300)] active:cursor-grabbing"
                       >
                         <GripVertical className="size-4" strokeWidth={2} aria-hidden="true" />
                       </span>
-                      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#2D2061] text-sm font-bold tabular-nums text-white">
+                      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-neutral-900)] text-sm font-bold tabular-nums text-white">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-[15px] font-semibold text-[#1F1B4D]">
+                        <p className="truncate text-[15px] font-semibold text-[var(--sx-neutral-800)]">
                           {roundName}
                         </p>
-                        <p className="mt-0.5 truncate text-xs text-[#8B8B9E]">
+                        <p className="mt-0.5 truncate text-xs text-[var(--sx-neutral-500)]">
                           {round.interviewType || 'Interview type not set'}
                         </p>
                       </div>
                     </div>
 
-                    <p className="w-40 shrink-0 text-sm text-[#6B6B80]">
+                    <p className="w-40 shrink-0 text-sm text-[var(--sx-neutral-600)]">
                       Difficulty Level{' '}
-                      <span className="font-bold text-[#1F1B4D]">
+                      <span className="font-bold text-[var(--sx-neutral-800)]">
                         {round.difficulty || '—'}
                       </span>
                     </p>
 
-                    <p className="flex w-36 shrink-0 items-center gap-2 text-sm text-[#6B6B80]">
+                    <p className="flex w-36 shrink-0 items-center gap-2 text-sm text-[var(--sx-neutral-600)]">
                       Avatar
                       <span
                         className={cn(
                           'inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold',
                           round.avatarEnabled
-                            ? 'bg-[#E6F6EC] text-[#15803D]'
-                            : 'bg-[#EEEEF2] text-[#6B6B80]',
+                            ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
+                            : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
                         )}
                       >
                         {round.avatarEnabled ? 'Enabled' : 'Disabled'}
@@ -310,7 +310,7 @@ export function StepInterviewRounds({
                     <div className="ml-auto flex shrink-0 items-center gap-2">
                       <div className="flex min-w-36 justify-end">
                         {templateCount > 0 ? (
-                          <span className="text-sm text-[#6B6B80]">
+                          <span className="text-sm text-[var(--sx-neutral-600)]">
                             {templateCount}{' '}
                             {templateCount === 1 ? 'template' : 'templates'}
                           </span>
@@ -319,7 +319,7 @@ export function StepInterviewRounds({
                             type="button"
                             variant="outline"
                             onClick={() => setTemplateRoundId(round.id)}
-                            className="!h-8 !gap-1.5 !rounded-md !border-[#5B4B9A] bg-white !px-3.5 !text-[13px] !font-medium whitespace-nowrap !text-[#2D2061] hover:bg-[#f7f6fb]"
+                            className="!h-8 !gap-1.5 !rounded-md !border-[var(--sx-primary-700)] bg-white !px-3.5 !text-[13px] !font-medium whitespace-nowrap !text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
                           >
                             <Plus className="size-3.5" strokeWidth={2} aria-hidden="true" />
                             Create Template
@@ -330,7 +330,7 @@ export function StepInterviewRounds({
                         type="button"
                         onClick={() => setDetails({ mode: 'edit', roundId: round.id })}
                         aria-label={`Edit ${roundName}`}
-                        className="inline-flex size-9 items-center justify-center rounded-md text-[#2D2061] transition-colors hover:bg-[#F5F4FA]"
+                        className="inline-flex size-9 items-center justify-center rounded-md text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                       >
                         <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
                       </button>
@@ -363,7 +363,7 @@ export function StepInterviewRounds({
                             onClick={() => toggleExpanded(round.id)}
                             aria-expanded={isOpen}
                             aria-label={`${isOpen ? 'Hide' : 'Show'} templates for ${roundName}`}
-                            className="inline-flex size-9 items-center justify-center rounded-md border border-[#E4E1EE] bg-[#F7F7FA] text-[#2D2061] transition-colors hover:bg-[#EFEEF5]"
+                            className="inline-flex size-9 items-center justify-center rounded-md border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-100)]"
                           >
                             <ChevronDown
                               className={cn(
@@ -382,13 +382,13 @@ export function StepInterviewRounds({
                   {/* Templates */}
                   {templateCount > 0 ? (
                     <Collapse open={isOpen}>
-                    <div className="border-t border-[#E4E1EE] bg-[#F7F7FA] p-4">
+                    <div className="border-t border-[var(--sx-neutral-200)] bg-white p-4">
                       <header className="mb-4 flex items-center justify-between gap-3">
-                        <h3 className="text-sm font-bold text-[#1F1B4D]">Templates</h3>
+                        <h3 className="text-sm font-bold text-[var(--sx-neutral-800)]">Templates</h3>
                         <button
                           type="button"
                           onClick={() => setTemplateRoundId(round.id)}
-                          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-[#4A4760] transition-colors hover:bg-white hover:text-[#2D2061]"
+                          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-[var(--sx-neutral-700)] transition-colors hover:bg-white hover:text-[var(--sx-neutral-900)]"
                         >
                           <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
                           Create New Template
@@ -397,16 +397,16 @@ export function StepInterviewRounds({
 
                       <div className="flex flex-col gap-3">
                         {/* Default */}
-                        <div className="rounded-xl border border-[#E4E1EE] bg-white p-3">
+                        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-3">
                           <SectionHeader
                             badge="Default"
-                            badgeClassName="bg-[#F3EEF9] text-[#5B3E8F]"
+                            badgeClassName="bg-[var(--sx-neutral-100)] text-[var(--sx-primary-600)]"
                             title="Sent with every first invite"
                             tooltip="This template is sent the first time a candidate is invited to this round."
                           />
                           {defaultTemplate ? (
-                            <div className="flex items-center gap-3 rounded-lg border border-[#E4E1EE] bg-white px-3 py-3">
-                              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#2D2061] text-white">
+                            <div className="flex items-center gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-3">
+                              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-white">
                                 <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                               </span>
                               <TemplateText template={defaultTemplate} />
@@ -418,22 +418,22 @@ export function StepInterviewRounds({
                               />
                             </div>
                           ) : (
-                            <p className="rounded-lg border border-dashed border-[#D5D2E2] px-4 py-3 text-sm text-[#8B8B9E]">
+                            <p className="rounded-lg border border-dashed border-[var(--sx-neutral-300)] px-4 py-3 text-sm text-[var(--sx-neutral-500)]">
                               No default template yet. Use Make Default on a template below.
                             </p>
                           )}
                         </div>
 
                         {/* Resend */}
-                        <div className="rounded-xl border border-[#E4E1EE] bg-white p-3">
+                        <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white p-3">
                           <SectionHeader
                             badge="Resend"
-                            badgeClassName="bg-[#EEEEF2] text-[#6B6B80]"
+                            badgeClassName="bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]"
                             title={`Used when you invite a candidate to ${roundName} again`}
                             tooltip="When you invite a candidate to this round again, the next template in this order is used."
                           />
                           {resendTemplates.length === 0 ? (
-                            <p className="rounded-lg border border-dashed border-[#D5D2E2] px-4 py-3 text-sm text-[#8B8B9E]">
+                            <p className="rounded-lg border border-dashed border-[var(--sx-neutral-300)] px-4 py-3 text-sm text-[var(--sx-neutral-500)]">
                               No resend templates. Re-invites will use the default template.
                             </p>
                           ) : (
@@ -461,17 +461,17 @@ export function StepInterviewRounds({
                                     }
                                     onDragEnd={() => setDragTemplate(null)}
                                     className={cn(
-                                      'flex flex-wrap items-center gap-3 rounded-lg border border-[#E4E1EE] bg-white py-3 pl-2 pr-3 sm:flex-nowrap',
-                                      dragging && 'opacity-70 ring-2 ring-[#2D2061]/20',
+                                      'flex flex-wrap items-center gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white py-3 pl-2 pr-3 sm:flex-nowrap',
+                                      dragging && 'opacity-70 ring-2 ring-[var(--sx-neutral-900)]/20',
                                     )}
                                   >
                                     <span
-                                      className="inline-flex cursor-grab text-[#B8B5C9] active:cursor-grabbing"
+                                      className="inline-flex cursor-grab text-[var(--sx-neutral-400)] active:cursor-grabbing"
                                       aria-hidden="true"
                                     >
                                       <GripVertical className="size-4" strokeWidth={2} />
                                     </span>
-                                    <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[#15122E] text-[10px] font-bold text-white">
+                                    <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] text-[10px] font-bold text-white">
                                       {ordinal(i + 1)}
                                     </span>
                                     <TemplateText
@@ -486,7 +486,7 @@ export function StepInterviewRounds({
                                       <button
                                         type="button"
                                         onClick={() => makeDefault(round, template.id)}
-                                        className="rounded-md px-2 py-1.5 text-sm font-semibold text-[#1F1B4D] transition-colors hover:bg-[#F5F4FA]"
+                                        className="rounded-md px-2 py-1.5 text-sm font-semibold text-[var(--sx-neutral-800)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                                       >
                                         Make Default
                                       </button>
@@ -590,7 +590,7 @@ function InfoTip({ label, content }: { label: string; content: string }) {
       <button
         type="button"
         aria-label={`About ${label}`}
-        className="inline-flex text-[#8B8B9E] outline-none transition-colors hover:text-[#2D2061] focus-visible:text-[#2D2061]"
+        className="inline-flex text-[var(--sx-neutral-500)] outline-none transition-colors hover:text-[var(--sx-neutral-900)] focus-visible:text-[var(--sx-neutral-900)]"
       >
         <Info className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
       </button>
@@ -619,7 +619,7 @@ function SectionHeader({
       >
         {badge}
       </span>
-      <h4 className="min-w-0 flex-1 text-sm font-semibold text-[#1F1B4D]">
+      <h4 className="min-w-0 flex-1 text-sm font-semibold text-[var(--sx-neutral-800)]">
         {title}
       </h4>
       <InfoTip label={badge} content={tooltip} />
@@ -636,12 +636,12 @@ function TemplateText({
 }) {
   return (
     <div className="min-w-0 flex-1">
-      <p dir="auto" className="truncate text-sm font-bold text-[#1F1B4D]">
+      <p dir="auto" className="truncate text-sm font-bold text-[var(--sx-neutral-800)]">
         {template.name}
       </p>
-      <p className="mt-0.5 text-xs text-[#8B8B9E]">{templateSummary(template)}</p>
+      <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">{templateSummary(template)}</p>
       {warning ? (
-        <p className="mt-0.5 text-xs font-medium text-[#D92D20]">{warning}</p>
+        <p className="mt-0.5 text-xs font-medium text-[var(--sx-danger-500)]">{warning}</p>
       ) : null}
     </div>
   )

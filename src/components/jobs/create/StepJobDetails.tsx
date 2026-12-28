@@ -70,9 +70,9 @@ export function StepJobDetails({ value, onChange }: Props) {
         <SectionTitle>Location & Eligibility</SectionTitle>
         <div className="flex flex-col gap-4">
           <div>
-            <p className="mb-1.5 text-xs font-medium text-[#2D2061]">
+            <p className="mb-1.5 text-xs font-medium text-[var(--sx-neutral-900)]">
               Location (Primary){' '}
-              <span className="text-[#E53935]" aria-hidden="true">
+              <span className="text-[var(--sx-danger-500)]" aria-hidden="true">
                 *
               </span>
             </p>
@@ -102,9 +102,9 @@ export function StepJobDetails({ value, onChange }: Props) {
 
           <div>
             <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#2D2061]">
+              <p className="text-xs font-medium text-[var(--sx-neutral-900)]">
                 Location (Secondary){' '}
-                <span className="text-[#E53935]" aria-hidden="true">
+                <span className="text-[var(--sx-danger-500)]" aria-hidden="true">
                   *
                 </span>
               </p>

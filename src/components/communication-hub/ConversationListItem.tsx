@@ -25,33 +25,33 @@ export function ConversationListItem({
       className={cn(
         'flex w-full gap-3 px-3 py-3.5 text-left transition-colors sm:px-4',
         selected
-          ? 'bg-[#F5F3FB]'
-          : 'bg-transparent hover:bg-[#F8F7FC]',
+          ? 'bg-[var(--sx-neutral-50)]'
+          : 'bg-transparent hover:bg-[var(--sx-neutral-50)]',
       )}
     >
       <HubAvatar name={conversation.candidateName} />
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="truncate text-[13px] font-semibold text-[#1A1A2E]">
+            <p className="truncate text-[13px] font-semibold text-[var(--sx-neutral-900)]">
               {conversation.candidateName}
             </p>
-            <p className="truncate text-[12px] text-[#8B8B9E]">
+            <p className="truncate text-[12px] text-[var(--sx-neutral-500)]">
               {conversation.jobTitle}
             </p>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-1">
-            <span className="text-[11px] text-[#8B8B9E]">
+            <span className="text-[11px] text-[var(--sx-neutral-500)]">
               {conversation.timestampLabel}
             </span>
             {conversation.unreadCount > 0 ? (
-              <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#2D2061] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+              <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[var(--sx-neutral-900)] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
                 {conversation.unreadCount}
               </span>
             ) : null}
           </div>
         </div>
-        <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[#5C5870]">
+        <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--sx-neutral-600)]">
           {conversation.preview}
         </p>
         <p

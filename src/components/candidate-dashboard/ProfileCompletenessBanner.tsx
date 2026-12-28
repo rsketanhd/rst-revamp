@@ -21,7 +21,7 @@ export function ProfileCompletenessBanner({
   const initials = getProfileInitials(profile)
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl bg-[#C44B7A] px-4 py-3.5 text-white sm:flex-row sm:items-center sm:gap-5 sm:px-5">
+    <section className="flex flex-col gap-4 rounded-xl bg-[var(--sx-primary-500)] px-4 py-3.5 text-white sm:flex-row sm:items-center sm:gap-5 sm:px-5">
       <div className="flex min-w-0 flex-1 items-center gap-3.5">
         <span className="size-12 shrink-0 overflow-hidden rounded-full border-2 border-white/80 bg-white/20">
           {profile.avatarDataUrl ? (
@@ -57,7 +57,7 @@ export function ProfileCompletenessBanner({
         <Button
           type="button"
           onClick={onEditProfile}
-          className="!h-9 !rounded-md !bg-white !px-3.5 text-sm font-semibold !text-[#C44B7A] hover:!bg-[#FDF2F6]"
+          className="!h-9 !rounded-md !bg-white !px-3.5 text-sm font-semibold !text-[var(--sx-primary-600)] hover:!bg-[var(--sx-danger-50)]"
         >
           Edit Profile
           <ArrowRight className="size-4" strokeWidth={2.25} aria-hidden="true" />

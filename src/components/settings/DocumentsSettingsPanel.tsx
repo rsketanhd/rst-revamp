@@ -197,7 +197,7 @@ const INITIAL_CATEGORIES: DocumentCategory[] = [
 ]
 
 const TH =
-  'bg-[#F7F7FA] !pt-3 !pb-3 !text-[10px] !font-bold uppercase tracking-[0.04em] !text-[#1A1A2E]'
+  'bg-[var(--sx-neutral-50)] !pt-3 !pb-3 !text-[10px] !font-bold uppercase tracking-[0.04em] !text-[var(--sx-neutral-900)]'
 
 /* -------------------------------------------------------------------------- */
 /* Panel                                                                      */
@@ -232,7 +232,7 @@ export function DocumentsSettingsPanel() {
 function InfoTip({ content }: { content: string }) {
   return (
     <Tooltip content={content}>
-      <span className="inline-flex text-[#8B8B9E] hover:text-[#2D2061]">
+      <span className="inline-flex text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]">
         <CircleHelp className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
         <span className="sr-only">{content}</span>
       </span>
@@ -250,9 +250,9 @@ function SettingRow({
   children: ReactNode
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-[#E4E1EE] py-3.5 last:border-b-0 last:pb-0 first:pt-0">
+    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-[var(--sx-neutral-200)] py-3.5 last:border-b-0 last:pb-0 first:pt-0">
       <div className="flex min-w-0 items-center gap-1.5">
-        <p className="text-sm font-semibold text-[#2D2061]">{label}</p>
+        <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{label}</p>
         {tip ? <InfoTip content={tip} /> : null}
       </div>
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 sm:max-w-md">
@@ -289,16 +289,16 @@ function DocumentsTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-sm font-bold text-[#2D2061]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Document verification
               </h3>
               <InfoTip content="When on, recruiters review each upload before it is treated as verified." />
             </div>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Should recruiters verify documents candidates upload?
             </p>
           </div>
@@ -336,16 +336,16 @@ function DocumentsTab() {
         </div>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-sm font-bold text-[#2D2061]">
+              <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
                 Rejecting a verified document
               </h3>
               <InfoTip content="Lets a verified document be moved back to rejected when needed." />
             </div>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Allow a document to be rejected after it was verified.
             </p>
           </div>
@@ -359,14 +359,14 @@ function DocumentsTab() {
 
         <div
           className={cn(
-            'rounded-[8px] border border-[#E4E1EE] bg-white px-4 py-3.5',
+            'rounded-[8px] border border-[var(--sx-neutral-200)] bg-white px-4 py-3.5',
             !rejectVerifiedOn && 'pointer-events-none opacity-50',
           )}
           aria-disabled={!rejectVerifiedOn}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-1.5">
-              <p className="text-sm font-semibold text-[#2D2061]">Who can do it</p>
+              <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">Who can do it</p>
               <InfoTip content="Super Users can always reject a verified document. Turn on Recruiters too to allow recruiters as well." />
             </div>
             <Checkbox
@@ -393,8 +393,8 @@ function DocumentsTab() {
           />
         </SettingRow>
 
-        <div className="border-b border-dashed border-[#E4E1EE] py-3.5">
-          <p className="mb-3 text-sm font-semibold text-[#2D2061]">
+        <div className="border-b border-dashed border-[var(--sx-neutral-200)] py-3.5">
+          <p className="mb-3 text-sm font-semibold text-[var(--sx-neutral-900)]">
             Allowed file types
           </p>
           <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-5">
@@ -418,9 +418,9 @@ function DocumentsTab() {
               value={maxFileSize}
               onChange={(event) => setMaxFileSize(event.target.value)}
               aria-label="Maximum file size in MB"
-              className="h-10 w-20 rounded-lg border border-[#D5D2E2] bg-white px-3 text-center text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-10 w-20 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-center text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
             />
-            <span className="text-sm text-[#8B8B9E]">MB</span>
+            <span className="text-sm text-[var(--sx-neutral-500)]">MB</span>
           </div>
         </SettingRow>
 
@@ -435,9 +435,9 @@ function DocumentsTab() {
               value={maxDocuments}
               onChange={(event) => setMaxDocuments(event.target.value)}
               aria-label="Maximum documents per candidate"
-              className="h-10 w-20 rounded-lg border border-[#D5D2E2] bg-white px-3 text-center text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-10 w-20 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-center text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
             />
-            <span className="text-sm text-[#8B8B9E]">documents</span>
+            <span className="text-sm text-[var(--sx-neutral-500)]">documents</span>
           </div>
         </SettingRow>
 
@@ -480,12 +480,12 @@ function VerificationModeCard({
       className={cn(
         'rounded-[8px] border bg-white px-4 py-3.5 text-left transition-colors',
         selected
-          ? 'border-[#2D2061]'
-          : 'border-[#E4E1EE] hover:border-[#2D2061]/40',
+          ? 'border-[var(--sx-neutral-900)]'
+          : 'border-[var(--sx-neutral-200)] hover:border-[var(--sx-neutral-900)]/40',
       )}
     >
-      <p className="text-sm font-semibold text-[#2D2061]">{title}</p>
-      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#6B6B80]">
+      <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{title}</p>
+      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
         {points.map((point) => (
           <li key={point}>{point}</li>
         ))}
@@ -574,7 +574,7 @@ function RejectionReasonsSection() {
     <div className="flex flex-col gap-4">
       <div
         role="status"
-        className="flex items-start gap-2.5 rounded-[8px] border border-[#C9D8F5] bg-[#EAF1FE] px-4 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+        className="flex items-start gap-2.5 rounded-[8px] border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-4 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
       >
         <CircleHelp
           className="mt-0.5 size-3.5 shrink-0"
@@ -587,22 +587,22 @@ function RejectionReasonsSection() {
         </p>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4">
           <div className="flex items-center gap-1.5">
-            <h3 className="text-sm font-bold text-[#2D2061]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
               Rejection reasons
             </h3>
             <InfoTip content="Reasons shown when a recruiter rejects a candidate document." />
           </div>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Default reasons can be renamed and turned off, but not deleted.
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[56rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'pl-4')}>Reason</DataTableTh>
               <DataTableTh className={cn(TH, 'w-28')}>Type</DataTableTh>
               <DataTableTh className={cn(TH, 'w-44')}>
@@ -624,11 +624,11 @@ function RejectionReasonsSection() {
                 return (
                   <DataTableRow
                     key={reason.id}
-                    className="border-b border-[#EEEDF3]"
+                    className="border-b border-[var(--sx-neutral-100)]"
                   >
                     <DataTableTd className="!py-3 pl-4 !whitespace-normal">
                       {isFixed ? (
-                        <span className="text-sm font-bold text-[#1A1A2E]">
+                        <span className="text-sm font-bold text-[var(--sx-neutral-900)]">
                           {reason.name}
                         </span>
                       ) : (
@@ -639,23 +639,23 @@ function RejectionReasonsSection() {
                             renameReason(reason.id, event.target.value)
                           }
                           aria-label={`${reason.name} reason name`}
-                          className="h-9 w-full max-w-sm rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                          className="h-9 w-full max-w-sm rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                         />
                       )}
                     </DataTableTd>
                     <DataTableTd className="!py-3">
                       {reason.kind === 'default' ? (
-                        <span className="inline-flex rounded-full bg-[#E8E4F8] px-2.5 py-1 text-[11px] font-semibold text-[#4C3A8A]">
+                        <span className="inline-flex rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-primary-600)]">
                           Default
                         </span>
                       ) : null}
                       {reason.kind === 'custom' ? (
-                        <span className="inline-flex rounded-full bg-[#EAF1FE] px-2.5 py-1 text-[11px] font-semibold text-[#2F5AA8]">
+                        <span className="inline-flex rounded-full bg-[var(--sx-info-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-info-600)]">
                           Custom
                         </span>
                       ) : null}
                       {reason.kind === 'fixed' ? (
-                        <span className="inline-flex rounded-full bg-[#2D2061] px-2.5 py-1 text-[11px] font-semibold text-white">
+                        <span className="inline-flex rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-1 text-[11px] font-semibold text-white">
                           Fixed
                         </span>
                       ) : null}
@@ -678,7 +678,7 @@ function RejectionReasonsSection() {
                     </DataTableTd>
                     <DataTableTd className="!py-3">
                       {isFixed ? (
-                        <span className="text-sm font-medium text-[#6B6B80]">
+                        <span className="text-sm font-medium text-[var(--sx-neutral-600)]">
                           Always
                         </span>
                       ) : (
@@ -692,7 +692,7 @@ function RejectionReasonsSection() {
                         />
                       )}
                     </DataTableTd>
-                    <DataTableTd className="!py-3 text-center text-sm text-[#2D2061]">
+                    <DataTableTd className="!py-3 text-center text-sm text-[var(--sx-neutral-900)]">
                       {reason.timesUsed}
                     </DataTableTd>
                     <DataTableTd className="!py-3 pr-4 text-right">
@@ -714,7 +714,7 @@ function RejectionReasonsSection() {
             </DataTableBody>
           </DataTable>
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-[#EEEDF3] bg-white px-4 py-3.5">
+          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3.5">
             <input
               type="text"
               value={newName}
@@ -727,7 +727,7 @@ function RejectionReasonsSection() {
               }}
               placeholder="New reason, e.g. Document not translated"
               aria-label="New rejection reason"
-              className="h-10 min-w-0 flex-1 rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+              className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
             />
             <Checkbox
               id="new-reason-comment-required"
@@ -739,7 +739,7 @@ function RejectionReasonsSection() {
             <Button
               type="button"
               onClick={handleAddReason}
-              className="!h-10 !rounded-md !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
               Add reason
@@ -867,21 +867,21 @@ function CategoryMatrixSection() {
   }
 
   return (
-    <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+    <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
       <div className="mb-4">
         <div className="flex items-center gap-1.5">
-          <h3 className="text-sm font-bold text-[#2D2061]">Document categories</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Document categories</h3>
           <InfoTip content="Categories appear as upload targets and filters for candidate documents." />
         </div>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+        <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           {defaultCount} default, {customCount} custom. Default categories can
           be renamed and turned off, but not deleted.
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
         <DataTable minWidthClassName="min-w-[56rem]">
-          <DataTableHead className="!border-[#C9C6D6]">
+          <DataTableHead className="!border-[var(--sx-neutral-300)]">
             <DataTableTh className={cn(TH, 'w-20 pl-4')}>Order</DataTableTh>
             <DataTableTh className={TH}>Category name</DataTableTh>
             <DataTableTh className={cn(TH, 'w-28')}>Type</DataTableTh>
@@ -905,11 +905,11 @@ function CategoryMatrixSection() {
               return (
                 <DataTableRow
                   key={category.id}
-                  className="border-b border-[#EEEDF3]"
+                  className="border-b border-[var(--sx-neutral-100)]"
                 >
                   <DataTableTd className="!py-3 pl-4">
                     {isFixed ? (
-                      <div className="flex items-center gap-0.5 text-[#D5D2E2]">
+                      <div className="flex items-center gap-0.5 text-[var(--sx-neutral-300)]">
                         <ArrowUp className="size-3.5" strokeWidth={2.25} />
                         <ArrowDown className="size-3.5" strokeWidth={2.25} />
                       </div>
@@ -934,7 +934,7 @@ function CategoryMatrixSection() {
                   </DataTableTd>
                   <DataTableTd className="!py-3 !whitespace-normal">
                     {isFixed ? (
-                      <span className="text-sm font-bold text-[#1A1A2E]">
+                      <span className="text-sm font-bold text-[var(--sx-neutral-900)]">
                         {category.name}
                       </span>
                     ) : (
@@ -945,30 +945,30 @@ function CategoryMatrixSection() {
                           renameCategory(category.id, event.target.value)
                         }
                         aria-label={`${category.name} category name`}
-                        className="h-9 w-full max-w-xs rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                        className="h-9 w-full max-w-xs rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                       />
                     )}
                   </DataTableTd>
                   <DataTableTd className="!py-3">
                     {category.kind === 'default' ? (
-                      <span className="inline-flex rounded-full bg-[#E8E4F8] px-2.5 py-1 text-[11px] font-semibold text-[#4C3A8A]">
+                      <span className="inline-flex rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-primary-600)]">
                         Default
                       </span>
                     ) : null}
                     {category.kind === 'custom' ? (
-                      <span className="inline-flex rounded-full bg-[#EAF1FE] px-2.5 py-1 text-[11px] font-semibold text-[#2F5AA8]">
+                      <span className="inline-flex rounded-full bg-[var(--sx-info-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-info-600)]">
                         Custom
                       </span>
                     ) : null}
                     {category.kind === 'fixed' ? (
-                      <span className="inline-flex rounded-full bg-[#2D2061] px-2.5 py-1 text-[11px] font-semibold text-white">
+                      <span className="inline-flex rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-1 text-[11px] font-semibold text-white">
                         Fixed
                       </span>
                     ) : null}
                   </DataTableTd>
                   <DataTableTd className="!py-3">
                     {isFixed ? (
-                      <span className="text-sm font-medium text-[#6B6B80]">
+                      <span className="text-sm font-medium text-[var(--sx-neutral-600)]">
                         Always
                       </span>
                     ) : (
@@ -982,10 +982,10 @@ function CategoryMatrixSection() {
                       />
                     )}
                   </DataTableTd>
-                  <DataTableTd className="!py-3 text-center text-sm text-[#2D2061]">
+                  <DataTableTd className="!py-3 text-center text-sm text-[var(--sx-neutral-900)]">
                     {category.documentCount}
                   </DataTableTd>
-                  <DataTableTd className="!py-3 text-sm text-[#6B6B80]">
+                  <DataTableTd className="!py-3 text-sm text-[var(--sx-neutral-600)]">
                     {category.lastUpdated}
                   </DataTableTd>
                   <DataTableTd className="!py-3 pr-4 text-right">
@@ -1007,7 +1007,7 @@ function CategoryMatrixSection() {
           </DataTableBody>
         </DataTable>
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-[#EEEDF3] bg-white px-4 py-3.5">
+        <div className="flex flex-wrap items-center gap-3 border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3.5">
           <input
             type="text"
             value={newName}
@@ -1020,12 +1020,12 @@ function CategoryMatrixSection() {
             }}
             placeholder="New category name, e.g. Medical"
             aria-label="New category name"
-            className="h-10 min-w-0 flex-1 rounded-lg border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none placeholder:text-[#A0A0B2] focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+            className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-400)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
           />
           <Button
             type="button"
             onClick={handleAddCategory}
-            className="!h-10 !rounded-md !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             Add category
@@ -1061,7 +1061,7 @@ function OrderButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F5F4FA] hover:text-[#2D2061] disabled:cursor-default disabled:text-[#D5D2E2] disabled:hover:bg-transparent"
+      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)] disabled:cursor-default disabled:text-[var(--sx-neutral-300)] disabled:hover:bg-transparent"
     >
       {children}
     </button>
@@ -1090,9 +1090,9 @@ function IconButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F5F4FA] hover:text-[#2D2061]',
+        'inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]',
         disabled &&
-          'cursor-default text-[#D5D2E2] hover:bg-transparent hover:text-[#D5D2E2]',
+          'cursor-default text-[var(--sx-neutral-300)] hover:bg-transparent hover:text-[var(--sx-neutral-300)]',
       )}
     >
       {children}

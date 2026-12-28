@@ -106,12 +106,12 @@ const BADGE_OPTIONS: Array<{ value: BadgeColor; label: string }> = [
 ]
 
 const BADGE_TAG_CLASS: Record<BadgeColor, string> = {
-  blue: 'bg-[#E8F1FE] text-[#2F6FD6]',
-  amber: 'bg-[#FEF3C7] text-[#B45309]',
-  red: 'bg-[#FEE2E2] text-[#B91C1C]',
-  purple: 'bg-[#EDE9FE] text-[#6D28D9]',
-  green: 'bg-[#DCFCE7] text-[#15803D]',
-  grey: 'bg-[#F0EFF4] text-[#6B6B80]',
+  blue: 'bg-[var(--sx-info-50)] text-[var(--sx-info-500)]',
+  amber: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-600)]',
+  red: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
+  purple: 'bg-[var(--sx-primary-50)] text-[var(--sx-primary-600)]',
+  green: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
+  grey: 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-600)]',
 }
 
 const INITIAL_STATUSES: SystemStatus[] = [
@@ -209,10 +209,10 @@ const INITIAL_STAGES: CustomStage[] = [
 ]
 
 const TH =
-  'bg-[#F7F7FA] !pt-3 !pb-3 !text-[10px] !font-bold uppercase tracking-[0.04em] !text-[#1A1A2E]'
+  'bg-[var(--sx-neutral-50)] !pt-3 !pb-3 !text-[10px] !font-bold uppercase tracking-[0.04em] !text-[var(--sx-neutral-900)]'
 
 const INPUT =
-  'h-9 w-full rounded-[8px] border border-[#D5D2E2] bg-white px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10'
+  'h-9 w-full rounded-[8px] border border-[var(--sx-neutral-300)] bg-white px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10'
 
 function isOfferTab(id: SettingsSectionId): id is OfferTab {
   return OFFER_TABS.some((tab) => tab.value === id)
@@ -293,7 +293,7 @@ function OfferSectionContent({ section }: { section: OfferTab }) {
 function InfoTip({ content }: { content: string }) {
   return (
     <Tooltip content={content}>
-      <span className="inline-flex text-[#8B8B9E] hover:text-[#2D2061]">
+      <span className="inline-flex text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]">
         <CircleHelp className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
         <span className="sr-only">{content}</span>
       </span>
@@ -305,7 +305,7 @@ function ChangesBanner() {
   return (
     <div
       role="status"
-      className="flex items-start gap-2.5 rounded-[8px] border border-[#C9D8F5] bg-[#EAF1FE] px-4 py-3 text-xs leading-relaxed text-[#2F5AA8]"
+      className="flex items-start gap-2.5 rounded-[8px] border border-[var(--sx-info-200)] bg-[var(--sx-info-50)] px-4 py-3 text-xs leading-relaxed text-[var(--sx-info-600)]"
     >
       <CircleHelp
         className="mt-0.5 size-3.5 shrink-0"
@@ -344,7 +344,7 @@ function SectionSaveButton({
       type="button"
       onClick={onClick}
       className={cn(
-        '!h-9 !rounded-[8px] !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52]',
+        '!h-9 !rounded-[8px] !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]',
         className,
       )}
     >
@@ -584,13 +584,13 @@ function TemplatesEmailsTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-3xl">
-            <h3 className="text-sm font-bold text-[#2D2061]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
               Offer letter templates
             </h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Auto-selected by department, employment type and legal entity; the
               default applies when nothing more specific matches.
             </p>
@@ -599,16 +599,16 @@ function TemplatesEmailsTab() {
             type="button"
             variant="outline"
             onClick={() => setNewTemplateOpen(true)}
-            className="!h-9 !rounded-[8px] !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             New template
           </Button>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[56rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'pl-4')}>Template</DataTableTh>
               <DataTableTh className={cn(TH, 'w-36')}>Scope</DataTableTh>
               <DataTableTh className={cn(TH, 'w-24 text-center')}>
@@ -636,14 +636,14 @@ function TemplatesEmailsTab() {
         </div>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 min-w-0 max-w-3xl">
-          <h3 className="text-sm font-bold text-[#2D2061]">Offer e-mails</h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Offer e-mails</h3>
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Choose which e-mails the candidate receives. Edit their wording in{' '}
             <Link
               to={getSettingsSectionPath('templates')}
-              className="font-semibold text-[#2F5AA8] hover:underline"
+              className="font-semibold text-[var(--sx-info-600)] hover:underline"
             >
               Settings → Messaging → Email Templates
             </Link>
@@ -652,7 +652,7 @@ function TemplatesEmailsTab() {
               to={getSettingsSectionPath(
                 'offer-management-team-notifications',
               )}
-              className="font-semibold text-[#2F5AA8] hover:underline"
+              className="font-semibold text-[var(--sx-info-600)] hover:underline"
             >
               Team notifications
             </Link>
@@ -660,9 +660,9 @@ function TemplatesEmailsTab() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[52rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'pl-4')}>E-mail</DataTableTh>
               <DataTableTh className={TH}>Subject</DataTableTh>
               <DataTableTh className={cn(TH, 'w-28 pr-4 text-center')}>
@@ -711,35 +711,35 @@ function LetterTemplateRow({
   onMakeDefault: () => void
 }) {
   return (
-    <DataTableRow className="border-b border-[#EEEDF3]">
+    <DataTableRow className="border-b border-[var(--sx-neutral-100)]">
       <DataTableTd className="!py-3.5 pl-4 !whitespace-normal">
-        <span className="inline-flex rounded-md bg-[#EDE9FE] px-2 py-0.5 text-[10px] font-bold tracking-[0.04em] text-[#6D28D9] uppercase">
+        <span className="inline-flex rounded-md bg-[var(--sx-primary-50)] px-2 py-0.5 text-[10px] font-bold tracking-[0.04em] text-[var(--sx-primary-600)] uppercase">
           {template.tag}
         </span>
-        <p className="mt-1 text-sm font-semibold text-[#2D2061]">
+        <p className="mt-1 text-sm font-semibold text-[var(--sx-neutral-900)]">
           {template.name}
         </p>
       </DataTableTd>
-      <DataTableTd className="!py-3.5 text-sm text-[#6B6B80]">
+      <DataTableTd className="!py-3.5 text-sm text-[var(--sx-neutral-600)]">
         {template.scope}
       </DataTableTd>
-      <DataTableTd className="!py-3.5 text-center text-sm text-[#2D2061]">
+      <DataTableTd className="!py-3.5 text-center text-sm text-[var(--sx-neutral-900)]">
         {template.blocks}
       </DataTableTd>
-      <DataTableTd className="!py-3.5 text-center text-sm text-[#2D2061]">
+      <DataTableTd className="!py-3.5 text-center text-sm text-[var(--sx-neutral-900)]">
         {template.used}
       </DataTableTd>
       <DataTableTd className="!py-3.5">
         {template.isDefault ? (
-          <span className="inline-flex rounded-full bg-[#E8E4F8] px-2.5 py-1 text-[11px] font-semibold text-[#4C3A8A]">
+          <span className="inline-flex rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-primary-600)]">
             Default
           </span>
         ) : (
-          <span className="text-sm font-medium text-[#15803D]">On</span>
+          <span className="text-sm font-medium text-[var(--sx-success-600)]">On</span>
         )}
       </DataTableTd>
       <DataTableTd className="!py-3.5 pr-4 text-right">
-        <div className="inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-xs font-semibold text-[#2D2061]">
+        <div className="inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-xs font-semibold text-[var(--sx-neutral-900)]">
           <button
             type="button"
             className="hover:underline"
@@ -749,7 +749,7 @@ function LetterTemplateRow({
           </button>
           {!template.isDefault ? (
             <>
-              <span className="text-[#C8C5D6]" aria-hidden="true">
+              <span className="text-[var(--sx-neutral-300)]" aria-hidden="true">
                 ·
               </span>
               <button
@@ -775,14 +775,14 @@ function OfferEmailRow({
   onSendChange: (send: boolean) => void
 }) {
   return (
-    <DataTableRow className="border-b border-[#EEEDF3]">
+    <DataTableRow className="border-b border-[var(--sx-neutral-100)]">
       <DataTableTd className="!py-3.5 pl-4 !whitespace-normal">
-        <p className="text-sm font-semibold text-[#2D2061]">{email.title}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+        <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{email.title}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           {email.description}
         </p>
       </DataTableTd>
-      <DataTableTd className="!py-3.5 !whitespace-normal text-sm text-[#6B6B80]">
+      <DataTableTd className="!py-3.5 !whitespace-normal text-sm text-[var(--sx-neutral-600)]">
         {email.subject}
       </DataTableTd>
       <DataTableTd className="!py-3.5 pr-4 text-center">
@@ -835,21 +835,21 @@ function NewTemplatePanel({
       onClose={onClose}
       title="New template"
       widthClassName="w-full max-w-[30rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-[8px] !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Create template
           </Button>
@@ -1091,18 +1091,18 @@ function TeamNotificationsTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 max-w-3xl">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Team notifications
           </h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Choose who in your company is told about each offer event, and
             whether by e-mail as well as the in-app bell. Candidate e-mails are
             under{' '}
             <Link
               to={getSettingsSectionPath('offer-management-templates-emails')}
-              className="font-semibold text-[#2F5AA8] hover:underline"
+              className="font-semibold text-[var(--sx-info-600)] hover:underline"
             >
               Templates & emails
             </Link>
@@ -1111,8 +1111,8 @@ function TeamNotificationsTab() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
-          <ul className="divide-y divide-[#EEEDF3]">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
+          <ul className="divide-y divide-[var(--sx-neutral-100)]">
             {events.map((event) => {
               const availablePeople = TEAM_PEOPLE_OPTIONS.filter(
                 (person) => !event.people.includes(person.value),
@@ -1123,17 +1123,17 @@ function TeamNotificationsTab() {
                   className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)]"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#2D2061]">
+                    <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                       {event.title}
                     </p>
                     {event.description ? (
-                      <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+                      <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
                         {event.description}
                       </p>
                     ) : null}
-                    <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#6B6B80]">
+                    <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[var(--sx-neutral-600)]">
                       <span>Bell</span>
-                      <span className="text-[#C8C5D6]" aria-hidden="true">
+                      <span className="text-[var(--sx-neutral-300)]" aria-hidden="true">
                         +
                       </span>
                       <Switch
@@ -1159,13 +1159,13 @@ function TeamNotificationsTab() {
                           onChange={() =>
                             toggleAudience(event.id, option.key)
                           }
-                          className="!gap-0 [&_span]:text-xs [&_span]:text-[#2D2061]"
+                          className="!gap-0 [&_span]:text-xs [&_span]:text-[var(--sx-neutral-900)]"
                         />
                       ))}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <span className="text-xs font-semibold text-[#6B6B80]">
+                      <span className="text-xs font-semibold text-[var(--sx-neutral-600)]">
                         Roles:
                       </span>
                       {TEAM_ROLE_OPTIONS.map((option) => (
@@ -1175,13 +1175,13 @@ function TeamNotificationsTab() {
                           label={option.label}
                           checked={event.roles[option.key]}
                           onChange={() => toggleRole(event.id, option.key)}
-                          className="!gap-0 [&_span]:text-xs [&_span]:text-[#2D2061]"
+                          className="!gap-0 [&_span]:text-xs [&_span]:text-[var(--sx-neutral-900)]"
                         />
                       ))}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-[#6B6B80]">
+                      <span className="text-xs font-semibold text-[var(--sx-neutral-600)]">
                         People:
                       </span>
                       <div className="min-w-[12rem] flex-1 sm:max-w-xs">
@@ -1207,7 +1207,7 @@ function TeamNotificationsTab() {
                             return (
                               <span
                                 key={personId}
-                                className="inline-flex items-center gap-1 rounded-full bg-[#EDE9FE] px-2 py-0.5 text-[11px] font-semibold text-[#4C3A8A]"
+                                className="inline-flex items-center gap-1 rounded-full bg-[var(--sx-primary-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-primary-600)]"
                               >
                                 {person?.label ?? personId}
                                 <button
@@ -1423,8 +1423,8 @@ function createEmptyEntity(overrides: Partial<LegalEntity> = {}): LegalEntity {
     website: '',
     currency: 'USD',
     logoName: '',
-    primaryColour: '#25225E',
-    accentColour: '#5B55C9',
+    primaryColour: '#2e2e2e',
+    accentColour: '#a83019',
     font: 'Inter',
     headerStyle: 'logo-left-ref-right',
     footerDisclaimer: DEFAULT_FOOTER,
@@ -1510,12 +1510,12 @@ function ColourField({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-[#2D2061]">
+      <label htmlFor={id} className="text-xs font-medium text-[var(--sx-neutral-900)]">
         {label}
       </label>
       <div className="flex items-center gap-2">
         <span
-          className="size-9 shrink-0 overflow-hidden rounded-[8px] border border-[#D5D2E2]"
+          className="size-9 shrink-0 overflow-hidden rounded-[8px] border border-[var(--sx-neutral-300)]"
           style={{ backgroundColor: value }}
         >
           <input
@@ -1549,7 +1549,7 @@ function LetterheadPreview({
   previewDate: string
 }) {
   return (
-    <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white shadow-sm">
+    <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white shadow-sm">
       <div
         className={cn(
           'flex gap-3 p-4 text-white',
@@ -1584,9 +1584,9 @@ function LetterheadPreview({
         </div>
       </div>
       <div className="space-y-3 p-4" style={{ fontFamily: entity.font }}>
-        <p className="text-sm font-bold text-[#2D2061]">Offer of Employment</p>
+        <p className="text-sm font-bold text-[var(--sx-neutral-900)]">Offer of Employment</p>
         <div
-          className="rounded-[8px] px-3 py-2 text-xs leading-relaxed text-[#2D2061]"
+          className="rounded-[8px] px-3 py-2 text-xs leading-relaxed text-[var(--sx-neutral-900)]"
           style={{
             backgroundColor: `${entity.accentColour}22`,
             borderLeft: `3px solid ${entity.accentColour}`,
@@ -1594,7 +1594,7 @@ function LetterheadPreview({
         >
           Policy notes use the accent colour.
         </div>
-        <p className="text-[11px] leading-relaxed text-[#8B8B9E]">
+        <p className="text-[11px] leading-relaxed text-[var(--sx-neutral-500)]">
           {entity.footerDisclaimer || 'Footer disclaimer appears here.'}
         </p>
       </div>
@@ -1841,7 +1841,7 @@ function EntitiesCompensationTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {entities.map((entity) => (
             <button
@@ -1851,8 +1851,8 @@ function EntitiesCompensationTab() {
               className={cn(
                 'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors',
                 entity.id === activeEntity.id
-                  ? 'border-[#2D2061] bg-[#2D2061] text-white'
-                  : 'border-[#D5D2E2] bg-white text-[#2D2061] hover:bg-[#F7F6FA]',
+                  ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
+                  : 'border-[var(--sx-neutral-300)] bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
               )}
             >
               {entity.isDefault ? (
@@ -1869,7 +1869,7 @@ function EntitiesCompensationTab() {
             type="button"
             variant="outline"
             onClick={() => setAddEntityOpen(true)}
-            className="!h-9 !rounded-full !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="!h-9 !rounded-full !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             Add legal entity
@@ -1878,21 +1878,21 @@ function EntitiesCompensationTab() {
 
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold text-[#2D2061]">
+            <h3 className="text-base font-bold text-[var(--sx-neutral-900)]">
               {activeEntity.brandName || 'Untitled entity'}
             </h3>
-            <p className="mt-0.5 text-xs text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
               {activeEntity.offerCount} offers use this entity.
             </p>
           </div>
           {activeEntity.isDefault ? (
-            <span className="inline-flex rounded-full bg-[#E8E4F8] px-2.5 py-1 text-[11px] font-semibold text-[#4C3A8A]">
+            <span className="inline-flex rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-primary-600)]">
               Default entity
             </span>
           ) : (
             <button
               type="button"
-              className="text-xs font-semibold text-[#2D2061] hover:underline"
+              className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
               onClick={() => makeDefaultEntity(activeEntity)}
             >
               Make default
@@ -1969,12 +1969,12 @@ function EntitiesCompensationTab() {
         </div>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Brand & letterhead
           </h3>
-          <p className="mt-0.5 text-xs text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
             The preview updates as you type.
           </p>
         </div>
@@ -1982,7 +1982,7 @@ function EntitiesCompensationTab() {
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="space-y-4">
             <div>
-              <p className="mb-1.5 text-xs font-medium text-[#2D2061]">
+              <p className="mb-1.5 text-xs font-medium text-[var(--sx-neutral-900)]">
                 Brand logo
               </p>
               <input
@@ -1998,12 +1998,12 @@ function EntitiesCompensationTab() {
               <button
                 type="button"
                 onClick={() => logoInputRef.current?.click()}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-dashed border-[#C8C5D6] bg-white px-4 text-sm font-semibold text-[#2D2061] transition-colors hover:border-[#2D2061] hover:bg-[#F7F6FA]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-[8px] border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
               >
                 <Upload className="size-4" strokeWidth={1.75} aria-hidden="true" />
                 Upload logo
               </button>
-              <p className="mt-1.5 text-[11px] text-[#8B8B9E]">
+              <p className="mt-1.5 text-[11px] text-[var(--sx-neutral-500)]">
                 {activeEntity.logoName
                   ? activeEntity.logoName
                   : 'PNG, JPG or SVG, up to 2 MB.'}
@@ -2068,12 +2068,12 @@ function EntitiesCompensationTab() {
         </div>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Reference numbering
           </h3>
-          <p className="mt-0.5 text-xs text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
             Generated when an offer is created and never changes, even if you
             revise the offer later.
           </p>
@@ -2126,12 +2126,12 @@ function EntitiesCompensationTab() {
           />
         </div>
 
-        <p className="mt-3 text-xs text-[#6B6B80]">
+        <p className="mt-3 text-xs text-[var(--sx-neutral-600)]">
           Format:{' '}
-          <span className="font-semibold text-[#2D2061]">{currentRef}</span>
+          <span className="font-semibold text-[var(--sx-neutral-900)]">{currentRef}</span>
           {' · '}
           next number:{' '}
-          <span className="font-semibold text-[#2D2061]">{nextRef}</span>
+          <span className="font-semibold text-[var(--sx-neutral-900)]">{nextRef}</span>
         </p>
 
         <SectionSaveFooter>
@@ -2144,20 +2144,20 @@ function EntitiesCompensationTab() {
         </SectionSaveFooter>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Compensation components
           </h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             These become the fields of wizard step 2 and the rows of the
             compensation table on the offer letter.
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[64rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'w-20 pl-4')}>Order</DataTableTh>
               <DataTableTh className={TH}>Component</DataTableTh>
               <DataTableTh className={TH}>Token</DataTableTh>
@@ -2174,7 +2174,7 @@ function EntitiesCompensationTab() {
               {components.map((component, index) => (
                 <DataTableRow
                   key={component.id}
-                  className="border-b border-[#EEEDF3]"
+                  className="border-b border-[var(--sx-neutral-100)]"
                 >
                   <DataTableTd className="!py-3 pl-4">
                     <div className="inline-flex items-center gap-0.5">
@@ -2183,7 +2183,7 @@ function EntitiesCompensationTab() {
                         aria-label={`Move ${component.name} up`}
                         disabled={index === 0}
                         onClick={() => moveComponent(component.id, -1)}
-                        className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F5F4FA] hover:text-[#2D2061] disabled:cursor-default disabled:text-[#D5D2E2] disabled:hover:bg-transparent"
+                        className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)] disabled:cursor-default disabled:text-[var(--sx-neutral-300)] disabled:hover:bg-transparent"
                       >
                         <ArrowUp className="size-3.5" strokeWidth={2} />
                       </button>
@@ -2192,28 +2192,28 @@ function EntitiesCompensationTab() {
                         aria-label={`Move ${component.name} down`}
                         disabled={index === components.length - 1}
                         onClick={() => moveComponent(component.id, 1)}
-                        className="inline-flex size-7 items-center justify-center rounded-md text-[#6B6B80] hover:bg-[#F5F4FA] hover:text-[#2D2061] disabled:cursor-default disabled:text-[#D5D2E2] disabled:hover:bg-transparent"
+                        className="inline-flex size-7 items-center justify-center rounded-md text-[var(--sx-neutral-600)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)] disabled:cursor-default disabled:text-[var(--sx-neutral-300)] disabled:hover:bg-transparent"
                       >
                         <ArrowDown className="size-3.5" strokeWidth={2} />
                       </button>
                     </div>
                   </DataTableTd>
-                  <DataTableTd className="!py-3 text-sm font-semibold text-[#2D2061]">
+                  <DataTableTd className="!py-3 text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {component.name}
                   </DataTableTd>
-                  <DataTableTd className="!py-3 font-mono text-xs text-[#6B6B80]">
+                  <DataTableTd className="!py-3 font-mono text-xs text-[var(--sx-neutral-600)]">
                     {toCompToken(component.name)}
                   </DataTableTd>
-                  <DataTableTd className="!py-3 text-sm text-[#6B6B80]">
+                  <DataTableTd className="!py-3 text-sm text-[var(--sx-neutral-600)]">
                     {component.type}
                   </DataTableTd>
-                  <DataTableTd className="!py-3 text-sm text-[#6B6B80]">
+                  <DataTableTd className="!py-3 text-sm text-[var(--sx-neutral-600)]">
                     {component.frequency}
                   </DataTableTd>
-                  <DataTableTd className="!py-3 text-sm text-[#6B6B80]">
+                  <DataTableTd className="!py-3 text-sm text-[var(--sx-neutral-600)]">
                     {component.mandatory ? 'Yes' : 'No'}
                   </DataTableTd>
-                  <DataTableTd className="!py-3 text-sm text-[#6B6B80]">
+                  <DataTableTd className="!py-3 text-sm text-[var(--sx-neutral-600)]">
                     {component.inTotal ? 'Yes' : 'No'}
                   </DataTableTd>
                   <DataTableTd className="!py-3">
@@ -2230,7 +2230,7 @@ function EntitiesCompensationTab() {
                     <div className="inline-flex items-center gap-1">
                       <button
                         type="button"
-                        className="text-xs font-semibold text-[#2D2061] hover:underline"
+                        className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
                         onClick={() => setEditingComponent(component)}
                       >
                         Edit
@@ -2238,7 +2238,7 @@ function EntitiesCompensationTab() {
                       <button
                         type="button"
                         aria-label={`Delete ${component.name}`}
-                        className="inline-flex size-8 items-center justify-center rounded-md text-[#8B8B9E] hover:bg-[#FDF2F2] hover:text-[#E53935]"
+                        className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                         onClick={() => setPendingDeleteComponent(component)}
                       >
                         <Trash2 className="size-3.5" strokeWidth={1.75} />
@@ -2250,7 +2250,7 @@ function EntitiesCompensationTab() {
             </DataTableBody>
           </DataTable>
 
-          <div className="flex flex-wrap items-end gap-3 border-t border-[#EEEDF3] bg-[#FAFAFC] p-3.5">
+          <div className="flex flex-wrap items-end gap-3 border-t border-[var(--sx-neutral-100)] bg-white p-3.5">
             <div className="min-w-[12rem] flex-1">
               <Input
                 placeholder="New component, e.g. Housing"
@@ -2318,7 +2318,7 @@ function EntitiesCompensationTab() {
             <Button
               type="button"
               onClick={handleAddComponent}
-              className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-3.5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-3.5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
               Add
@@ -2327,12 +2327,12 @@ function EntitiesCompensationTab() {
         </div>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Authorised signatories
           </h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             The signature image and seal are applied automatically when an offer
             is sent. If none is uploaded, the signatory name is printed in
             script.
@@ -2343,13 +2343,13 @@ function EntitiesCompensationTab() {
           {signatories.map((signatory) => (
             <div
               key={signatory.id}
-              className="rounded-[8px] border border-[#E4E1EE] bg-white p-4"
+              className="rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-4"
             >
               <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-semibold text-[#2D2061]">
+                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                     {signatory.name}
-                    <span className="font-normal text-[#6B6B80]">
+                    <span className="font-normal text-[var(--sx-neutral-600)]">
                       {' '}
                       — {signatory.title}
                     </span>
@@ -2357,13 +2357,13 @@ function EntitiesCompensationTab() {
                 </div>
                 <div className="flex items-center gap-2">
                   {signatory.isDefault ? (
-                    <span className="inline-flex rounded-full bg-[#E8E4F8] px-2.5 py-1 text-[11px] font-semibold text-[#4C3A8A]">
+                    <span className="inline-flex rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-primary-600)]">
                       Default
                     </span>
                   ) : (
                     <button
                       type="button"
-                      className="text-xs font-semibold text-[#2D2061] hover:underline"
+                      className="text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
                       onClick={() => makeDefaultSignatory(signatory.id)}
                     >
                       Make default
@@ -2372,7 +2372,7 @@ function EntitiesCompensationTab() {
                   <button
                     type="button"
                     aria-label={`Delete ${signatory.name}`}
-                    className="inline-flex size-8 items-center justify-center rounded-md text-[#8B8B9E] hover:bg-[#FDF2F2] hover:text-[#E53935]"
+                    className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-500)] hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                     onClick={() => setPendingDeleteSignatory(signatory)}
                   >
                     <Trash2 className="size-3.5" strokeWidth={1.75} />
@@ -2402,7 +2402,7 @@ function EntitiesCompensationTab() {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-end gap-3 rounded-[8px] border border-[#E4E1EE] bg-white p-3.5">
+        <div className="mt-4 flex flex-wrap items-end gap-3 rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-3.5">
           <div className="min-w-[12rem] flex-1">
             <Input
               label="Signatory name"
@@ -2432,7 +2432,7 @@ function EntitiesCompensationTab() {
           <Button
             type="button"
             onClick={handleAddSignatory}
-            className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-3.5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-3.5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             Add
@@ -2445,21 +2445,21 @@ function EntitiesCompensationTab() {
         onClose={closeAddEntityPanel}
         title="Add legal entity"
         widthClassName="w-full max-w-[28rem]"
-        footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+        footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
         footer={
           <>
             <Button
               type="button"
               variant="outline"
               onClick={closeAddEntityPanel}
-              className="!h-10 !rounded-[8px] !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+              className="!h-10 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
             >
               Cancel
             </Button>
             <Button
               type="button"
               onClick={handleAddEntity}
-              className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Create entity
             </Button>
@@ -2484,14 +2484,14 @@ function EntitiesCompensationTab() {
         onClose={() => setEditingComponent(null)}
         title="Edit component"
         widthClassName="w-full max-w-[28rem]"
-        footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+        footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
         footer={
           <>
             <Button
               type="button"
               variant="outline"
               onClick={() => setEditingComponent(null)}
-              className="!h-10 !rounded-[8px] !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+              className="!h-10 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
             >
               Cancel
             </Button>
@@ -2500,7 +2500,7 @@ function EntitiesCompensationTab() {
               onClick={() => {
                 if (editingComponent) handleSaveComponent(editingComponent)
               }}
-              className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+              className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
             >
               Save
             </Button>
@@ -2555,9 +2555,9 @@ function EntitiesCompensationTab() {
                 patchEditingComponent({ inTotal: event.target.checked })
               }
             />
-            <p className="text-xs text-[#8B8B9E]">
+            <p className="text-xs text-[var(--sx-neutral-500)]">
               Token:{' '}
-              <span className="font-mono text-[#2D2061]">
+              <span className="font-mono text-[var(--sx-neutral-900)]">
                 {toCompToken(editingComponent.name)}
               </span>
             </p>
@@ -2607,9 +2607,9 @@ function SignatoryUploadField({
   }
 
   return (
-    <div className="rounded-[8px] border border-[#EEEDF3] bg-[#FAFAFC] p-3">
-      <p className="text-xs font-semibold text-[#2D2061]">{label}</p>
-      <p className="mt-1 text-xs text-[#8B8B9E]">{fileName || emptyLabel}</p>
+    <div className="rounded-[8px] border border-[var(--sx-neutral-100)] bg-white p-3">
+      <p className="text-xs font-semibold text-[var(--sx-neutral-900)]">{label}</p>
+      <p className="mt-1 text-xs text-[var(--sx-neutral-500)]">{fileName || emptyLabel}</p>
       <input
         ref={inputRef}
         type="file"
@@ -2621,7 +2621,7 @@ function SignatoryUploadField({
         type="button"
         variant="outline"
         onClick={() => inputRef.current?.click()}
-        className="mt-2 !h-8 !rounded-[8px] !border-[#D5D2E2] !px-3 !text-xs !text-[#2D2061] hover:!bg-white"
+        className="mt-2 !h-8 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3 !text-xs !text-[var(--sx-neutral-900)] hover:!bg-white"
       >
         Upload
       </Button>
@@ -2655,10 +2655,10 @@ function LifecycleSettingRow({
   children: ReactNode
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-[#E4E1EE] py-3.5 last:border-b-0 last:pb-0 first:pt-0">
+    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-[var(--sx-neutral-200)] py-3.5 last:border-b-0 last:pb-0 first:pt-0">
       <div className="min-w-0 max-w-xl flex-1">
-        <p className="text-sm font-semibold text-[#2D2061]">{label}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+        <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{label}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           {description}
         </p>
       </div>
@@ -2729,8 +2729,8 @@ function LifecycleSigningTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
-        <h3 className="text-sm font-bold text-[#2D2061]">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
           Expiry, reminders & revisions
         </h3>
 
@@ -2825,12 +2825,12 @@ function LifecycleSigningTab() {
         </SectionSaveFooter>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="min-w-0 max-w-2xl">
-          <h3 className="text-sm font-bold text-[#2D2061]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
             Post-acceptance approvals
           </h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             When on, the action goes through the matching approval rule before
             it takes effect.
           </p>
@@ -2869,8 +2869,8 @@ function LifecycleSigningTab() {
         </SectionSaveFooter>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
-        <h3 className="text-sm font-bold text-[#2D2061]">Candidate signing</h3>
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Candidate signing</h3>
 
         <div className="mt-2">
           <LifecycleSettingRow
@@ -2911,11 +2911,11 @@ function LifecycleSigningTab() {
         </SectionSaveFooter>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
-        <h3 className="text-sm font-bold text-[#2D2061]">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
           Electronic signature provider
         </h3>
-        <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[#8B8B9E]">
+        <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           Without a provider, the built-in signer captures a drawn or typed
           signature with a full audit record. Configure your own DocuSign
           account for signatures backed by DocuSign&apos;s certificate of
@@ -2923,7 +2923,7 @@ function LifecycleSigningTab() {
         </p>
 
         <div
-          className="mt-4 inline-flex rounded-[8px] border border-[#E4E1EE] bg-white p-1"
+          className="mt-4 inline-flex rounded-[8px] border border-[var(--sx-neutral-200)] bg-white p-1"
           role="radiogroup"
           aria-label="Electronic signature provider"
         >
@@ -2935,8 +2935,8 @@ function LifecycleSigningTab() {
             className={cn(
               'rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors',
               signatureProvider === 'built-in'
-                ? 'bg-[#F0EFF5] text-[#2D2061]'
-                : 'text-[#6B6B80] hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]'
+                : 'text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
             )}
           >
             Built-in signer
@@ -2949,8 +2949,8 @@ function LifecycleSigningTab() {
             className={cn(
               'rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors',
               signatureProvider === 'docusign'
-                ? 'bg-[#F0EFF5] text-[#2D2061]'
-                : 'text-[#6B6B80] hover:text-[#2D2061]',
+                ? 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]'
+                : 'text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
             )}
           >
             DocuSign
@@ -2958,7 +2958,7 @@ function LifecycleSigningTab() {
         </div>
 
         {signatureProvider === 'docusign' ? (
-          <p className="mt-3 text-xs leading-relaxed text-[#8B8B9E]">
+          <p className="mt-3 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Connect DocuSign under integrations to activate certificate-backed
             signing. Until then, offers continue to use the built-in signer
             after save.
@@ -3068,13 +3068,13 @@ function AuditLogTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-2xl">
-            <h3 className="text-sm font-bold text-[#2D2061]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
               Settings changes
             </h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Every Offer Settings change, with who made it and when. The latest
               60 entries.
             </p>
@@ -3089,9 +3089,9 @@ function AuditLogTab() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[40rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'w-44 pl-4')}>When</DataTableTh>
               <DataTableTh className={cn(TH, 'w-44')}>Who</DataTableTh>
               <DataTableTh className={cn(TH, 'pr-4')}>Change</DataTableTh>
@@ -3105,15 +3105,15 @@ function AuditLogTab() {
                 filtered.map((entry) => (
                   <DataTableRow
                     key={entry.id}
-                    className="border-b border-[#EEEDF3]"
+                    className="border-b border-[var(--sx-neutral-100)]"
                   >
-                    <DataTableTd className="!py-3.5 pl-4 text-sm text-[#6B6B80]">
+                    <DataTableTd className="!py-3.5 pl-4 text-sm text-[var(--sx-neutral-600)]">
                       {entry.when}
                     </DataTableTd>
-                    <DataTableTd className="!py-3.5 text-sm font-medium text-[#2D2061]">
+                    <DataTableTd className="!py-3.5 text-sm font-medium text-[var(--sx-neutral-900)]">
                       {entry.who}
                     </DataTableTd>
-                    <DataTableTd className="!py-3.5 pr-4 !whitespace-normal text-sm text-[#2D2061]">
+                    <DataTableTd className="!py-3.5 pr-4 !whitespace-normal text-sm text-[var(--sx-neutral-900)]">
                       <button
                         type="button"
                         className="text-left hover:underline"
@@ -3133,7 +3133,7 @@ function AuditLogTab() {
           </DataTable>
         </div>
 
-        <p className="mt-3 text-xs text-[#8B8B9E]">
+        <p className="mt-3 text-xs text-[var(--sx-neutral-500)]">
           {`Showing ${filtered.length} of ${entries.length} ${
             entries.length === 1 ? 'entry' : 'entries'
           }${query.trim() ? ' matching your search' : ''}.`}
@@ -3240,11 +3240,11 @@ function ApprovalRulesTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-3xl">
-            <h3 className="text-sm font-bold text-[#2D2061]">Use approvals</h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Use approvals</h3>
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               When off, or when no rule matches, submitting an offer approves it
               straight away and the main action becomes &apos;Send Offer&apos;.
             </p>
@@ -3260,14 +3260,14 @@ function ApprovalRulesTab() {
 
       <div
         className={cn(
-          'rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6',
+          'rounded-[8px] bg-white p-5 sm:p-6 border border-line',
           !useApprovals && 'opacity-60',
         )}
       >
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-3xl">
-            <h3 className="text-sm font-bold text-[#2D2061]">Approval rules</h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Approval rules</h3>
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               The most specific matching rule applies (most satisfied
               conditions); ties go to the most recently updated. &apos;All
               offers&apos; is the fallback.
@@ -3278,33 +3278,33 @@ function ApprovalRulesTab() {
             variant="outline"
             disabled={!useApprovals}
             onClick={() => setEditing('new')}
-            className="!h-9 !rounded-[8px] !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-white disabled:!opacity-50"
+            className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white disabled:!opacity-50"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             Add rule
           </Button>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           {rules.length === 0 ? (
-            <p className="px-4 py-8 text-sm text-[#8B8B9E]">
+            <p className="px-4 py-8 text-sm text-[var(--sx-neutral-500)]">
               No rules yet — every submitted offer is approved automatically.
             </p>
           ) : (
-            <ul className="divide-y divide-[#EEEDF3]">
+            <ul className="divide-y divide-[var(--sx-neutral-100)]">
               {rules.map((rule) => (
                 <li
                   key={rule.id}
                   className="flex flex-wrap items-start gap-3 px-4 py-3.5"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#2D2061]">
+                    <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                       {rule.name}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#8B8B9E]">
+                    <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
                       {rule.conditionSummary} · Approvers: {rule.approvers}
                     </p>
-                    <p className="mt-1 text-[11px] text-[#A0A0B2]">
+                    <p className="mt-1 text-[11px] text-[var(--sx-neutral-400)]">
                       Updated {rule.updatedAt}
                     </p>
                   </div>
@@ -3393,21 +3393,21 @@ function ApprovalRuleFormPanel({
       onClose={onClose}
       title={rule ? 'Edit Rule' : 'Add Rule'}
       widthClassName="w-full max-w-[30rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-[8px] !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             {rule ? 'Save' : 'Add rule'}
           </Button>
@@ -3428,7 +3428,7 @@ function ApprovalRuleFormPanel({
         />
 
         <div>
-          <p className="mb-2 text-xs font-medium text-[#2D2061]">Applies to</p>
+          <p className="mb-2 text-xs font-medium text-[var(--sx-neutral-900)]">Applies to</p>
           <div
             className="flex flex-col gap-2"
             role="radiogroup"
@@ -3753,10 +3753,10 @@ function ReasonGroupSection({
   }
 
   return (
-    <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+    <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
       <div className="mb-4">
-        <h3 className="text-sm font-bold text-[#2D2061]">{title}</h3>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#8B8B9E]">
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
+        <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           {description}
         </p>
       </div>
@@ -3780,16 +3780,16 @@ function ReasonGroupSection({
           type="button"
           variant="outline"
           onClick={handleAdd}
-          className="!h-9 !rounded-[8px] !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+          className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
         >
           <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
           Add
         </Button>
       </div>
 
-      <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
         <DataTable minWidthClassName="min-w-[40rem]">
-          <DataTableHead className="!border-[#C9C6D6]">
+          <DataTableHead className="!border-[var(--sx-neutral-300)]">
             <DataTableTh className={cn(TH, 'pl-4')}>Reason</DataTableTh>
             <DataTableTh className={cn(TH, 'w-24 text-center')}>On</DataTableTh>
             <DataTableTh className={cn(TH, 'w-40')}>Needs a comment</DataTableTh>
@@ -3801,11 +3801,11 @@ function ReasonGroupSection({
             {reasons.map((reason) => (
               <DataTableRow
                 key={reason.id}
-                className="border-b border-dashed border-[#EEEDF3]"
+                className="border-b border-dashed border-[var(--sx-neutral-100)]"
               >
                 <DataTableTd className="!py-3 pl-4 !whitespace-normal">
                   {reason.fixed ? (
-                    <span className="text-sm font-semibold text-[#2D2061]">
+                    <span className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                       {reason.label}
                     </span>
                   ) : (
@@ -3853,7 +3853,7 @@ function ReasonGroupSection({
                 </DataTableTd>
                 <DataTableTd className="!py-3 pr-4 text-right">
                   {reason.fixed ? (
-                    <span className="text-xs font-medium text-[#8B8B9E]">
+                    <span className="text-xs font-medium text-[var(--sx-neutral-500)]">
                       Always on
                     </span>
                   ) : (
@@ -4134,18 +4134,18 @@ function PipelineSyncTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-          <p className="max-w-2xl text-sm leading-relaxed text-[#6B6B80]">
+          <p className="max-w-2xl text-sm leading-relaxed text-[var(--sx-neutral-600)]">
             Move the candidate in the job pipeline when an offer changes status,
             and choose which candidates can receive an offer.
           </p>
-          <span className="inline-flex items-center rounded-full bg-[#E6F6EC] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]">
+          <span className="inline-flex items-center rounded-full bg-[var(--sx-success-50)] px-2.5 py-1 text-[11px] font-semibold text-[var(--sx-success-600)]">
             Built-in rules
           </span>
         </div>
 
-        <ul className="mb-5 space-y-2 text-xs leading-relaxed text-[#2F5AA8]">
+        <ul className="mb-5 space-y-2 text-xs leading-relaxed text-[var(--sx-info-600)]">
           <li className="flex items-start gap-2">
             <CircleHelp
               className="mt-0.5 size-3.5 shrink-0"
@@ -4173,15 +4173,15 @@ function PipelineSyncTab() {
         </ul>
 
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#2D2061]">Move the candidate</h3>
-          <p className="text-xs font-medium text-[#8B8B9E]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Move the candidate</h3>
+          <p className="text-xs font-medium text-[var(--sx-neutral-500)]">
             {movingCount} of {rules.length} statuses move the candidate.
           </p>
         </div>
 
         <div
           role="note"
-          className="mb-4 flex flex-wrap items-start gap-2 rounded-[8px] border border-[#F5E6B8] bg-[#FFFBEB] px-3.5 py-3 text-xs leading-relaxed text-[#92400E]"
+          className="mb-4 flex flex-wrap items-start gap-2 rounded-[8px] border border-[var(--sx-warning-200)] bg-white px-3.5 py-3 text-xs leading-relaxed text-[var(--sx-warning-700)]"
         >
           <Zap className="mt-0.5 size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
           <p className="min-w-0 flex-1">
@@ -4204,9 +4204,9 @@ function PipelineSyncTab() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[48rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'pl-4')}>
                 When offer status becomes
               </DataTableTh>
@@ -4229,8 +4229,8 @@ function PipelineSyncTab() {
             </DataTableBody>
           </DataTable>
 
-          <div className="border-t border-[#EEEDF3] bg-[#F7F7FA] px-4 py-2.5">
-            <p className="text-[11px] font-bold tracking-[0.06em] text-[#6B6B80] uppercase">
+          <div className="border-t border-[var(--sx-neutral-100)] bg-white px-4 py-2.5">
+            <p className="text-[11px] font-bold tracking-[0.06em] text-[var(--sx-neutral-600)] uppercase">
               Custom stages
             </p>
           </div>
@@ -4255,10 +4255,10 @@ function PipelineSyncTab() {
             onChange={(event) => setNeverMoveBackwards(event.target.checked)}
             label={
               <span>
-                <span className="font-semibold text-[#2D2061]">
+                <span className="font-semibold text-[var(--sx-neutral-900)]">
                   Never move a candidate backwards
                 </span>
-                <span className="mt-0.5 block text-xs font-normal text-[#8B8B9E]">
+                <span className="mt-0.5 block text-xs font-normal text-[var(--sx-neutral-500)]">
                   Skips a move to an earlier stage. Rules set to Previous stage
                   still apply.
                 </span>
@@ -4271,10 +4271,10 @@ function PipelineSyncTab() {
             onChange={(event) => setLeaveClosedAlone(event.target.checked)}
             label={
               <span>
-                <span className="font-semibold text-[#2D2061]">
+                <span className="font-semibold text-[var(--sx-neutral-900)]">
                   Leave closed candidates alone
                 </span>
-                <span className="mt-0.5 block text-xs font-normal text-[#8B8B9E]">
+                <span className="mt-0.5 block text-xs font-normal text-[var(--sx-neutral-500)]">
                   Candidates in a closed stage (Hired, Rejected, Declined) are
                   not moved.
                 </span>
@@ -4288,7 +4288,7 @@ function PipelineSyncTab() {
             type="button"
             variant="outline"
             onClick={handleDiscard}
-            className="!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             Discard
           </Button>
@@ -4296,13 +4296,13 @@ function PipelineSyncTab() {
         </SectionSaveFooter>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
-        <h3 className="text-sm font-bold text-[#2D2061]">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">
           Who can receive an offer
         </h3>
 
         <div className="mt-4">
-          <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+          <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
             Allowed stages
           </p>
           <div className="flex flex-wrap gap-2">
@@ -4314,14 +4314,14 @@ function PipelineSyncTab() {
               return (
                 <span
                   key={stageId}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E1EE] bg-white px-2.5 py-1 text-xs font-medium text-[#2D2061]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sx-neutral-200)] bg-white px-2.5 py-1 text-xs font-medium text-[var(--sx-neutral-900)]"
                 >
                   {option.label}
                   <button
                     type="button"
                     aria-label={`Remove ${option.label}`}
                     onClick={() => removeAllowedStage(stageId)}
-                    className="text-[#8B8B9E] hover:text-[#2D2061]"
+                    className="text-[var(--sx-neutral-500)] hover:text-[var(--sx-neutral-900)]"
                   >
                     <X className="size-3" strokeWidth={2.5} />
                   </button>
@@ -4348,7 +4348,7 @@ function PipelineSyncTab() {
               type="button"
               onClick={addAllowedStage}
               disabled={availableToAdd.length === 0}
-              className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-4 text-sm font-semibold text-white hover:!bg-[#241a52] disabled:!opacity-50"
+              className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-4 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)] disabled:!opacity-50"
             >
               Add
             </Button>
@@ -4357,7 +4357,7 @@ function PipelineSyncTab() {
 
         <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+            <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
               Check when
             </p>
             <div
@@ -4378,14 +4378,14 @@ function PipelineSyncTab() {
                 label="Creating the offer"
               />
             </div>
-            <p className="mt-1.5 text-xs text-[#8B8B9E]">
+            <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">
               Drafts and approvals can start early; sending waits until the
               candidate qualifies.
             </p>
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-semibold text-[#2D2061]">
+            <p className="mb-2 text-sm font-semibold text-[var(--sx-neutral-900)]">
               Anyone else
             </p>
             <div
@@ -4406,7 +4406,7 @@ function PipelineSyncTab() {
                 label="Allow with a reason"
               />
             </div>
-            <p className="mt-1.5 text-xs text-[#8B8B9E]">
+            <p className="mt-1.5 text-xs text-[var(--sx-neutral-500)]">
               {anyoneElse === 'block'
                 ? 'The button is disabled and says which stages qualify.'
                 : 'Recruiters can continue after entering a reason.'}
@@ -4419,7 +4419,7 @@ function PipelineSyncTab() {
             type="button"
             variant="outline"
             onClick={handleDiscard}
-            className="!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             Discard
           </Button>
@@ -4427,34 +4427,34 @@ function PipelineSyncTab() {
         </SectionSaveFooter>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#2D2061]">Checks</h3>
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Checks</h3>
           <span
             className={cn(
               'inline-flex min-w-6 items-center justify-center rounded-full px-2 py-0.5 text-[11px] font-bold',
               checks.length === 0
-                ? 'bg-[#E6F6EC] text-[#15803D]'
-                : 'bg-[#FEE2E2] text-[#B91C1C]',
+                ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
+                : 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-600)]',
             )}
           >
             {checks.length}
           </span>
         </div>
         {checks.length === 0 ? (
-          <div className="flex items-center gap-2 text-sm text-[#15803D]">
+          <div className="flex items-center gap-2 text-sm text-[var(--sx-success-600)]">
             <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
             No problems found with these rules.
           </div>
         ) : (
-          <ul className="space-y-1.5 text-sm text-[#B91C1C]">
+          <ul className="space-y-1.5 text-sm text-[var(--sx-danger-600)]">
             {checks.map((check) => (
               <li key={check}>{check}</li>
             ))}
           </ul>
         )}
 
-        <ul className="mt-5 space-y-1.5 text-xs leading-relaxed text-[#8B8B9E]">
+        <ul className="mt-5 space-y-1.5 text-xs leading-relaxed text-[var(--sx-neutral-500)]">
           <li>
             Saving applies to new offer events only. Candidates already in the
             pipeline stay where they are.
@@ -4474,7 +4474,7 @@ function PipelineSyncTab() {
             type="button"
             variant="outline"
             onClick={handleDiscard}
-            className="!h-9 !rounded-[8px] !border-[#D5D2E2] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-300)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             Discard
           </Button>
@@ -4495,7 +4495,7 @@ function SyncRuleRow({
   onMoveTo: (moveTo: MoveTarget) => void
 }) {
   return (
-    <DataTableRow className="border-b border-[#EEEDF3]">
+    <DataTableRow className="border-b border-[var(--sx-neutral-100)]">
       <DataTableTd className="!py-3.5 pl-4 !whitespace-normal">
         <div className="flex items-start gap-3">
           <span
@@ -4506,7 +4506,7 @@ function SyncRuleRow({
           >
             {rule.code}
           </span>
-          <p className="text-sm text-[#6B6B80]">{rule.description}</p>
+          <p className="text-sm text-[var(--sx-neutral-600)]">{rule.description}</p>
         </div>
       </DataTableTd>
       <DataTableTd className="!py-3.5 text-center">
@@ -4535,7 +4535,7 @@ function SyncRuleRow({
             />
           </div>
         ) : (
-          <span className="text-sm text-[#8B8B9E]">No pipeline change</span>
+          <span className="text-sm text-[var(--sx-neutral-500)]">No pipeline change</span>
         )}
       </DataTableTd>
     </DataTableRow>
@@ -4554,7 +4554,7 @@ function RadioOption({
   label: string
 }) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#2D2061]">
+    <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[var(--sx-neutral-900)]">
       <input
         type="radio"
         name={name}
@@ -4566,8 +4566,8 @@ function RadioOption({
         className={cn(
           'flex size-4 shrink-0 items-center justify-center rounded-full border',
           checked
-            ? 'border-[#2D2061] bg-[#2D2061]'
-            : 'border-[#C8C5D6] bg-white',
+            ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)]'
+            : 'border-[var(--sx-neutral-300)] bg-white',
         )}
         aria-hidden="true"
       >
@@ -4670,18 +4670,18 @@ function StatusesStagesTab() {
     <div className="flex flex-col gap-4">
       <ChangesBanner />
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 min-w-0">
-          <h3 className="text-sm font-bold text-[#2D2061]">System statuses</h3>
-          <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-[#8B8B9E]">
+          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">System statuses</h3>
+          <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
             Rename statuses and choose the label candidates see. Statuses
             can&apos;t be deleted or reordered.
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[52rem]">
-            <DataTableHead className="!border-[#C9C6D6]">
+            <DataTableHead className="!border-[var(--sx-neutral-300)]">
               <DataTableTh className={cn(TH, 'pl-4')}>Status</DataTableTh>
               <DataTableTh className={TH}>Internal label</DataTableTh>
               <DataTableTh className={TH}>
@@ -4699,7 +4699,7 @@ function StatusesStagesTab() {
               {statuses.map((status) => (
                 <DataTableRow
                   key={status.id}
-                  className="border-b border-[#EEEDF3]"
+                  className="border-b border-[var(--sx-neutral-100)]"
                 >
                   <DataTableTd className="!py-3 pl-4">
                     <span
@@ -4754,7 +4754,7 @@ function StatusesStagesTab() {
                   </DataTableTd>
                   <DataTableTd className="!py-3 pr-4 text-right">
                     <span
-                      className="inline-flex text-[#C8C5D6]"
+                      className="inline-flex text-[var(--sx-neutral-300)]"
                       title="System status — cannot be deleted"
                     >
                       <Lock className="size-3.5" strokeWidth={2} aria-hidden="true" />
@@ -4772,11 +4772,11 @@ function StatusesStagesTab() {
         </SectionSaveFooter>
       </div>
 
-      <div className="rounded-[8px] bg-[#F8F9FB] p-5 sm:p-6">
+      <div className="rounded-[8px] bg-white p-5 sm:p-6 border border-line">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-sm font-bold text-[#2D2061]">Custom stages</h3>
-            <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[#8B8B9E]">
+            <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Custom stages</h3>
+            <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[var(--sx-neutral-500)]">
               Optional stages between Approved and Sent, or between Sent and the
               candidate&apos;s response. Entered and left by hand only; hidden
               from candidates unless you give them a label.
@@ -4786,7 +4786,7 @@ function StatusesStagesTab() {
             type="button"
             variant="outline"
             onClick={() => setEditingStage('new')}
-            className="!h-9 !rounded-[8px] !border-[#2D2061] !px-3.5 !text-[#2D2061] hover:!bg-white"
+            className="!h-9 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-3.5 !text-[var(--sx-neutral-900)] hover:!bg-white"
           >
             <Plus className="size-4" strokeWidth={2.25} aria-hidden="true" />
             Add stage
@@ -4843,16 +4843,16 @@ function StageGroup({
   onDelete: (stage: CustomStage) => void
 }) {
   return (
-    <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
-      <div className="border-b border-[#EEEDF3] bg-[#F7F7FA] px-4 py-2.5">
-        <p className="text-[11px] font-bold tracking-[0.06em] text-[#6B6B80] uppercase">
+    <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
+      <div className="border-b border-[var(--sx-neutral-100)] bg-white px-4 py-2.5">
+        <p className="text-[11px] font-bold tracking-[0.06em] text-[var(--sx-neutral-600)] uppercase">
           {title}
         </p>
       </div>
       {stages.length === 0 ? (
-        <p className="px-4 py-5 text-sm text-[#8B8B9E]">{emptyLabel}</p>
+        <p className="px-4 py-5 text-sm text-[var(--sx-neutral-500)]">{emptyLabel}</p>
       ) : (
-        <ul className="divide-y divide-[#EEEDF3]">
+        <ul className="divide-y divide-[var(--sx-neutral-100)]">
           {stages.map((stage) => (
             <li
               key={stage.id}
@@ -4869,17 +4869,17 @@ function StageGroup({
                 {stage.code}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#2D2061]">
+                <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                   {stage.name}
                 </p>
-                <p className="mt-0.5 text-xs text-[#8B8B9E]">
+                <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
                   Candidate sees &apos;{stage.candidateLabel}&apos; ·{' '}
                   {stage.offerCount} offers
                 </p>
               </div>
               <button
                 type="button"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D2061] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
                 onClick={() =>
                   toast.success('Pipeline mapping opens with Pipeline Sync.', {
                     title: stage.pipelineNote,
@@ -4970,21 +4970,21 @@ function StageFormPanel({
       onClose={onClose}
       title={stage ? 'Edit Stage' : 'Add Stage'}
       widthClassName="w-full max-w-[30rem]"
-      footerClassName="justify-end gap-3 border-t border-[#ECEAF3]"
+      footerClassName="justify-end gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-[8px] !border-[#2D2061] !px-5 !text-[#2D2061] hover:!bg-[#F7F6FA]"
+            className="!h-10 !rounded-[8px] !border-[var(--sx-neutral-900)] !px-5 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-[8px] !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-[8px] !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             {stage ? 'Save' : 'Add stage'}
           </Button>
@@ -5059,7 +5059,7 @@ function IconButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[#6B6B80] transition-colors hover:bg-[#F5F4FA] hover:text-[#2D2061]"
+      className="inline-flex size-8 items-center justify-center rounded-[8px] text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
     >
       {children}
     </button>

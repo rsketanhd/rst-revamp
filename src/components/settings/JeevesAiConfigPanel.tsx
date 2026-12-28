@@ -225,14 +225,14 @@ export function JeevesAiConfigPanel({
             type="button"
             variant="outline"
             onClick={onClose}
-            className="!h-10 !rounded-md border-[#d5d2e2] bg-white px-4 text-sm font-medium text-[#2D2061] hover:bg-[#f7f6fb]"
+            className="!h-10 !rounded-md border-[var(--sx-neutral-300)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
           >
             Cancel
           </Button>
           <Button
             type="button"
             onClick={handleSave}
-            className="!h-10 !rounded-md bg-[#2D2061] px-5 text-sm font-semibold text-white hover:bg-[#241a52]"
+            className="!h-10 !rounded-md bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:bg-[var(--sx-action-hover)]"
           >
             Save
           </Button>
@@ -241,10 +241,10 @@ export function JeevesAiConfigPanel({
     >
       <div className="flex flex-col gap-6">
         <section>
-          <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#6B6B80]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-600)]">
             Query Message
           </p>
-          <p className="mt-0.5 text-xs text-[#8B8B9E]">
+          <p className="mt-0.5 text-xs text-[var(--sx-neutral-500)]">
             The message will be shown to candidate once the chat begins.
           </p>
           <Textarea
@@ -257,13 +257,13 @@ export function JeevesAiConfigPanel({
 
         <section>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#6B6B80]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-600)]">
               Chatbot Questions ({questions.length})
             </p>
             <button
               type="button"
               onClick={addQuestion}
-              className="inline-flex h-8 items-center gap-1 rounded-md border border-[#2D2061] bg-white px-2.5 text-xs font-semibold text-[#2D2061] transition-colors hover:bg-[#f7f6fb]"
+              className="inline-flex h-8 items-center gap-1 rounded-md border border-[var(--sx-neutral-900)] bg-white px-2.5 text-xs font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
             >
               <Plus className="size-3.5" strokeWidth={2.25} aria-hidden="true" />
               Add question
@@ -274,11 +274,11 @@ export function JeevesAiConfigPanel({
             {questions.map((question, index) => (
               <li
                 key={question.id}
-                className="overflow-hidden rounded-lg border border-[#E4E1EE] bg-white"
+                className="overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white"
               >
                 <div className="flex items-start gap-2 px-3 py-3">
                   <span
-                    className="mt-0.5 inline-flex cursor-grab text-[#A0A0B2]"
+                    className="mt-0.5 inline-flex cursor-grab text-[var(--sx-neutral-400)]"
                     aria-hidden="true"
                   >
                     <GripVertical className="size-4" strokeWidth={2} />
@@ -288,11 +288,11 @@ export function JeevesAiConfigPanel({
                     onClick={() => toggleExpanded(question.id)}
                     className="min-w-0 flex-1 text-left"
                   >
-                    <p className="text-sm font-semibold text-[#2A2740]">
+                    <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
                       {index + 1}. {question.title}
                     </p>
                     {!question.expanded ? (
-                      <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.03em] text-[#8B8B9E]">
+                      <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.03em] text-[var(--sx-neutral-500)]">
                         {summarizeQuestion(question)}
                       </p>
                     ) : null}
@@ -301,7 +301,7 @@ export function JeevesAiConfigPanel({
                     <button
                       type="button"
                       onClick={() => deleteQuestion(question.id)}
-                      className="inline-flex size-8 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-[#F7F6FA] hover:text-[#E53935]"
+                      className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-danger-500)]"
                       aria-label={`Delete question ${index + 1}`}
                     >
                       <Trash2 className="size-3.5" strokeWidth={2} />
@@ -309,7 +309,7 @@ export function JeevesAiConfigPanel({
                     <button
                       type="button"
                       onClick={() => toggleExpanded(question.id)}
-                      className="inline-flex size-8 items-center justify-center rounded-md text-[#6B6B80] transition-colors hover:bg-[#F7F6FA]"
+                      className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)]"
                       aria-expanded={question.expanded}
                       aria-label={
                         question.expanded
@@ -327,14 +327,14 @@ export function JeevesAiConfigPanel({
                 </div>
 
                 {question.expanded ? (
-                  <div className="space-y-3 border-t border-[#F0EEF5] px-3 pb-3.5 pt-3">
+                  <div className="space-y-3 border-t border-[var(--sx-neutral-100)] px-3 pb-3.5 pt-3">
                     <input
                       type="text"
                       value={question.title}
                       onChange={(e) =>
                         updateQuestion(question.id, { title: e.target.value })
                       }
-                      className="h-10 w-full rounded-md border border-[#ddd9e8] bg-white px-3 text-sm font-medium text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                      className="h-10 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 text-sm font-medium text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                       aria-label={`Question ${index + 1} title`}
                     />
 
@@ -352,7 +352,7 @@ export function JeevesAiConfigPanel({
                       {question.type === 'multi-choice' ? (
                         <div className="grid grid-cols-2 gap-2">
                           <label className="flex flex-col gap-1.5">
-                            <span className="text-xs font-medium text-[#2D2061]">
+                            <span className="text-xs font-medium text-[var(--sx-neutral-900)]">
                               Min
                             </span>
                             <input
@@ -364,11 +364,11 @@ export function JeevesAiConfigPanel({
                                   min: Number(e.target.value),
                                 })
                               }
-                              className="h-11 rounded-md border border-[#ddd9e8] px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                              className="h-11 rounded-md border border-[var(--sx-neutral-300)] px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                             />
                           </label>
                           <label className="flex flex-col gap-1.5">
-                            <span className="text-xs font-medium text-[#2D2061]">
+                            <span className="text-xs font-medium text-[var(--sx-neutral-900)]">
                               Max
                             </span>
                             <input
@@ -380,7 +380,7 @@ export function JeevesAiConfigPanel({
                                   max: Number(e.target.value),
                                 })
                               }
-                              className="h-11 rounded-md border border-[#ddd9e8] px-3 text-sm text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+                              className="h-11 rounded-md border border-[var(--sx-neutral-300)] px-3 text-sm text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
                             />
                           </label>
                         </div>
@@ -427,11 +427,11 @@ export function JeevesAiConfigPanel({
                           {question.options.map((option, optionIndex) => (
                             <div
                               key={`${question.id}-opt-${optionIndex}`}
-                              className="flex items-center gap-2 rounded-md border border-[#E8E6F0] bg-[#FAFAFC] px-2.5 py-2"
+                              className="flex items-center gap-2 rounded-md border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-2.5 py-2"
                             >
                               <span
                                 className={cn(
-                                  'size-3.5 shrink-0 border border-[#C8C5D6]',
+                                  'size-3.5 shrink-0 border border-[var(--sx-neutral-300)]',
                                   question.type === 'multi-choice'
                                     ? 'rounded-sm'
                                     : 'rounded-full',
@@ -448,14 +448,14 @@ export function JeevesAiConfigPanel({
                                     e.target.value,
                                   )
                                 }
-                                className="min-w-0 flex-1 border-0 bg-transparent text-sm text-[#2D2061] outline-none"
+                                className="min-w-0 flex-1 border-0 bg-transparent text-sm text-[var(--sx-neutral-900)] outline-none"
                               />
                               <button
                                 type="button"
                                 onClick={() =>
                                   removeOption(question.id, optionIndex)
                                 }
-                                className="text-[#A0A0B2] hover:text-[#E53935]"
+                                className="text-[var(--sx-neutral-400)] hover:text-[var(--sx-danger-500)]"
                                 aria-label="Remove option"
                               >
                                 <Trash2 className="size-3.5" />
@@ -466,7 +466,7 @@ export function JeevesAiConfigPanel({
                         <button
                           type="button"
                           onClick={() => addOption(question.id)}
-                          className="mt-2 text-xs font-semibold text-[#2D2061] hover:underline"
+                          className="mt-2 text-xs font-semibold text-[var(--sx-neutral-900)] hover:underline"
                         >
                           + Add option
                         </button>
@@ -504,7 +504,7 @@ export function JeevesAiConfigPanel({
                             }
                           />
                         </div>
-                        <p className="mt-2 text-xs font-medium text-[#C27A3A]">
+                        <p className="mt-2 text-xs font-medium text-[var(--sx-warning-600)]">
                           Note: Based on this country and state result for
                           candidate will set into filter.
                         </p>
@@ -518,7 +518,7 @@ export function JeevesAiConfigPanel({
         </section>
 
         <section>
-          <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#6B6B80]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-600)]">
             Closing Message
           </p>
           <Textarea
@@ -530,7 +530,7 @@ export function JeevesAiConfigPanel({
         </section>
 
         <section>
-          <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#6B6B80]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--sx-neutral-600)]">
             Follow Up Message
           </p>
           <Textarea

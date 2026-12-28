@@ -193,7 +193,7 @@ export function SettingsPage() {
       {role === 'recruiter' ? (
         <Link
           to="/settings"
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[#6B6B80] transition-colors hover:text-[#2D2061]"
+          className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
         >
           <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
           Back to Settings
@@ -202,7 +202,7 @@ export function SettingsPage() {
       <PageHeader title="Settings" subtitle={pageSubtitle} />
 
       <label className="block lg:hidden">
-        <span className="mb-1.5 block text-[12px] font-semibold uppercase tracking-wide text-[#8B8B9E]">
+        <span className="mb-1.5 block text-[12px] font-semibold uppercase tracking-wide text-[var(--sx-neutral-500)]">
           Section
         </span>
         <select
@@ -211,7 +211,7 @@ export function SettingsPage() {
             navigate(getSettingsSectionPath(event.target.value as SettingsSectionId))
           }
           aria-label="Settings section"
-          className="h-11 w-full rounded-lg border border-[#E0DDEA] bg-white px-3 text-sm font-medium text-[#2D2061] outline-none focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10"
+          className="h-11 w-full rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 text-sm font-medium text-[var(--sx-neutral-900)] outline-none focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
         >
           {mobileSectionOptions.map((option) => (
             <option key={option.value} value={option.value}>

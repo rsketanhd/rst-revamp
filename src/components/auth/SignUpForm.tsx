@@ -140,7 +140,7 @@ export function SignUpForm({
       {authError ? (
         <div
           role="alert"
-          className="mb-5 rounded-control border border-accent-500/30 bg-accent-500/10 px-3.5 py-3 text-sm text-[#C2334A]"
+          className="mb-5 rounded-control border border-accent-500/30 bg-accent-500/10 px-3.5 py-3 text-sm text-[var(--sx-danger-500)]"
         >
           {authError}
         </div>
@@ -281,7 +281,7 @@ export function SignUpForm({
             />
           </div>
           {fieldErrors.captcha ? (
-            <p id="captcha-error" className="text-xs text-[#C2334A]">
+            <p id="captcha-error" className="text-xs text-[var(--sx-danger-500)]">
               {fieldErrors.captcha}
             </p>
           ) : null}

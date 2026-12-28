@@ -35,12 +35,12 @@ export function MyApplicationDetailsPanel({
     >
       {application ? (
         <div className="flex h-full min-h-full min-w-0 bg-white">
-          <section className="min-w-0 flex-1 border-r border-[#ECEAF3] p-5">
+          <section className="min-w-0 flex-1 border-r border-[var(--sx-neutral-100)] p-5">
             <div className="min-w-0">
-              <h2 className="text-lg font-bold text-[#2D2061]">
+              <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
                 {application.jobTitle}
               </h2>
-              <p className="mt-1 inline-flex items-center gap-1 text-sm text-[#8B8B9E]">
+              <p className="mt-1 inline-flex items-center gap-1 text-sm text-[var(--sx-neutral-500)]">
                 <MapPin
                   className="size-3.5 shrink-0"
                   strokeWidth={1.75}
@@ -71,7 +71,7 @@ export function MyApplicationDetailsPanel({
             </div>
           </section>
 
-          <aside className="w-[15rem] shrink-0 bg-[#F8F9FB] p-5">
+          <aside className="w-[15rem] shrink-0 bg-white p-5">
             <ApplicationStatusTimeline stages={timeline} />
           </aside>
         </div>

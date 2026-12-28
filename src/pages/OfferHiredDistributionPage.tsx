@@ -169,7 +169,7 @@ export function OfferHiredDistributionPage() {
       <div>
         <Link
           to="/reports#job-reports"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2D2061] transition-colors hover:text-[#241a52]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)]"
         >
           <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
           Go Back to Reports
@@ -187,7 +187,7 @@ export function OfferHiredDistributionPage() {
                 title: 'Export All',
               })
             }
-            className="!h-10 !rounded-md !bg-[#2D2061] px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-10 !rounded-md !bg-[var(--sx-action)] px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Export All
           </Button>
@@ -260,7 +260,7 @@ export function OfferHiredDistributionPage() {
             xUnit=""
             xTickStep={5}
             leftPad={190}
-            defaultBarColor="#2D2061"
+            defaultBarColor="#161616"
             yAxisLabel="Jobs"
             rowHeight={26}
             barThickness={7}
@@ -321,7 +321,7 @@ export function OfferHiredDistributionPage() {
             xUnit=""
             xTickStep={5}
             leftPad={190}
-            defaultBarColor="#2D2061"
+            defaultBarColor="#161616"
             yAxisLabel="Jobs"
             rowHeight={26}
             barThickness={7}

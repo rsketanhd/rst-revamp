@@ -53,7 +53,7 @@ export function SchedulerMoreFiltersPanel({
             onClick={() => {
               setDraft(emptySchedulerMoreFilters)
             }}
-            className="!rounded-md border-[#2D2061] text-[#2D2061]"
+            className="!rounded-md border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)]"
           >
             Clear
           </Button>
@@ -63,7 +63,7 @@ export function SchedulerMoreFiltersPanel({
               onApply(draft)
               onClose()
             }}
-            className="!rounded-md !bg-[#2D2061] text-white hover:!bg-[#241a52]"
+            className="!rounded-md !bg-[var(--sx-action)] text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Apply
           </Button>

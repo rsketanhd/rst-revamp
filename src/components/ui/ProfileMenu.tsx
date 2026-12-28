@@ -157,9 +157,9 @@ export function ProfileMenu({
           : { top: -9999, left: -9999, visibility: 'hidden' as const }
       }
       className={cn(
-        'fixed z-[110] min-w-[14rem] overflow-hidden rounded-lg border border-[#E4E1EE] bg-white',
+        'fixed z-[110] min-w-[14rem] overflow-hidden rounded-lg border border-[var(--sx-neutral-200)] bg-white',
         isCandidateSummary && !showItems ? 'px-4 py-4' : isCandidateSummary ? 'py-0' : 'py-1.5',
-        'shadow-[0_8px_28px_rgba(26,22,56,0.14)]',
+        'shadow-[0_8px_28px_rgba(22,22,22,0.14)]',
         className,
       )}
     >
@@ -170,7 +170,7 @@ export function ProfileMenu({
             showItems ? 'px-4 py-3.5' : null,
           )}
         >
-          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-[#C9C4DE] text-[#2D2061]">
+          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-300)] text-[var(--sx-neutral-900)]">
             {candidateSummary.initials ? (
               <span className="text-sm font-bold">{candidateSummary.initials}</span>
             ) : (
@@ -178,16 +178,16 @@ export function ProfileMenu({
             )}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#2D2061]">
+            <p className="truncate text-sm font-semibold text-[var(--sx-neutral-900)]">
               {candidateSummary.name}
             </p>
-            <p className="truncate text-xs text-[#6B6B80]">
+            <p className="truncate text-xs text-[var(--sx-neutral-600)]">
               {candidateSummary.designation}
             </p>
             <button
               type="button"
               onClick={handleViewProfile}
-              className="mt-1 text-left text-[13px] font-medium text-[#2D2061] transition-colors hover:text-[#241a52] hover:underline"
+              className="mt-1 text-left text-[13px] font-medium text-[var(--sx-neutral-900)] transition-colors hover:text-[var(--sx-neutral-800)] hover:underline"
             >
               View Profile
             </button>
@@ -208,10 +208,10 @@ export function ProfileMenu({
                 }}
                 className={cn(
                   'flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm font-medium transition-colors',
-                  isCandidateSummary && index === 0 ? 'border-t border-[#E4E1EE]' : null,
+                  isCandidateSummary && index === 0 ? 'border-t border-[var(--sx-neutral-200)]' : null,
                   item.destructive
-                    ? 'text-[#DC2626] hover:bg-[#FEF2F2]'
-                    : 'text-[#2D2061] hover:bg-[#F7F6FB]',
+                    ? 'text-[var(--sx-danger-500)] hover:bg-[var(--sx-danger-50)]'
+                    : 'text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
                 )}
               >
                 <Icon

@@ -25,8 +25,8 @@ type IndustryRow = {
 }
 
 const CONTROL_CLASS = cn(
-  'h-11 rounded-lg border border-[#D5D2E2] bg-white text-sm text-[#2D2061]',
-  'outline-none transition-colors focus:border-[#2D2061] focus:ring-2 focus:ring-[#2D2061]/10',
+  'h-11 rounded-lg border border-[var(--sx-neutral-300)] bg-white text-sm text-[var(--sx-neutral-900)]',
+  'outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
 )
 
 function industry(
@@ -86,8 +86,8 @@ function IconButton({
       title={label}
       onClick={onClick}
       className={cn(
-        'inline-flex size-8 items-center justify-center rounded-md text-[#8B8B9E] transition-colors hover:bg-[#F5F4FA]',
-        danger ? 'hover:text-[#E53935]' : 'hover:text-[#2D2061]',
+        'inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-500)] transition-colors hover:bg-[var(--sx-neutral-50)]',
+        danger ? 'hover:text-[var(--sx-danger-500)]' : 'hover:text-[var(--sx-neutral-900)]',
       )}
     >
       {children}
@@ -218,27 +218,27 @@ export function JobsIndustriesPanel() {
             placeholder="Add an industry, e.g. Maritime & Shipping"
             className={cn(
               CONTROL_CLASS,
-              'min-w-0 flex-1 px-3.5 placeholder:text-[#A0A0B2]',
+              'min-w-0 flex-1 px-3.5 placeholder:text-[var(--sx-neutral-400)]',
             )}
           />
           <Button
             type="button"
             onClick={handleAdd}
-            className="!h-11 shrink-0 !rounded-md !bg-[#2D2061] !px-5 text-sm font-semibold text-white hover:!bg-[#241a52]"
+            className="!h-11 shrink-0 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]"
           >
             Add
           </Button>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-[#6B6B80]">
-            <span className="font-semibold text-[#2D2061]">{activeCount}</span>
+          <p className="text-sm text-[var(--sx-neutral-600)]">
+            <span className="font-semibold text-[var(--sx-neutral-900)]">{activeCount}</span>
             {' '}
             active of {totalCount}
           </p>
           <div className="relative w-full sm:max-w-xs">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8B8B9E]"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-500)]"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -251,13 +251,13 @@ export function JobsIndustriesPanel() {
               aria-label="Search industries"
               className={cn(
                 CONTROL_CLASS,
-                'w-full py-2 pl-9 pr-3.5 placeholder:text-[#A0A0B2]',
+                'w-full py-2 pl-9 pr-3.5 placeholder:text-[var(--sx-neutral-400)]',
               )}
             />
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[#E4E1EE] bg-white">
+        <div className="overflow-hidden rounded-[8px] border border-[var(--sx-neutral-200)] bg-white">
           <DataTable minWidthClassName="min-w-[40rem]">
             <DataTableHead>
               <DataTableTh className="!px-5 !py-3">Industry</DataTableTh>
@@ -278,9 +278,9 @@ export function JobsIndustriesPanel() {
                   return (
                     <DataTableRow
                       key={row.id}
-                      className="border-b border-[#F0EEF5]"
+                      className="border-b border-[var(--sx-neutral-100)]"
                     >
-                      <DataTableTd className="!px-5 !py-3.5 !whitespace-normal font-medium text-[#2A2740]">
+                      <DataTableTd className="!px-5 !py-3.5 !whitespace-normal font-medium text-[var(--sx-neutral-900)]">
                         {isEditing ? (
                           <input
                             ref={editInputRef}
@@ -311,16 +311,16 @@ export function JobsIndustriesPanel() {
                       </DataTableTd>
                       <DataTableTd className="!px-5 !py-3.5">
                         {row.masterList ? (
-                          <span className="inline-flex rounded-full bg-[#E8E4F8] px-2.5 py-0.5 text-[11px] font-medium text-[#4C3D9A]">
+                          <span className="inline-flex rounded-full bg-[var(--sx-neutral-200)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--sx-primary-600)]">
                             Master list
                           </span>
                         ) : (
-                          <span className="text-xs text-[#8B8B9E]">
+                          <span className="text-xs text-[var(--sx-neutral-500)]">
                             Custom
                           </span>
                         )}
                       </DataTableTd>
-                      <DataTableTd className="!px-5 !py-3.5 tabular-nums text-[#2A2740]">
+                      <DataTableTd className="!px-5 !py-3.5 tabular-nums text-[var(--sx-neutral-900)]">
                         {row.jobsCount}
                       </DataTableTd>
                       <DataTableTd className="!px-5 !py-3.5">

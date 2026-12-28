@@ -24,7 +24,7 @@ export type BulkActionItem = {
 const ACTION_BUTTON_CLASS =
   'inline-flex h-9 items-center gap-1.5 rounded-md border bg-white px-3 text-xs font-medium transition-colors sm:text-sm'
 const ACTION_DEFAULT_CLASS =
-  'border-[#2D2061] text-[#2D2061] hover:bg-[#f7f6fb] disabled:opacity-50'
+  'border-[var(--sx-neutral-900)] text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] disabled:opacity-50'
 
 function ActionContent({ action }: { action: BulkActionItem }) {
   return (
@@ -95,7 +95,7 @@ export function BulkActionsBar({
       role="region"
       aria-label="Bulk actions"
       className={cn(
-        'flex flex-wrap items-center gap-3 rounded-lg border border-[#e4e1ee] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(45,32,97,0.04)] sm:gap-4 sm:px-4',
+        'flex flex-wrap items-center gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(22,22,22,0.04)] sm:gap-4 sm:px-4',
         className,
       )}
     >
@@ -112,23 +112,23 @@ export function BulkActionsBar({
                 type="checkbox"
                 checked={selectAll.checked}
                 onChange={(event) => selectAll.onChange(event.target.checked)}
-                className="size-4 shrink-0 rounded border-line accent-[#2D2061]"
+                className="size-4 shrink-0 rounded border-line accent-[var(--sx-neutral-900)]"
               />
-              <span className="text-sm font-medium text-[#2D2061]">
+              <span className="text-sm font-medium text-[var(--sx-neutral-900)]">
                 {selectAll.label ?? 'Select All'}
               </span>
             </label>
 
             <span
-              className="hidden h-5 w-px shrink-0 bg-[#e0ddea] sm:block"
+              className="hidden h-5 w-px shrink-0 bg-[var(--sx-neutral-200)] sm:block"
               aria-hidden="true"
             />
           </>
         ) : null}
 
-        <p className="text-sm text-[#6B6B80]">
+        <p className="text-sm text-[var(--sx-neutral-600)]">
           Selected {entityLabel}{' '}
-          <span className="font-bold tabular-nums text-[#2D2061]">
+          <span className="font-bold tabular-nums text-[var(--sx-neutral-900)]">
             ({selectedCount})
           </span>
         </p>
@@ -150,7 +150,7 @@ export function BulkActionsBar({
               triggerClassName={cn(
                 ACTION_BUTTON_CLASS,
                 ACTION_DEFAULT_CLASS,
-                'w-auto aria-expanded:bg-[#f7f6fb]',
+                'w-auto aria-expanded:bg-[var(--sx-neutral-50)]',
               )}
             >
               <ActionContent action={action} />
@@ -165,7 +165,7 @@ export function BulkActionsBar({
               className={cn(
                 ACTION_BUTTON_CLASS,
                 action.destructive
-                  ? 'border-[#e5b4b4] text-[#b42318] hover:bg-[#fef3f2] disabled:opacity-50'
+                  ? 'border-[var(--sx-danger-200)] text-[var(--sx-danger-600)] hover:bg-[var(--sx-neutral-50)] disabled:opacity-50'
                   : ACTION_DEFAULT_CLASS,
                 'disabled:cursor-not-allowed',
               )}
@@ -180,7 +180,7 @@ export function BulkActionsBar({
         type="button"
         onClick={onClear}
         aria-label="Clear selection"
-        className="ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[#6B6B80] transition-colors hover:bg-[#f5f4f9] hover:text-[#2D2061]"
+        className="ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[var(--sx-neutral-600)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
       >
         <X className="size-5" strokeWidth={1.75} aria-hidden="true" />
       </button>
