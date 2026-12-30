@@ -1,6 +1,7 @@
 import { JOBS, type JobListing, type JobMetric, type JobStatus } from '../../../data/jobs'
 import { getExtraJobs, upsertExtraJob } from '../../../data/jobStore'
 import type { AiCreateJobNavState } from './aiCreateJobData'
+import { draftFromPrompt, newJobForm, nextJobReqId } from './jobFormHelpers'
 import {
   defaultCreateJobForm,
   jobTitleAnalyzerTags,
@@ -179,21 +180,17 @@ function templateJobs(): JobListing[] {
 export function createFormFromAiNavState(
   state: AiCreateJobNavState | null,
 ): CreateJobFormState {
-  if (!state) return defaultCreateJobForm
+  if (!state) return newJobForm()
 
   const prompt = state.aiPrompt?.trim() ?? ''
 
-  if (state.aiContinue) {
+  if (state.aiContinue && !state.similarJobId && !state.similarJobTitle) {
+    // Continue from the AI side panel: AI Prompt method with a first draft
     return {
-      ...defaultCreateJobForm,
-      method: 'scratch',
-      aiEntry: true,
-      providedRole: prompt,
-      jobCategory: 'Data & Analytics',
-      jobSubCategory: 'Data Science',
-      jobTitle: defaultCreateJobForm.jobTitle,
-      jobDescription: `Job Overview
-${defaultCreateJobForm.jobDescription}`,
+      ...newJobForm(),
+      method: 'ai',
+      aiPrompt: prompt,
+      ...(prompt ? draftFromPrompt(prompt) : {}),
     }
   }
   const jobs = templateJobs()
@@ -212,7 +209,8 @@ ${defaultCreateJobForm.jobDescription}`,
       ...mapped,
       method: 'copy',
       sourceJobId: match.id,
-      jobDescription: prompt || mapped.jobDescription,
+      jobReqId: nextJobReqId(),
+      jobDescription: mapped.jobDescription,
     }
   }
 
@@ -220,6 +218,7 @@ ${defaultCreateJobForm.jobDescription}`,
     return {
       ...defaultCreateJobForm,
       method: 'copy',
+      jobReqId: nextJobReqId(),
       sourceJobId: state.similarJobId ?? state.similarJobTitle,
       jobTitle: state.similarJobTitle,
       department: state.similarJobDepartment ?? '',
@@ -232,22 +231,13 @@ ${defaultCreateJobForm.jobDescription}`,
 
   if (prompt) {
     return {
-      ...defaultCreateJobForm,
-      method: 'upload',
-      jobTitle: titleFromText(prompt),
-      jobDescription: prompt,
+      ...newJobForm(),
+      method: 'ai',
+      aiPrompt: prompt,
     }
   }
 
-  if (state.manualEntry) {
-    return {
-      ...defaultCreateJobForm,
-      method: 'copy',
-      sourceJobId: '',
-    }
-  }
-
-  return defaultCreateJobForm
+  return newJobForm()
 }
 
 /** Persist an AI-prompt draft (title from the first line). */

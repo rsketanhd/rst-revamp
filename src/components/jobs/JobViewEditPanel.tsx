@@ -8,8 +8,6 @@ import { Button, Collapse, SidePanel, toast } from '../ui'
 import { StepCreateJob } from './create/StepCreateJob'
 import { StepJobDetails } from './create/StepJobDetails'
 import { StepJobAnalyzer } from './create/StepJobAnalyzer'
-import { StepClientDetails } from './create/StepClientDetails'
-import { StepJobBoards } from './create/StepJobBoards'
 import { StepReview } from './create/StepReview'
 import { jobListingToCreateForm } from './create/jobListingToForm'
 import {
@@ -272,12 +270,9 @@ export function JobViewEditPanel({
         </div>
       ) : (
         <div className="flex flex-col gap-10">
-          <StepCreateJob value={form} onChange={patchForm} />
+          <StepCreateJob value={form} onChange={patchForm} editing />
           <StepJobDetails value={form} onChange={patchForm} />
           <StepJobAnalyzer value={form} onChange={patchForm} />
-          <StepClientDetails value={form} onChange={patchForm} />
-          <StepJobBoards value={form} onChange={patchForm} />
-          <StepReview value={form} onChange={patchForm} hideHeader />
         </div>
       )}
     </SidePanel>

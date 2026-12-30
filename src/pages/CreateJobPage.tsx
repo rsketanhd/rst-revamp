@@ -11,45 +11,32 @@ import {
 import { PageHeader } from '../components/layout'
 import {
   CREATE_JOB_STEPS,
-  defaultCreateJobForm,
   type CreateJobFormState,
   type CreateStepErrors,
+  type DetailsStepErrors,
 } from '../components/jobs/create/types'
+import {
+  draftCriteria,
+  newJobForm,
+  validateJobDetails,
+  validateJobInformation,
+} from '../components/jobs/create/jobFormHelpers'
 import type { AiCreateJobNavState } from '../components/jobs/create/aiCreateJobData'
 import {
   createFormFromAiNavState,
+  createListingFromForm,
   persistDraftListing,
 } from '../components/jobs/create/jobListingToForm'
+import { upsertExtraJob } from '../data/jobStore'
 import { StepCreateJob } from '../components/jobs/create/StepCreateJob'
 import { StepJobDetails } from '../components/jobs/create/StepJobDetails'
 import { StepJobAnalyzer } from '../components/jobs/create/StepJobAnalyzer'
-import { StepClientDetails } from '../components/jobs/create/StepClientDetails'
-import { StepJobBoards } from '../components/jobs/create/StepJobBoards'
 import { StepReview } from '../components/jobs/create/StepReview'
 import { JOBS_DRAFT_NAV_STATE } from '../data/jobs'
 
 const LAST_STEP = CREATE_JOB_STEPS.length - 1
 const wizardOutlineBtnClass =
   'border-[var(--sx-neutral-900)]/40 text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]'
-
-function validateCreateStep(form: CreateJobFormState): CreateStepErrors {
-  switch (form.method) {
-    case 'copy':
-      return form.sourceJobId
-        ? {}
-        : { sourceJobId: 'Select an existing job to use as your template.' }
-    case 'scratch':
-      return form.jobTitle.trim() ? {} : { jobTitle: 'Enter a job title.' }
-    case 'upload':
-      return form.jobDescription.trim()
-        ? {}
-        : { jobDescription: 'Upload a job description or paste the text.' }
-    default: {
-      const exhaustive: never = form.method
-      return exhaustive
-    }
-  }
-}
 
 export function CreateJobPage() {
   const navigate = useNavigate()
@@ -63,37 +50,81 @@ export function CreateJobPage() {
   )
   const [success, setSuccess] = useState(false)
   const [createErrors, setCreateErrors] = useState<CreateStepErrors>({})
+  const [detailErrors, setDetailErrors] = useState<DetailsStepErrors>({})
+  const [errorTick, setErrorTick] = useState(0)
   const formBodyRef = useRef<HTMLDivElement>(null)
 
-  // Take the user to the field that stopped Continue
+  // Take the user to the first field that stopped Continue
   useEffect(() => {
-    if (Object.keys(createErrors).length === 0) return
-    formBodyRef.current
-      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
-      ?.focus()
-  }, [createErrors])
+    if (errorTick === 0) return
+    formBodyRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+  }, [errorTick])
+
+  // Back to the top when the step changes
+  useEffect(() => {
+    formBodyRef.current?.scrollTo({ top: 0 })
+  }, [step])
+
+  // Once messages are showing, clear each one as its field is fixed
+  const showingCreateErrors = Object.keys(createErrors).length > 0
+  const showingDetailErrors = Object.keys(detailErrors).length > 0
+  useEffect(() => {
+    if (showingCreateErrors) setCreateErrors(validateJobInformation(form))
+    if (showingDetailErrors) setDetailErrors(validateJobDetails(form))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form])
 
   function patchForm(patch: Partial<CreateJobFormState>) {
     setForm((current) => ({ ...current, ...patch }))
-    setCreateErrors({})
+  }
+
+  /** Steps the user may open: each needs the ones before it to be complete. */
+  function furthestOpenStep(current: CreateJobFormState) {
+    if (Object.keys(validateJobInformation(current)).length) return 0
+    if (Object.keys(validateJobDetails(current)).length) return 1
+    return LAST_STEP
   }
 
   function goTo(next: number) {
+    if (next >= 2 && form.criteria.length === 0) {
+      // Stand-in for the JD analysis: draft criteria from what was entered
+      setForm((current) => ({ ...current, criteria: draftCriteria(current) }))
+    }
     setStep(next)
     setMaxReached((max) => Math.max(max, next))
   }
 
-  function handleContinue() {
-    if (step === 0) {
-      const errors = validateCreateStep(form)
-      const message = Object.values(errors)[0]
-      if (message) {
-        setCreateErrors(errors)
-        toast.error(message)
-        return
+  function checkStep(index: number): boolean {
+    if (index === 0) {
+      const errors = validateJobInformation(form)
+      setCreateErrors(errors)
+      if (Object.keys(errors).length) {
+        setErrorTick((tick) => tick + 1)
+        toast.error('Fix the highlighted fields to continue.', { title: 'Job Information' })
+        return false
       }
     }
+    if (index === 1) {
+      const errors = validateJobDetails(form)
+      setDetailErrors(errors)
+      if (Object.keys(errors).length) {
+        setErrorTick((tick) => tick + 1)
+        toast.error('Fix the highlighted fields to continue.', { title: 'Job Details' })
+        return false
+      }
+    }
+    return true
+  }
+
+  function handleContinue() {
+    if (!checkStep(step)) return
     if (step >= LAST_STEP) {
+      const first = [0, 1].find((index) => !checkStep(index))
+      if (first !== undefined) {
+        setStep(first)
+        return
+      }
+      upsertExtraJob(createListingFromForm(form, 'active'))
       setSuccess(true)
       return
     }
@@ -117,10 +148,11 @@ export function CreateJobPage() {
   }
 
   function resetWizard() {
-    setForm(defaultCreateJobForm)
+    setForm(newJobForm())
     setStep(0)
     setMaxReached(0)
     setCreateErrors({})
+    setDetailErrors({})
     setSuccess(false)
   }
 
@@ -131,7 +163,7 @@ export function CreateJobPage() {
       {success ? (
         <div className="flex min-h-0 flex-1 items-center justify-center bg-white p-8">
           <SuccessMessage
-            title="Job Created Successfully!"
+            title="Job Created and Activated!"
             primaryAction={{
               label: 'View All Jobs',
               onClick: () => navigate('/jobs'),
@@ -171,9 +203,9 @@ export function CreateJobPage() {
                 <StepsWizard
                   steps={[...CREATE_JOB_STEPS]}
                   currentStep={step}
-                  completedThrough={maxReached}
+                  completedThrough={Math.min(maxReached, furthestOpenStep(form))}
                   onStepClick={(index) => {
-                    if (index <= maxReached) goTo(index)
+                    if (index <= step || index <= Math.min(maxReached, furthestOpenStep(form))) goTo(index)
                   }}
                 />
               </aside>
@@ -183,67 +215,53 @@ export function CreateJobPage() {
                 className="relative z-0 min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-white px-4 py-3 sm:pl-6 sm:pr-0 scrollbar-none"
               >
                 {step === 0 ? (
-                  <StepCreateJob
-                    value={form}
-                    onChange={patchForm}
-                    errors={createErrors}
-                  />
+                  <StepCreateJob value={form} onChange={patchForm} errors={createErrors} />
                 ) : null}
                 {step === 1 ? (
-                  <StepJobDetails value={form} onChange={patchForm} />
+                  <StepJobDetails value={form} onChange={patchForm} errors={detailErrors} />
                 ) : null}
-                {step === 2 ? (
-                  <StepJobAnalyzer value={form} onChange={patchForm} />
-                ) : null}
+                {step === 2 ? <StepJobAnalyzer value={form} onChange={patchForm} /> : null}
                 {step === 3 ? (
-                  <StepClientDetails value={form} onChange={patchForm} />
-                ) : null}
-                {step === 4 ? (
-                  <StepJobBoards value={form} onChange={patchForm} />
-                ) : null}
-                {step === 5 ? (
-                  <StepReview value={form} onChange={patchForm} />
+                  <StepReview value={form} onChange={patchForm} onEditStep={goTo} />
                 ) : null}
               </div>
             </div>
           </div>
 
           <footer className="z-30 shrink-0 border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:gap-3">
+              {step >= LAST_STEP ? (
+                <p className="basis-full text-sm text-[var(--sx-neutral-700)] sm:mr-auto sm:max-w-[22rem] sm:basis-auto">
+                  {form.visibleOnCareerPage
+                    ? 'This job will appear on your public careers page.'
+                    : 'This job will not appear on your public careers page.'}
+                </p>
+              ) : null}
+              {step > 0 ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handlePrevious}
+                  className={`min-w-0 flex-1 sm:flex-none sm:min-w-[6.5rem] ${wizardOutlineBtnClass}`}
+                >
+                  Previous
+                </Button>
+              ) : null}
               <Button
                 type="button"
                 variant="outline"
                 onClick={handleSaveDraft}
-                className={`w-full min-w-0 sm:w-auto sm:min-w-[7.5rem] ${wizardOutlineBtnClass}`}
+                className={`min-w-0 flex-1 sm:flex-none sm:min-w-[7.5rem] ${wizardOutlineBtnClass}`}
               >
                 Save as Draft
               </Button>
-              <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
-                {step >= LAST_STEP ? (
-                  <p className="text-sm text-[var(--sx-neutral-700)] sm:max-w-[18rem] sm:text-right">
-                    {form.visibleOnCareerPage
-                      ? 'This job will appear on your public careers page.'
-                      : 'This job will not appear on your public careers page.'}
-                  </p>
-                ) : null}
-                {step > 0 ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handlePrevious}
-                    className={`w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] ${wizardOutlineBtnClass}`}
-                  >
-                    Previous
-                  </Button>
-                ) : null}
-                <Button
-                  type="button"
-                  onClick={handleContinue}
-                  className="w-full min-w-0 sm:w-auto sm:min-w-[6.5rem] !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
-                >
-                  {step >= LAST_STEP ? 'Create' : 'Continue'}
-                </Button>
-              </div>
+              <Button
+                type="button"
+                onClick={handleContinue}
+                className="order-first w-full min-w-0 basis-full sm:order-none sm:w-auto sm:basis-auto sm:min-w-[6.5rem] !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
+              >
+                {step >= LAST_STEP ? 'Create & Activate' : 'Continue'}
+              </Button>
             </div>
           </footer>
         </div>

@@ -1,13 +1,16 @@
 export const CREATE_JOB_STEPS = [
-  { id: 'createJob', label: 'Create Job' },
+  { id: 'jobInformation', label: 'Job Information' },
   { id: 'jobDetails', label: 'Job Details' },
-  { id: 'jobAnalyzer', label: 'Candidate Scoring' },
-  { id: 'clientDetails', label: 'Client Details' },
-  { id: 'jobBoards', label: 'Job Boards' },
+  { id: 'jobAnalyzer', label: 'Job Analyzer' },
   { id: 'review', label: 'Review' },
 ] as const
 
-export type CreateMethod = 'copy' | 'scratch' | 'upload'
+export type CreateMethod = 'ai' | 'copy' | 'scratch' | 'upload'
+
+/** The job description needs at least this many words before Continue. */
+export const JD_MIN_WORDS = 50
+export const JD_MAX_CHARS = 10000
+export const AI_PROMPT_MAX_CHARS = 1000
 
 export type AnalyzerSource = 'old' | 'new'
 
@@ -80,7 +83,22 @@ export function balanceCriteriaWeights(
 
 /** Inline messages for step 1, keyed by the field they belong to. */
 export type CreateStepErrors = Partial<
-  Record<'sourceJobId' | 'jobTitle' | 'jobDescription', string>
+  Record<'sourceJobId' | 'jobReqId' | 'jobTitle' | 'jobDescription' | 'aiPrompt', string>
+>
+
+/** Inline messages for step 2, keyed by field. */
+export type DetailsStepErrors = Partial<
+  Record<
+    | 'primaryCountry'
+    | 'primaryState'
+    | 'primaryCity'
+    | 'jobRadius'
+    | 'jobExpiryDate'
+    | 'jobCategory'
+    | 'jobType'
+    | 'openings',
+    string
+  >
 >
 
 export type CreateJobFormState = {
@@ -93,7 +111,12 @@ export type CreateJobFormState = {
   providedRole: string
   jobReqId: string
   jobTitle: string
+  /** Rich text (sanitised HTML) from the description editor */
   jobDescription: string
+  /** AI Prompt method: the role description typed by the recruiter */
+  aiPrompt: string
+  /** Upload JD method: name of the chosen file */
+  jdFileName: string
 
   // Job details
   primaryCity: string
@@ -121,6 +144,20 @@ export type CreateJobFormState = {
   maskClassification: boolean
   locationRequirement: string
   jobType: string
+  hiringManagers: string[]
+  /** Support recruiters; the creator is the lead recruiter */
+  recruiters: string[]
+  jobExpiryDate: string
+  openings: number
+  jobTags: string[]
+  jobNote: string
+  /** Company-defined additional fields */
+  noticePeriod: string
+  extraClient: string
+  billRate: string
+  /** Recruitment Partners client id; empty means an internal job */
+  partnerClientId: string
+  agencyIds: string[]
 
   // Analyzer
   criteria: AnalyzerCriteria[]
@@ -199,6 +236,8 @@ export const defaultCreateJobForm: CreateJobFormState = {
   sourceJobId: '',
   aiEntry: false,
   providedRole: '',
+  aiPrompt: '',
+  jdFileName: '',
   jobReqId: '',
   jobTitle: 'Data Scientist',
   jobDescription: `Job Title: Data Scientist
@@ -232,7 +271,18 @@ Hiring Priority: High`,
   jobSubCategory: '',
   maskClassification: false,
   locationRequirement: 'Hybrid',
-  jobType: 'Full Time',
+  jobType: 'Full time',
+  hiringManagers: [],
+  recruiters: [],
+  jobExpiryDate: '',
+  openings: 1,
+  jobTags: [],
+  jobNote: '',
+  noticePeriod: '',
+  extraClient: '',
+  billRate: '',
+  partnerClientId: '',
+  agencyIds: [],
 
   criteria: [
     {

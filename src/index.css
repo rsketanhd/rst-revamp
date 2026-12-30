@@ -161,6 +161,8 @@
 /* Main buttons get lighter on hover (the SparXs default goes darker) */
 :root {
   --sx-action-hover: color-mix(in srgb, var(--sx-action) 88%, white);
+  /* Selected left-nav item: a shade darker than the nav background */
+  --sx-nav-selected: color-mix(in srgb, var(--sx-text-brand) 11%, var(--sx-bg-surface));
 }
 
 /* ...with a soft glow. The focus ring is also a box-shadow, so leave it alone. */

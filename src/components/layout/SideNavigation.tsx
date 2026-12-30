@@ -522,7 +522,7 @@ function navItemBaseClass(collapsed: boolean): string {
 
 function navItemActiveClass(collapsed: boolean): string {
   return cn(
-    '!bg-[var(--sx-bg-selected)] font-semibold !text-[var(--sx-text-brand)] shadow-none',
+    '!bg-[var(--sx-nav-selected)] font-semibold !text-[var(--sx-text-brand)] shadow-none',
     collapsed && 'size-10',
   )
 }
@@ -530,7 +530,7 @@ function navItemActiveClass(collapsed: boolean): string {
 function groupTriggerClass(selected: boolean, open: boolean): string {
   if (selected) {
     return cn(
-      'bg-[var(--sx-bg-selected)] !font-semibold text-[var(--sx-text-brand)]',
+      'bg-[var(--sx-nav-selected)] !font-semibold text-[var(--sx-text-brand)]',
       open ? 'rounded-t-lg rounded-b-none' : 'rounded-lg',
     )
   }

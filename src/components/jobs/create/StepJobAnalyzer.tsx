@@ -42,6 +42,10 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
   const [draftValueInput, setDraftValueInput] = useState<Record<string, string>>(
     {},
   )
+  const [editingIds, setEditingIds] = useState<string[]>([])
+  const editing = (id: string) => editingIds.includes(id)
+  const setEditing = (id: string, on: boolean) =>
+    setEditingIds((ids) => (on ? [...ids.filter((item) => item !== id), id] : ids.filter((item) => item !== id)))
 
   function updateCriteria(id: string, patch: Partial<AnalyzerCriteria>) {
     onChange({
@@ -79,12 +83,48 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
   function addCriteria() {
     const next: AnalyzerCriteria = {
       id: `custom-${Date.now()}`,
-      label: 'New Criteria',
+      label: '',
       source: 'new',
       value: '',
+      tags: [],
       weight: 10,
     }
     onChange({ criteria: [...value.criteria, next] })
+    setEditing(next.id, true)
+    setGeneralOpen(true)
+  }
+
+  function addGeneralValue(id: string, raw: string) {
+    const row = value.criteria.find((item) => item.id === id)
+    if (!row) return
+    const merged = [...(row.tags ?? [])]
+    for (const piece of raw.split(',').map((part) => part.trim()).filter(Boolean)) {
+      if (!merged.some((tag) => tag.toLowerCase() === piece.toLowerCase())) merged.push(piece)
+    }
+    updateCriteria(id, { tags: merged, value: merged.join(', ') })
+    setDraftValueInput((current) => ({ ...current, [id]: '' }))
+  }
+
+  function removeGeneralValue(id: string, tag: string) {
+    const row = value.criteria.find((item) => item.id === id)
+    if (!row) return
+    const nextTags = (row.tags ?? []).filter((item) => item !== tag)
+    updateCriteria(id, { tags: nextTags, value: nextTags.join(', ') })
+  }
+
+  function saveGeneral(row: AnalyzerCriteria) {
+    const draft = (draftValueInput[row.id] ?? '').trim()
+    if (draft) addGeneralValue(row.id, draft)
+    if (!row.label.trim()) {
+      toast.error('Enter a name for the criterion.', { title: 'Job Analyzer' })
+      return
+    }
+    if (!(row.tags?.length || row.value.trim() || draft)) {
+      toast.error('Add at least one value to look for.', { title: 'Job Analyzer' })
+      return
+    }
+    setEditing(row.id, false)
+    toast.success(`“${row.label.trim()}” saved.`, { title: 'Job Analyzer' })
   }
 
   function addPenalty() {
@@ -133,20 +173,13 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
-            Candidate Scoring
+            Job Analyzer
           </h2>
           <p className="mt-0.5 text-sm text-[var(--sx-neutral-600)]">
-            Set the criteria and weights used to score candidates for this job.
+            Market benchmark and standard analysis
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-9 border-[var(--sx-neutral-900)]/30 text-[var(--sx-neutral-900)]"
-          >
-            Check New Criteria
-          </Button>
           <Button
             type="button"
             onClick={addCriteria}
@@ -187,14 +220,40 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
 
         {generalOpen ? (
           <div className="flex flex-col gap-3 border-t border-[var(--sx-neutral-100)] px-5 pb-5 pt-4">
-            {value.criteria.map((row) => (
-              <CriteriaRow
-                key={row.id}
-                row={row}
-                onChange={(patch) => updateCriteria(row.id, patch)}
-                onRemove={() => setPendingDelete({ kind: 'general', row })}
-              />
-            ))}
+            {value.criteria.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-600)]">
+                No criteria yet. Add them with Add New, or they will be generated when the job is created.
+              </p>
+            ) : null}
+            {value.criteria.map((row) =>
+              editing(row.id) ? (
+                <PenaltyCriteriaForm
+                  key={row.id}
+                  tone="neutral"
+                  row={row}
+                  valueDraft={draftValueInput[row.id] ?? ''}
+                  onValueDraftChange={(next) =>
+                    setDraftValueInput((current) => ({ ...current, [row.id]: next }))
+                  }
+                  onCommitValue={(raw) => addGeneralValue(row.id, raw)}
+                  onRemoveValue={(tag) => removeGeneralValue(row.id, tag)}
+                  onChange={(patch) => updateCriteria(row.id, patch)}
+                  onSave={() => saveGeneral(row)}
+                  onRemove={() => setPendingDelete({ kind: 'general', row })}
+                />
+              ) : (
+                <CriteriaRow
+                  key={row.id}
+                  row={row}
+                  onChange={(patch) => updateCriteria(row.id, patch)}
+                  onEdit={() => {
+                    if (!row.tags?.length && row.value) updateCriteria(row.id, { tags: [row.value] })
+                    setEditing(row.id, true)
+                  }}
+                  onRemove={() => setPendingDelete({ kind: 'general', row })}
+                />
+              ),
+            )}
           </div>
         ) : null}
       </div>
@@ -294,7 +353,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
                     onChange={(patch) => updatePenalty(row.id, patch)}
                     onSave={() =>
                       toast.success(`“${row.label.trim() || 'Penalty'}” saved.`, {
-                        title: 'Candidate Scoring',
+                        title: 'Job Analyzer',
                       })
                     }
                     onRemove={() =>
@@ -328,6 +387,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
 }
 
 function PenaltyCriteriaForm({
+  tone = 'danger',
   row,
   valueDraft,
   onValueDraftChange,
@@ -337,6 +397,7 @@ function PenaltyCriteriaForm({
   onSave,
   onRemove,
 }: {
+  tone?: 'danger' | 'neutral'
   row: AnalyzerCriteria
   valueDraft: string
   onValueDraftChange: (value: string) => void
@@ -354,30 +415,50 @@ function PenaltyCriteriaForm({
   }
 
   return (
-    <div className="rounded-xl border border-[var(--sx-danger-200)] border-l-4 border-l-[var(--sx-danger-500)] bg-white p-4 sm:p-5">
+    <div
+      className={cn(
+        'rounded-xl border bg-white p-4 sm:p-5',
+        tone === 'danger'
+          ? 'border-[var(--sx-danger-200)] border-l-4 border-l-[var(--sx-danger-500)]'
+          : 'border-[var(--sx-neutral-200)]',
+      )}
+    >
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:gap-5">
         <div className="min-w-0 flex-1 space-y-3">
           <FieldInput
             label="Criterion name"
             value={row.label}
             onChange={(e) => onChange({ label: e.target.value })}
-            placeholder="Penalty Criterion"
+            placeholder={tone === 'danger' ? 'Penalty Criterion' : 'New Criterion'}
+            autoFocus={!row.label}
           />
 
           <div className="flex min-w-0 flex-col gap-1.5">
             <label className="text-xs font-medium text-[var(--sx-neutral-900)]">Value</label>
-            <div className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1.5 focus-within:border-[var(--sx-danger-500)] focus-within:ring-2 focus-within:ring-[var(--sx-danger-500)]/10">
+            <div
+              className={cn(
+                'flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1.5 focus-within:ring-2',
+                tone === 'danger'
+                  ? 'focus-within:border-[var(--sx-danger-500)] focus-within:ring-[var(--sx-danger-500)]/10'
+                  : 'focus-within:border-[var(--sx-neutral-900)] focus-within:ring-[var(--sx-neutral-900)]/10',
+              )}
+            >
               {(row.tags ?? []).map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-md bg-[var(--sx-danger-50)] px-2 py-1 text-xs font-medium text-[var(--sx-danger-500)]"
+                  className={cn(
+                    'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium',
+                    tone === 'danger'
+                      ? 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]'
+                      : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]',
+                  )}
                 >
                   {tag}
                   <button
                     type="button"
                     aria-label={`Remove ${tag}`}
                     onClick={() => onRemoveValue(tag)}
-                    className="inline-flex text-[var(--sx-danger-500)]/80 hover:text-[var(--sx-danger-600)]"
+                        className="inline-flex opacity-70 hover:opacity-100"
                   >
                     <X className="size-3" strokeWidth={2.25} aria-hidden="true" />
                   </button>
@@ -394,7 +475,9 @@ function PenaltyCriteriaForm({
                 placeholder={
                   (row.tags?.length ?? 0) > 0
                     ? 'Add another value'
-                    : 'Add what to look for — e.g. “No work permit for the UK”'
+                    : tone === 'danger'
+                      ? 'Add what to look for — e.g. “No work permit for the UK”'
+                      : 'Criterion value'
                 }
                 className="min-w-[12rem] flex-1 border-0 bg-transparent py-1 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)]"
               />
@@ -411,8 +494,8 @@ function PenaltyCriteriaForm({
             <PercentSlider
               value={row.weight}
               onChange={(weight) => onChange({ weight })}
-              tone="danger"
-              aria-label={`${row.label} weight`}
+              tone={tone === 'danger' ? 'danger' : undefined}
+              aria-label={`${row.label || 'New criterion'} weight`}
               className="max-w-none"
             />
           </div>
@@ -421,14 +504,19 @@ function PenaltyCriteriaForm({
             <Button
               type="button"
               onClick={onSave}
-              className="!h-10 !rounded-full !bg-[var(--sx-danger-500)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-danger-600)]"
+              className={cn(
+                '!h-10 !rounded-full !px-5 text-sm font-semibold text-white',
+                tone === 'danger'
+                  ? '!bg-[var(--sx-danger-500)] hover:!bg-[var(--sx-danger-600)]'
+                  : '!bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]',
+              )}
             >
               <Check className="size-4" strokeWidth={2.25} aria-hidden="true" />
               Save
             </Button>
             <button
               type="button"
-              aria-label={`Delete ${row.label}`}
+              aria-label={`Delete ${row.label || 'new criterion'}`}
               onClick={onRemove}
               className="inline-flex size-9 items-center justify-center rounded-full border border-[var(--sx-danger-200)] bg-white text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
             >
@@ -460,10 +548,12 @@ function CriteriaInfoIcon({ content }: { content: string }) {
 function CriteriaRow({
   row,
   onChange,
+  onEdit,
   onRemove,
 }: {
   row: AnalyzerCriteria
   onChange: (patch: Partial<AnalyzerCriteria>) => void
+  onEdit: () => void
   onRemove: () => void
 }) {
   const tags =
@@ -518,6 +608,7 @@ function CriteriaRow({
             <button
               type="button"
               aria-label={`Edit ${row.label}`}
+              onClick={onEdit}
               className="inline-flex size-9 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-200)]"
             >
               <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />

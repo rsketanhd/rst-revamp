@@ -1,76 +1,38 @@
 import { useMemo, useRef, useState } from 'react'
-import { Calendar, CloudUpload, Copy, FileUp, MapPin, Plus, Search, Sparkles } from 'lucide-react'
-import { StatusPillBadge, Textarea, toast } from '../../ui'
+import { Copy, FileUp, Loader2, Plus, Search, Sparkles, X } from 'lucide-react'
+import { toast } from '../../ui'
 import { cn } from '../../../lib/cn'
-import {
-  JOBS,
-  jobStatusPillOption,
-  type JobListing,
-} from '../../../data/jobs'
+import { JOBS, type JobListing } from '../../../data/jobs'
 import { getExtraJobs } from '../../../data/jobStore'
 import {
-  defaultCreateJobForm,
-  jobTitleAnalyzerTags,
+  AI_PROMPT_MAX_CHARS,
+  JD_MAX_CHARS,
   type CreateJobFormState,
   type CreateMethod,
   type CreateStepErrors,
 } from './types'
 import { jobListingToCreateForm } from './jobListingToForm'
+import { AI_PROMPT_SUGGESTIONS, detectPromptDetails, draftFromPrompt } from './jobFormHelpers'
 import { FieldInput, StepHeader } from './StepChrome'
+import { RichTextEditor } from './RichTextEditor'
 
 type Props = {
   value: CreateJobFormState
   onChange: (patch: Partial<CreateJobFormState>) => void
   /** Messages shown beside the fields that stopped Continue */
   errors?: CreateStepErrors
+  /** Editing an existing job: no creation method, only the fields */
+  editing?: boolean
 }
 
-const METHODS: Array<{
-  id: CreateMethod
-  title: string
-  description: string
-  icon: typeof Copy
-}> = [
-  {
-    id: 'copy',
-    title: 'Copy from Existing Jobs',
-    description: 'Use an existing job as your starting point.',
-    icon: Copy,
-  },
-  {
-    id: 'scratch',
-    title: 'Create From Scratch',
-    description: 'Build a completely custom job from the ground up.',
-    icon: Plus,
-  },
-  {
-    id: 'upload',
-    title: 'Upload JD',
-    description: 'Upload a job description or paste the text.',
-    icon: FileUp,
-  },
+const METHODS: Array<{ id: CreateMethod; title: string; description: string; icon: typeof Copy }> = [
+  { id: 'ai', title: 'AI Prompt', description: 'Describe the role', icon: Sparkles },
+  { id: 'copy', title: 'Copy from Existing Jobs', description: 'Use an existing job as your starting point.', icon: Copy },
+  { id: 'scratch', title: 'Create From Scratch', description: 'Build a completely custom job from the ground up.', icon: Plus },
+  { id: 'upload', title: 'Upload JD', description: 'Upload a job description or paste the text.', icon: FileUp },
 ]
 
-type TemplateRow = {
-  id: string
-  code: string
-  title: string
-  location: string
-  department: string
-  createdAt: string
-  listing: JobListing | null
-}
-
-function formatCreatedLabel(iso: string): string {
-  if (!iso) return ''
-  const date = new Date(`${iso}T00:00:00`)
-  if (Number.isNaN(date.getTime())) return iso
-  return date.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
+const COPY_LIST_LIMIT = 20
 
 function templateCatalog(): JobListing[] {
   const extras = getExtraJobs()
@@ -78,338 +40,66 @@ function templateCatalog(): JobListing[] {
   return [...extras, ...JOBS.filter((job) => !extraIds.has(job.id))]
 }
 
-export function StepCreateJob({ value, onChange, errors }: Props) {
-  if (value.aiEntry) {
-    return (
-      <div>
-        <StepHeader
-          title="Create Job"
-          description="Provide key information about the job."
-        />
-        {value.providedRole ? (
-          <ProvidedRoleBanner
-            role={value.providedRole}
-            onClear={() => onChange({ providedRole: '' })}
-          />
-        ) : null}
-        <ScratchFields
-          value={value}
-          onChange={onChange}
-          errors={errors}
-          split
-        />
-      </div>
-    )
-  }
+const panelClass = 'mb-6 rounded-xl border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] p-4 sm:p-5'
 
+export function StepCreateJob({ value, onChange, errors, editing = false }: Props) {
   return (
     <div>
-      <StepHeader
-        title="Create Job"
-        description="Provide key information about the job."
-      />
+      <StepHeader title="Job Information" description="Provide key information about the job." />
 
-      <p className="mb-3 text-sm font-semibold text-[var(--sx-neutral-900)]">
-        Select your Method
-      </p>
-
-      <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3">
-        {METHODS.map((method) => {
-          const active = value.method === method.id
-          const Icon = method.icon
-          return (
-            <button
-              key={method.id}
-              type="button"
-              onClick={() => {
-                if (
-                  method.id === 'upload' &&
-                  value.jobDescription === defaultCreateJobForm.jobDescription
-                ) {
-                  onChange({ method: 'upload', jobDescription: '' })
-                  return
-                }
-                onChange({ method: method.id })
-              }}
-              className={cn(
-                'flex items-start gap-3 rounded-xl border p-4 text-left transition-colors',
-                active
-                  ? 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] text-white'
-                  : 'border-[var(--sx-neutral-200)] bg-white text-[var(--sx-neutral-900)] hover:border-[var(--sx-neutral-900)]/40',
-              )}
-            >
-              <span
-                className={cn(
-                  'inline-flex size-10 shrink-0 items-center justify-center rounded-lg',
-                  active ? 'bg-white/15' : 'bg-[var(--sx-neutral-50)]',
-                )}
-              >
-                <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold">{method.title}</span>
-                <span
+      {!editing ? (
+        <>
+          <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-2.5" role="radiogroup" aria-label="How to create the job">
+            {METHODS.map((method) => {
+              const active = value.method === method.id
+              const Icon = method.icon
+              return (
+                <button
+                  key={method.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onChange({ method: method.id })}
                   className={cn(
-                    'mt-0.5 block text-xs leading-relaxed',
-                    active ? 'text-white/80' : 'text-[var(--sx-neutral-600)]',
+                    'flex h-full items-center gap-3 rounded-xl border px-4 py-3.5 xl:gap-2.5 xl:px-3 text-left text-[var(--sx-neutral-900)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-action)]/30',
+                    active
+                      ? 'border-[color-mix(in_srgb,var(--sx-action)_40%,white)] bg-[color-mix(in_srgb,var(--sx-action)_6%,white)]'
+                      : 'border-[var(--sx-neutral-200)] bg-white hover:border-[color-mix(in_srgb,var(--sx-action)_30%,white)] hover:bg-[var(--sx-neutral-50)]',
                   )}
                 >
-                  {method.description}
-                </span>
-              </span>
-            </button>
-          )
-        })}
-      </div>
-
-      <MethodBody value={value} onChange={onChange} errors={errors} />
-    </div>
-  )
-}
-
-function MethodBody({ value, onChange, errors }: Props) {
-  switch (value.method) {
-    case 'copy':
-      return <CopyFromExisting value={value} onChange={onChange} errors={errors} />
-    case 'scratch':
-      return <ScratchFields value={value} onChange={onChange} errors={errors} />
-    case 'upload':
-      return <UploadJd value={value} onChange={onChange} errors={errors} />
-    default: {
-      const exhaustive: never = value.method
-      return exhaustive
-    }
-  }
-}
-
-function CopyFromExisting({ value, onChange, errors }: Props) {
-  const [query, setQuery] = useState('')
-  const catalog = useMemo(() => templateCatalog(), [])
-
-  const rows = useMemo(() => {
-    const fromCatalog: TemplateRow[] = catalog.map((job) => ({
-      id: job.id,
-      code: job.code,
-      title: job.title,
-      location: job.location,
-      department: job.department,
-      createdAt: job.createdAt,
-      listing: job,
-    }))
-
-    const pinnedCode =
-      value.jobReqId ||
-      (value.sourceJobId.startsWith('dup-') ? '' : value.sourceJobId)
-    const pinned =
-      value.sourceJobId && !fromCatalog.some((row) => row.id === value.sourceJobId)
-        ? [
-            {
-              id: value.sourceJobId,
-              code: pinnedCode,
-              title: value.jobTitle,
-              location: '',
-              department: value.department,
-              createdAt: '',
-              listing: null,
-            } satisfies TemplateRow,
-          ]
-        : []
-
-    return [...pinned, ...fromCatalog]
-  }, [catalog, value])
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return rows
-    return rows.filter(
-      (row) =>
-        row.title.toLowerCase().includes(q) ||
-        row.code.toLowerCase().includes(q) ||
-        row.id.toLowerCase().includes(q),
-    )
-  }, [query, rows])
-
-  function selectRow(row: TemplateRow) {
-    if (row.listing) {
-      onChange({
-        ...jobListingToCreateForm(row.listing),
-        method: 'copy',
-        sourceJobId: row.listing.id,
-      })
-      return
-    }
-    onChange({
-      method: 'copy',
-      sourceJobId: row.id,
-      jobTitle: row.title,
-      department: row.department,
-      criteria: value.criteria.map((item) =>
-        item.id === 'jobTitle'
-          ? {
-              ...item,
-              value: row.title,
-              tags: jobTitleAnalyzerTags(row.title),
-            }
-          : item,
-      ),
-    })
-  }
-
-  const countLabel = `${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'}`
-
-  return (
-    <div className="rounded-xl border border-[var(--sx-neutral-100)] bg-white p-4 sm:p-5">
-      <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
-        Search or select an existing job to use as your template
-      </p>
-
-      <label className="relative mt-4 block">
-        <span className="sr-only">Search by Job Title OR Job ID</span>
-        <Search
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]"
-          strokeWidth={1.75}
-          aria-hidden="true"
-        />
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by Job Title OR Job ID"
-          aria-invalid={errors?.sourceJobId ? true : undefined}
-          aria-describedby={
-            errors?.sourceJobId ? 'copy-job-error' : undefined
-          }
-          className="h-11 w-full rounded-md border border-[var(--sx-neutral-200)] bg-white py-2 pl-10 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
-        />
-      </label>
-
-      {errors?.sourceJobId ? (
-        <p id="copy-job-error" className="mt-2 text-xs text-[var(--sx-danger-500)]">
-          {errors.sourceJobId}
-        </p>
-      ) : null}
-
-      <p className="mt-3 text-xs text-[var(--sx-neutral-600)]">{countLabel}</p>
-
-      {filtered.length === 0 ? (
-        <p className="py-8 text-center text-sm text-[var(--sx-neutral-600)]">
-          No jobs match that search.
-        </p>
-      ) : (
-        <ul className="mt-3 flex flex-col gap-3" role="listbox" aria-label="Existing jobs">
-          {filtered.map((row) => {
-            const selected = value.sourceJobId === row.id
-            const created = formatCreatedLabel(row.createdAt)
-            return (
-              <li key={row.id}>
-                <div
-                  role="option"
-                  aria-selected={selected}
-                  className={cn(
-                    'flex w-full items-center justify-between gap-4 rounded-xl border bg-white px-4 py-3.5 text-left transition-colors',
-                    selected
-                      ? 'border-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-900)]'
-                      : 'border-[var(--sx-neutral-200)]',
-                  )}
-                >
-                  <span className="min-w-0">
-                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="truncate text-sm font-semibold text-[var(--sx-neutral-900)]">
-                        {row.title}
-                      </span>
-                      {row.code ? (
-                        <span className="shrink-0 text-sm font-medium text-[var(--sx-neutral-600)]">
-                          {row.code}
-                        </span>
-                      ) : null}
-                      {row.listing ? (
-                        <StatusPillBadge
-                          option={jobStatusPillOption(row.listing.status)}
-                        />
-                      ) : null}
-                    </span>
-                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--sx-neutral-600)]">
-                      {row.location ? (
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                          {row.location}
-                        </span>
-                      ) : null}
-                      {row.location && row.department ? <span aria-hidden="true">•</span> : null}
-                      {row.department ? <span>{row.department}</span> : null}
-                      {created ? (
-                        <>
-                          {row.location || row.department ? (
-                            <span aria-hidden="true">•</span>
-                          ) : null}
-                          <span className="inline-flex items-center gap-1">
-                            <Calendar className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                            Created {created}
-                          </span>
-                        </>
-                      ) : null}
-                    </span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => selectRow(row)}
+                  <span
                     className={cn(
-                      'inline-flex h-9 shrink-0 items-center rounded-md px-4 text-sm font-semibold transition-colors',
-                      selected
-                        ? 'bg-[var(--sx-neutral-900)] text-white'
-                        : 'border border-[var(--sx-neutral-900)]/40 bg-white text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
+                      'inline-flex size-10 shrink-0 items-center justify-center rounded-lg transition-colors xl:size-9',
+                      active ? 'bg-[var(--sx-action)] text-white' : 'bg-[var(--sx-neutral-50)] text-[var(--sx-neutral-900)]',
                     )}
                   >
-                    {selected ? 'Selected' : 'Select'}
-                  </button>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </div>
-  )
-}
+                    <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold">{method.title}</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-[var(--sx-neutral-600)]">
+                      {method.description}
+                    </span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
 
-function ProvidedRoleBanner({
-  role,
-  onClear,
-}: {
-  role: string
-  onClear: () => void
-}) {
-  return (
-    <div className="mb-6 rounded-xl bg-white px-4 py-3 sm:px-5 sm:py-4 border border-line">
-      <p className="text-xs font-medium text-[var(--sx-primary-600)]">Your provided job role</p>
-      <div className="mt-2 flex items-start gap-3 rounded-lg border border-[var(--sx-neutral-200)] bg-white px-3 py-2.5">
-        <p className="min-w-0 flex-1 text-sm leading-relaxed text-[var(--sx-neutral-700)]">{role}</p>
-        <button
-          type="button"
-          onClick={onClear}
-          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--sx-primary-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
-        >
-          Clear Search
-          <Sparkles className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  )
-}
+          {value.method === 'ai' ? <AiPromptPanel value={value} onChange={onChange} errors={errors} /> : null}
+          {value.method === 'copy' ? <CopyPanel value={value} onChange={onChange} errors={errors} /> : null}
+          {value.method === 'scratch' ? <StartFasterRow onPick={(text) => onChange({ method: 'ai', aiPrompt: text })} /> : null}
+          {value.method === 'upload' ? <UploadPanel value={value} onChange={onChange} /> : null}
+        </>
+      ) : null}
 
-function ScratchFields({
-  value,
-  onChange,
-  errors,
-  split = false,
-}: Props & { split?: boolean }) {
-  return (
-    <div className="flex flex-col gap-4">
-      <div className={cn(split && 'grid grid-cols-1 gap-4 md:grid-cols-2')}>
+      <div className="flex flex-col gap-4">
         <FieldInput
           label="Job Req ID"
           requiredMark
           placeholder="Enter Job Req ID"
+          maxLength={40}
+          error={errors?.jobReqId}
           value={value.jobReqId}
           onChange={(event) => onChange({ jobReqId: event.target.value })}
         />
@@ -417,137 +107,290 @@ function ScratchFields({
           label="Job Title"
           requiredMark
           placeholder="Enter job title"
+          maxLength={120}
           error={errors?.jobTitle}
           value={value.jobTitle}
           onChange={(event) => onChange({ jobTitle: event.target.value })}
-          helperText="Be specific and use standard industry titles."
+        />
+        <RichTextEditor
+          label="Job Description"
+          requiredMark
+          placeholder="Enter job description"
+          maxChars={JD_MAX_CHARS}
+          error={errors?.jobDescription}
+          value={value.jobDescription}
+          onChange={(jobDescription) => onChange({ jobDescription })}
         />
       </div>
-      <Textarea
-        label="Job Descriptions"
-        requiredMark
-        rows={8}
-        value={value.jobDescription}
-        onChange={(event) => onChange({ jobDescription: event.target.value })}
-      />
+    </div>
+  )
+}
+
+function StartFasterRow({ onPick }: { onPick: (text: string) => void }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] px-4 py-3">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sx-primary-600)]">
+        <Sparkles className="size-3.5" strokeWidth={2} aria-hidden="true" />
+        Start faster with AI
+      </span>
+      {AI_PROMPT_SUGGESTIONS.map((item) => (
+        <button
+          key={item.title}
+          type="button"
+          onClick={() => onPick(item.text)}
+          className="rounded-full border border-[var(--sx-neutral-300)] bg-white px-3 py-1 text-xs font-medium text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-neutral-900)]/50"
+        >
+          {item.title}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function AiPromptPanel({ value, onChange, errors }: Props) {
+  const [busy, setBusy] = useState(false)
+  const details = detectPromptDetails(value.aiPrompt)
+  const chips = [
+    details.location && `Location: ${details.location}`,
+    details.experience && `Experience: ${details.experience}`,
+    details.workType && `Work type: ${details.workType}`,
+    details.openings && `Openings: ${details.openings}`,
+  ].filter(Boolean) as string[]
+  const prompt = value.aiPrompt.trim()
+
+  function generate() {
+    if (!prompt || busy) return
+    setBusy(true)
+    window.setTimeout(() => {
+      onChange(draftFromPrompt(prompt))
+      setBusy(false)
+      toast.success('A first draft is ready below. Check it before you continue.', { title: 'Generate with AI' })
+    }, 900)
+  }
+
+  return (
+    <div className={panelClass}>
+      <label htmlFor="ai-role-prompt" className="text-xs font-medium text-[var(--sx-neutral-900)]">
+        Describe the role
+        <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">*</span>
+      </label>
+      <div className="relative mt-1.5">
+        <textarea
+          id="ai-role-prompt"
+          rows={3}
+          maxLength={AI_PROMPT_MAX_CHARS}
+          value={value.aiPrompt}
+          aria-invalid={errors?.aiPrompt ? true : undefined}
+          onChange={(event) => onChange({ aiPrompt: event.target.value })}
+          placeholder="e.g. Senior Data Engineer in Bengaluru, 5–10 years with Spark and AWS, hybrid, 2 openings."
+          className="w-full resize-y rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 py-2.5 pb-6 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
+        />
+        <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] tabular-nums text-[var(--sx-neutral-600)]">
+          {value.aiPrompt.length} / {AI_PROMPT_MAX_CHARS}
+        </span>
+      </div>
+      {chips.length ? (
+        <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Details your prompt covers">
+          {chips.map((chip) => (
+            <span key={chip} className="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-200)]">
+              {chip}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-2 text-xs text-[var(--sx-neutral-600)]">Start typing — the details your prompt already covers show here.</p>
+      )}
+
+      <p className="mt-4 text-xs text-[var(--sx-neutral-600)]">
+        <span className="font-semibold text-[var(--sx-primary-600)]">AI Suggested Prompts</span> from your company’s recent jobs
+      </p>
+      <div className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-3">
+        {AI_PROMPT_SUGGESTIONS.map((item) => (
+          <button
+            key={item.title}
+            type="button"
+            onClick={() => onChange({ aiPrompt: item.text })}
+            className="flex flex-col items-start justify-start rounded-lg border border-[var(--sx-neutral-200)] bg-white p-3 text-left transition-colors hover:border-[var(--sx-neutral-900)]/40"
+          >
+            <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sx-primary-600)]">
+              <Sparkles className="size-3.5" strokeWidth={2} aria-hidden="true" />
+              {item.title}
+            </span>
+            <span className="mt-1 block text-xs leading-relaxed text-[var(--sx-neutral-700)]">{item.text}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[var(--sx-neutral-600)]">Tip: add location, experience, work type and openings for a better first draft.</p>
+        <button
+          type="button"
+          onClick={generate}
+          disabled={!prompt || busy}
+          className="inline-flex h-10 items-center gap-2 rounded-md bg-[var(--sx-action)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--sx-action-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Sparkles className="size-4" aria-hidden="true" />}
+          {busy ? 'Generating…' : 'Generate with AI'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function CopyPanel({ value, onChange, errors }: Props) {
+  const [query, setQuery] = useState('')
+  const catalog = useMemo(() => templateCatalog(), [])
+  const matches = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return q ? catalog.filter((job) => job.title.toLowerCase().includes(q) || job.code.toLowerCase().includes(q)) : catalog
+  }, [catalog, query])
+  const shown = matches.slice(0, COPY_LIST_LIMIT)
+
+  function pick(job: JobListing) {
+    const mapped = jobListingToCreateForm(job)
+    // A copy is a new requisition: keep this job's Req ID and leave the expiry date empty
+    onChange({ ...mapped, method: 'copy', sourceJobId: job.id, jobReqId: value.jobReqId, jobExpiryDate: '' })
+    toast.success(`Copied “${job.title}”. Change anything you need below.`, { title: 'Copy from Existing Jobs' })
+  }
+
+  return (
+    <div className={panelClass}>
+      <p id="copy-job-label" className="text-xs font-medium text-[var(--sx-neutral-900)]">Job to copy</p>
+      <label className="relative mt-1.5 block">
+        <span className="sr-only">Search by Job Req ID or title</span>
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]" strokeWidth={1.75} aria-hidden="true" />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search by Job Req ID or title"
+          aria-invalid={errors?.sourceJobId ? true : undefined}
+          aria-describedby={errors?.sourceJobId ? 'copy-job-error' : undefined}
+          className="h-11 w-full rounded-md border border-[var(--sx-neutral-300)] bg-white py-2 pl-10 pr-3 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
+        />
+      </label>
+      {errors?.sourceJobId ? (
+        <p id="copy-job-error" className="mt-1.5 text-xs text-[var(--sx-danger-500)]">{errors.sourceJobId}</p>
+      ) : null}
+      {shown.length === 0 ? (
+        <p className="mt-3 rounded-md border border-[var(--sx-neutral-200)] bg-white px-4 py-6 text-center text-sm text-[var(--sx-neutral-600)]">
+          No jobs match “{query.trim()}”.
+        </p>
+      ) : (
+        <ul role="listbox" aria-labelledby="copy-job-label" className="mt-2 max-h-[17rem] overflow-y-auto rounded-md border border-[var(--sx-neutral-200)] bg-white">
+          {shown.map((job) => {
+            const selected = value.sourceJobId === job.id
+            return (
+              <li key={job.id} className="border-b border-[var(--sx-neutral-100)] last:border-b-0">
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  onClick={() => pick(job)}
+                  className={cn(
+                    'flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm transition-colors',
+                    selected ? 'bg-[var(--sx-neutral-900)] text-white' : 'text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]',
+                  )}
+                >
+                  <span className="shrink-0 font-semibold">{job.code}</span>
+                  <span aria-hidden="true">–</span>
+                  <span className="min-w-0 truncate">{job.title}</span>
+                  {selected ? <span className="ml-auto shrink-0 text-xs font-semibold">Copied</span> : null}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      <p className="mt-2 text-xs text-[var(--sx-neutral-600)]">
+        Showing {shown.length} of {matches.length} {matches.length === 1 ? 'job' : 'jobs'}
+        {matches.length > shown.length ? ' — type to narrow the list' : ''}. Everything is copied except the Req ID and the
+        job expiry date — the copy is a new requisition.
+      </p>
     </div>
   )
 }
 
 const JD_MAX_BYTES = 10 * 1024 * 1024
-const JD_FILE_PATTERN = /\.(pdf|doc|docx|txt)$/i
+const JD_FILE_PATTERN = /\.(pdf|doc|docx|txt|rtf|md)$/i
+const TEXT_FILE_PATTERN = /\.(txt|md)$/i
 
-function UploadJd({ value, onChange, errors }: Props) {
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [fileName, setFileName] = useState('')
-  const [dragging, setDragging] = useState(false)
+function UploadPanel({ value, onChange }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null)
 
   function handleFile(file: File) {
     if (!JD_FILE_PATTERN.test(file.name)) {
-      toast.error('Upload a PDF, DOC, DOCX, or TXT file.')
+      toast.error('Choose a PDF, DOC, DOCX, TXT, RTF or MD file.', { title: 'Upload JD' })
       return
     }
     if (file.size > JD_MAX_BYTES) {
-      toast.error('File must be 10 MB or smaller.')
+      toast.error('The file must be 10 MB or smaller.', { title: 'Upload JD' })
       return
     }
-
-    setFileName(file.name)
-    const isText = /\.txt$/i.test(file.name) || file.type.startsWith('text/')
-    if (!isText) return
-
+    if (!TEXT_FILE_PATTERN.test(file.name)) {
+      onChange({ jdFileName: file.name })
+      toast.success('File attached. Its text is read when the job is created — paste it below to edit it now.', { title: 'Upload JD' })
+      return
+    }
     const reader = new FileReader()
     reader.onload = () => {
       const text = typeof reader.result === 'string' ? reader.result.trim() : ''
       if (!text) {
-        toast.error('Could not read that file. Paste the job description instead.')
+        toast.error('That file is empty. Paste the job description instead.', { title: 'Upload JD' })
         return
       }
-      onChange({ method: 'upload', jobDescription: text })
+      const firstLine = text.split('\n')[0]?.replace(/^#+\s*/, '').trim().slice(0, 120) ?? ''
+      onChange({
+        jdFileName: file.name,
+        jobDescription: text,
+        ...(value.jobTitle.trim() ? {} : { jobTitle: firstLine }),
+      })
     }
-    reader.onerror = () => {
-      toast.error('Could not read that file. Paste the job description instead.')
-    }
+    reader.onerror = () => toast.error('That file couldn’t be read. Paste the job description instead.', { title: 'Upload JD' })
     reader.readAsText(file)
   }
 
   return (
-    <div>
+    <div className={panelClass}>
       <input
-        ref={fileInputRef}
+        ref={inputRef}
         type="file"
-        accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+        accept=".pdf,.doc,.docx,.txt,.rtf,.md"
         className="sr-only"
+        tabIndex={-1}
+        aria-hidden="true"
         onChange={(event) => {
           const file = event.target.files?.[0]
           event.target.value = ''
           if (file) handleFile(file)
         }}
       />
-
-      <div
-        onDragEnter={(event) => {
-          event.preventDefault()
-          setDragging(true)
-        }}
-        onDragOver={(event) => {
-          event.preventDefault()
-          setDragging(true)
-        }}
-        onDragLeave={(event) => {
-          event.preventDefault()
-          setDragging(false)
-        }}
-        onDrop={(event) => {
-          event.preventDefault()
-          setDragging(false)
-          const file = event.dataTransfer.files?.[0]
-          if (file) handleFile(file)
-        }}
-        className={cn(
-          'flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-12 text-center transition-colors',
-          dragging
-            ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
-            : 'border-[var(--sx-neutral-300)] bg-[var(--sx-neutral-50)]',
-        )}
-      >
-        <span className="mb-3 inline-flex size-11 items-center justify-center rounded-xl bg-[var(--sx-neutral-100)] text-[var(--sx-primary-600)]">
-          <CloudUpload className="size-5" strokeWidth={1.75} aria-hidden="true" />
-        </span>
-        <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">
-          Drag & drop your JD here
-        </p>
-        <p className="mt-1 text-xs text-[var(--sx-neutral-600)]">
-          PDF, DOC, DOCX or TXT · up to 10 MB
-        </p>
-        {fileName ? (
-          <p className="mt-2 text-xs font-medium text-[var(--sx-neutral-900)]">{fileName}</p>
-        ) : null}
+      <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={() => fileInputRef.current?.click()}
-          className="mt-4 inline-flex h-9 items-center rounded-md border border-[var(--sx-neutral-200)] bg-white px-4 text-sm font-medium text-[var(--sx-neutral-700)] transition-colors hover:bg-[var(--sx-neutral-50)]"
+          onClick={() => inputRef.current?.click()}
+          className="inline-flex h-10 items-center gap-2 rounded-md border border-[var(--sx-neutral-900)]/40 bg-white px-4 text-sm font-semibold text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
         >
-          Browse files
+          <FileUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
+          Choose file
         </button>
+        {value.jdFileName ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-[var(--sx-neutral-900)] ring-1 ring-[var(--sx-neutral-200)]">
+            {value.jdFileName}
+            <button
+              type="button"
+              aria-label={`Remove ${value.jdFileName}`}
+              onClick={() => onChange({ jdFileName: '' })}
+              className="text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          </span>
+        ) : null}
       </div>
-
-      <div className="my-6 flex items-center gap-4">
-        <span className="h-px flex-1 bg-[var(--sx-neutral-200)]" />
-        <span className="text-xs font-medium tracking-wide text-[var(--sx-neutral-600)]">
-          OR Paste below
-        </span>
-        <span className="h-px flex-1 bg-[var(--sx-neutral-200)]" />
-      </div>
-
-      <Textarea
-        label="Paste JD text"
-        error={errors?.jobDescription}
-        rows={6}
-        value={value.jobDescription}
-        placeholder="Paste the job description here..."
-        onChange={(event) => onChange({ jobDescription: event.target.value })}
-      />
+      <p className="mt-2 text-xs text-[var(--sx-neutral-600)]">
+        Supported files: PDF, DOC, DOCX, TXT, RTF or MD, up to 10 MB. Or paste the JD text into Job Description below.
+      </p>
     </div>
   )
 }

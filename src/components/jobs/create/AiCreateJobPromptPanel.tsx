@@ -71,8 +71,8 @@ export function AiCreateJobPromptPanel({
       open={open}
       onClose={onClose}
       title="Create Job"
-      width="60%"
-      footerClassName="justify-between gap-3 border-t border-[var(--sx-neutral-100)]"
+      widthClassName="w-full sm:w-[85%] lg:w-[60%]"
+      footerClassName="flex-wrap justify-between gap-3 border-t border-[var(--sx-neutral-100)]"
       footer={
         <>
           <Button
@@ -83,7 +83,7 @@ export function AiCreateJobPromptPanel({
           >
             Skip to Manual
           </Button>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button
               type="button"
               variant="outline"
