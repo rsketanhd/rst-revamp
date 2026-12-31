@@ -27,7 +27,7 @@ function validate(password: string, confirm: string): FieldErrors {
   return errors
 }
 
-/** Set a new password (copy from the SparXs set-password page). */
+/** Reset Password: choose and confirm the password for a new or existing account. */
 export function SetPasswordForm({
   email,
   onSubmit,
@@ -55,15 +55,15 @@ export function SetPasswordForm({
   const done = Boolean(successMessage)
 
   return (
-    <form onSubmit={handleSubmit} className={className} noValidate aria-label="Set a new password">
+    <form onSubmit={handleSubmit} className={className} noValidate aria-label="Reset password">
       <div className="mb-8 text-center">
-        <h1 className="text-[2rem] font-bold tracking-tight text-brand-800">Set a new password</h1>
+        <h1 className="text-[2rem] font-bold tracking-tight text-brand-800">Reset Password</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Choose a new password for your account.
+          Choose a new password for your account
           {email ? (
             <>
               <br />
-              <span className="font-medium text-ink">{email}</span>
+              <span className="break-all font-medium text-ink">{email}</span>
             </>
           ) : null}
         </p>
@@ -83,8 +83,9 @@ export function SetPasswordForm({
           name="password"
           autoComplete="new-password"
           label="New Password"
-          placeholder="New Password"
+          placeholder="8+ characters, a letter and a number"
           requiredMark
+          autoFocus
           value={password}
           error={errors.password}
           disabled={done}
@@ -93,15 +94,12 @@ export function SetPasswordForm({
             if (errors.password) setErrors((current) => ({ ...current, password: undefined }))
           }}
         />
-        <p className="-mt-3 text-xs text-muted">
-          8–128 characters, with at least one letter and one number.
-        </p>
 
         <PasswordInput
           name="confirmPassword"
           autoComplete="new-password"
           label="Confirm Password"
-          placeholder="Confirm Password"
+          placeholder="Repeat the password"
           requiredMark
           value={confirm}
           error={errors.confirm}
@@ -113,19 +111,21 @@ export function SetPasswordForm({
         />
 
         <Button type="submit" variant="primary" size="lg" fullWidth disabled={isSubmitting || done} className="mt-1">
-          {isSubmitting ? 'Updating…' : 'Update Password'}
+          {isSubmitting ? 'Saving…' : 'Reset Password'}
         </Button>
 
-        <p className="text-center text-sm text-ink">
-          Remembered it?{' '}
-          <button
-            type="button"
-            onClick={onSignIn}
-            className="font-medium text-accent-500 underline underline-offset-2 transition-colors hover:text-accent-400"
-          >
-            Sign In
-          </button>
-        </p>
+        {onSignIn ? (
+          <p className="text-center text-sm text-ink">
+            Already set it?{' '}
+            <button
+              type="button"
+              onClick={onSignIn}
+              className="font-medium text-accent-500 underline underline-offset-2 transition-colors hover:text-accent-400"
+            >
+              Sign In
+            </button>
+          </p>
+        ) : null}
       </div>
     </form>
   )

@@ -20,24 +20,21 @@ import {
   BrandMark,
   CopilotGlyph,
 } from './brandingFields'
-import { deriveShades, luminance, readableText, safeHex } from './colorUtils'
+import { deriveShades, luminance, mix, readableText, safeHex } from './colorUtils'
 
 type Props = {
   draft: BrandingDraft
   view: PreviewView
   onViewChange: (view: PreviewView) => void
-  status: ReactNode
 }
 
 /** One large live preview for every branded surface. */
-export function BrandingPreview({ draft, view, onViewChange, status }: Props) {
+export function BrandingPreview({ draft, view, onViewChange }: Props) {
   return (
     <div className="rounded-lg border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)] p-3 sm:p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Live preview</h3>
-          {status}
-        </div>
+        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">Live preview</h3>
+        <span className="text-[11px] text-[var(--sx-neutral-500)]">Updates as you type</span>
       </div>
       <div className="-mx-1 mb-3 overflow-x-auto px-1 pb-1">
         <SegmentedControl<PreviewView>
@@ -72,15 +69,15 @@ export function BrandingPreview({ draft, view, onViewChange, status }: Props) {
 /* ------------------------------------------------------------------ */
 
 function useLook(draft: BrandingDraft) {
+  const secondary = safeHex(draft.secondary, SPARXS_COLORS.secondary)
   const primary = safeHex(draft.primary, SPARXS_COLORS.primary)
   const accent = safeHex(draft.accent, SPARXS_COLORS.accent)
-  const secondary = safeHex(draft.secondary, SPARXS_COLORS.secondary)
-  const shades = deriveShades(primary, accent, secondary)
+  const shades = deriveShades(secondary, primary, accent)
   const radius = CORNER_RADIUS[draft.corners]
   const own = draft.logoSource === 'own' && Boolean(draft.logoLight.name)
   const name = draft.productName.trim() || 'SparXs'
   const font: CSSProperties = { fontFamily: fontStack(draft.font) }
-  return { primary, accent, secondary, shades, radius, own, name, font }
+  return { secondary, primary, accent, shades, radius, own, name, font }
 }
 
 function Mark({ draft, onDark, size }: { draft: BrandingDraft; onDark?: boolean; size?: 'sm' | 'md' }) {
@@ -133,14 +130,14 @@ function CandidateGate({
 /* ------------------------------------------------------------------ */
 
 function SignInView({ draft }: { draft: BrandingDraft }) {
-  const { primary, accent, shades, radius, own, font } = useLook(draft)
+  const { secondary, primary, shades, radius, own, font } = useLook(draft)
   const leftStyle: CSSProperties =
     draft.signInLeft === 'image' && draft.signInImage.url
       ? { backgroundImage: `linear-gradient(180deg, transparent 40%, rgba(0,0,0,.6)), url(${draft.signInImage.url})`, backgroundSize: 'cover', backgroundPosition: 'center' }
       : draft.signInLeft === 'image'
-        ? { backgroundColor: primary, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 12px, transparent 12px 24px)' }
-        : { backgroundColor: primary }
-  const leftText = draft.signInLeft === 'image' ? '#FFFFFF' : shades.primaryText
+        ? { backgroundColor: secondary, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 12px, transparent 12px 24px)' }
+        : { backgroundColor: secondary }
+  const leftText = draft.signInLeft === 'image' ? '#FFFFFF' : shades.secondaryText
 
   return (
     <div className="grid min-h-[340px] grid-cols-1 sm:grid-cols-[1fr_1.1fr]" style={font}>
@@ -154,7 +151,7 @@ function SignInView({ draft }: { draft: BrandingDraft }) {
               AI screening and interviews that keep working after hours.
             </p>
             <div className="mt-4 flex gap-1.5" aria-hidden="true">
-              <span className="h-1 w-6 rounded-full" style={{ backgroundColor: accent }} />
+              <span className="h-1 w-6 rounded-full" style={{ backgroundColor: primary }} />
               <span className="h-1 w-2 rounded-full" style={{ backgroundColor: leftText, opacity: 0.35 }} />
               <span className="h-1 w-2 rounded-full" style={{ backgroundColor: leftText, opacity: 0.35 }} />
             </div>
@@ -176,7 +173,7 @@ function SignInView({ draft }: { draft: BrandingDraft }) {
         </span>
         <span
           className="inline-flex h-9 items-center justify-center text-xs font-semibold"
-          style={{ backgroundColor: accent, color: shades.accentText, borderRadius: radius }}
+          style={{ backgroundColor: primary, color: shades.primaryText, borderRadius: radius }}
         >
           Sign in
         </span>
@@ -216,13 +213,13 @@ function FakeInput({
 /* ------------------------------------------------------------------ */
 
 function AppView({ draft }: { draft: BrandingDraft }) {
-  const { primary, accent, secondary, shades, radius, own, name, font } = useLook(draft)
+  const { secondary, primary, accent, shades, radius, own, name, font } = useLook(draft)
   const menuBg =
-    draft.menuStyle === 'dark' ? '#161616' : draft.menuStyle === 'brand' ? primary : secondary
+    draft.menuStyle === 'dark' ? '#161616' : draft.menuStyle === 'brand' ? secondary : accent
   const menuDark = luminance(menuBg) < 0.35
   const menuText = menuDark ? '#FFFFFF' : '#404040'
-  const activeBg = menuDark ? 'rgba(255,255,255,0.14)' : primary
-  const activeText = menuDark ? '#FFFFFF' : shades.primaryText
+  const activeBg = menuDark ? 'rgba(255,255,255,0.14)' : secondary
+  const activeText = menuDark ? '#FFFFFF' : shades.secondaryText
   const tabIcon = draft.favicon.url ?? draft.logoIcon.url
 
   const nav = [
@@ -248,7 +245,7 @@ function AppView({ draft }: { draft: BrandingDraft }) {
           </div>
         </div>
         <div className="flex h-7 items-center rounded-tr-lg bg-white px-3 text-[11px] text-[var(--sx-neutral-500)]">
-          {draft.careersDomain ? 'rst10-dev.sparxs.si/jobs' : 'rst10-dev.sparxs.si/jobs'}
+          rst10-dev.sparxs.si/jobs
         </div>
       </div>
 
@@ -298,7 +295,7 @@ function AppView({ draft }: { draft: BrandingDraft }) {
               <Bell className="size-3.5 text-[var(--sx-neutral-500)]" aria-hidden="true" />
               <span
                 className="inline-flex h-7 items-center px-3 text-[11px] font-semibold"
-                style={{ backgroundColor: accent, color: shades.accentText, borderRadius: radius }}
+                style={{ backgroundColor: primary, color: shades.primaryText, borderRadius: radius }}
               >
                 + Create job
               </span>
@@ -354,7 +351,7 @@ function AppView({ draft }: { draft: BrandingDraft }) {
 /* ------------------------------------------------------------------ */
 
 function CareersView({ draft }: { draft: BrandingDraft }) {
-  const { primary, accent, secondary, shades, radius, own, name, font } = useLook(draft)
+  const { secondary, primary, accent, shades, radius, own, name, font } = useLook(draft)
   const host = draft.careersDomain.trim() || 'careers.sparxs.si/rst10'
   return (
     <div style={font}>
@@ -365,11 +362,11 @@ function CareersView({ draft }: { draft: BrandingDraft }) {
         <Mark draft={draft} size="sm" />
         <span className="text-[11px] font-medium text-[var(--sx-neutral-600)]">Sign in</span>
       </div>
-      <div className="px-4 py-6" style={{ backgroundColor: primary }}>
-        <p className="text-lg font-bold" style={{ color: shades.primaryText }}>
+      <div className="px-4 py-6" style={{ backgroundColor: secondary }}>
+        <p className="text-lg font-bold" style={{ color: shades.secondaryText }}>
           Work at {name}
         </p>
-        <p className="mt-1 text-xs" style={{ color: shades.primaryText, opacity: 0.75 }}>
+        <p className="mt-1 text-xs" style={{ color: shades.secondaryText, opacity: 0.75 }}>
           12 open roles across engineering, design and data.
         </p>
         <div className="mt-3 flex h-8 max-w-xs items-center gap-2 bg-white px-2.5 text-[11px] text-[var(--sx-neutral-500)]" style={{ borderRadius: radius }}>
@@ -377,7 +374,7 @@ function CareersView({ draft }: { draft: BrandingDraft }) {
           Search jobs
         </div>
       </div>
-      <div className="space-y-2 p-4" style={{ backgroundColor: secondary }}>
+      <div className="space-y-2 p-4" style={{ backgroundColor: accent }}>
         {['Senior Java Developer', 'Product Designer'].map((t) => (
           <div key={t} className="flex items-center justify-between gap-3 border bg-white p-3" style={{ borderRadius: radius, borderColor: shades.border }}>
             <div className="min-w-0">
@@ -386,7 +383,7 @@ function CareersView({ draft }: { draft: BrandingDraft }) {
                 <MapPin className="size-3" aria-hidden="true" /> Bengaluru · Full time
               </p>
             </div>
-            <span className="inline-flex h-7 shrink-0 items-center px-3 text-[11px] font-semibold" style={{ backgroundColor: accent, color: shades.accentText, borderRadius: radius }}>
+            <span className="inline-flex h-7 shrink-0 items-center px-3 text-[11px] font-semibold" style={{ backgroundColor: primary, color: shades.primaryText, borderRadius: radius }}>
               Apply
             </span>
           </div>
@@ -402,34 +399,34 @@ function CareersView({ draft }: { draft: BrandingDraft }) {
 /* ------------------------------------------------------------------ */
 
 function ChatbotView({ draft }: { draft: BrandingDraft }) {
-  const { primary, accent, secondary, shades, radius, own, font } = useLook(draft)
+  const { secondary, primary, accent, shades, radius, own, font } = useLook(draft)
   const botName = draft.chatbotName.trim() || 'Assistant'
   return (
     <div className="flex min-h-[340px] items-end justify-end bg-[var(--sx-neutral-100)] p-4" style={font}>
       <div className="w-full max-w-[300px] overflow-hidden bg-white shadow-md" style={{ borderRadius: radius + 4 }}>
-        <div className="flex items-center gap-2 px-3 py-2.5" style={{ backgroundColor: primary }}>
+        <div className="flex items-center gap-2 px-3 py-2.5" style={{ backgroundColor: secondary }}>
           <span className="inline-flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-[11px] font-bold text-[var(--sx-neutral-900)]">
             {draft.chatbotAvatar.url ? <img src={draft.chatbotAvatar.url} alt="" className="size-7 object-cover" /> : botName.charAt(0).toUpperCase()}
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-xs font-semibold" style={{ color: shades.primaryText }}>{botName}</span>
-            <span className="block text-[10px]" style={{ color: shades.primaryText, opacity: 0.7 }}>Usually replies at once</span>
+            <span className="block truncate text-xs font-semibold" style={{ color: shades.secondaryText }}>{botName}</span>
+            <span className="block text-[10px]" style={{ color: shades.secondaryText, opacity: 0.7 }}>Usually replies at once</span>
           </span>
         </div>
         <div className="space-y-2 p-3 text-[11px] leading-relaxed">
-          <p className="max-w-[85%] px-2.5 py-1.5 text-[var(--sx-neutral-900)]" style={{ backgroundColor: secondary, borderRadius: radius }}>
+          <p className="max-w-[85%] px-2.5 py-1.5 text-[var(--sx-neutral-900)]" style={{ backgroundColor: accent, borderRadius: radius }}>
             Hi Priya! I have 3 quick questions about the Senior Java Developer role.
           </p>
-          <p className="ml-auto max-w-[75%] px-2.5 py-1.5" style={{ backgroundColor: accent, color: shades.accentText, borderRadius: radius }}>
+          <p className="ml-auto max-w-[75%] px-2.5 py-1.5" style={{ backgroundColor: primary, color: shades.primaryText, borderRadius: radius }}>
             Sure, go ahead.
           </p>
-          <p className="max-w-[85%] px-2.5 py-1.5 text-[var(--sx-neutral-900)]" style={{ backgroundColor: secondary, borderRadius: radius }}>
+          <p className="max-w-[85%] px-2.5 py-1.5 text-[var(--sx-neutral-900)]" style={{ backgroundColor: accent, borderRadius: radius }}>
             How many years of Java experience do you have?
           </p>
         </div>
         <div className="flex items-center gap-2 border-t border-[var(--sx-neutral-200)] px-3 py-2">
           <span className="flex-1 text-[11px] text-[var(--sx-neutral-400)]">Type your answer…</span>
-          <span className="inline-flex size-6 items-center justify-center rounded-full" style={{ backgroundColor: accent, color: shades.accentText }}>
+          <span className="inline-flex size-6 items-center justify-center rounded-full" style={{ backgroundColor: primary, color: shades.primaryText }}>
             <Send className="size-3" aria-hidden="true" />
           </span>
         </div>
@@ -444,10 +441,10 @@ function ChatbotView({ draft }: { draft: BrandingDraft }) {
 /* ------------------------------------------------------------------ */
 
 function EmailView({ draft }: { draft: BrandingDraft }) {
-  const { accent, shades, radius, name, font } = useLook(draft)
+  const { primary, shades, radius, name, font } = useLook(draft)
   const c1 = safeHex((draft.customEmailColors && draft.headerColor1) || draft.gradientStart)
   const c2 = safeHex((draft.customEmailColors && draft.headerColor2) || draft.gradientStop)
-  const button = safeHex((draft.customEmailColors && draft.buttonColor) || accent)
+  const button = safeHex((draft.customEmailColors && draft.buttonColor) || primary)
   const headerBg =
     draft.headerStyle === 'gradient'
       ? { backgroundImage: `linear-gradient(90deg, ${c1}, ${c2})` }
@@ -455,7 +452,7 @@ function EmailView({ draft }: { draft: BrandingDraft }) {
         ? { backgroundColor: c1 }
         : { backgroundColor: '#FFFFFF', borderBottom: '1px solid var(--sx-neutral-200)' }
   const headerDark =
-    draft.headerStyle !== 'white' && readableText(draft.headerStyle === 'gradient' ? c1 : c1) === '#FFFFFF'
+    draft.headerStyle !== 'white' && readableText(draft.headerStyle === 'gradient' ? mix(c1, c2, 0.5) : c1) === '#FFFFFF'
   const footerNote = (draft.footerNote || DEFAULT_FOOTER_NOTE).replaceAll('[COMPANY_NAME]', name)
   const socials = [
     { url: draft.facebook, icon: <BrandIconFacebook /> },

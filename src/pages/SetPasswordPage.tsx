@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AuthLayout, BrandLogo, MarketingPanel, SetPasswordForm } from '../components/auth'
-import { HelpButton, HelpFeedbackModal } from '../components/ui'
+import { HelpButton, HelpFeedbackModal, toast } from '../components/ui'
+import { setNewAccountPassword } from '../lib/newAccount'
 import { usePageTitle } from '../lib/usePageTitle'
 
 const SET_PASSWORD_HELP = [
@@ -15,29 +16,23 @@ const SET_PASSWORD_HELP = [
   },
 ]
 
-/** Set a password after sign up, then go to the product sign-in page. */
+/** Reset Password after sign up, then go straight to the product sign-in page. */
 export function SetPasswordPage() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const email = params.get('email') ?? undefined
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isHelpOpen, setIsHelpOpen] = useState(false)
-  const [saved, setSaved] = useState(false)
 
-  usePageTitle('Set a new password')
-
-  useEffect(() => {
-    if (!saved) return
-    const timer = window.setTimeout(() => navigate('/login', { replace: true }), 1800)
-    return () => window.clearTimeout(timer)
-  }, [saved, navigate])
+  usePageTitle('Reset password')
 
   async function handleSetPassword(password: string) {
     setIsSubmitting(true)
     try {
       await new Promise((resolve) => window.setTimeout(resolve, 450))
-      console.info('password set', { email, length: password.length })
-      setSaved(true)
+      if (email) setNewAccountPassword(email, password)
+      toast.success('Password set', { description: 'Sign in with your email and new password.' })
+      navigate('/login', { replace: true })
     } finally {
       setIsSubmitting(false)
     }
@@ -58,7 +53,6 @@ export function SetPasswordPage() {
               onSubmit={handleSetPassword}
               onSignIn={() => navigate('/login')}
               isSubmitting={isSubmitting}
-              successMessage={saved ? 'Password updated — redirecting to sign in…' : null}
             />
           </div>
         </div>

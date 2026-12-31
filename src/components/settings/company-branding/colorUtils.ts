@@ -139,31 +139,31 @@ export function looksLikeError(hex: string) {
 }
 
 export type DerivedShades = {
-  accentHover: string
-  accentPressed: string
+  primaryHover: string
+  primaryPressed: string
   selectedBg: string
   lightBg: string
   focusRing: string
   brandText: string
-  accentText: string
   primaryText: string
+  secondaryText: string
   border: string
 }
 
 /** Every shade the product needs, derived from the 3 colours the customer picks. */
-export function deriveShades(primary: string, accent: string, secondary: string): DerivedShades {
-  const a = safeHex(accent)
-  const s = safeHex(secondary, '#FBF8F2')
-  const p = safeHex(primary, INK)
+export function deriveShades(secondary: string, primary: string, accent: string): DerivedShades {
+  const a = safeHex(primary)
+  const s = safeHex(accent, '#FBF8F2')
+  const p = safeHex(secondary, INK)
   return {
-    accentHover: mix(a, '#000000', 0.14),
-    accentPressed: mix(a, '#000000', 0.28),
+    primaryHover: mix(a, '#000000', 0.14),
+    primaryPressed: mix(a, '#000000', 0.28),
     selectedBg: mix(a, '#FFFFFF', 0.93),
     lightBg: mix(a, '#FFFFFF', 0.82),
     focusRing: withAlpha(a, 0.35),
     brandText: ensureContrast(a, '#FFFFFF', 4.5),
-    accentText: readableText(a),
-    primaryText: readableText(p),
+    primaryText: readableText(a),
+    secondaryText: readableText(p),
     border: mix(s, '#000000', 0.08),
   }
 }
@@ -174,9 +174,9 @@ export function suggestFromDomain(domain: string) {
   for (const ch of domain) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0
   const hue = hash % 360
   return {
-    primary: hslToHex(hue, 0.45, 0.14),
-    accent: hslToHex(hue, 0.72, 0.46),
-    secondary: hslToHex(hue, 0.4, 0.97),
+    secondary: hslToHex(hue, 0.45, 0.14),
+    primary: hslToHex(hue, 0.72, 0.46),
+    accent: hslToHex(hue, 0.4, 0.97),
     gradientStart: hslToHex(hue, 0.78, 0.56),
     gradientStop: hslToHex(hue, 0.72, 0.36),
   }

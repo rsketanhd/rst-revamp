@@ -1,3 +1,5 @@
+import { authenticateNewAccount } from './newAccount'
+
 const EMAIL_PATTERN =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/
 
@@ -203,6 +205,9 @@ export function validateSignUpFields(values: {
 
 export function authenticate(email: string, password: string): boolean {
   const normalized = email.trim().toLowerCase()
+
+  // Account created through the website sign-up flow (demo, sessionStorage).
+  if (authenticateNewAccount(email, password)) return true
   const raw =
     typeof sessionStorage !== 'undefined'
       ? sessionStorage.getItem('rst_account_settings')

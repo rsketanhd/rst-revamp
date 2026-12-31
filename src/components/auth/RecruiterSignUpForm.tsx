@@ -15,6 +15,8 @@ export type RecruiterSignUpFormProps = {
   onSignIn?: () => void
   isSubmitting?: boolean
   formError?: string | null
+  /** Pre-fills the form, e.g. after "Change email" on the verify step. */
+  initialValues?: RecruiterSignUpValues
   className?: string
 }
 
@@ -55,16 +57,20 @@ export function RecruiterSignUpForm({
   onSignIn,
   isSubmitting = false,
   formError = null,
+  initialValues,
   className,
 }: RecruiterSignUpFormProps) {
-  const [values, setValues] = useState<RecruiterSignUpValues>({
-    fullName: '',
-    email: '',
-    companyName: '',
-    countryCode: '+91',
-    phone: '',
-  })
-  const [terms, setTerms] = useState(false)
+  const [values, setValues] = useState<RecruiterSignUpValues>(
+    () =>
+      initialValues ?? {
+        fullName: '',
+        email: '',
+        companyName: '',
+        countryCode: '+91',
+        phone: '',
+      },
+  )
+  const [terms, setTerms] = useState(Boolean(initialValues))
   const [errors, setErrors] = useState<FieldErrors>({})
 
   function update<K extends keyof RecruiterSignUpValues>(key: K, value: RecruiterSignUpValues[K]) {

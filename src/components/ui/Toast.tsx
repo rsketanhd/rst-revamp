@@ -82,7 +82,7 @@ export type ToastProviderProps = {
  */
 export function ToastProvider({
   children,
-  position = 'bottom-center',
+  position = 'top-center',
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([])
 
@@ -125,7 +125,7 @@ export function ToastProvider({
 
   const positionClass =
     position === 'top-center'
-      ? 'top-4 left-1/2 -translate-x-1/2 items-center'
+      ? 'top-[calc(var(--spacing-shell-header,3.5rem)+0.75rem)] left-1/2 -translate-x-1/2 items-center'
       : position === 'bottom-right'
         ? 'bottom-4 right-4 items-end'
         : position === 'bottom-center'

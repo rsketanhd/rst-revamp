@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Bell, BookOpen, CircleHelp, Menu, RefreshCw, X } from 'lucide-react'
+import { Bell, BookOpen, CircleHelp, Coins, Menu, RefreshCw, X } from 'lucide-react'
 import {
   getMyProfile,
   getProfileDesignation,
@@ -18,9 +18,20 @@ import {
 import { HelpFeedbackModal } from './HelpFeedbackModal'
 import { ProfileMenu, type ProfileMenuItemId, type ProfileMenuProps } from './ProfileMenu'
 import { getUserRole, setAuthenticated } from '../../lib/auth'
+import { getAuthEmail } from '../../lib/copilot'
+import {
+  FREE_CREDITS,
+  dismissWelcome,
+  isNewAccountEmail,
+  shouldShowWelcome,
+} from '../../lib/newAccount'
+import { WelcomeCreditsModal } from './WelcomeCreditsModal'
 
 const TOP_BAR_PILL =
-  'inline-flex size-8 items-center justify-center gap-1.5 rounded-full border border-[var(--sx-neutral-300)] bg-white text-xs font-semibold text-[var(--sx-neutral-900)] shadow-sm transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)] sm:h-8 sm:w-auto sm:px-3 sm:text-sm'
+  'inline-flex size-8 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[var(--sx-neutral-900)] bg-white text-[13px] font-semibold text-[var(--sx-neutral-900)] shadow-[0_1px_2px_rgba(22,22,22,0.12)] transition-colors hover:bg-[var(--sx-neutral-900)] hover:text-white focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)] sm:h-8 sm:w-auto sm:px-3'
+
+/** Available AI credits shown in the top bar for the demo account (recruiters only). */
+const DEMO_CREDIT_BALANCE = 10197
 
 export type AppTopBarProps = {
   /** ISO or display string, e.g. `"08/14/2023 9:23 PM"` */
@@ -71,6 +82,15 @@ export function AppTopBar({
   const [panelOpen, setPanelOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [welcomeOpen, setWelcomeOpen] = useState(() => shouldShowWelcome())
+  // A workspace made through sign-up starts with the free credits.
+  const CREDIT_BALANCE = isNewAccountEmail(getAuthEmail()) ? FREE_CREDITS : DEMO_CREDIT_BALANCE
+
+  function closeWelcome(next?: string) {
+    dismissWelcome()
+    setWelcomeOpen(false)
+    if (next) navigate(next)
+  }
   const [notifications, setNotifications] = useState<AppNotification[]>(
     () => notificationsProp ?? DEFAULT_NOTIFICATIONS,
   )
@@ -208,6 +228,22 @@ export function AppTopBar({
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        {userRole !== 'candidate' ? (
+          <button
+            type="button"
+            onClick={() => navigate('/settings/billing-plan-credits')}
+            aria-label={`${CREDIT_BALANCE.toLocaleString('en-US')} credits available. Open Plan & Credits`}
+            title="Plan & Credits"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-[var(--sx-primary-500)] bg-[var(--sx-primary-100)] px-2.5 text-[13px] font-semibold text-[var(--sx-primary-700)] shadow-[0_1px_2px_rgba(228,71,43,0.2)] transition-colors hover:bg-[var(--sx-primary-500)] hover:text-white focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)] sm:px-3"
+          >
+            <Coins className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <span className="tabular-nums">
+              {CREDIT_BALANCE.toLocaleString('en-US')}
+              <span className="hidden sm:inline"> credits</span>
+            </span>
+          </button>
+        ) : null}
+
         <button
           type="button"
           onClick={() => {
@@ -220,7 +256,7 @@ export function AppTopBar({
         >
           <CircleHelp
             className="size-4 shrink-0"
-            strokeWidth={1.75}
+            strokeWidth={2}
             aria-hidden="true"
           />
           <span className="hidden sm:inline">Help</span>
@@ -234,13 +270,13 @@ export function AppTopBar({
         >
           <BookOpen
             className="size-4 shrink-0"
-            strokeWidth={1.75}
+            strokeWidth={2}
             aria-hidden="true"
           />
           <span className="hidden sm:inline">Knowledgebase</span>
           {hasUnseenKnowledgeRelease() ? (
             <span
-              className="absolute right-1 top-1 size-1.5 rounded-full bg-[var(--sx-primary-500)] ring-2 ring-white sm:right-1.5 sm:top-1"
+              className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[var(--sx-primary-500)] ring-2 ring-white"
               aria-hidden="true"
             />
           ) : null}
@@ -301,6 +337,13 @@ export function AppTopBar({
           }
         />
 
+        <WelcomeCreditsModal
+          open={welcomeOpen}
+          credits={FREE_CREDITS}
+          onClose={() => closeWelcome()}
+          onStartHiring={() => closeWelcome('/jobs/new')}
+          onShowCosts={() => closeWelcome('/settings/billing-plan-credits')}
+        />
         <HelpFeedbackModal
           open={helpOpen}
           onClose={() => setHelpOpen(false)}

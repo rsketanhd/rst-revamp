@@ -45,8 +45,8 @@ export type BrandingDraft = {
 
   // Colors
   primary: string
-  accent: string
   secondary: string
+  accent: string
   gradientStart: string
   gradientStop: string
 
@@ -89,9 +89,9 @@ export type BrandingDraft = {
 export const NO_FILE: BrandFile = { name: '', url: null }
 
 export const SPARXS_COLORS = {
-  primary: '#161616',
-  accent: '#E4472B',
-  secondary: '#FBF8F2',
+  primary: '#E4472B',
+  secondary: '#161616',
+  accent: '#FBF8F2',
   gradientStart: '#F0633A',
   gradientStop: '#A92D17',
 }
@@ -236,7 +236,7 @@ export const TAB_FIELDS: Record<BrandingTab, Array<keyof BrandingDraft>> = {
     'logoSource', 'logoLight', 'logoDark', 'logoIcon', 'favicon', 'introVideo', 'productName',
     'website', 'facebook', 'twitter', 'youtube', 'linkedin', 'instagram',
   ],
-  colors: ['primary', 'accent', 'secondary', 'gradientStart', 'gradientStop'],
+  colors: ['primary', 'secondary', 'accent', 'gradientStart', 'gradientStop'],
   font: ['font', 'corners', 'menuStyle'],
   'sign-in': ['signInLeft', 'signInImage', 'signInHeadline'],
   candidate: ['brandCareers', 'brandPortal', 'brandInterviews', 'brandChatbot', 'chatbotName', 'chatbotAvatar'],

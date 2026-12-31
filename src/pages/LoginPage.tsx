@@ -25,6 +25,7 @@ import {
   setAuthEmail,
 } from '../lib/copilot'
 import { reactivateAccountOnLogin } from '../data/accountSettings'
+import { queueWelcomeIfNew } from '../lib/newAccount'
 import { usePageTitle } from '../lib/usePageTitle'
 
 type AuthView = 'sign-in' | 'sign-up' | 'forgot-password' | 'check-mail'
@@ -94,6 +95,7 @@ export function LoginPage() {
 
       setAuthenticated(true, values.role)
       setAuthEmail(values.email)
+      if (values.role === 'recruiter') queueWelcomeIfNew(values.email)
 
       const needsCopilotSetup =
         values.role === 'candidate' &&

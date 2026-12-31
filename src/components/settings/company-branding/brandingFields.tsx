@@ -305,15 +305,14 @@ export function UploadTile({
   const has = Boolean(file.name)
   return (
     <div className={cn('flex min-w-0 flex-col rounded-lg border border-[var(--sx-neutral-200)] bg-white p-3', disabled && 'opacity-60')}>
-      <div className="flex items-center justify-between gap-2">
-        <p className="truncate text-sm font-semibold text-[var(--sx-neutral-900)]">{label}</p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="min-w-0 text-sm font-semibold leading-snug text-[var(--sx-neutral-900)]">{label}</p>
         {has ? <Chip tone="success"><Check className="size-3" strokeWidth={2.5} />Uploaded</Chip> : <Chip>Optional</Chip>}
       </div>
 
       <div
         className={cn(
-          'mt-3 flex items-center justify-center overflow-hidden rounded-md border border-dashed border-[var(--sx-neutral-300)]',
-          square ? 'h-20' : 'h-20',
+          'mt-3 flex h-20 items-center justify-center overflow-hidden rounded-md border border-dashed border-[var(--sx-neutral-300)]',
         )}
         style={{ backgroundColor: background }}
       >
