@@ -138,7 +138,7 @@ export function CreateTelephonicInterviewSetPage() {
             </header>
 
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
-              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[var(--sx-neutral-100)] bg-white pt-3 pb-2 lg:w-[15rem] lg:border-b-0 lg:border-r lg:border-[var(--sx-neutral-200)] lg:pt-3 xl:w-[15.75rem]">
+              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[var(--sx-border)] bg-white lg:w-64 lg:border-b-0 lg:border-r">
                 <StepsWizard
                   steps={[...CREATE_TELEPHONIC_STEPS]}
                   currentStep={step}

@@ -2,6 +2,14 @@ import { useId, type SelectHTMLAttributes } from 'react'
 import { ChevronDown, Info } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { Tooltip } from './Tooltip'
+import {
+  FieldError,
+  FieldHelp,
+  RequiredMark,
+  fieldControlBase,
+  fieldErrorControl,
+  fieldLabelClass,
+} from './fieldStyles'
 
 export type SelectOption = {
   value: string
@@ -53,19 +61,15 @@ export function Select({
   const items = normalizeOptions(options)
 
   return (
-    <div className="flex min-w-0 flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-2">
       {label ? (
         <div className="flex items-center gap-1.5">
           <label
             htmlFor={selectId}
-            className="text-xs font-medium text-[var(--sx-neutral-900)]"
+            className={fieldLabelClass}
           >
             {label}
-            {requiredMark ? (
-              <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
-                *
-              </span>
-            ) : null}
+            {requiredMark ? <RequiredMark /> : null}
           </label>
           {labelTooltip ? (
             <Tooltip content={labelTooltip} side="top" align="start" maxWidth={288}>
@@ -85,10 +89,10 @@ export function Select({
         <select
           id={selectId}
           className={cn(
-            'h-11 w-full appearance-none rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 pr-9 text-sm text-[var(--sx-neutral-900)]',
-            'outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
-            !props.value && 'text-[var(--sx-neutral-600)]',
-            error && '!border-[var(--sx-danger-500)] focus:ring-[var(--sx-danger-500)]/15',
+            'h-11 cursor-pointer appearance-none px-3.5 pr-10',
+            fieldControlBase,
+            !props.value && '!text-[var(--sx-text-placeholder)]',
+            error && fieldErrorControl,
             className,
           )}
           aria-invalid={error ? true : undefined}
@@ -109,17 +113,16 @@ export function Select({
           ))}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sx-neutral-600)]"
+          className="pointer-events-none absolute right-3.5 top-1/2 size-5 -translate-y-1/2 text-[var(--sx-neutral-900)]"
+          strokeWidth={1.75}
           aria-hidden="true"
         />
       </div>
 
       {error ? (
-        <p id={`${selectId}-error`} className="text-xs text-[var(--sx-danger-500)]">
-          {error}
-        </p>
+        <FieldError id={`${selectId}-error`}>{error}</FieldError>
       ) : helperText ? (
-        <p id={`${selectId}-help`} className="text-xs italic text-[var(--sx-neutral-600)]">{helperText}</p>
+        <FieldHelp id={`${selectId}-help`}>{helperText}</FieldHelp>
       ) : null}
     </div>
   )

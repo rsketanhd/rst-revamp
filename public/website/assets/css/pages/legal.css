@@ -1,0 +1,185 @@
+/* Legal pages: Privacy Policy (537:2330), Terms and Conditions (537:2767),
+   Candidate Privacy Policy (537:3343). One shared layout. */
+
+:root {
+  --legal-sand: #ede4d3;
+  --legal-body: #161616d9; /* 85% ink */
+  --legal-link: var(--sx-vermilion-600, #c63c23);
+  --legal-sticky-top: calc(var(--header-h) + 32px);
+}
+
+/* ---------- 1 · Hero ---------- */
+.legal-hero {
+  background: linear-gradient(90deg, #f6f1e7 0%, #f6f1e7 50%, #f8e0d7 100%);
+  padding-top: 72px;
+  overflow: hidden; /* the illustration's drop shadow must not cause horizontal scroll */
+}
+.legal-hero__inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-bottom: 72px; }
+.legal-hero__intro { display: flex; flex-direction: column; gap: 24px; max-width: 680px; min-width: 0; }
+.legal-hero__intro .eyebrow { gap: 12px; }
+.legal-hero__company { font-size: 20px; line-height: 30px; color: #161616bf; }
+.legal-hero__art { position: relative; flex: none; width: 440px; aspect-ratio: 440 / 280; }
+/* The SVG carries its drop shadow: 30px of canvas each side and 60px below the window. */
+.legal-hero__art img { position: absolute; top: 0; left: -6.818%; width: 113.636%; max-width: none; height: auto; }
+
+/* ---------- 2 · Document ---------- */
+.legal-doc { padding-top: 80px; padding-bottom: 112px; }
+.legal-doc__inner { display: flex; align-items: flex-start; gap: 88px; }
+
+/* Side menu */
+.legal-nav { position: sticky; top: var(--legal-sticky-top); flex: none; width: 264px; max-height: calc(100vh - var(--legal-sticky-top) - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.legal-nav__label { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sx-action-primary); }
+.legal-nav__list { border-left: 2px solid var(--legal-sand); }
+.legal-nav__link {
+  display: block; margin-left: -2px; padding: 7px 8px 7px 18px; border-left: 2px solid transparent;
+  font-size: 15px; line-height: 21px; font-weight: 400; color: var(--sx-text-primary);
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.legal-nav__link:hover { color: var(--sx-action-primary); }
+.legal-nav__link[aria-current="true"] { border-left-color: var(--sx-action-primary); font-weight: 600; color: var(--sx-text-primary); }
+.legal-nav__select-wrap { display: none; }
+
+/* Text column */
+.legal-content { flex: 1; min-width: 0; max-width: 928px; }
+.legal-section { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 32px; }
+/* html already has scroll-padding-top = header height (site.css). Later sections start with 56px padding
+   above their heading, so pull them up a little: the heading lines up with the sticky side menu. */
+.legal-section + .legal-section { scroll-margin-top: -24px; }
+.legal-section + .legal-section { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--legal-sand); }
+.legal-section h2 { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; color: var(--sx-text-primary); }
+.legal-section h2 .num { color: var(--sx-action-primary); }
+.legal-sub { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; scroll-margin-top: 32px; }
+.legal-section > h2 + .legal-sub { padding-top: 4px; }
+.legal-sub h3 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--sx-text-primary); }
+.legal-sub__content { display: flex; flex-direction: column; gap: 20px; }
+.legal-sub h4 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--sx-text-primary); }
+
+.legal-content p,
+.legal-list li { font-size: 17px; line-height: 29px; color: var(--legal-body); max-width: 760px; }
+.legal-content p strong,
+.legal-list li strong { font-weight: 600; color: var(--sx-text-primary); }
+.legal-content a:not(.btn) {
+  font-weight: 500; color: var(--legal-link); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere;
+}
+.legal-content a:not(.btn):hover { color: var(--sx-action-primary); }
+
+/* Bullet list */
+.legal-list { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.legal-list li { position: relative; padding-left: 24px; }
+.legal-list li::before { content: ""; position: absolute; left: 4px; top: 0; width: 6px; height: 18px; background: url("../../img/legal/bullet.svg") no-repeat 0 0 / 6px 18px; }
+.legal-list--ordered { counter-reset: legal-ol; }
+.legal-list--ordered li { counter-increment: legal-ol; padding-left: 32px; }
+.legal-list--ordered li::before { content: counter(legal-ol, lower-alpha) ")"; width: auto; height: auto; background: none; left: 4px; font-weight: 600; color: var(--sx-action-primary); }
+
+/* Two-column tick list */
+.legal-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
+.legal-checks li { display: flex; align-items: flex-start; gap: 14px; font-size: 17px; line-height: 29px; color: var(--legal-body); }
+.legal-checks li::before { content: ""; flex: none; width: 24px; height: 24px; margin-top: 3px; background: url("../../img/legal/tick.svg") no-repeat 0 0 / 24px 24px; }
+.legal-checks--single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+
+/* Cards */
+.legal-cards { display: grid; gap: 16px; }
+.legal-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.legal-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.legal-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--sx-bg-surface); border: 1px solid var(--legal-sand); border-radius: 8px; }
+.legal-card__num { font-size: 16px; line-height: 26px; font-weight: 600; color: var(--sx-action-primary); }
+.legal-card__text { display: flex; flex-direction: column; gap: 6px; }
+.legal-card__title { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--sx-text-primary); }
+.legal-content .legal-card__body,
+.legal-content .legal-card p { font-size: 16px; line-height: 26px; color: var(--legal-body); }
+
+/* Button inside the text */
+.legal-btn { height: 52px; padding: 15px 24px; font-size: 16px; line-height: 22px; align-self: flex-start; white-space: normal; text-align: left; }
+
+/* Note */
+.legal-note { margin-top: 12px; max-width: 760px; padding: 24px 28px; background: #fbeee7; border-radius: 12px; }
+.legal-content .legal-note p { color: var(--sx-text-primary); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .legal-hero { padding-top: 56px; }
+  .legal-hero__inner { padding-bottom: 56px; gap: 32px; }
+  .legal-hero__art { width: 320px; }
+
+  .legal-doc { padding-top: 0; padding-bottom: 96px; }
+  .legal-doc__inner { flex-direction: column; gap: 48px; }
+
+  /* Side menu turns into a compact "On this page" select that stays under the header */
+  .legal-nav {
+    position: sticky; top: var(--header-h); z-index: 20; width: auto; max-height: none; overflow: visible;
+    margin-inline: calc(var(--site-gutter) * -1); align-self: stretch;
+    padding: 12px var(--site-gutter); background: var(--sx-bg-page); border-bottom: 1px solid var(--sx-border-subtle);
+  }
+  .legal-nav.is-enhanced .legal-nav__label,
+  .legal-nav.is-enhanced .legal-nav__list { display: none; }
+  .legal-nav.is-enhanced .legal-nav__select-wrap { display: flex; align-items: center; gap: 16px; }
+  .legal-nav__select-wrap label { flex: none; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sx-action-primary); }
+  .legal-nav__select {
+    flex: 1; min-width: 0; height: 44px; padding: 0 40px 0 14px; appearance: none; -webkit-appearance: none;
+    font: inherit; font-size: 15px; line-height: 21px; font-weight: 600; color: var(--sx-text-primary);
+    background: var(--sx-bg-surface) url("../../img/icon-chevron-down.svg") no-repeat right 14px center / 16px 16px;
+    border: 1px solid var(--legal-sand); border-radius: var(--sx-radius-sm); text-overflow: ellipsis; cursor: pointer;
+  }
+  .legal-nav__select:focus-visible { outline: 2px solid var(--sx-action-primary); outline-offset: 1px; }
+  /* No-JS fallback: the list stays visible as a plain list */
+  .legal-nav:not(.is-enhanced) { position: static; }
+
+  .legal-content { max-width: none; width: 100%; }
+  .legal-section, .legal-sub { scroll-margin-top: 92px; }
+  .legal-section + .legal-section { scroll-margin-top: 48px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .legal-hero { padding-top: 40px; }
+  .legal-hero__inner { flex-direction: column; align-items: flex-start; padding-bottom: 40px; gap: 32px; }
+  .legal-hero__intro { gap: 16px; }
+  .legal-hero__company { font-size: 17px; line-height: 26px; }
+  .legal-hero__art { width: min(100%, 360px); }
+
+  .legal-doc { padding-bottom: 72px; }
+  .legal-doc__inner { gap: 40px; }
+  .legal-nav__select-wrap label { display: none; }
+
+  .legal-section h2 { font-size: 26px; line-height: 32px; }
+  .legal-section + .legal-section { margin-top: 40px; padding-top: 40px; }
+  .legal-sub h3 { font-size: 18px; line-height: 26px; }
+  .legal-content p, .legal-list li, .legal-checks li { font-size: 16px; line-height: 27px; }
+  .legal-cards--3, .legal-cards--2, .legal-checks { grid-template-columns: minmax(0, 1fr); }
+  .legal-card { padding: 20px; }
+  .legal-btn { height: auto; width: 100%; justify-content: center; text-align: center; }
+  .legal-note { padding: 20px; }
+}
+
+/* ---------- Numbered clauses (Terms) ---------- */
+.legal-clauses { max-width: 760px; }
+.legal-clause { display: flex; align-items: flex-start; padding-block: 18px; border-top: 1px solid var(--legal-sand); }
+.legal-clause:last-child { border-bottom: 1px solid var(--legal-sand); }
+.legal-clause__num { flex: none; width: 52px; font-size: 17px; line-height: 29px; font-weight: 600; color: var(--sx-action-primary); }
+.legal-clause__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.legal-subclauses { display: flex; flex-direction: column; gap: 10px; }
+.legal-subclause { display: flex; align-items: flex-start; }
+.legal-subclause__num { flex: none; width: 36px; font-size: 17px; line-height: 29px; font-weight: 600; color: var(--sx-text-primary); }
+.legal-subclause p { flex: 1; min-width: 0; }
+.legal-section > h2 + .legal-clauses { margin-top: 0; }
+
+@media (max-width: 767px) {
+  .legal-clause { padding-block: 16px; }
+  .legal-clause__num { width: 40px; font-size: 16px; line-height: 27px; }
+  .legal-subclause__num { width: 36px; font-size: 16px; line-height: 27px; }
+}
+
+/* Two-column bullet list (Terms: Anti Spam policy) */
+.legal-list--2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 40px; max-width: none; }
+.legal-list--2col li { max-width: none; }
+@media (max-width: 767px) {
+  .legal-list--2col { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Candidate Privacy: the title wraps onto two lines (440px in Figma) */
+.legal-hero__title--narrow { max-width: 440px; }
+
+/* Three cards side by side get too narrow on small tablets */
+@media (max-width: 991px) {
+  .legal-cards--3 { grid-template-columns: minmax(0, 1fr); }
+}

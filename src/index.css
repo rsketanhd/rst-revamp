@@ -28,6 +28,39 @@
   --color-surface: var(--sx-bg-card);
   --color-surface-soft: var(--sx-bg-surface);
 
+  /* Tailwind scales used by older screens, aligned with the guide */
+  --color-primary-50: #fdeee9;
+  --color-primary-100: #f8e0d7;
+  --color-primary-400: #f0633a;
+  --color-primary-700: #a92d17;
+  --color-brand-50: #fdeee9;
+  --color-blue-50: #fdeee9;
+  --color-blue-100: #f8e0d7;
+  --color-gray-200: #e8e1d4;
+  --color-gray-300: #d5ccbd;
+  --color-gray-400: #b5aea2;
+  --color-gray-500: #8e857c;
+  --color-gray-600: #6b665e;
+  --color-gray-700: #5e5850;
+  --color-neutral-200: #e8e1d4;
+  --color-neutral-300: #d5ccbd;
+  --color-neutral-400: #b5aea2;
+  --color-neutral-500: #8e857c;
+  --color-neutral-600: #6b665e;
+  --color-neutral-700: #5e5850;
+  --color-danger-50: #fbe7ea;
+  --color-danger-100: #fbe7ea;
+  --color-danger-400: #b3142e;
+  --color-danger-500: #b3142e;
+  --color-danger-600: #b3142e;
+  --color-danger-700: #8f0f24;
+  --color-success-50: #e6f3ec;
+  --color-success-100: #e6f3ec;
+  --color-success-600: #1f7a4d;
+  --color-warning-600: #855600;
+  --color-info-50: #e6eff9;
+  --color-info-100: #e6eff9;
+
   --spacing-form: 1.25rem;
   --radius-control: 0.5rem;
   --radius-pill: 9999px;
@@ -87,7 +120,7 @@
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translateY(-0.5rem);
+    transform: translateY(0.5rem);
   }
   to {
     opacity: 1;
@@ -148,8 +181,8 @@
   [role='tab'] {
     transition-property: color, background-color, border-color, box-shadow,
       filter, opacity, scale;
-    transition-duration: 240ms;
-    transition-timing-function: var(--sx-motion-ease);
+    transition-duration: var(--sx-time-fast);
+    transition-timing-function: var(--sx-curve);
   }
 
   button:not(:disabled):active,
@@ -158,19 +191,98 @@
   }
 }
 
-/* Main buttons get lighter on hover (the SparXs default goes darker) */
+/* ------------------------------------------------------------------------ */
+/* SparXs product style guide v1.0 (Dec 2026). These values win over the    */
+/* older sparxs-ui package values, so every screen follows the guide.       */
+/* ------------------------------------------------------------------------ */
 :root {
-  --sx-action-hover: color-mix(in srgb, var(--sx-action) 88%, white);
-  /* Selected left-nav item: a shade darker than the nav background */
-  --sx-nav-selected: color-mix(in srgb, var(--sx-text-brand) 11%, var(--sx-bg-surface));
+  /* Brand: vermilion */
+  --sx-primary-50: #fdeee9;
+  --sx-primary-100: #f8e0d7;
+  --sx-primary-300: #f28a72;
+  --sx-primary-400: #f0633a;
+  --sx-primary-500: #e4472b;
+  --sx-primary-600: #c63c23;
+  --sx-primary-700: #a92d17;
+  --sx-primary-800: #8a2816;
+
+  /* Warm neutrals */
+  --sx-sand: #ede4d3;
+  --sx-blush: #f4ddd0;
+  --sx-blush-light: #f5e4dc;
+  --sx-neutral-200: #e8e1d4;
+  --sx-neutral-300: #d5ccbd;
+  --sx-neutral-400: #b5aea2;
+  --sx-neutral-500: #8e857c;
+  --sx-neutral-600: #6b665e;
+  --sx-neutral-700: #5e5850;
+
+  /* Status: error red is cooler and darker than brand orange */
+  --sx-danger-50: #fbe7ea;
+  --sx-danger-200: #f0b9c3;
+  --sx-danger-500: #b3142e;
+  --sx-danger-600: #b3142e;
+  --sx-danger-700: #8f0f24;
+  --sx-success-50: #e6f3ec;
+  --sx-success-600: #1f7a4d;
+  --sx-warning-50: #fdf3dc;
+  --sx-warning-600: #855600;
+  --sx-warning-700: #855600;
+  --sx-info-50: #e6eff9;
+  --sx-info-600: #1f5fa8;
+
+  /* Roles: backgrounds */
+  --sx-bg-container: #ffffff;
+  --sx-bg-menu: #fbf8f2;
+  --sx-bg-menu-selected: var(--sx-blush-light);
+  --sx-bg-subtle: var(--sx-sand);
+  --sx-bg-selected: var(--sx-primary-50);
+  --sx-bg-hover: #1616160f;
+
+  /* Roles: text and lines */
+  --sx-text-secondary: var(--sx-neutral-700);
+  --sx-text-muted: var(--sx-neutral-600);
+  --sx-text-placeholder: var(--sx-neutral-600);
+  --sx-text-disabled: var(--sx-neutral-400);
+  --sx-border: var(--sx-neutral-200);
+  --sx-border-strong: var(--sx-neutral-300);
+  --sx-border-control: var(--sx-neutral-500);
+  --sx-border-focus: var(--sx-primary-500);
+
+  /* Roles: actions. Hover goes darker, pressed darkest */
+  --sx-action: var(--sx-primary-500);
+  --sx-action-hover: var(--sx-primary-600);
+  --sx-action-pressed: var(--sx-primary-800);
+  --sx-action-secondary: #161616;
+  --sx-action-danger: var(--sx-danger-600);
+  --sx-action-danger-hover: var(--sx-danger-700);
+  --sx-action-disabled: var(--sx-neutral-200);
+  --sx-overlay-scrim: #16161680;
+  --sx-gradient-brand: linear-gradient(135deg, var(--sx-primary-400), var(--sx-primary-700));
+
+  /* Selected left-nav item (guide: bg/menu-selected) */
+  --sx-nav-selected: var(--sx-bg-menu-selected);
+
+  /* Shadows and focus ring */
+  --sx-shadow-card: 0 2px 8px 0 #1616160f;
+  --sx-shadow-popover: 0 12px 28px 0 #1616161f;
+  --sx-shadow-modal: 0 24px 60px 0 #16161640;
+  --sx-shadow-side-panel: -12px 0 40px 0 #16161629;
+  --sx-focus-ring: 0 0 0 4px #e4472b42;
+
+  /* Motion */
+  --sx-time-fast: 120ms;
+  --sx-time-popup: 150ms;
+  --sx-time-modal: 200ms;
+  --sx-time-panel: 250ms;
+  --sx-curve: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sx-motion-ease: var(--sx-curve);
 }
 
-/* ...with a soft glow. The focus ring is also a box-shadow, so leave it alone. */
-@media (hover: hover) {
-  :is(button, a)[class*='--sx-action-hover']:hover:not(:disabled, :focus-visible) {
-    box-shadow: 0 4px 12px -4px
-      color-mix(in srgb, var(--sx-action) 40%, transparent);
-  }
+/* Focus is always visible: a 4 px light orange ring */
+@utility focus-ring {
+  outline: none;
+  box-shadow: var(--sx-focus-ring);
 }
 
 @media (prefers-reduced-motion: reduce) {

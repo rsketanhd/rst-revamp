@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { SearchSelect, type SearchSelectOption } from './SearchSelect'
+import { RequiredMark, fieldLabelClass } from './fieldStyles'
 
 export type MultiSelectProps = {
   label?: string
@@ -41,15 +42,11 @@ export function MultiSelect({
   }
 
   return (
-    <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
+    <div className={cn('flex min-w-0 flex-col gap-2', className)}>
       {label ? (
-        <span id={labelId} className="text-xs font-medium text-[var(--sx-neutral-900)]">
+        <span id={labelId} className={fieldLabelClass}>
           {label}
-          {requiredMark ? (
-            <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
-              *
-            </span>
-          ) : null}
+          {requiredMark ? <RequiredMark /> : null}
         </span>
       ) : null}
       <SearchSelect
@@ -61,7 +58,7 @@ export function MultiSelect({
         disabled={disabled}
       />
       {helperText ? (
-        <div className="text-xs text-[var(--sx-neutral-600)]">{helperText}</div>
+        <div className="text-sm leading-5 text-[var(--sx-text-secondary)]">{helperText}</div>
       ) : null}
     </div>
   )

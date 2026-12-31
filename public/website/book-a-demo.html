@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Demo | SparXs</title>
+  <meta name="description" content="Book a personalised SparXs demo. From job posting to candidate interviews, see how the agent handles the recruitment workflow in one platform.">
+  <link rel="icon" href="assets/logos/sparxs-app-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/css/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/demo.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/pages/demo.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-active=""></header>
+
+  <main id="main">
+    <!-- 1 · Hero + form (Figma 822:5184) -->
+    <section class="demo-hero" id="book-demo" aria-labelledby="demo-hero-title">
+      <div class="container demo-hero__inner">
+        <div class="demo-hero__copy">
+          <p class="eyebrow demo-hero__eyebrow">BOOK A DEMO</p>
+          <h1 class="demo-hero__title" id="demo-hero-title">See what SparXs can do<br><span class="accent">for your hiring.</span></h1>
+          <p class="demo-hero__subtitle">From job posting to candidate interviews, see how the agent handles the recruitment workflow in one platform.</p>
+          <p class="demo-hero__body">Explore the platform, understand how its capabilities work together, and see how it can fit into your recruitment process.</p>
+        </div>
+
+        <form class="demo-form" id="demo-form" novalidate aria-labelledby="demo-form-title" aria-describedby="demo-form-desc">
+          <div class="demo-form__header">
+            <h2 class="demo-form__title" id="demo-form-title">Book your personalised demo</h2>
+            <p class="demo-form__desc" id="demo-form-desc">Tell us about your recruitment requirements. We’ll take you through the SparXs platform and the workflows most relevant to your team.</p>
+          </div>
+
+          <div class="demo-form__grid">
+            <div class="demo-field">
+              <label class="demo-field__label" for="demo-name">Full Name <span class="demo-field__req" aria-hidden="true">*</span></label>
+              <input class="demo-input" id="demo-name" name="fullName" type="text" autocomplete="name" required aria-describedby="demo-name-error">
+              <p class="demo-field__error" id="demo-name-error" hidden></p>
+            </div>
+            <div class="demo-field">
+              <label class="demo-field__label" for="demo-company">Company Name <span class="demo-field__req" aria-hidden="true">*</span></label>
+              <input class="demo-input" id="demo-company" name="companyName" type="text" autocomplete="organization" required aria-describedby="demo-company-error">
+              <p class="demo-field__error" id="demo-company-error" hidden></p>
+            </div>
+            <div class="demo-field">
+              <label class="demo-field__label" for="demo-email">Company Email <span class="demo-field__req" aria-hidden="true">*</span></label>
+              <input class="demo-input" id="demo-email" name="companyEmail" type="email" autocomplete="email" inputmode="email" required aria-describedby="demo-email-error">
+              <p class="demo-field__error" id="demo-email-error" hidden></p>
+            </div>
+            <div class="demo-field">
+              <label class="demo-field__label" for="demo-title">Job Title <span class="demo-field__req" aria-hidden="true">*</span></label>
+              <input class="demo-input" id="demo-title" name="jobTitle" type="text" autocomplete="organization-title" required aria-describedby="demo-title-error">
+              <p class="demo-field__error" id="demo-title-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="demo-field demo-choices" role="radiogroup" aria-labelledby="demo-iam-label">
+            <p class="demo-field__label" id="demo-iam-label">I am a</p>
+            <div class="demo-choices__options">
+              <label class="demo-choice"><input type="radio" name="iAmA" value="Employer"><span>Employer</span></label>
+              <label class="demo-choice"><input type="radio" name="iAmA" value="Staffing & RPO"><span>Staffing &amp; RPO</span></label>
+              <label class="demo-choice"><input type="radio" name="iAmA" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+
+          <div class="demo-field">
+            <label class="demo-field__label" for="demo-explore">What would you like to explore? <span class="demo-field__optional">(optional)</span></label>
+            <textarea class="demo-input demo-input--area" id="demo-explore" name="explore" rows="2"></textarea>
+          </div>
+
+          <button class="demo-submit" type="submit">Book a Demo</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2 · Four stages (Figma 822:5225) -->
+    <section class="demo-stages" aria-labelledby="demo-stages-title">
+      <div class="container">
+        <h2 class="demo-section-title" id="demo-stages-title">One platform. Four stages. <span class="accent">A connected hiring workflow.</span></h2>
+        <ol class="demo-stages__list" data-stages>
+          <li>
+            <button class="demo-stage" type="button" aria-pressed="false">
+              <span class="demo-stage__rail" aria-hidden="true">
+                <span class="demo-stage__dot">
+                  <img class="demo-stage__icon" src="assets/img/demo/stage-post.svg" width="20" height="20" alt="">
+                  <img class="demo-stage__icon demo-stage__icon--on" src="assets/img/demo/stage-post-on.svg" width="20" height="20" alt="">
+                </span>
+                <span class="demo-stage__line"></span>
+              </span>
+              <span class="demo-stage__card">
+                <span class="demo-stage__name">POST</span>
+                <span class="demo-stage__text">Create roles and define requirements.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="demo-stage" type="button" aria-pressed="false">
+              <span class="demo-stage__rail" aria-hidden="true">
+                <span class="demo-stage__dot">
+                  <img class="demo-stage__icon" src="assets/img/demo/icon-search.svg" width="20" height="20" alt="">
+                  <img class="demo-stage__icon demo-stage__icon--on" src="assets/img/demo/stage-find-on.svg" width="20" height="20" alt="">
+                </span>
+                <span class="demo-stage__line"></span>
+              </span>
+              <span class="demo-stage__card">
+                <span class="demo-stage__name">FIND</span>
+                <span class="demo-stage__text">Source and rank candidates against the role.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="demo-stage" type="button" aria-pressed="false">
+              <span class="demo-stage__rail" aria-hidden="true">
+                <span class="demo-stage__dot">
+                  <img class="demo-stage__icon" src="assets/img/demo/stage-interview.svg" width="20" height="20" alt="">
+                  <img class="demo-stage__icon demo-stage__icon--on" src="assets/img/demo/stage-interview-on.svg" width="20" height="20" alt="">
+                </span>
+                <span class="demo-stage__line"></span>
+              </span>
+              <span class="demo-stage__card">
+                <span class="demo-stage__name">INTERVIEW</span>
+                <span class="demo-stage__text">Run the first interview on the candidate’s time.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="demo-stage" type="button" aria-pressed="true">
+              <span class="demo-stage__rail" aria-hidden="true">
+                <span class="demo-stage__dot">
+                  <img class="demo-stage__icon" src="assets/img/demo/stage-hire.svg" width="20" height="20" alt="">
+                  <img class="demo-stage__icon demo-stage__icon--on" src="assets/img/demo/stage-hire-on.svg" width="20" height="20" alt="">
+                </span>
+              </span>
+              <span class="demo-stage__card">
+                <span class="demo-stage__name">HIRE</span>
+                <span class="demo-stage__text">Review candidate evidence and make informed hiring decisions.</span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 · See the agent in action (Figma 822:5268) -->
+    <section class="demo-action" aria-labelledby="demo-action-title">
+      <div class="container demo-action__inner">
+        <div class="demo-action__copy">
+          <h2 class="demo-section-title" id="demo-action-title">See the agent<br><span class="accent">in action.</span></h2>
+          <p class="demo-action__intro">Explore how SparXs brings together:</p>
+          <div class="demo-action__control">
+            <span class="demo-action__control-tile"><img src="assets/img/demo/icon-team-control.svg" width="18" height="18" alt=""></span>
+            <p>Your team stays in control of hiring decisions.</p>
+          </div>
+        </div>
+        <ul class="demo-caps">
+          <li class="demo-cap">
+            <span class="demo-cap__tile"><img src="assets/img/demo/cap-role.svg" width="20" height="20" alt=""><img class="demo-cap__on" src="assets/img/demo/cap-role-on.svg" width="20" height="20" alt=""></span>
+            <span class="demo-cap__label">Role creation and job posting</span>
+          </li>
+          <li class="demo-cap">
+            <span class="demo-cap__tile"><img src="assets/img/demo/icon-search.svg" width="20" height="20" alt=""><img class="demo-cap__on" src="assets/img/demo/cap-sourcing-on.svg" width="20" height="20" alt=""></span>
+            <span class="demo-cap__label">Candidate sourcing and ranking</span>
+          </li>
+          <li class="demo-cap">
+            <span class="demo-cap__tile"><img src="assets/img/demo/cap-engagement.svg" width="20" height="20" alt=""><img class="demo-cap__on" src="assets/img/demo/cap-engagement-on.svg" width="20" height="20" alt=""></span>
+            <span class="demo-cap__label">Candidate engagement and screening</span>
+          </li>
+          <li class="demo-cap">
+            <span class="demo-cap__tile"><img src="assets/img/demo/cap-interviews.svg" width="20" height="20" alt=""><img class="demo-cap__on" src="assets/img/demo/cap-interviews-on.svg" width="20" height="20" alt=""></span>
+            <span class="demo-cap__label">AI-powered first interviews</span>
+          </li>
+          <li class="demo-cap">
+            <span class="demo-cap__tile"><img src="assets/img/demo/cap-assessment.svg" width="20" height="20" alt=""><img class="demo-cap__on" src="assets/img/demo/cap-assessment-on.svg" width="20" height="20" alt=""></span>
+            <span class="demo-cap__label">Candidate assessment and evidence</span>
+          </li>
+          <li class="demo-cap">
+            <span class="demo-cap__tile"><img src="assets/img/demo/cap-workflow.svg" width="20" height="20" alt=""><img class="demo-cap__on" src="assets/img/demo/cap-workflow-on.svg" width="20" height="20" alt=""></span>
+            <span class="demo-cap__label">Hiring workflow management</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 · Final CTA (Figma 822:5319) -->
+    <section class="demo-cta" aria-labelledby="demo-cta-title">
+      <img class="demo-cta__x" src="assets/img/demo/logo-x.svg" width="277" height="313" alt="">
+      <div class="container demo-cta__inner">
+        <h2 class="demo-cta__title" id="demo-cta-title">Ready to put SparXs to work?</h2>
+        <p class="demo-cta__text">Book a demo and see the platform for yourself.</p>
+        <a class="btn btn--primary btn--lg demo-cta__btn" href="#book-demo" data-scroll-to-form>Book a Demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <!-- Popup – Demo booked (Figma 855:5338) -->
+  <div class="modal demo-booked" id="demo-booked" role="dialog" aria-modal="true" aria-labelledby="demo-booked-title" aria-describedby="demo-booked-text" aria-hidden="true">
+    <div class="modal__dialog demo-booked__dialog">
+      <div class="demo-booked__card">
+        <span class="demo-booked__check"><img src="assets/img/demo/icon-check.svg" width="28" height="28" alt=""></span>
+        <h2 class="demo-booked__title" id="demo-booked-title">Thank you, your request is in!</h2>
+        <p class="demo-booked__text" id="demo-booked-text">A SparXs specialist will reach out within one business day to schedule your demo.</p>
+        <button class="demo-booked__close" type="button" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

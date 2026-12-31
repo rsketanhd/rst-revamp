@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparXs | Pricing</title>
+  <meta name="description" content="Start hiring with 100 free credits. Compare SparXs plans: Flex pay as you go, Starter, Team and Enterprise &amp; Staffing. No credit card required.">
+  <link rel="icon" href="assets/logos/sparxs-app-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/css/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/pricing.css">
+  <script src="assets/js/pages/pricing.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-active="pricing"></header>
+
+  <main id="main">
+    <!-- 1 · Hero (Figma 658:7350) -->
+    <section class="pr-hero">
+      <div class="container pr-hero__inner">
+        <div class="pr-hero__copy">
+          <p class="eyebrow">HIRE THE AGENT FOR YOUR HIRING</p>
+          <h1 class="h1">Start hiring with<br><span class="accent">100 free credits.</span></h1>
+          <p class="pr-hero__body">Put the agent to work on your next role. No credit card required.</p>
+          <div class="pr-hero__ctas">
+            <a class="btn btn--primary btn--lg" href="book-a-demo.html">Hire the agent</a>
+          </div>
+        </div>
+        <ol class="pr-steps" aria-label="SparXs plans, from Flex to Enterprise &amp; Staffing">
+          <li class="pr-step pr-step--flex">
+            <span class="pr-step__tag">Start here</span>
+            <div class="pr-step__plan"><span class="pr-step__num">01</span><span class="pr-step__name">Flex</span></div>
+            <div class="pr-step__price"><span class="pr-step__amount">100</span><span class="pr-step__unit">Free credits</span><span class="pr-step__note">No credit card required</span></div>
+          </li>
+          <li class="pr-step pr-step--starter">
+            <div class="pr-step__plan"><span class="pr-step__num">02</span><span class="pr-step__name">Starter</span></div>
+            <div class="pr-step__price"><span class="pr-step__amount">$149</span><span class="pr-step__unit">/ recruiter / month</span></div>
+          </li>
+          <li class="pr-step pr-step--team">
+            <div class="pr-step__plan"><span class="pr-step__num">03</span><span class="pr-step__name">Team</span></div>
+            <div class="pr-step__price"><span class="pr-step__amount">$249</span><span class="pr-step__unit">/ recruiter / month</span></div>
+          </li>
+          <li class="pr-step pr-step--ent">
+            <div class="pr-step__plan"><span class="pr-step__num">04</span><span class="pr-step__name">Enterprise &amp; Staffing</span></div>
+            <div class="pr-step__price"><span class="pr-step__amount">Custom</span><span class="pr-step__unit">Annual contract</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2 · Pricing – Subscriptions / Pay as you go (Figma 658:7523) -->
+    <section class="pr-plans" aria-labelledby="pr-plans-title">
+      <div class="container">
+        <h2 class="sr-only" id="pr-plans-title">Plans and prices</h2>
+        <div class="pr-switch" data-tabs>
+          <div class="pr-switch__track" role="tablist" aria-label="How you pay">
+            <button type="button" class="pr-switch__seg" role="tab" id="tab-subs" aria-selected="true" aria-controls="panel-subs">Subscriptions</button>
+            <button type="button" class="pr-switch__seg" role="tab" id="tab-flex" aria-selected="false" aria-controls="panel-flex" tabindex="-1">Pay as you go (Flex Credits)</button>
+          </div>
+          <p class="pr-switch__caption" data-caption-subs>Per recruiter, for teams that hire every month. Every free trial starts with 100 free credits to explore the platform.</p>
+          <p class="pr-switch__caption" data-caption-flex hidden>Pay once, no subscription, credits valid for 12 months.</p>
+        </div>
+
+        <!-- Subscriptions -->
+        <div class="pr-subs" role="tabpanel" id="panel-subs" aria-labelledby="tab-subs">
+          <div class="pr-billing-row">
+            <div class="pr-billing" role="radiogroup" aria-label="Billing period">
+              <button type="button" class="pr-billing__tab" role="radio" aria-checked="true" data-billing="annual">Annual – 2 months free</button>
+              <button type="button" class="pr-billing__tab" role="radio" aria-checked="false" data-billing="monthly">Monthly</button>
+            </div>
+          </div>
+
+          <div class="pr-cards">
+            <article class="pr-card pr-card--flex">
+              <span class="pr-card__badge">Start here</span>
+              <div class="pr-card__top">
+                <h3 class="pr-card__name">Flex</h3>
+                <p class="pr-card__desc">Pay as you go · 1 recruiter, 3 collaborators, 3 active jobs</p>
+              </div>
+              <div class="pr-card__price">
+                <div class="pr-card__amount"><span class="pr-card__value">100</span><span class="pr-card__unit">Free credits</span></div>
+                <p class="pr-card__note">No credit card required</p>
+              </div>
+              <a class="pr-card__cta pr-card__cta--primary" href="/register">Start Free</a>
+            </article>
+
+            <article class="pr-card">
+              <div class="pr-card__top">
+                <h3 class="pr-card__name">Starter</h3>
+                <p class="pr-card__desc">Solo recruiters and small teams. Best for 1 to 5 recruiters</p>
+              </div>
+              <div class="pr-card__price">
+                <div class="pr-card__amount"><span class="pr-card__value" data-annual="$149" data-monthly="$179" aria-live="polite">$149</span><span class="pr-card__unit">/ recruiter / month</span></div>
+              </div>
+              <a class="pr-card__cta pr-card__cta--outline" href="/register">Start Free</a>
+            </article>
+
+            <article class="pr-card pr-card--team">
+              <span class="pr-card__badge pr-card__badge--ink">Most teams choose this</span>
+              <div class="pr-card__top">
+                <h3 class="pr-card__name">Team</h3>
+                <p class="pr-card__desc">TA teams and agencies. Best for 3 to 25 recruiters</p>
+              </div>
+              <div class="pr-card__price">
+                <div class="pr-card__amount"><span class="pr-card__value" data-annual="$249" data-monthly="$299" aria-live="polite">$249</span><span class="pr-card__unit">/ recruiter / month</span></div>
+              </div>
+              <a class="pr-card__cta pr-card__cta--dark" href="/register">Start Free</a>
+            </article>
+
+            <article class="pr-card">
+              <div class="pr-card__top">
+                <h3 class="pr-card__name">Enterprise &amp; Staffing</h3>
+                <p class="pr-card__desc">RPOs, staffing groups and multi-entity employers. Best for 25+ recruiters</p>
+              </div>
+              <div class="pr-card__price">
+                <div class="pr-card__amount"><span class="pr-card__value">Custom</span></div>
+                <p class="pr-card__note pr-card__note--muted">Annual contract, invoiced.<br>Partner and reseller pricing available.</p>
+              </div>
+              <a class="pr-card__cta pr-card__cta--outline" href="book-a-demo.html">Talk to us</a>
+            </article>
+          </div>
+
+          <div class="pr-fit">
+            <p class="pr-fit__q"><strong>Have 3 to 5 recruiters?</strong><strong class="pr-fit__accent">Both plans fit.</strong></p>
+            <span class="pr-fit__divider" aria-hidden="true"></span>
+            <p class="pr-fit__advice pr-fit__advice--starter"><strong>Choose Starter</strong> for sourcing, screening, interviews and offers with monthly allowances.</p>
+            <span class="pr-fit__divider" aria-hidden="true"></span>
+            <p class="pr-fit__advice"><strong>Choose Team</strong> for higher allowances, AI avatar interviews included, Recruitment Partners, candidate masking and the AI assistant connector.</p>
+          </div>
+
+          <div class="pr-buy">
+            <h3 class="pr-buy__title">What your 100 free credits buy</h3>
+            <ul class="pr-buy__list">
+              <li class="pr-buy__item">
+                <span class="pr-buy__tile"><img src="assets/img/pricing/icon-talent-search.svg" width="24" height="24" alt=""></span>
+                <span class="pr-buy__name">AI Talent Search</span>
+                <span class="pr-buy__qty">100 profiles</span>
+                <span class="pr-buy__cost">1 credit per profile</span>
+              </li>
+              <li class="pr-buy__item">
+                <span class="pr-buy__tile"><img src="assets/img/pricing/icon-contact-unlock.svg" width="24" height="24" alt=""></span>
+                <span class="pr-buy__name">Email or phone unlock</span>
+                <span class="pr-buy__qty">50 unlocks</span>
+                <span class="pr-buy__cost">2 credits each</span>
+                <span class="pr-buy__cond">(only if found)</span>
+              </li>
+              <li class="pr-buy__item">
+                <span class="pr-buy__tile"><img src="assets/img/pricing/icon-resume-screening.svg" width="24" height="24" alt=""></span>
+                <span class="pr-buy__name">AI resume screening</span>
+                <span class="pr-buy__qty">100 resumes</span>
+                <span class="pr-buy__cost">1 credit per resume</span>
+                <span class="pr-buy__cond">(parse or score)</span>
+              </li>
+              <li class="pr-buy__item">
+                <span class="pr-buy__tile"><img src="assets/img/pricing/icon-video-interview.svg" width="24" height="24" alt=""></span>
+                <span class="pr-buy__name">One-way video interview</span>
+                <span class="pr-buy__qty">20 interviews</span>
+                <span class="pr-buy__cost">5 credits each</span>
+                <span class="pr-buy__cond">(when completed)</span>
+              </li>
+              <li class="pr-buy__item">
+                <span class="pr-buy__tile"><img src="assets/img/pricing/icon-ai-avatar-interview.svg" width="24" height="24" alt=""></span>
+                <span class="pr-buy__name">One-way AI avatar interview</span>
+                <span class="pr-buy__qty">12 interviews</span>
+                <span class="pr-buy__cost">8 credits each</span>
+                <span class="pr-buy__cond">(when completed)</span>
+              </li>
+            </ul>
+            <p class="pr-buy__caption">Spend them all on one activity, or mix and match. Unscored resumes and unfinished interviews are not charged.</p>
+          </div>
+
+          <p class="pr-currency">Prices in USD, excluding taxes. Annual plans are billed upfront.</p>
+        </div>
+
+        <!-- Pay as you go (Flex Credits panel) -->
+        <div class="pr-flex" role="tabpanel" id="panel-flex" aria-labelledby="tab-flex" hidden>
+          <div class="pr-flex__offer">
+            <p class="pr-flex__kicker">PAY AS YOU GO · FLEX CREDITS</p>
+            <h3 class="pr-flex__title">Pay once. No subscription.</h3>
+            <p class="pr-flex__lead">Credits are valid for 12 months from your last recharge, and every top-up extends your whole balance.</p>
+            <p class="pr-flex__label">WHAT A CREDIT BUYS</p>
+            <ul class="pr-flex__prices">
+              <li><span>AI Talent Search</span><strong>1 credit per profile</strong></li>
+              <li><span>Email or phone unlock</span><strong>2 credits each <em>(only if found)</em></strong></li>
+              <li><span>AI resume screening</span><strong>1 credit per resume <em>(parse or score)</em></strong></li>
+              <li><span>One-way video interview</span><strong>5 credits each <em>(when completed)</em></strong></li>
+              <li><span>One-way AI avatar interview</span><strong>8 credits each <em>(when completed)</em></strong></li>
+            </ul>
+            <p class="pr-flex__foot">Included free in your workspace: 1 recruiter, 3 collaborators, 3 active jobs with apply links, and searching your own candidates.</p>
+          </div>
+          <div class="pr-flex__buy">
+            <p class="pr-flex__label" id="pack-label">CHOOSE A CREDIT PACK</p>
+            <div class="pr-packs" role="radiogroup" aria-labelledby="pack-label">
+              <button type="button" class="pr-pack" role="radio" aria-checked="true" data-cta="Start Free">
+                <span class="pr-pack__price">$100</span><span class="pr-pack__credits">100 credits</span><span class="pr-pack__bonus">&nbsp;</span>
+                <span class="pr-pack__free">FREE</span>
+              </button>
+              <button type="button" class="pr-pack" role="radio" aria-checked="false" data-cta="Buy 275 credits">
+                <span class="pr-pack__price">$250</span><span class="pr-pack__credits">275 credits</span><span class="pr-pack__bonus">+25 bonus</span>
+              </button>
+              <button type="button" class="pr-pack" role="radio" aria-checked="false" data-cta="Buy 550 credits">
+                <span class="pr-pack__price">$500</span><span class="pr-pack__credits">550 credits</span><span class="pr-pack__bonus">+50 bonus</span>
+              </button>
+              <button type="button" class="pr-pack" role="radio" aria-checked="false" data-cta="Buy 1,100 credits">
+                <span class="pr-pack__price">$1,000</span><span class="pr-pack__credits">1,100 credits</span><span class="pr-pack__bonus">+100 bonus</span>
+              </button>
+            </div>
+            <a class="pr-flex__cta" href="/register" data-pack-cta>Start Free</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Your first 100 credits (Figma 658:7728) -->
+    <section class="pr-trial" aria-labelledby="pr-trial-title">
+      <div class="container">
+        <div class="pr-intro">
+          <h2 class="h2 pr-h2" id="pr-trial-title">Your first 100 credits. <span class="accent">Put them to work.</span></h2>
+          <p class="pr-intro__lead pr-trial__lead">Start with 100 free credits. Set up a role, put the agent to work across the recruitment process, and review the evidence it generates.</p>
+        </div>
+        <ol class="pr-trial__steps">
+          <li class="pr-trial__step"><span class="pr-trial__num">01</span><h3>Get started</h3><p>Create your account and access your 100 free credits.</p></li>
+          <li class="pr-trial__step"><span class="pr-trial__num">02</span><h3>Set up a role</h3><p>Add the role and the requirements you want the agent to hire against.</p></li>
+          <li class="pr-trial__step"><span class="pr-trial__num">03</span><h3>Put the agent to work</h3><p>Spend credits only on completed actions—like screening resumes, revealing verified emails, or running interviews.</p></li>
+          <li class="pr-trial__step pr-trial__step--dark"><span class="pr-trial__num">04</span><h3>Review the evidence</h3><p>Review candidate information, screening results, and the evidence generated through the process.</p></li>
+        </ol>
+        <div class="pr-trial__cta">
+          <a class="pr-trial__btn" href="/register">Start free</a>
+          <p>Start with 100 free credits. No credit card required.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Compare plans (Figma 658:7764) -->
+    <section class="pr-compare" aria-labelledby="pr-compare-title">
+      <div class="container">
+        <div class="pr-intro">
+          <h2 class="h2 pr-h2" id="pr-compare-title">Everything included. <span class="accent">Side by side.</span></h2>
+          <p class="pr-intro__lead">Compare features, allowances and support across all plans.</p>
+        </div>
+        <div class="cmp-scroll" tabindex="0" role="region" aria-label="Plan comparison table, scrolls sideways on small screens">
+          <div class="cmp" data-compare>
+            <div class="cmp-row cmp-row--head">
+              <label class="cmp-feat cmp-search">
+                <span class="sr-only">Search features</span>
+                <input type="search" placeholder="Search features…" autocomplete="off" data-cmp-search>
+                <img src="assets/img/pricing/icon-search.svg" width="22" height="22" alt="">
+              </label>
+              <div class="cmp-cell cmp-plan"><span class="cmp-plan__name">Flex</span><a class="cmp-plan__cta cmp-plan__cta--primary" href="/register">Start Free</a></div>
+              <div class="cmp-cell cmp-plan"><span class="cmp-plan__name">Starter</span><a class="cmp-plan__cta cmp-plan__cta--outline" href="/register">Start Free</a></div>
+              <div class="cmp-cell cmp-plan"><span class="cmp-plan__name">Team</span><a class="cmp-plan__cta cmp-plan__cta--light" href="/register">Start Free</a></div>
+              <div class="cmp-cell cmp-plan"><span class="cmp-plan__name cmp-plan__name--tight">Enterprise &amp; Staffing</span><a class="cmp-plan__cta cmp-plan__cta--outline" href="book-a-demo.html">Talk to us</a></div>
+            </div>
+<div class="cmp-group" data-cmp-group data-open="true">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="true" aria-controls="cmp-unlocks">
+<span class="cmp-feat"><span class="cmp-group__name">What Each Plan Unlocks (15)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 15</span><span class="cmp-bar" aria-hidden="true"><span style="width:33.33%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>8 of 15</span><span class="cmp-bar" aria-hidden="true"><span style="width:53.33%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>12 of 15</span><span class="cmp-bar" aria-hidden="true"><span style="width:80.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>15 of 15</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-unlocks">
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Search Your Own Candidate Database</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Chat Pre-screening &amp; Assessments</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Document Management (Storage, Categories &amp; Verification)</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Candidate Notes (General &amp; Job-specific)</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Single Sign-On (SAML 2.0 / OpenID Connect)</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Unlimited Jobs</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Monthly Discovery Profiles &amp; Contact Unlocks Included</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Offer Management</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">AI Avatar Interviews Included</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Candidate Masking</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">SparXs Connector (MCP)</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Application Mailbox (Microsoft 365)</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Candidate Portal</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Communications Hub</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Dedicated Database</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-plan-team">
+<span class="cmp-feat"><span class="cmp-group__name">Plan &amp; Team (5)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-plan-team" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Price, Billed Annually</span><span class="cmp-cell"><span class="cmp-val">Pay As You Go</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>$149</strong><small>Per Recruiter / Month</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>$249</strong><small>Per Recruiter / Month</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Price, Billed Monthly</span><span class="cmp-cell"><span class="cmp-val">No Subscription</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>$179</strong><small>Per Recruiter / Month</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>$299</strong><small>Per Recruiter / Month</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Recruiter Seats</span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>1</strong><small>Recommended</small><small>Add More: 10 Credits / Month Each</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>1–5</strong><small>Recommended</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>3–25</strong><small>Recommended</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>25+</strong><small>Recommended</small></span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Free Collaborators</span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>3</strong><small>Per Account</small><small>Extra: 1 Credit Each, Once</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>3</strong><small>Per Recruiter Seat</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>5</strong><small>Per Recruiter Seat</small></span></span><span class="cmp-cell"><span class="cmp-val">Unlimited</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">How You Buy</span><span class="cmp-cell"><span class="cmp-val">Self-serve Credit Packs</span></span><span class="cmp-cell"><span class="cmp-val">Self-serve</span></span><span class="cmp-cell"><span class="cmp-val">Self-serve</span></span><span class="cmp-cell"><span class="cmp-val">Through Sales</span></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-jobs">
+<span class="cmp-feat"><span class="cmp-group__name">Jobs &amp; Careers Page (4)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-jobs" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Jobs</span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>1 Credit / Job</strong><small>Up To 3 Jobs</small></span></span><span class="cmp-cell"><span class="cmp-val">Unlimited</span></span><span class="cmp-cell"><span class="cmp-val">Unlimited</span></span><span class="cmp-cell"><span class="cmp-val">Unlimited</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Hosted Careers Page</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Custom Pipeline Stages &amp; Workflows</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Job Categories, Industries &amp; Custom Fields</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-resumes">
+<span class="cmp-feat"><span class="cmp-group__name">Resumes &amp; Your Database (5)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>5 of 5</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-resumes" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Resume Parsing</span><span class="cmp-cell"><span class="cmp-val">1 Credit / Resume</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Resume Score</span><span class="cmp-cell"><span class="cmp-val">1 Credit / Resume</span></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Add Candidates Manually Or By Upload</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Automatic Duplicate Merge</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Suitability Filter</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-discovery">
+<span class="cmp-feat"><span class="cmp-group__name">Candidate Discovery<br>(AI Talent Search) (3)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>3 of 3</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>3 of 3</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>3 of 3</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>3 of 3</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-discovery" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Discovery Profiles</span><span class="cmp-cell"><span class="cmp-val">1 Credit / Profile</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>250</strong><small>Per Recruiter / Month</small><small>Then 1 Credit Each</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>400</strong><small>Per Recruiter / Month</small><small>Then 1 Credit Each</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Email Unlocks</span><span class="cmp-cell"><span class="cmp-val">2 Credits Each</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>75</strong><small>Per Recruiter / Month</small><small>Then 2 Credits Each</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>100</strong><small>Per Recruiter / Month</small><small>Then 2 Credits Each</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Phone Unlocks</span><span class="cmp-cell"><span class="cmp-val">2 Credits Each</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>20</strong><small>Per Recruiter / Month</small><small>Then 2 Credits Each</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>30</strong><small>Per Recruiter / Month</small><small>Then 2 Credits Each</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-screening">
+<span class="cmp-feat"><span class="cmp-group__name">Screening &amp; Interviews (4)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>4 of 4</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-screening" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Screening Chatbot Conversations</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>20</strong><small>Per Recruiter / Month</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>50</strong><small>Per Recruiter / Month</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">One-way Interviews</span><span class="cmp-cell"><span class="cmp-val">5 Credits Each</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>20</strong><small>Per Account / Month</small><small>Then 5 Credits Each</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>50</strong><small>Per Account / Month</small><small>Then 5 Credits Each</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">AI Avatar Interviews</span><span class="cmp-cell"><span class="cmp-val">8 Credits Each</span></span><span class="cmp-cell"><span class="cmp-val">8 Credits Each</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>2</strong><small>Per Account / Month</small><small>Then 8 Credits Each</small></span></span><span class="cmp-cell"><span class="cmp-val">Custom</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Chatbot Pipeline Sync &amp; Triggers</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-offers">
+<span class="cmp-feat"><span class="cmp-group__name">Offer Management (1)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>1 of 1</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>1 of 1</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>1 of 1</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-offers" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Offers</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>25</strong><small>Per Account / Month</small></span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>50</strong><small>Per Account / Month</small></span></span><span class="cmp-cell"><span class="cmp-val">Unlimited</span></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-admin">
+<span class="cmp-feat"><span class="cmp-group__name">Admin, Controls &amp; Security (6)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>6 of 6</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>6 of 6</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>6 of 6</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>6 of 6</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-admin" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Approval Workflows (Jobs, Offers, Documents)</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">User &amp; Role Management (Custom Roles)</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Audit Logs</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Company &amp; Branding (Logo, Name, Colors)</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Email Templates</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Live Hiring Dashboard</span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span><span class="cmp-cell"><img src="assets/img/pricing/compare-tick.svg" width="24" height="24" alt="Included"></span></div>
+</div></div>
+<div class="cmp-group" data-cmp-group data-open="false">
+<button type="button" class="cmp-row cmp-row--group" aria-expanded="false" aria-controls="cmp-support">
+<span class="cmp-feat"><span class="cmp-group__name">Support &amp; Setup (2)</span><img class="cmp-chev" src="assets/img/pricing/icon-chevron-right-brand.svg" width="20" height="20" alt=""></span>
+<span class="cmp-cell"><span class="cmp-count"><span>1 of 2</span><span class="cmp-bar" aria-hidden="true"><span style="width:50.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>1 of 2</span><span class="cmp-bar" aria-hidden="true"><span style="width:50.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>2 of 2</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+<span class="cmp-cell"><span class="cmp-count"><span>2 of 2</span><span class="cmp-bar" aria-hidden="true"><span style="width:100.0%"></span></span></span></span>
+</button>
+<div class="cmp-rows" id="cmp-support" hidden>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Onboarding</span><span class="cmp-cell"><span class="cmp-val">Self-guided</span></span><span class="cmp-cell"><span class="cmp-val">Self-guided</span></span><span class="cmp-cell"><span class="cmp-val">Guided Implementation</span></span><span class="cmp-cell"><span class="cmp-val">Dedicated Implementation</span></span></div>
+<div class="cmp-row" data-cmp-row><span class="cmp-feat">Success Manager</span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-dash" aria-label="Not included">—</span></span><span class="cmp-cell"><span class="cmp-val">Named</span></span><span class="cmp-cell"><span class="cmp-val cmp-val--multi"><strong>Dedicated,</strong><small>Agreed Response Times</small></span></span></div>
+</div></div>
+            <p class="cmp-empty" data-cmp-empty hidden>No features match your search.</p>
+          </div>
+        </div>
+        <div class="pr-compare__note">
+          <p>Allowances renew every month, on monthly and annual billing. Per-recruiter allowances are multiplied by your recruiter seats and shared by the whole team; account-level allowances are shared too.</p>
+          <p>Where a credit price is shown, use beyond the allowance continues on credits at the Flex rate.</p>
+          <p>Counts show features included in the plan or available with credits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · FAQs (Figma 658:8282) -->
+    <section class="pr-faq" aria-labelledby="pr-faq-title">
+      <div class="container pr-faq__inner">
+        <div class="pr-faq__intro">
+          <p class="eyebrow pr-faq__eyebrow">FAQ</p>
+          <h2 class="h2 pr-h2" id="pr-faq-title">What to know before you <span class="accent">hire the agent.</span></h2>
+        </div>
+        <div class="pr-faq__list" data-accordion>
+<div class="faq-item" data-accordion-item data-open="true"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="true" aria-controls="faq-1"><span>Which plan is right for us?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-1" data-accordion-panel><p><strong>Flex</strong> suits occasional hiring or trying SparXs on a real role. There&#x27;s no subscription and you pay with credits for what you use.</p><p><strong>Starter</strong> is best for 1 to 5 recruiters who hire every month. It includes unlimited jobs and offer management, plus a monthly allowance for sourcing, contact unlocks, chatbot screening, one-way interviews and offers.</p><p><strong>Team</strong> is best for 3 to 25 recruiters. It includes everything in Starter with higher allowances, and adds AI avatar interviews, candidate masking, the AI assistant connector and the Application Mailbox for Microsoft 365.</p><p><strong>Enterprise &amp; Staffing</strong> is best for 25 or more recruiters. It adds the Candidate Portal, Communications Hub and a dedicated database, with custom allowances and a dedicated implementation.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-2"><span>Can I try SparXs for free?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-2" data-accordion-panel hidden><p>Yes. Start on Flex with 100 free credits, no credit card required. Set up a role, put the agent to work and review the evidence it generates.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-3"><span>Can I use SparXs with my team?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-3" data-accordion-panel hidden><p>Yes. Flex includes 1 recruiter and 3 collaborators. Starter suits 1 to 5 recruiters with 3 free collaborators per recruiter seat, Team suits 3 to 25 recruiters with 5 per seat, and Enterprise &amp; Staffing includes unlimited collaborators.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-4"><span>Do you offer discounts or special pricing?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-4" data-accordion-panel hidden><p>Annual billing on Starter and Team gives you 2 months free. Enterprise &amp; Staffing is an annual contract, invoiced, and partner and reseller pricing is available.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-5"><span>What is a credit and what does it buy?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-5" data-accordion-panel hidden><p>Credits pay for completed actions: 1 credit per AI Talent Search profile, 2 credits per email or phone unlock (only if found), 1 credit per resume parsed or scored, 5 credits per one-way video interview and 8 credits per one-way AI avatar interview (when completed).</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-6"><span>What happens when my allowance runs out?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-6" data-accordion-panel hidden><p>Allowances renew every month, on monthly and annual billing. Where a credit price is shown, use beyond the allowance continues on credits at the Flex rate.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-7"><span>Can we change or cancel our plan?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-7" data-accordion-panel hidden><p>Starter billed monthly can be cancelled anytime. Team billed monthly has a 3-recruiter minimum. Annual plans are billed upfront. Talk to us if you want to move between plans.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-8"><span>Do credits expire or roll over?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-8" data-accordion-panel hidden><p>Credits are valid for 12 months from your last recharge, and every top-up extends your whole balance.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-9"><span>How are interviews priced?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-9" data-accordion-panel hidden><p>One-way video interviews cost 5 credits and one-way AI avatar interviews cost 8 credits, charged only when completed. Starter includes 20 one-way interviews per account each month. Team includes 50, plus 2 AI avatar interviews. Use beyond the allowance continues on credits.</p></div></div>
+<div class="faq-item" data-accordion-item data-open="false"><button type="button" class="faq-item__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-10"><span>What does Enterprise &amp; Staffing cost for a 50-person company?</span><span class="faq-item__toggle" aria-hidden="true"><img class="faq-item__plus" src="assets/img/pricing/faq-plus.svg" width="14" height="14" alt=""><img class="faq-item__minus" src="assets/img/pricing/faq-minus.svg" width="14" height="14" alt=""></span></button><div class="faq-item__a" id="faq-10" data-accordion-panel hidden><p>Enterprise &amp; Staffing is priced on a custom annual contract, invoiced, with custom allowances. Talk to us and we will put together a quote for your team.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Final CTA + form (Figma 658:8085) -->
+    <section class="pr-cta" aria-labelledby="pr-cta-title">
+      <div class="pr-cta__panel">
+        <img class="pr-cta__x" src="assets/img/pricing/cta-relay-x.svg" width="420" height="475" alt="" aria-hidden="true">
+        <div class="pr-cta__copy">
+          <h2 class="pr-cta__title" id="pr-cta-title">Ready to put the agent to work?</h2>
+          <p class="pr-cta__lead">Start on Flex with 100 free credits, no credit card required or talk to our team about Team or Enterprise &amp; Staffing.</p>
+        </div>
+        <form class="pr-form" novalidate data-demo-form aria-labelledby="pr-form-title">
+          <div class="pr-form__head">
+            <h3 class="pr-form__title" id="pr-form-title">Book a Demo</h3>
+            <p class="pr-form__sub">Tell us where to reach you and we’ll set up your first role.</p>
+          </div>
+          <div class="pr-form__fields">
+            <div class="pr-field"><label class="sr-only" for="pf-name">Full Name</label><input id="pf-name" name="name" type="text" placeholder="Full Name" autocomplete="name" required><p class="pr-field__err" hidden>Enter your full name.</p></div>
+            <div class="pr-field"><label class="sr-only" for="pf-company">Company Name</label><input id="pf-company" name="company" type="text" placeholder="Company Name" autocomplete="organization" required><p class="pr-field__err" hidden>Enter your company name.</p></div>
+            <div class="pr-field"><label class="sr-only" for="pf-email">Company Email</label><input id="pf-email" name="email" type="email" placeholder="Company Email" autocomplete="email" required><p class="pr-field__err" hidden>Enter a valid company email.</p></div>
+            <div class="pr-field"><label class="sr-only" for="pf-title">Job Title</label><input id="pf-title" name="title" type="text" placeholder="Job Title" autocomplete="organization-title" required><p class="pr-field__err" hidden>Enter your job title.</p></div>
+          </div>
+          <button type="submit" class="pr-form__submit">Hire the agent <span aria-hidden="true">→</span></button>
+          <p class="pr-form__foot">You decide, every time.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <!-- Popup – Demo booked (Figma 855:5338) -->
+  <div class="modal" id="pricing-demo-booked" role="dialog" aria-modal="true" aria-labelledby="pricing-booked-title" aria-hidden="true">
+    <div class="modal__dialog pr-popup">
+      <div class="pr-popup__card">
+        <span class="pr-popup__check"><img src="assets/img/pricing/popup-check.svg" width="28" height="28" alt=""></span>
+        <h2 class="pr-popup__title" id="pricing-booked-title">Thank you, your request is in!</h2>
+        <p class="pr-popup__text">A SparXs specialist will reach out within one business day to schedule your demo.</p>
+        <button type="button" class="pr-popup__close" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

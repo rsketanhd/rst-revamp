@@ -5,6 +5,15 @@ import {
   type TextareaHTMLAttributes,
 } from 'react'
 import { cn } from '../../lib/cn'
+import {
+  FieldError,
+  FieldHelp,
+  RequiredMark,
+  fieldControlBase,
+  fieldErrorControl,
+  fieldLabelClass,
+  fieldReadOnly,
+} from './fieldStyles'
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   label?: string
@@ -34,20 +43,16 @@ export function Textarea({
   const fieldId = id ?? props.name ?? fallbackId
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       {label || labelAction ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           {label ? (
             <label
               htmlFor={fieldId}
-              className="text-xs font-medium text-[var(--sx-neutral-900)]"
+              className={fieldLabelClass}
             >
               {label}
-              {requiredMark ? (
-                <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">
-                  *
-                </span>
-              ) : null}
+              {requiredMark ? <RequiredMark /> : null}
             </label>
           ) : (
             <span />
@@ -60,10 +65,10 @@ export function Textarea({
         id={fieldId}
         rows={rows}
         className={cn(
-          'w-full resize-y rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 py-2.5 text-sm text-[var(--sx-neutral-900)]',
-          'placeholder:text-[var(--sx-neutral-600)]',
-          'outline-none transition-colors focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10',
-          error && '!border-[var(--sx-danger-500)] focus:ring-[var(--sx-danger-500)]/15',
+          'max-h-60 resize-y px-3.5 py-2.5',
+          fieldControlBase,
+          fieldReadOnly,
+          error && fieldErrorControl,
           className,
         )}
         aria-invalid={error ? true : undefined}
@@ -78,15 +83,9 @@ export function Textarea({
       />
 
       {helperText && !error ? (
-        <p id={`${fieldId}-help`} className="text-xs text-[var(--sx-neutral-600)]">
-          {helperText}
-        </p>
+        <FieldHelp id={`${fieldId}-help`}>{helperText}</FieldHelp>
       ) : null}
-      {error ? (
-        <p id={`${fieldId}-error`} className="text-xs text-[var(--sx-danger-500)]">
-          {error}
-        </p>
-      ) : null}
+      {error ? <FieldError id={`${fieldId}-error`}>{error}</FieldError> : null}
     </div>
   )
 }

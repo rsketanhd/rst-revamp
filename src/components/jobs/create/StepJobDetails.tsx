@@ -4,6 +4,8 @@ import { Button, Checkbox, Modal, MultiSelect, RangeSlider, Select, toast } from
 import { CLIENTS } from '../../../data/clients'
 import type { CreateJobFormState, DetailsStepErrors } from './types'
 import { FieldInput, FormGrid, SectionTitle, StepHeader } from './StepChrome'
+import { cn } from '../../../lib/cn'
+import { fieldControlBase } from '../../ui/fieldStyles'
 import {
   APPROVED_JOB_TAGS,
   COUNTRIES,
@@ -86,20 +88,20 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
 
   return (
     <div>
-      <StepHeader title="Job Details" description="Capture location, organization, and classification details." />
+      <StepHeader title="Job Details" description="Where the job is, who works on it and how it is classified." />
 
       <section className="mb-8">
-        <SectionTitle>Location &amp; Eligibility</SectionTitle>
-        <div className="flex flex-col gap-4">
+        <SectionTitle>Location and eligibility</SectionTitle>
+        <div className="flex flex-col gap-5">
           <fieldset>
-            <legend className="mb-1.5 text-xs font-medium text-[var(--sx-neutral-900)]">
-              Location (Primary)
+            <legend className="mb-2 text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">
+              Primary location
               <span className="ml-0.5 text-[var(--sx-danger-500)]" aria-hidden="true">*</span>
             </legend>
             <FormGrid>
               <Select
                 aria-label="Primary country"
-                placeholder="Select Country"
+                placeholder="Choose one"
                 options={withCurrent(COUNTRIES, value.primaryCountry)}
                 value={value.primaryCountry}
                 error={errors.primaryCountry}
@@ -107,7 +109,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
               />
               <Select
                 aria-label="Primary state"
-                placeholder="Select State"
+                placeholder="Choose one"
                 options={withCurrent(primaryStates, value.primaryState)}
                 value={value.primaryState}
                 disabled={!value.primaryCountry}
@@ -117,7 +119,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
               />
               <Select
                 aria-label="Primary city"
-                placeholder="Select City"
+                placeholder="Choose one"
                 options={withCurrent(primaryCities, value.primaryCity)}
                 value={value.primaryCity}
                 disabled={!value.primaryState}
@@ -130,9 +132,9 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
 
           <fieldset>
             <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-              <legend className="text-xs font-medium text-[var(--sx-neutral-900)]">Location (Secondary)</legend>
+              <legend className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">Secondary location</legend>
               <Checkbox
-                label="Same as Primary"
+                label="Same as primary"
                 checked={value.sameAsPrimary}
                 onChange={(e) => toggleSameAsPrimary(e.target.checked)}
               />
@@ -140,7 +142,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
             <FormGrid>
               <Select
                 aria-label="Secondary country"
-                placeholder="Select Country"
+                placeholder="Choose one"
                 options={withCurrent(COUNTRIES, value.secondaryCountry)}
                 value={value.secondaryCountry}
                 disabled={value.sameAsPrimary}
@@ -148,7 +150,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
               />
               <Select
                 aria-label="Secondary state"
-                placeholder="Select State"
+                placeholder="Choose one"
                 options={withCurrent(secondaryStates, value.secondaryState)}
                 value={value.secondaryState}
                 disabled={value.sameAsPrimary || !value.secondaryCountry}
@@ -157,7 +159,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
               />
               <Select
                 aria-label="Secondary city"
-                placeholder="Select City"
+                placeholder="Choose one"
                 options={withCurrent(secondaryCities, value.secondaryCity)}
                 value={value.secondaryCity}
                 disabled={value.sameAsPrimary || !value.secondaryState}
@@ -169,9 +171,9 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
 
           <FormGrid cols={2}>
             <Select
-              label="Job Radius"
+              label="Job radius"
               requiredMark
-              placeholder="Select Job Radius"
+              placeholder="Choose one"
               options={withCurrent(JOB_RADII, value.jobRadius)}
               value={value.jobRadius}
               error={errors.jobRadius}
@@ -179,7 +181,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
             />
             <RangeSlider
               label="Experience"
-              valueLabel={`(${value.experienceMin}–${value.experienceMax} Years)`}
+              valueLabel={`${value.experienceMin}–${value.experienceMax} years`}
               value={[value.experienceMin, value.experienceMax]}
               min={0}
               max={30}
@@ -193,26 +195,26 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
       </section>
 
       <section className="mb-8">
-        <SectionTitle>Recruitment Details</SectionTitle>
-        <div className="flex flex-col gap-4">
+        <SectionTitle>Hiring team</SectionTitle>
+        <div className="flex flex-col gap-5">
           <MultiSelect
-            label="Hiring Manager"
-            placeholder="Select Hiring Manager"
+            label="Hiring manager"
+            placeholder="Search people"
             options={TEAM_MEMBERS}
             value={value.hiringManagers}
             onChange={(hiringManagers) => onChange({ hiringManagers })}
           />
           <MultiSelect
             label="Recruiter"
-            placeholder="Select Recruiter"
+            placeholder="Search people"
             options={TEAM_MEMBERS}
             value={value.recruiters}
             onChange={(recruiters) => onChange({ recruiters })}
-            helperText="You are the Lead Recruiter. Recruiters added here are support recruiters; everyone added can access the job."
+            helperText="You are the lead recruiter. People added here support you, and everyone added can open the job."
           />
           <div className="max-w-full md:max-w-[calc(50%-0.5rem)]">
             <FieldInput
-              label="Job Expiry Date"
+              label="Job expiry date"
               requiredMark
               type="date"
               min={todayIso()}
@@ -229,23 +231,23 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
         <FormGrid>
           <Select
             label="Industry"
-            placeholder="Select Industry"
+            placeholder="Choose one"
             options={withCurrent(JOB_INDUSTRIES, value.industry)}
             value={value.industry}
             onChange={(e) => changeIndustry(e.target.value)}
           />
           <Select
-            label="Job Category"
+            label="Job category"
             requiredMark
-            placeholder="Select Job Category"
+            placeholder="Choose one"
             options={withCurrent(Object.keys(JOB_CATEGORIES), value.jobCategory)}
             value={value.jobCategory}
             error={errors.jobCategory}
             onChange={(e) => onChange({ jobCategory: e.target.value, jobSubCategory: '' })}
           />
           <Select
-            label="Job Sub Category"
-            placeholder="Select Job Sub Category"
+            label="Job subcategory"
+            placeholder="Choose one"
             options={withCurrent(subCategories, value.jobSubCategory)}
             value={value.jobSubCategory}
             disabled={!value.jobCategory}
@@ -254,7 +256,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
           />
           <Select
             label="Department"
-            placeholder="Department"
+            placeholder="Choose one"
             options={withCurrent(DEPARTMENTS, value.department)}
             value={value.department}
             onChange={(e) => onChange({ department: e.target.value })}
@@ -263,27 +265,27 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
       </section>
 
       <section className="mb-8">
-        <SectionTitle>Job Details</SectionTitle>
-        <div className="flex flex-col gap-4">
+        <SectionTitle>Job setup</SectionTitle>
+        <div className="flex flex-col gap-5">
           <FormGrid>
             <Select
-              label="Job Type"
+              label="Job type"
               requiredMark
-              placeholder="Select Job Type"
+              placeholder="Choose one"
               options={withCurrent(JOB_TYPES, value.jobType)}
               value={value.jobType}
               error={errors.jobType}
               onChange={(e) => onChange({ jobType: e.target.value })}
             />
             <Select
-              label="Work Location Type"
-              placeholder="Select Work Location Type"
+              label="Work location type"
+              placeholder="Choose one"
               options={withCurrent(WORK_LOCATION_TYPES, value.locationRequirement)}
               value={value.locationRequirement}
               onChange={(e) => onChange({ locationRequirement: e.target.value })}
             />
             <FieldInput
-              label="Number of Openings"
+              label="Number of openings"
               requiredMark
               type="number"
               min={1}
@@ -296,16 +298,16 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
             />
           </FormGrid>
           <MultiSelect
-            label="Job Tags"
-            placeholder="Add Job Tags"
+            label="Job tags"
+            placeholder="Search tags"
             options={APPROVED_JOB_TAGS}
             value={value.jobTags}
             maxSelections={MAX_JOB_TAGS}
             onChange={(jobTags) => onChange({ jobTags })}
-            helperText="Up to 25 tags · 30 characters each · approved tags come from Settings → Tag Library"
+            helperText="Up to 25 tags, 30 characters each. Approved tags come from Settings › Tag Library."
           />
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <label htmlFor="job-note" className="text-xs font-medium text-[var(--sx-neutral-900)]">Job Note</label>
+          <div className="flex min-w-0 flex-col gap-2">
+            <label htmlFor="job-note" className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">Job note</label>
             <textarea
               id="job-note"
               rows={4}
@@ -313,25 +315,28 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
               value={value.jobNote}
               onChange={(e) => onChange({ jobNote: e.target.value })}
               placeholder="Anything the hiring team should know that does not belong in the JD"
-              className="w-full resize-y rounded-md border border-[var(--sx-neutral-300)] bg-white px-3 py-2.5 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)] focus:border-[var(--sx-neutral-900)] focus:ring-2 focus:ring-[var(--sx-neutral-900)]/10"
+              className={cn('block max-h-60 resize-y px-3.5 py-2.5', fieldControlBase)}
             />
-            <p className="text-right text-xs tabular-nums text-[var(--sx-neutral-600)]">
-              {value.jobNote.length} / {JOB_NOTE_MAX.toLocaleString('en-GB')}
+            <p className="flex justify-between gap-2 text-sm leading-5 text-[var(--sx-text-secondary)]">
+              <span>Only your team sees this</span>
+              <span className="tabular-nums">
+              {value.jobNote.length} / {JOB_NOTE_MAX.toLocaleString('en-US')}
+              </span>
             </p>
           </div>
         </div>
       </section>
 
       <section className="mb-8">
-        <SectionTitle>Additional Details</SectionTitle>
-        <p className="-mt-1 mb-4 text-xs text-[var(--sx-neutral-600)]">
-          Fields your company added. Candidates see the Public fields on the careers page; Private fields are only for your team.
+        <SectionTitle>Additional details</SectionTitle>
+        <p className="-mt-2 mb-5 text-sm leading-5 text-[var(--sx-text-secondary)]">
+          Fields your company added. Candidates see public fields on the careers page. Private fields are only for your team.
         </p>
         <FormGrid>
           <ExtraField label="Notice period" visibility="public">
             <FieldInput
               aria-label="Notice period"
-              placeholder="e.g. 30 days"
+              placeholder="For example 30 days"
               maxLength={60}
               value={value.noticePeriod}
               onChange={(e) => onChange({ noticePeriod: e.target.value })}
@@ -340,7 +345,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
           <ExtraField label="Client source" visibility="private">
             <Select
               aria-label="Client source"
-              placeholder="Select"
+              placeholder="Choose one"
               options={EXTRA_CLIENT_OPTIONS}
               value={value.extraClient}
               onChange={(e) => onChange({ extraClient: e.target.value })}
@@ -361,7 +366,7 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
       </section>
 
       <section>
-        <SectionTitle>Client &amp; Agencies</SectionTitle>
+        <SectionTitle>Client and agencies</SectionTitle>
         <div className="flex max-w-3xl flex-col gap-5">
           <div>
             <Select
@@ -372,27 +377,27 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
               onChange={(e) => onChange({ client: e.target.value })}
               helperText="Leave this as None to give the job to agencies only."
             />
-            <AddButton onClick={() => setAdding('client')}>Add new client</AddButton>
+            <AddButton onClick={() => setAdding('client')}>Add a client</AddButton>
           </div>
           <div>
             {agencies.length ? (
               <MultiSelect
                 label="Agencies"
-                placeholder="Select agencies"
+                placeholder="Choose one"
                 options={agencies}
                 value={value.agencyIds}
                 onChange={(agencyIds) => onChange({ agencyIds })}
                 helperText="Each agency gets an email about the job when the job is active and open to it."
               />
             ) : (
-              <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium text-[var(--sx-neutral-900)]">Agencies</span>
-                <p className="rounded-md border border-[var(--sx-neutral-300)] px-3 py-2.5 text-sm text-[var(--sx-neutral-600)]">
+              <div className="flex flex-col gap-2">
+                <span className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">Agencies</span>
+                <p className="rounded-lg bg-[var(--sx-bg-surface)] px-3.5 py-2.5 text-base leading-6 text-[var(--sx-text-secondary)]">
                   No active agencies yet.
                 </p>
               </div>
             )}
-            <AddButton onClick={() => setAdding('agency')}>Add new agency</AddButton>
+            <AddButton onClick={() => setAdding('agency')}>Add an agency</AddButton>
           </div>
         </div>
       </section>
@@ -409,8 +414,8 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
             setAgencies((list) => [name, ...list])
             onChange({ agencyIds: [...value.agencyIds, name] })
           }
-          toast.success(`${name} is added to this job. Finish its details in Recruitment Partners.`, {
-            title: adding === 'client' ? 'Add new client' : 'Add new agency',
+          toast.success('Finish its details in Recruitment Partners.', {
+            title: `${name} added to this job`,
           })
           setAdding(null)
         }}
@@ -421,17 +426,17 @@ export function StepJobDetails({ value, onChange, errors = {} }: Props) {
 
 function ExtraField({ label, visibility, children }: { label: string; visibility: 'public' | 'private'; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[var(--sx-neutral-900)]">{label}</span>
+        <span className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">{label}</span>
         {visibility === 'public' ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--sx-primary-200,#c7d2fe)] bg-[var(--sx-primary-50,#eef2ff)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-primary-600)]">
-            <Globe className="size-3" strokeWidth={2} aria-hidden="true" />
-            Public · careers page
+          <span className="inline-flex items-center gap-1 rounded-md bg-[var(--sx-info-50)] px-2 py-0.5 text-xs font-medium text-[var(--sx-info-600)]">
+            <Globe className="size-3.5" strokeWidth={2} aria-hidden="true" />
+            Public
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--sx-danger-200)] bg-[var(--sx-danger-50)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sx-danger-500)]">
-            <Lock className="size-3" strokeWidth={2} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-md bg-[var(--sx-sand)] px-2 py-0.5 text-xs font-medium text-[var(--sx-neutral-900)]">
+            <Lock className="size-3.5" strokeWidth={2} aria-hidden="true" />
             Private
           </span>
         )}
@@ -443,14 +448,10 @@ function ExtraField({ label, visibility, children }: { label: string; visibility
 
 function AddButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--sx-neutral-900)]/40 bg-white px-3 text-sm font-medium text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-50)]"
-    >
-      <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
+    <Button variant="outline" size="sm" onClick={onClick} className="mt-3">
+      <Plus className="size-5" strokeWidth={2} aria-hidden="true" />
       {children}
-    </button>
+    </Button>
   )
 }
 
@@ -472,8 +473,8 @@ function QuickAddModal({
   function submit(event: FormEvent) {
     event.preventDefault()
     const clean = name.trim()
-    if (!clean) return setError(`Enter the ${noun} name.`)
-    if (existing.some((item) => item.toLowerCase() === clean.toLowerCase())) return setError(`${clean} is already in the list.`)
+    if (!clean) return setError(`Enter the ${noun} name`)
+    if (existing.some((item) => item.toLowerCase() === clean.toLowerCase())) return setError(`${clean} is already in the list. Choose it from the list instead`)
     onAdd(clean)
     setName('')
     setError('')
@@ -487,10 +488,10 @@ function QuickAddModal({
         setError('')
         onClose()
       }}
-      title={kind === 'agency' ? 'Add new agency' : 'Add new client'}
+      title={kind === 'agency' ? 'Add an agency' : 'Add a client'}
     >
-      <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-        <p className="text-sm text-[var(--sx-neutral-600)]">
+      <form onSubmit={submit} noValidate className="flex flex-col gap-5">
+        <p className="text-base leading-6 text-[var(--sx-text-secondary)]">
           Add the name now so you can give this job to the {noun}. You can add contacts and terms later.
         </p>
         <FieldInput
@@ -505,11 +506,11 @@ function QuickAddModal({
             setError('')
           }}
         />
-        <div className="flex justify-end gap-2">
+        <div className="mt-1 flex justify-end gap-3">
           <Button type="button" variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" className="!bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]">
+          <Button type="submit">
             Add {noun}
           </Button>
         </div>

@@ -23,26 +23,21 @@ export type PercentSliderProps = {
   tone?: PercentSliderTone
 }
 
+// Style guide slider: orange fill, white thumb with an orange ring, value shown above.
+const BRAND_TONE = {
+  fill: 'bg-[var(--sx-action)]',
+  tip: 'bg-[var(--sx-neutral-900)]',
+  caret: 'border-t-[var(--sx-neutral-900)]',
+  thumb: 'bg-white border-2 border-[var(--sx-action)]',
+  focus: 'focus-visible:shadow-[var(--sx-focus-ring)]',
+  shadow: 'shadow-[0_1px_3px_rgba(22,22,22,0.2)]',
+}
 const TONE_STYLES: Record<
   PercentSliderTone,
   { fill: string; tip: string; caret: string; thumb: string; focus: string; shadow: string }
 > = {
-  success: {
-    fill: 'bg-[var(--sx-success-500)]',
-    tip: 'bg-[var(--sx-success-500)]',
-    caret: 'border-t-[var(--sx-success-500)]',
-    thumb: 'bg-[var(--sx-success-500)]',
-    focus: 'focus-visible:ring-[var(--sx-success-500)]/40',
-    shadow: 'shadow-[0_1px_3px_rgba(34,164,90,0.45)]',
-  },
-  danger: {
-    fill: 'bg-[var(--sx-danger-500)]',
-    tip: 'bg-[var(--sx-danger-500)]',
-    caret: 'border-t-[var(--sx-danger-500)]',
-    thumb: 'bg-[var(--sx-danger-500)]',
-    focus: 'focus-visible:ring-[var(--sx-danger-500)]/40',
-    shadow: 'shadow-[0_1px_3px_rgba(217,45,32,0.45)]',
-  },
+  success: BRAND_TONE,
+  danger: BRAND_TONE,
 }
 
 /**
@@ -141,7 +136,7 @@ export function PercentSlider({
         onPointerDown={onTrackPointerDown}
       >
         {/* Track */}
-        <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[var(--sx-neutral-200)]" />
+        <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[var(--sx-sand)]" />
         <div
           className={cn(
             'absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full',
@@ -157,7 +152,7 @@ export function PercentSlider({
         >
           <span
             className={cn(
-              'inline-flex min-w-[2rem] items-center justify-center rounded-[4px] px-1.5 py-0.5 text-[11px] font-bold leading-none text-white',
+              'inline-flex min-w-[2rem] items-center justify-center rounded-md px-1.5 py-1 text-xs font-medium leading-none text-white',
               toneClass.tip,
             )}
           >
@@ -184,10 +179,10 @@ export function PercentSlider({
           onKeyDown={onKey}
           onPointerDown={startDrag}
           className={cn(
-            'absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white',
+            'absolute top-1/2 size-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full',
             toneClass.thumb,
             toneClass.shadow,
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1',
+            'focus-visible:outline-none',
             toneClass.focus,
             !disabled && 'cursor-grab active:cursor-grabbing',
           )}

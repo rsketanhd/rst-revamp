@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
-const MODAL_ANIMATION_MS = 200
+const MODAL_ANIMATION_MS = 200 // --sx-time-modal
 
 export type ModalProps = {
   open: boolean
@@ -67,7 +67,7 @@ export function Modal({
   return createPortal(
     <div
       className={cn(
-        'fixed inset-0 flex items-center justify-center p-4',
+        'fixed inset-0 flex items-end justify-center sm:items-center sm:p-4',
         zClassName,
       )}
     >
@@ -75,7 +75,7 @@ export function Modal({
         type="button"
         aria-label="Close dialog backdrop"
         className={cn(
-          'absolute inset-0 bg-brand-950/55 backdrop-blur-[2px] transition-opacity duration-200 ease-out',
+          'absolute inset-0 bg-[var(--sx-overlay-scrim)] transition-opacity duration-[var(--sx-time-modal)] ease-[var(--sx-curve)]',
           visible ? 'opacity-100' : 'opacity-0',
         )}
         onClick={onClose}
@@ -86,27 +86,27 @@ export function Modal({
         aria-modal="true"
         aria-labelledby="modal-title"
         className={cn(
-          'relative z-10 flex max-h-[min(90vh,44rem)] w-full max-w-xl flex-col overflow-hidden rounded-xl bg-surface shadow-2xl',
-          'transition-[opacity,scale,translate] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]',
-          visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-[0.97] opacity-0',
+          'relative z-10 flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-[var(--sx-shadow-modal)] sm:rounded-2xl',
+          'transition-[opacity,translate] duration-[var(--sx-time-modal)] ease-[var(--sx-curve)]',
+          visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
           className,
         )}
       >
-        <header className="flex items-center justify-between gap-4 bg-brand-800 px-5 py-3.5 text-white">
-          <h2 id="modal-title" className="text-base font-semibold tracking-tight">
+        <header className="flex shrink-0 items-start justify-between gap-4 px-6 pt-6 pb-1">
+          <h2 id="modal-title" className="text-xl font-semibold leading-7 text-[var(--sx-neutral-900)]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="inline-flex size-8 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            className="-mr-2 -mt-1.5 inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-bg-hover)] focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]"
           >
-            <X className="size-5" aria-hidden="true" />
+            <X className="size-5" strokeWidth={2} aria-hidden="true" />
           </button>
         </header>
 
-        <div className={cn('overflow-y-auto p-5', contentClassName)}>{children}</div>
+        <div className={cn('min-h-0 overflow-y-auto px-6 pt-3 pb-6', contentClassName)}>{children}</div>
       </div>
     </div>,
     document.body,

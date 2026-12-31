@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Pencil } from 'lucide-react'
-import { Switch } from '../../ui'
+import { Button, Switch } from '../../ui'
 import type { CreateJobFormState } from './types'
 import { ReviewField, StepHeader } from './StepChrome'
 import { CriteriaWeightPill, CriteriaWeightWarning } from './CriteriaWeightTotal'
@@ -18,24 +18,24 @@ type Props = {
 }
 
 const text = (value: string | number | null | undefined) =>
-  value === null || value === undefined || value === '' || Number.isNaN(value) ? '—' : String(value)
+  value === null || value === undefined || value === '' || Number.isNaN(value) ? '–' : String(value)
 const yesNo = (value: boolean) => (value ? 'Yes' : 'No')
-const list = (values: string[]) => (values.length > 0 ? values.join(', ') : '—')
+const list = (values: string[]) => (values.length > 0 ? values.join(', ') : '–')
 const formatLocation = (city: string, state: string, country: string) =>
-  [city, state, country].filter(Boolean).join(', ') || '—'
+  [city, state, country].filter(Boolean).join(', ') || '–'
 
 function formatDate(iso: string) {
-  if (!iso) return '—'
+  if (!iso) return '–'
   const date = new Date(`${iso}T00:00:00`)
   return Number.isNaN(date.getTime())
     ? iso
-    : date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+    : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
 const METHOD_LABELS: Record<CreateJobFormState['method'], string> = {
-  ai: 'AI Prompt',
-  copy: 'Copy from Existing Jobs',
-  scratch: 'Create From Scratch',
+  ai: 'AI prompt',
+  copy: 'Copy an existing job',
+  scratch: 'Create from scratch',
   upload: 'Upload JD',
 }
 
@@ -51,18 +51,18 @@ export function StepReview({ value, onChange, readOnly = false, hideHeader = fal
   return (
     <div>
       {!hideHeader ? (
-        <StepHeader title="Review" description="Review everything you entered across each step before creating the job." />
+        <StepHeader title="Review" description="Check every step before you create the job." />
       ) : null}
 
       {readOnly ? (
         <div className="mb-6">
-          <ReviewField label="Visible on Career Page" value={yesNo(value.visibleOnCareerPage)} />
+          <ReviewField label="Visible on careers page" value={yesNo(value.visibleOnCareerPage)} />
         </div>
       ) : (
-        <div className="mb-6 rounded-xl border border-[var(--sx-neutral-200)] px-4 py-3.5">
+        <div className="mb-8 rounded-2xl border border-[var(--sx-border)] bg-[var(--sx-bg-surface)] p-4 sm:px-6">
           <Switch
-            label="Visible on Career Page"
-            description="On: the job is listed on your public careers page and candidates can apply there (only while the job is Active and not expired). Off: it is hidden from the careers page and the candidate portal; recruiters can still add candidates."
+            label="Visible on careers page"
+            description="On: candidates can find the job on your careers page and apply while it is active. Off: it is hidden from the careers page and the candidate portal, and recruiters can still add candidates."
             checked={value.visibleOnCareerPage}
             onCheckedChange={(visibleOnCareerPage) => onChange({ visibleOnCareerPage })}
           />
@@ -70,53 +70,53 @@ export function StepReview({ value, onChange, readOnly = false, hideHeader = fal
       )}
 
       <ReviewSection title="Job Information" onEdit={onEditStep ? () => onEditStep(0) : undefined}>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {!readOnly ? <ReviewField label="Creation Method" value={METHOD_LABELS[value.method]} /> : null}
-          <ReviewField label="Job Req. ID" value={text(value.jobReqId)} />
-          <ReviewField label="Job Title" value={text(value.jobTitle)} />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {!readOnly ? <ReviewField label="Created with" value={METHOD_LABELS[value.method]} /> : null}
+          <ReviewField label="Job Req ID" value={text(value.jobReqId)} />
+          <ReviewField label="Job title" value={text(value.jobTitle)} />
         </div>
-        <div className="mt-4">
-          <p className="text-xs text-[var(--sx-neutral-600)]">Job Description</p>
-          <RichTextView html={value.jobDescription} className="mt-1" />
+        <div className="mt-5">
+          <p className="text-sm leading-5 text-[var(--sx-text-secondary)]">Job description</p>
+          <RichTextView html={value.jobDescription} className="mt-1 max-w-[75ch]" />
         </div>
       </ReviewSection>
 
       <ReviewSection title="Job Details" onEdit={onEditStep ? () => onEditStep(1) : undefined}>
-        <Group title="Location & Eligibility">
-          <ReviewField label="Location (Primary)" value={formatLocation(value.primaryCity, value.primaryState, value.primaryCountry)} />
-          <ReviewField label="Location (Secondary)" value={secondaryLocation} />
-          <ReviewField label="Same as Primary" value={yesNo(value.sameAsPrimary)} />
-          <ReviewField label="Job Radius" value={text(value.jobRadius)} />
-          <ReviewField label="Experience" value={`${value.experienceMin}–${value.experienceMax} Years`} />
-          <ReviewField label="Work Location Type" value={text(value.locationRequirement)} />
-          <ReviewField label="Job Type" value={text(value.jobType)} />
-          <ReviewField label="Number of Openings" value={text(value.openings)} />
+        <Group title="Location and eligibility">
+          <ReviewField label="Primary location" value={formatLocation(value.primaryCity, value.primaryState, value.primaryCountry)} />
+          <ReviewField label="Secondary location" value={secondaryLocation} />
+          <ReviewField label="Same as primary" value={yesNo(value.sameAsPrimary)} />
+          <ReviewField label="Job radius" value={text(value.jobRadius)} />
+          <ReviewField label="Experience" value={`${value.experienceMin}–${value.experienceMax} years`} />
+          <ReviewField label="Work location type" value={text(value.locationRequirement)} />
+          <ReviewField label="Job type" value={text(value.jobType)} />
+          <ReviewField label="Number of openings" value={text(value.openings)} />
         </Group>
-        <Group title="Organization">
-          <ReviewField label="Job Tags" value={list(value.jobTags)} />
-          <ReviewField label="Lead Recruiter" value={LEAD_RECRUITER} />
-          <ReviewField label="Support Recruiter" value={list(value.recruiters)} />
-          <ReviewField label="Hiring Manager" value={list(value.hiringManagers)} />
-          <ReviewField label="Job Expiry Date" value={formatDate(value.jobExpiryDate)} />
+        <Group title="Hiring team">
+          <ReviewField label="Job tags" value={list(value.jobTags)} />
+          <ReviewField label="Lead recruiter" value={LEAD_RECRUITER} />
+          <ReviewField label="Support recruiters" value={list(value.recruiters)} />
+          <ReviewField label="Hiring manager" value={list(value.hiringManagers)} />
+          <ReviewField label="Job expiry date" value={formatDate(value.jobExpiryDate)} />
         </Group>
         {value.jobNote.trim() ? (
-          <div className="mb-5">
-            <p className="text-xs text-[var(--sx-neutral-600)]">Job Note</p>
-            <p className="mt-0.5 whitespace-pre-wrap text-sm text-[var(--sx-neutral-900)]">{value.jobNote}</p>
+          <div className="mb-6">
+            <p className="text-sm leading-5 text-[var(--sx-text-secondary)]">Job note</p>
+            <p className="mt-0.5 max-w-[75ch] whitespace-pre-wrap text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">{value.jobNote}</p>
           </div>
         ) : null}
         <Group title="Classification">
           <ReviewField label="Industry" value={text(value.industry)} />
-          <ReviewField label="Job Category" value={text(value.jobCategory)} />
-          <ReviewField label="Job Sub Category" value={text(value.jobSubCategory)} />
+          <ReviewField label="Job category" value={text(value.jobCategory)} />
+          <ReviewField label="Job subcategory" value={text(value.jobSubCategory)} />
           <ReviewField label="Department" value={text(value.department)} />
         </Group>
-        <Group title="Additional Details">
+        <Group title="Additional details">
           <ReviewField label="Notice period" value={text(value.noticePeriod)} />
           <ReviewField label="Client source" value={text(value.extraClient)} />
           <ReviewField label="Bill rate" value={text(value.billRate)} />
         </Group>
-        <Group title="Client & Agencies" last>
+        <Group title="Client and agencies" last>
           <ReviewField label="Client" value={value.client || 'None (internal job)'} />
           <ReviewField label="Agencies" value={list(value.agencyIds)} />
         </Group>
@@ -130,32 +130,32 @@ export function StepReview({ value, onChange, readOnly = false, hideHeader = fal
         ) : null}
         <CriteriaWeightWarning criteria={value.criteria} onBalance={readOnly ? undefined : (criteria) => onChange({ criteria })} />
         {value.criteria.length === 0 ? (
-          <p className="text-sm text-[var(--sx-neutral-600)]">No criteria yet. They will be generated when the job is created.</p>
+          <p className="text-sm leading-5 text-[var(--sx-text-secondary)]">No criteria yet. SniperAI suggests them when the job is created.</p>
         ) : (
           <div className="flex flex-col gap-3">
             {value.criteria.map((item) => (
-              <div key={item.id} className="rounded-lg border border-[var(--sx-neutral-100)] bg-white px-3.5 py-3">
+              <div key={item.id} className="rounded-2xl border border-[var(--sx-border)] bg-white px-4 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[var(--sx-neutral-900)]">{item.label || 'Untitled criterion'}</p>
-                  <span className="text-xs text-[var(--sx-neutral-600)]">
+                  <p className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">{item.label || 'Untitled criterion'}</p>
+                  <span className="text-sm leading-5 text-[var(--sx-text-secondary)]">
                     Weight: <span className="font-semibold text-[var(--sx-neutral-900)]">{item.weight}%</span>
                   </span>
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--sx-neutral-900)]">{criteriaText(item)}</p>
+                <p className="mt-1 text-sm leading-5 text-[var(--sx-neutral-900)]">{criteriaText(item)}</p>
               </div>
             ))}
           </div>
         )}
-        <div className="mt-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--sx-neutral-600)]">Penalty criteria</p>
+        <div className="mt-6">
+          <p className="text-xs font-semibold uppercase leading-4 tracking-[0.06em] text-[var(--sx-text-secondary)]">Penalty criteria</p>
           {value.penaltyCriteria.length === 0 ? (
-            <p className="mt-1.5 text-sm text-[var(--sx-neutral-600)]">None</p>
+            <p className="mt-2 text-sm leading-5 text-[var(--sx-neutral-900)]">–</p>
           ) : (
             <div className="mt-2 flex flex-col gap-2">
               {value.penaltyCriteria.map((item) => (
                 <p key={item.id} className="text-sm text-[var(--sx-neutral-900)]">
                   <span className="font-semibold">{item.label}</span>
-                  {' — '}
+                  {': '}
                   {criteriaText(item)}
                 </p>
               ))}
@@ -170,26 +170,22 @@ export function StepReview({ value, onChange, readOnly = false, hideHeader = fal
 function Group({ title, children, last = false }: { title: string; children: ReactNode; last?: boolean }) {
   return (
     <>
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--sx-neutral-600)]">{title}</p>
-      <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 ${last ? '' : 'mb-5'}`}>{children}</div>
+      <p className="mb-3 text-xs font-semibold uppercase leading-4 tracking-[0.06em] text-[var(--sx-text-secondary)]">{title}</p>
+      <div className={`grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 xl:grid-cols-3 ${last ? '' : 'mb-8'}`}>{children}</div>
     </>
   )
 }
 
 function ReviewSection({ title, children, onEdit }: { title: string; children: ReactNode; onEdit?: () => void }) {
   return (
-    <section className="mb-8 last:mb-2">
-      <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--sx-neutral-100)] pb-2">
-        <h3 className="text-sm font-bold text-[var(--sx-neutral-900)]">{title}</h3>
+    <section className="mb-10 last:mb-2">
+      <div className="mb-5 flex items-center justify-between gap-3 border-b border-[var(--sx-border)] pb-2">
+        <h3 className="text-base font-semibold leading-6 text-[var(--sx-neutral-900)]">{title}</h3>
         {onEdit ? (
-          <button
-            type="button"
-            onClick={onEdit}
-            aria-label={`Edit ${title}`}
-            className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-neutral-700)] transition-colors hover:bg-[var(--sx-neutral-50)] hover:text-[var(--sx-neutral-900)]"
-          >
-            <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
-          </button>
+          <Button variant="ghost" size="sm" onClick={onEdit} aria-label={`Edit ${title.toLowerCase()}`} className="-mr-2">
+            <Pencil className="size-4" strokeWidth={2} aria-hidden="true" />
+            Edit
+          </Button>
         ) : null}
       </div>
       {children}

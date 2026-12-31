@@ -7,10 +7,6 @@ import {
   AI_SUGGESTED_PROMPTS,
 } from './aiCreateJobData'
 
-const outlineBtnClass =
-  '!h-10 !rounded-md !border-[var(--sx-neutral-900)]/40 !px-4 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]'
-const primaryBtnClass =
-  '!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]'
 
 export type AiCreateJobPromptPanelProps = {
   open: boolean
@@ -60,7 +56,7 @@ export function AiCreateJobPromptPanel({
   function handleContinue() {
     const trimmed = prompt.trim()
     if (!trimmed) {
-      toast.error('Enter a job prompt or select a suggested prompt.')
+      toast.error('Describe the job, or choose a suggested prompt')
       return
     }
     onContinue(trimmed)
@@ -70,40 +66,36 @@ export function AiCreateJobPromptPanel({
     <SidePanel
       open={open}
       onClose={onClose}
-      title="Create Job"
-      widthClassName="w-full sm:w-[85%] lg:w-[60%]"
-      footerClassName="flex-wrap justify-between gap-3 border-t border-[var(--sx-neutral-100)]"
+      title="Create job"
+      widthClassName="w-full sm:w-[80%] sm:max-w-[71.875rem]"
+      footerClassName="flex-wrap justify-between gap-3"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={() => onSkipToManual(prompt.trim())}
-            className={outlineBtnClass}
           >
-            Skip to Manual
+            Skip to manual
           </Button>
           <div className="flex flex-wrap gap-3">
             <Button
               type="button"
               variant="outline"
               onClick={() => onSaveDraft(prompt)}
-              className={outlineBtnClass}
             >
-              Save as Draft
+              Save as draft
             </Button>
             <Button
               type="button"
               variant="outline"
               onClick={onClose}
-              className={outlineBtnClass}
             >
               Cancel
             </Button>
             <Button
               type="button"
               onClick={handleContinue}
-              className={primaryBtnClass}
             >
               Continue
             </Button>
@@ -113,12 +105,12 @@ export function AiCreateJobPromptPanel({
     >
       <div className="flex flex-col gap-5">
         <div>
-          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
-            Describe the Job Role
+          <h2 className="text-xl font-semibold leading-7 text-[var(--sx-neutral-900)]">
+            Describe the job role
           </h2>
-          <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
-            SniperAI will extract requirements, responsibilities, and key
-            criteria from your prompt.
+          <p className="mt-1 text-sm leading-5 text-[var(--sx-text-secondary)]">
+            SniperAI finds the requirements, responsibilities and key criteria in
+            your prompt.
           </p>
         </div>
 
@@ -133,12 +125,12 @@ export function AiCreateJobPromptPanel({
         />
 
         {replacedText ? (
-          <p role="status" className="-mt-2 text-sm text-[var(--sx-neutral-700)]">
+          <p role="status" className="-mt-2 text-sm leading-5 text-[var(--sx-text-secondary)]">
             The suggested prompt replaced your text.{' '}
             <button
               type="button"
               onClick={() => handlePromptChange(replacedText)}
-              className="font-semibold text-[var(--sx-neutral-900)] underline underline-offset-2"
+              className="font-semibold text-[var(--sx-text-brand)] underline-offset-2 hover:underline"
             >
               Restore my text
             </button>
@@ -146,8 +138,8 @@ export function AiCreateJobPromptPanel({
         ) : null}
 
         <div>
-          <p className="mb-3 text-sm font-semibold text-[var(--sx-primary-600)]">
-            AI Suggested Prompts
+          <p className="mb-3 text-sm font-semibold leading-5 text-[var(--sx-text-brand)]">
+            AI suggested prompts
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {AI_SUGGESTED_PROMPTS.map((item) => {
@@ -158,18 +150,18 @@ export function AiCreateJobPromptPanel({
                   type="button"
                   onClick={() => handleSelectSuggested(item.id, item.text)}
                   className={cn(
-                    'flex h-full flex-col gap-2 rounded-xl border p-3 text-left transition-colors',
+                    'flex h-full items-start gap-2.5 rounded-[10px] border p-3 text-left transition-colors focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]',
                     selected
-                      ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
-                      : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-primary-400)]/50 hover:bg-[var(--sx-neutral-50)]',
+                      ? 'border-[var(--sx-primary-300)] bg-[var(--sx-bg-selected)]'
+                      : 'border-[var(--sx-border)] bg-white hover:border-[var(--sx-border-control)]',
                   )}
                 >
                   <Sparkles
-                    className="size-4 shrink-0 text-[var(--sx-primary-600)]"
-                    strokeWidth={1.75}
+                    className="mt-0.5 size-4 shrink-0 text-[var(--sx-text-brand)]"
+                    strokeWidth={2}
                     aria-hidden="true"
                   />
-                  <span className="text-[12px] leading-snug text-[var(--sx-neutral-700)]">
+                  <span className="text-sm leading-5 text-[var(--sx-neutral-900)]">
                     {item.text}
                   </span>
                 </button>

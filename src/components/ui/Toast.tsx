@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { AlertTriangle, Check, CircleAlert, X } from 'lucide-react'
+import { AlertTriangle, CircleAlert, X, CircleCheck } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 export type ToastVariant = 'success' | 'error' | 'warning'
@@ -82,7 +82,7 @@ export type ToastProviderProps = {
  */
 export function ToastProvider({
   children,
-  position = 'top-right',
+  position = 'bottom-center',
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([])
 
@@ -145,7 +145,7 @@ export function ToastProvider({
               aria-live="polite"
               aria-relevant="additions"
             >
-              {toasts.map((item) => (
+              {toasts.slice(-1).map((item) => (
                 <Toast
                   key={item.id}
                   item={item}
@@ -174,6 +174,7 @@ export type ToastProps = {
   className?: string
 }
 
+// Style guide: toasts are black, with a colored icon. Bottom center, one at a time.
 const VARIANT_STYLES: Record<
   ToastVariant,
   {
@@ -185,25 +186,25 @@ const VARIANT_STYLES: Record<
   }
 > = {
   success: {
-    shell: 'border-[var(--sx-success-200)] bg-white shadow-[0_8px_24px_rgba(22,101,52,0.12)]',
-    iconWrap: 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]',
-    title: 'text-[var(--sx-success-700)]',
-    message: 'text-[var(--sx-success-700)]',
-    close: 'text-[var(--sx-success-600)]/70 hover:bg-[var(--sx-success-50)] hover:text-[var(--sx-success-700)]',
+    shell: 'border-transparent bg-[var(--sx-neutral-900)] shadow-[var(--sx-shadow-popover)]',
+    iconWrap: 'text-[#7fd1a6]',
+    title: 'text-white',
+    message: 'text-white',
+    close: 'text-white/70 hover:bg-white/10 hover:text-white',
   },
   error: {
-    shell: 'border-[var(--sx-danger-200)] bg-white shadow-[0_8px_24px_rgba(185,28,28,0.12)]',
-    iconWrap: 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]',
-    title: 'text-[var(--sx-danger-700)]',
-    message: 'text-[var(--sx-danger-600)]',
-    close: 'text-[var(--sx-danger-500)]/70 hover:bg-[var(--sx-danger-50)] hover:text-[var(--sx-danger-700)]',
+    shell: 'border-transparent bg-[var(--sx-neutral-900)] shadow-[var(--sx-shadow-popover)]',
+    iconWrap: 'text-[var(--sx-primary-300)]',
+    title: 'text-white',
+    message: 'text-white',
+    close: 'text-white/70 hover:bg-white/10 hover:text-white',
   },
   warning: {
-    shell: 'border-[var(--sx-warning-200)] bg-white shadow-[0_8px_24px_rgba(180,83,9,0.12)]',
-    iconWrap: 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-500)]',
-    title: 'text-[var(--sx-warning-700)]',
-    message: 'text-[var(--sx-warning-600)]',
-    close: 'text-[var(--sx-warning-500)]/80 hover:bg-[var(--sx-warning-50)] hover:text-[var(--sx-warning-700)]',
+    shell: 'border-transparent bg-[var(--sx-neutral-900)] shadow-[var(--sx-shadow-popover)]',
+    iconWrap: 'text-[var(--sx-warning-500)]',
+    title: 'text-white',
+    message: 'text-white',
+    close: 'text-white/70 hover:bg-white/10 hover:text-white',
   },
 }
 
@@ -226,15 +227,15 @@ export function Toast({ item, onDismiss, className }: ToastProps) {
     <div
       role={item.variant === 'error' ? 'alert' : 'status'}
       className={cn(
-        'pointer-events-auto flex w-full items-start gap-3 rounded-lg border px-3.5 py-3',
-        'animate-[toast-in_220ms_ease-out]',
+        'pointer-events-auto flex w-full items-start gap-3 rounded-[10px] border py-3 pl-4 pr-2',
+        'animate-[toast-in_200ms_var(--sx-curve)]',
         styles.shell,
         className,
       )}
     >
       <span
         className={cn(
-          'mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full',
+          'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center',
           styles.iconWrap,
         )}
         aria-hidden="true"
@@ -251,7 +252,7 @@ export function Toast({ item, onDismiss, className }: ToastProps) {
         <p
           className={cn(
             'text-sm leading-snug',
-            item.title ? 'mt-0.5 text-[var(--sx-neutral-700)]' : styles.message,
+            item.title ? 'mt-0.5 text-white/80' : styles.message,
             item.title && 'font-medium',
             !item.title && 'font-medium',
           )}
@@ -259,7 +260,7 @@ export function Toast({ item, onDismiss, className }: ToastProps) {
           {item.message}
         </p>
         {item.description ? (
-          <p className="mt-0.5 text-xs leading-relaxed text-[var(--sx-neutral-600)]">
+          <p className="mt-0.5 text-xs leading-relaxed text-white/70">
             {item.description}
           </p>
         ) : null}
@@ -270,7 +271,7 @@ export function Toast({ item, onDismiss, className }: ToastProps) {
         onClick={onDismiss}
         aria-label="Dismiss notification"
         className={cn(
-          'inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors',
+          'inline-flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]',
           styles.close,
         )}
       >
@@ -283,11 +284,11 @@ export function Toast({ item, onDismiss, className }: ToastProps) {
 function ToastIcon({ variant }: { variant: ToastVariant }) {
   switch (variant) {
     case 'success':
-      return <Check className="size-4" strokeWidth={2.5} />
+      return <CircleCheck className="size-5" strokeWidth={2} />
     case 'error':
-      return <CircleAlert className="size-4" strokeWidth={2} />
+      return <CircleAlert className="size-5" strokeWidth={2} />
     case 'warning':
-      return <AlertTriangle className="size-4" strokeWidth={2} />
+      return <AlertTriangle className="size-5" strokeWidth={2} />
     default: {
       const _exhaustive: never = variant
       return _exhaustive

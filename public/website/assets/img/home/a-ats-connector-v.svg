@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="48" viewBox="0 0 20 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Connector">
+<path id="Vector" d="M10 2V3.57143M10 46V44.4286M10 7.7619V10.9048M10 15.0952V18.2381M10 22.4286V25.5714M10 29.7619V32.9048M10 37.0952V40.2381" stroke-width="1.5" stroke="#C63C23"/>
+<path id="Vector_2" d="M5 8L10 2L15 8M5 40L10 46L15 40" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#E4472B"/>
+</g>
+</svg>

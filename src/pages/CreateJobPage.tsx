@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, CircleAlert, X } from 'lucide-react'
 import {
   AppTopBar,
   Button,
@@ -35,8 +35,23 @@ import { StepReview } from '../components/jobs/create/StepReview'
 import { JOBS_DRAFT_NAV_STATE } from '../data/jobs'
 
 const LAST_STEP = CREATE_JOB_STEPS.length - 1
-const wizardOutlineBtnClass =
-  'border-[var(--sx-neutral-900)]/40 text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]'
+
+/** Field names for the error summary at the top of a step */
+const FIELD_NAMES: Record<string, string> = {
+  sourceJobId: 'Job to copy',
+  aiPrompt: 'Job prompt',
+  jobReqId: 'Job Req ID',
+  jobTitle: 'Job title',
+  jobDescription: 'Job description',
+  primaryCountry: 'Country',
+  primaryState: 'State',
+  primaryCity: 'City',
+  jobRadius: 'Job radius',
+  jobExpiryDate: 'Job expiry date',
+  jobCategory: 'Job category',
+  jobType: 'Job type',
+  openings: 'Number of openings',
+}
 
 export function CreateJobPage() {
   const navigate = useNavigate()
@@ -52,6 +67,7 @@ export function CreateJobPage() {
   const [createErrors, setCreateErrors] = useState<CreateStepErrors>({})
   const [detailErrors, setDetailErrors] = useState<DetailsStepErrors>({})
   const [errorTick, setErrorTick] = useState(0)
+  const [summaryOpen, setSummaryOpen] = useState(false)
   const formBodyRef = useRef<HTMLDivElement>(null)
 
   // Take the user to the first field that stopped Continue
@@ -100,7 +116,7 @@ export function CreateJobPage() {
       setCreateErrors(errors)
       if (Object.keys(errors).length) {
         setErrorTick((tick) => tick + 1)
-        toast.error('Fix the highlighted fields to continue.', { title: 'Job Information' })
+        setSummaryOpen(true)
         return false
       }
     }
@@ -109,7 +125,7 @@ export function CreateJobPage() {
       setDetailErrors(errors)
       if (Object.keys(errors).length) {
         setErrorTick((tick) => tick + 1)
-        toast.error('Fix the highlighted fields to continue.', { title: 'Job Details' })
+        setSummaryOpen(true)
         return false
       }
     }
@@ -139,9 +155,14 @@ export function CreateJobPage() {
     setStep((s) => Math.max(0, s - 1))
   }
 
+  // Summary of what still stops Continue on this step; it closes once all are fixed
+  const stepErrors = step === 0 ? createErrors : step === 1 ? detailErrors : {}
+  const errorNames = Object.keys(stepErrors).map((key) => FIELD_NAMES[key] ?? key)
+  const showSummary = summaryOpen && errorNames.length > 0
+
   function handleSaveDraft() {
     const listing = persistDraftListing(form)
-    toast.success(`“${listing.title}” saved as draft.`, {
+    toast.success(`“${listing.title}” saved as a draft`, {
       title: 'Draft saved',
     })
     navigate('/jobs', { state: JOBS_DRAFT_NAV_STATE })
@@ -163,43 +184,45 @@ export function CreateJobPage() {
       {success ? (
         <div className="flex min-h-0 flex-1 items-center justify-center bg-white p-8">
           <SuccessMessage
-            title="Job Created and Activated!"
+            title="Job created and activated"
+            description={
+              form.visibleOnCareerPage
+                ? 'It is open to candidates and shows on your careers page.'
+                : 'It is open to candidates. It does not show on your careers page.'
+            }
             primaryAction={{
-              label: 'View All Jobs',
+              label: 'View all jobs',
               onClick: () => navigate('/jobs'),
             }}
             secondaryAction={{
-              label: 'Add New Job',
+              label: 'Create another job',
               onClick: resetWizard,
             }}
           />
         </div>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col bg-page">
-          <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8">
-            <header className="shrink-0 border-b border-[var(--sx-neutral-100)] bg-page pb-3">
+          <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 sm:px-6 sm:pt-6">
+            <header className="shrink-0 border-b border-[var(--sx-border)] bg-page pb-4">
               <button
                 type="button"
                 onClick={() => navigate('/jobs')}
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--sx-neutral-600)] transition-colors hover:text-[var(--sx-neutral-900)]"
+                className="-ml-1 inline-flex items-center gap-1.5 rounded-lg px-1 py-0.5 text-sm font-medium text-[var(--sx-text-secondary)] transition-colors hover:text-[var(--sx-neutral-900)] focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]"
               >
-                <ArrowLeft className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-                Go Back
+                <ArrowLeft className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                Back to Jobs
               </button>
 
               <PageHeader
                 className="mt-1"
-                title="Create New Job"
-                subtitle="AI-powered job creation with intelligent suggestions."
+                title="Create a job"
+                subtitle="SniperAI suggests the details and screening criteria as you go."
               />
             </header>
 
-            {/*
-              Rail has no scroll overflow so the active caret can paint past the
-              vertical border into the form padding. Form scrolls without a bar.
-            */}
+            {/* Steps on the left, the form scrolls on the right */}
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
-              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[var(--sx-neutral-100)] bg-white pt-3 pb-2 lg:w-[15rem] lg:border-b-0 lg:border-r lg:border-[var(--sx-neutral-200)] lg:pt-3 xl:w-[15.75rem]">
+              <aside className="relative z-20 w-full shrink-0 overflow-visible border-b border-[var(--sx-border)] bg-white lg:w-64 lg:border-b-0 lg:border-r">
                 <StepsWizard
                   steps={[...CREATE_JOB_STEPS]}
                   currentStep={step}
@@ -212,8 +235,36 @@ export function CreateJobPage() {
 
               <div
                 ref={formBodyRef}
-                className="relative z-0 min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-white px-4 py-3 sm:pl-6 sm:pr-0 scrollbar-none"
+                className="relative z-0 min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-white py-4 sm:py-6 lg:pl-6 scrollbar-none"
               >
+                {showSummary ? (
+                  <div
+                    role="alert"
+                    className="mb-6 flex items-start gap-3 rounded-[10px] border border-[var(--sx-danger-600)] bg-[var(--sx-danger-50)] px-4 py-3"
+                  >
+                    <CircleAlert
+                      className="mt-0.5 size-5 shrink-0 text-[var(--sx-danger-600)]"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">
+                        Fix {errorNames.length} {errorNames.length === 1 ? 'field' : 'fields'} to continue
+                      </p>
+                      <p className="mt-0.5 text-sm leading-5 text-[var(--sx-neutral-900)]">
+                        {errorNames.join(', ')}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSummaryOpen(false)}
+                      aria-label="Close error summary"
+                      className="-mr-1.5 -mt-1 inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-[var(--sx-neutral-900)] hover:bg-[var(--sx-danger-600)]/10 focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]"
+                    >
+                      <X className="size-4" strokeWidth={2} aria-hidden="true" />
+                    </button>
+                  </div>
+                ) : null}
                 {step === 0 ? (
                   <StepCreateJob value={form} onChange={patchForm} errors={createErrors} />
                 ) : null}
@@ -228,10 +279,10 @@ export function CreateJobPage() {
             </div>
           </div>
 
-          <footer className="z-30 shrink-0 border-t border-[var(--sx-neutral-100)] bg-white px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+          <footer className="z-30 shrink-0 border-t border-[var(--sx-border)] bg-white px-4 py-3 sm:px-6 sm:py-4">
             <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:gap-3">
               {step >= LAST_STEP ? (
-                <p className="basis-full text-sm text-[var(--sx-neutral-700)] sm:mr-auto sm:max-w-[22rem] sm:basis-auto">
+                <p className="basis-full text-sm leading-5 text-[var(--sx-text-secondary)] sm:mr-auto sm:max-w-[22rem] sm:basis-auto">
                   {form.visibleOnCareerPage
                     ? 'This job will appear on your public careers page.'
                     : 'This job will not appear on your public careers page.'}
@@ -242,7 +293,7 @@ export function CreateJobPage() {
                   type="button"
                   variant="outline"
                   onClick={handlePrevious}
-                  className={`min-w-0 flex-1 sm:flex-none sm:min-w-[6.5rem] ${wizardOutlineBtnClass}`}
+                  className="min-w-0 flex-1 sm:flex-none sm:min-w-[6.5rem]"
                 >
                   Previous
                 </Button>
@@ -251,16 +302,16 @@ export function CreateJobPage() {
                 type="button"
                 variant="outline"
                 onClick={handleSaveDraft}
-                className={`min-w-0 flex-1 sm:flex-none sm:min-w-[7.5rem] ${wizardOutlineBtnClass}`}
+                className="min-w-0 flex-1 sm:flex-none sm:min-w-[7.5rem]"
               >
-                Save as Draft
+                Save as draft
               </Button>
               <Button
                 type="button"
                 onClick={handleContinue}
-                className="order-first w-full min-w-0 basis-full sm:order-none sm:w-auto sm:basis-auto sm:min-w-[6.5rem] !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
+                className="order-first w-full min-w-0 basis-full sm:order-none sm:w-auto sm:basis-auto sm:min-w-[6.5rem]"
               >
-                {step >= LAST_STEP ? 'Create & Activate' : 'Continue'}
+                {step >= LAST_STEP ? 'Create and activate' : 'Continue'}
               </Button>
             </div>
           </footer>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparXs for Employers | Find the people your business needs</title>
+  <meta name="description" content="The agent posts the role, finds and ranks candidates, and runs the first interview on the candidate's time. Your team reviews the evidence and decides who moves forward.">
+  <link rel="icon" href="assets/logos/sparxs-app-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/css/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/employers.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/pages/employers.js" defer></script>
+</head>
+<body>
+  <header data-site-header data-active="employers"></header>
+
+  <main id="main">
+    <!-- 1 · Hero (Figma 417:2292) -->
+    <section class="emp-hero">
+      <div class="container emp-hero__inner">
+        <div class="emp-hero__copy">
+          <p class="eyebrow">HIRE THE AGENT FOR YOUR HIRING</p>
+          <h1 class="h1">Find the people your business needs.<br><span class="accent">See the evidence before you hire</span></h1>
+          <p class="emp-hero__body">The agent posts the role, finds and ranks candidates, and runs the first interview on the candidate's time. Your team reviews the evidence and decides who moves forward.</p>
+          <div class="emp-hero__ctas">
+            <a class="btn btn--primary btn--lg" href="book-a-demo.html">Hire the agent</a>
+          </div>
+        </div>
+
+        <div class="emp-visual" role="img" aria-label="A ranked shortlist for your open role: three candidates with their fit explained, a recorded first interview, and your team deciding who moves forward.">
+          <div class="emp-window" aria-hidden="true">
+            <div class="emp-window__bar">
+              <img src="assets/img/employers/dot-red.svg" width="10" height="10" alt="">
+              <img src="assets/img/employers/dot-grey.svg" width="10" height="10" alt="">
+              <img src="assets/img/employers/dot-grey.svg" width="10" height="10" alt="">
+              <p>Your open role · Ranked shortlist</p>
+            </div>
+            <div class="emp-window__body">
+              <div class="emp-shortlist__head">
+                <div class="emp-shortlist__name">
+                  <p class="emp-shortlist__title">Your shortlist</p>
+                  <p class="emp-shortlist__sub">Ranked against your role requirements</p>
+                </div>
+                <span class="emp-chip">Ready for your review</span>
+              </div>
+              <div class="emp-cand emp-cand--top">
+                <span class="emp-cand__rank">1</span>
+                <div class="emp-cand__copy"><p class="emp-cand__name">Candidate 1</p><p class="emp-cand__sub">Fit and gaps explained</p></div>
+                <div class="emp-cand__fit"><p>Strong fit</p><span class="emp-cand__track"><span style="width: 92%"></span></span></div>
+              </div>
+              <div class="emp-cand">
+                <span class="emp-cand__rank">2</span>
+                <div class="emp-cand__copy"><p class="emp-cand__name">Candidate 2</p><p class="emp-cand__sub">Fit and gaps explained</p></div>
+                <div class="emp-cand__fit"><p>Strong fit</p><span class="emp-cand__track"><span style="width: 80%"></span></span></div>
+              </div>
+              <div class="emp-cand">
+                <span class="emp-cand__rank">3</span>
+                <div class="emp-cand__copy"><p class="emp-cand__name">Candidate 3</p><p class="emp-cand__sub">Fit and gaps explained</p></div>
+                <div class="emp-cand__fit"><p>Good fit</p><span class="emp-cand__track"><span style="width: 62%"></span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="emp-interview" aria-hidden="true">
+            <span class="emp-interview__play"><img src="assets/img/employers/icon-play.svg" width="18" height="18" alt=""></span>
+            <div class="emp-interview__copy">
+              <p class="emp-interview__title">First interview</p>
+              <p class="emp-interview__sub">Video, transcript and scorecard</p>
+              <div class="emp-wave">
+                <span style="height:8px"></span><span style="height:14px"></span><span style="height:10px"></span><span style="height:18px"></span><span style="height:12px"></span><span style="height:20px"></span><span style="height:9px"></span><span style="height:15px"></span>
+                <span class="is-dim" style="height:18px"></span><span class="is-dim" style="height:11px"></span><span class="is-dim" style="height:16px"></span><span class="is-dim" style="height:8px"></span><span class="is-dim" style="height:13px"></span><span class="is-dim" style="height:19px"></span><span class="is-dim" style="height:10px"></span><span class="is-dim" style="height:14px"></span><span class="is-dim" style="height:7px"></span><span class="is-dim" style="height:12px"></span><span class="is-dim" style="height:17px"></span><span class="is-dim" style="height:9px"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="emp-decision" aria-hidden="true">
+            <span class="emp-decision__check"><img src="assets/img/employers/icon-check-small.svg" width="16" height="16" alt=""></span>
+            <div>
+              <p class="emp-decision__title">Your team decides</p>
+              <p class="emp-decision__sub">Who moves forward</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · The challenges (Figma 417:2340, tabs 418:2578) -->
+    <section class="emp-section emp-section--white">
+      <div class="container">
+        <div class="emp-intro">
+          <p class="eyebrow">HIRING CHALLENGES</p>
+          <h2 class="h2 emp-h2">Two kinds of team. <span class="accent">The same problem</span>: roles to fill and nobody whose job it is to fill them.</h2>
+        </div>
+
+        <div class="emp-tabs" data-tabs>
+          <div class="emp-tabs__bar" role="tablist" aria-label="Hiring teams">
+            <button type="button" class="emp-tab" role="tab" id="tab-plant" aria-selected="true" aria-controls="panel-plant">Manufacturing &amp; Plant HR</button>
+            <button type="button" class="emp-tab" role="tab" id="tab-it" aria-selected="false" aria-controls="panel-it" tabindex="-1">Small IT teams &amp; founders</button>
+          </div>
+
+          <div class="emp-panel" role="tabpanel" id="panel-plant" aria-labelledby="tab-plant">
+            <div class="emp-persona">
+              <div class="emp-persona__who">
+                <span class="emp-persona__mono">D</span>
+                <div>
+                  <p class="emp-persona__namerow"><span class="emp-persona__name">Dana</span><span class="emp-persona__role">· PLANT HR</span></p>
+                  <p class="emp-persona__org">Manufacturing SME · Ohio</p>
+                </div>
+              </div>
+              <p class="emp-persona__quote">An urgent role with a three-week deadline.</p>
+            </div>
+            <div class="emp-obstacles">
+              <h3 class="emp-label">WHAT'S STANDING IN THE WAY?</h3>
+              <ul class="emp-obstacles__grid">
+                <li class="emp-obstacle"><span class="emp-obstacle__num">01</span><span class="emp-obstacle__text">No recruiter on site</span></li>
+                <li class="emp-obstacle"><span class="emp-obstacle__num">02</span><span class="emp-obstacle__text">240 applications unread</span></li>
+                <li class="emp-obstacle"><span class="emp-obstacle__num">03</span><span class="emp-obstacle__text">The same resumes again</span></li>
+                <li class="emp-obstacle"><span class="emp-obstacle__num">04</span><span class="emp-obstacle__text">Three weeks to fill</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="emp-panel" role="tabpanel" id="panel-it" aria-labelledby="tab-it" hidden>
+            <div class="emp-persona">
+              <div class="emp-persona__who">
+                <span class="emp-persona__mono emp-persona__mono--ink">R</span>
+                <div>
+                  <p class="emp-persona__namerow"><span class="emp-persona__name">Raj</span><span class="emp-persona__role">· FOUNDER</span></p>
+                  <p class="emp-persona__org">120-person IT services firm · New Jersey</p>
+                </div>
+              </div>
+              <p class="emp-persona__quote">A client start date in three weeks.</p>
+            </div>
+            <div class="emp-obstacles">
+              <h3 class="emp-label">WHAT'S STANDING IN THE WAY?</h3>
+              <ul class="emp-obstacles__grid">
+                <li class="emp-obstacle"><span class="emp-obstacle__num">01</span><span class="emp-obstacle__text">No one to do the sourcing</span></li>
+                <li class="emp-obstacle"><span class="emp-obstacle__num">02</span><span class="emp-obstacle__text">LinkedIn Recruiter renewal due</span></li>
+                <li class="emp-obstacle"><span class="emp-obstacle__num">03</span><span class="emp-obstacle__text">20% agency fee</span></li>
+                <li class="emp-obstacle"><span class="emp-obstacle__num">04</span><span class="emp-obstacle__text">Client start date in three weeks</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="emp-note">Illustrative scenario based on common hiring workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · How it works (Figma 417:2413) -->
+    <section class="emp-section emp-section--surface">
+      <div class="container emp-stack">
+        <div class="emp-intro">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2 class="h2 emp-h2">The <span class="accent">agent does the work</span>. Your team stays in control.</h2>
+          <p class="emp-sub">The agent moves the recruitment work. Your team reviews the evidence, provides feedback and signs off at every important stage.</p>
+        </div>
+
+        <div class="emp-scenarios">
+          <h3 class="emp-scenarios__title">Two hiring scenarios. One connected workflow.</h3>
+          <div class="emp-scenarios__cards">
+            <article class="emp-scenario">
+              <span class="emp-scenario__mono">D</span>
+              <div class="emp-scenario__text">
+                <p class="emp-label">DANA · MANUFACTURING &amp; PLANT HR</p>
+                <p class="emp-scenario__body">Keep production staffed without building an in-house recruitment team. The agent takes on hiring for plant and operational roles, from posting the job to interviewing candidates.</p>
+              </div>
+            </article>
+            <article class="emp-scenario">
+              <span class="emp-scenario__mono emp-scenario__mono--ink">R</span>
+              <div class="emp-scenario__text">
+                <p class="emp-label">RAJ · SMALL IT TEAMS &amp; FOUNDERS</p>
+                <p class="emp-scenario__body">Get technical roles filled without relying on expensive recruitment channels. The agent sources, ranks and interviews engineers against the requirements of Raj's client projects.</p>
+              </div>
+            </article>
+          </div>
+          <p class="emp-note emp-note--tall">Illustrative scenario based on common hiring workflows.</p>
+        </div>
+
+        <h3 class="emp-label">THE WORKFLOW</h3>
+
+        <ol class="emp-stages">
+          <li class="emp-stage">
+            <div class="emp-stage__top"><span class="emp-stage__num">01</span><span class="emp-stage__tag">POST</span></div>
+            <h4 class="emp-stage__title">The agent prepares. Your team approves.</h4>
+            <p class="emp-stage__body">The agent turns the role requirements into a job description and search criteria. Your team reviews and approves the role before it goes live. The agent then posts it.</p>
+            <div class="emp-gate"><img src="assets/img/employers/gate-dot.svg" width="7" height="7" alt=""><p><span class="emp-gate__kicker emp-gate__kicker--strong">HUMAN GATE</span><span class="emp-gate__name">Job Approval</span></p></div>
+          </li>
+          <li class="emp-stage">
+            <div class="emp-stage__top"><span class="emp-stage__num">02</span><span class="emp-stage__tag">FIND</span></div>
+            <h4 class="emp-stage__title">The agent ranks. Your team reviews.</h4>
+            <p class="emp-stage__body">The agent brings applicants, sourced candidates and past candidates into one ranked view, explaining their fit and gaps against the role. It reaches out to the ones worth a conversation.</p>
+            <div class="emp-gate"><img src="assets/img/employers/gate-dot.svg" width="7" height="7" alt=""><p><span class="emp-gate__kicker">HUMAN GATE</span><span class="emp-gate__name">Shortlist Review</span></p></div>
+          </li>
+          <li class="emp-stage">
+            <div class="emp-stage__top"><span class="emp-stage__num">03</span><span class="emp-stage__tag">INTERVIEW</span></div>
+            <h4 class="emp-stage__title">The agent runs the first interview on the candidate's time.</h4>
+            <p class="emp-stage__body">The agent captures the video and transcript. Your team reviews the evidence and conducts structured interviews with selected candidates.</p>
+            <div class="emp-gate"><img src="assets/img/employers/gate-dot.svg" width="7" height="7" alt=""><p><span class="emp-gate__kicker">HUMAN GATE</span><span class="emp-gate__name">Interview Review &amp; Assessment</span></p></div>
+          </li>
+          <li class="emp-stage">
+            <div class="emp-stage__top"><span class="emp-stage__num">04</span><span class="emp-stage__tag">HIRE</span></div>
+            <h4 class="emp-stage__title">Your team decides. The agent sends the offer.</h4>
+            <p class="emp-stage__body">Your team makes the hiring decision and approves the offer. The agent releases it and collects the e-signature after approval.</p>
+            <div class="emp-gate"><img src="assets/img/employers/gate-dot.svg" width="7" height="7" alt=""><p><span class="emp-gate__kicker">HUMAN GATE</span><span class="emp-gate__name">Final Hiring &amp; Offer Approval</span></p></div>
+          </li>
+        </ol>
+
+        <div class="emp-evidence">
+          <div class="emp-evidence__top">
+            <div class="emp-evidence__intro">
+              <h3 class="emp-label">CANDIDATE EVIDENCE RECORD</h3>
+              <p class="emp-evidence__lead">Every hiring decision comes with a complete candidate evidence record:</p>
+            </div>
+            <ul class="emp-evidence__items">
+              <li class="emp-evidence__item"><span class="emp-evidence__icon"><img src="assets/img/employers/icon-resume-score.svg" width="22" height="22" alt=""></span>Resume score</li>
+              <li class="emp-evidence__item"><span class="emp-evidence__icon"><img src="assets/img/employers/icon-chat-answers.svg" width="22" height="22" alt=""></span>Chat answers</li>
+              <li class="emp-evidence__item"><span class="emp-evidence__icon"><img src="assets/img/employers/icon-video.svg" width="22" height="22" alt=""></span>Interview video &amp; transcript</li>
+              <li class="emp-evidence__item"><span class="emp-evidence__icon"><img src="assets/img/employers/icon-integrity-flags.svg" width="22" height="22" alt=""></span>Integrity flags</li>
+              <li class="emp-evidence__item"><span class="emp-evidence__icon"><img src="assets/img/employers/icon-scorecard.svg" width="22" height="22" alt=""></span>Scorecard</li>
+              <li class="emp-evidence__item"><span class="emp-evidence__icon"><img src="assets/img/employers/icon-override-log.svg" width="22" height="22" alt=""></span>Override log</li>
+            </ul>
+          </div>
+          <div class="emp-evidence__divider"></div>
+          <p class="emp-evidence__close">You sign the gates. The agent never rejects anyone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · ATS integrations (Figma 417:2529) -->
+    <section class="emp-section emp-section--white">
+      <div class="container emp-stack">
+        <div class="emp-intro">
+          <p class="eyebrow">ATS INTEGRATIONS</p>
+          <h2 class="h2 emp-h2">Work with the <span class="accent">hiring setup</span> you already have.</h2>
+          <p class="emp-sub">SparXs works alongside your existing recruitment setup, so your team can bring the agent into its hiring process without replacing the systems it already uses.</p>
+        </div>
+        <div class="emp-options">
+          <article class="emp-option">
+            <p class="emp-option__label">HAVE AN ATS?</p>
+            <h3 class="emp-option__title">Keep your ATS. Put the agent to work.</h3>
+            <p class="emp-option__body">Continue using your existing ATS as your system of record while the agent does the recruitment work around your open roles.</p>
+          </article>
+          <article class="emp-option emp-option--dark">
+            <p class="emp-option__label">NO ATS?</p>
+            <h3 class="emp-option__title">Start with Enterprise &amp; Staffing</h3>
+            <p class="emp-option__body">No ATS? The agent can run your hiring end to end, with a careers page, candidate portal and offer management. Available on Enterprise &amp; Staffing.</p>
+            <a class="emp-btn emp-option__btn" href="pricing.html">Explore Enterprise &amp; Staffing</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Start with one role (Figma 417:2587) -->
+    <section class="emp-section emp-section--page">
+      <div class="container emp-stack">
+        <div class="emp-intro">
+          <p class="eyebrow">START WITH ONE ROLE</p>
+          <h2 class="h2 emp-h2">Put the agent to work on <span class="accent">your next role</span></h2>
+        </div>
+        <ol class="emp-steps">
+          <li class="emp-step">
+            <span class="emp-step__num">01</span>
+            <h3 class="emp-step__title">GIVE THE AGENT A ROLE</h3>
+            <p class="emp-step__body">Start with a hiring requirement. The agent analyzes the job, identifies skills and criteria, and prepares the role for your approval.</p>
+          </li>
+          <li class="emp-step">
+            <span class="emp-step__num">02</span>
+            <h3 class="emp-step__title">LET THE AGENT DO THE WORK</h3>
+            <p class="emp-step__body">The agent finds and ranks candidates, checks requirements, runs the first interview and brings the evidence together for your review.</p>
+          </li>
+          <li class="emp-step emp-step--dark">
+            <span class="emp-step__num">03</span>
+            <h3 class="emp-step__title">YOU MAKE THE DECISIONS</h3>
+            <p class="emp-step__body">Review candidate evidence, decide who moves forward and approve the next steps. The agent handles the work that follows your approval.</p>
+          </li>
+        </ol>
+        <div class="emp-trial">
+          <a class="emp-btn emp-trial__btn" href="/register">Start free</a>
+          <p class="emp-trial__note">First 100 credits free | No credit card required</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · FAQs (Figma 420:2566) -->
+    <section class="emp-section emp-section--white emp-faq">
+      <div class="container emp-faq__inner">
+        <div class="emp-faq__intro">
+          <p class="eyebrow emp-eyebrow--wide">FAQ</p>
+          <h2 class="h2 emp-h2">Questions from hiring teams.</h2>
+        </div>
+        <div class="emp-faq__list" data-accordion>
+          <div class="emp-faq__item" data-accordion-item data-open="true">
+            <h3><button type="button" class="emp-faq__q" data-accordion-trigger aria-expanded="true" aria-controls="faq-1">
+              <span>We don't have a recruiter or an HR team. Can we still use SparXs?</span>
+              <span class="emp-faq__toggle" aria-hidden="true"><img class="emp-faq__plus" src="assets/img/employers/faq-plus.svg" width="14" height="14" alt=""><img class="emp-faq__minus" src="assets/img/employers/faq-minus.svg" width="14" height="14" alt=""></span>
+            </button></h3>
+            <div class="emp-faq__a" id="faq-1" data-accordion-panel>
+              <p>Yes. The agent takes on recruitment work such as preparing and posting roles, finding and ranking candidates, engaging them, and running the first interview. You review the evidence and make the hiring decisions.</p>
+            </div>
+          </div>
+          <div class="emp-faq__item" data-accordion-item data-open="false">
+            <h3><button type="button" class="emp-faq__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-2">
+              <span>Do we need an ATS to use SparXs?</span>
+              <span class="emp-faq__toggle" aria-hidden="true"><img class="emp-faq__plus" src="assets/img/employers/faq-plus.svg" width="14" height="14" alt=""><img class="emp-faq__minus" src="assets/img/employers/faq-minus.svg" width="14" height="14" alt=""></span>
+            </button></h3>
+            <div class="emp-faq__a" id="faq-2" data-accordion-panel hidden>
+              <p>No. The agent can run your hiring end to end, with a careers page, candidate portal and offer management. Available on Enterprise &amp; Staffing. If you already use an ATS, SparXs can work alongside it.</p>
+            </div>
+          </div>
+          <div class="emp-faq__item" data-accordion-item data-open="false">
+            <h3><button type="button" class="emp-faq__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-3">
+              <span>How is SparXs priced?</span>
+              <span class="emp-faq__toggle" aria-hidden="true"><img class="emp-faq__plus" src="assets/img/employers/faq-plus.svg" width="14" height="14" alt=""><img class="emp-faq__minus" src="assets/img/employers/faq-minus.svg" width="14" height="14" alt=""></span>
+            </button></h3>
+            <div class="emp-faq__a" id="faq-3" data-accordion-panel hidden>
+              <p>You can compare the available plans and pricing on our Pricing page.<br><a href="pricing.html">See pricing →</a></p>
+            </div>
+          </div>
+          <div class="emp-faq__item" data-accordion-item data-open="false">
+            <h3><button type="button" class="emp-faq__q" data-accordion-trigger aria-expanded="false" aria-controls="faq-4">
+              <span>Does the agent reject candidates?</span>
+              <span class="emp-faq__toggle" aria-hidden="true"><img class="emp-faq__plus" src="assets/img/employers/faq-plus.svg" width="14" height="14" alt=""><img class="emp-faq__minus" src="assets/img/employers/faq-minus.svg" width="14" height="14" alt=""></span>
+            </button></h3>
+            <div class="emp-faq__a" id="faq-4" data-accordion-panel hidden>
+              <p>No. The agent ranks candidates and explains their fit and gaps against your requirements. It never rejects anyone. Your team decides who moves forward, and every override is logged.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Final CTA + form (Figma 417:2614) -->
+    <section class="emp-cta">
+      <img class="emp-cta__x" src="assets/img/employers/cta-relay-x.svg" width="420" height="475" alt="" aria-hidden="true">
+      <div class="container emp-cta__inner">
+        <div class="emp-cta__copy">
+          <p class="eyebrow emp-eyebrow--wide">HIRE THE AGENT FOR YOUR HIRING.</p>
+          <h2 class="h2 emp-h2 emp-cta__title">Your next hire starts with one role.</h2>
+          <ul class="emp-cta__points">
+            <li><img src="assets/img/employers/cta-bullet.svg" width="6" height="6" alt="">The agent finds, engages, and interviews candidates.</li>
+            <li><img src="assets/img/employers/cta-bullet.svg" width="6" height="6" alt="">You review the evidence.</li>
+            <li class="is-strong"><img src="assets/img/employers/cta-bullet.svg" width="6" height="6" alt="">You make the decision.</li>
+          </ul>
+        </div>
+
+        <form class="emp-form" id="employers-demo-form" novalidate>
+          <div class="emp-form__head">
+            <h3 class="emp-form__title">Book a Demo</h3>
+            <p class="emp-form__sub">Tell us where to reach you and we’ll set up your first role.</p>
+          </div>
+          <div class="emp-form__fields">
+            <label class="sr-only" for="emp-name">Full Name</label>
+            <input class="emp-input" id="emp-name" name="name" type="text" placeholder="Full Name" autocomplete="name" required>
+            <label class="sr-only" for="emp-company">Company Name</label>
+            <input class="emp-input" id="emp-company" name="company" type="text" placeholder="Company Name" autocomplete="organization" required>
+            <label class="sr-only" for="emp-email">Company Email</label>
+            <input class="emp-input" id="emp-email" name="email" type="email" placeholder="Company Email" autocomplete="email" required>
+            <label class="sr-only" for="emp-title">Job Title</label>
+            <input class="emp-input" id="emp-title" name="title" type="text" placeholder="Job Title" autocomplete="organization-title" required>
+          </div>
+          <p class="emp-form__error" role="alert" hidden>Please fill in every field with a valid company email.</p>
+          <button type="submit" class="emp-form__submit">Hire the agent&nbsp; →</button>
+          <p class="emp-form__foot">You decide, every time.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <!-- Popup – Demo booked (Figma 855:5338) -->
+  <div class="modal emp-booked" id="demo-booked" role="dialog" aria-modal="true" aria-labelledby="demo-booked-title" aria-hidden="true">
+    <div class="modal__dialog emp-booked__dialog">
+      <div class="emp-booked__card">
+        <span class="emp-booked__check"><img src="assets/img/employers/popup-check.svg" width="28" height="28" alt=""></span>
+        <h2 class="emp-booked__title" id="demo-booked-title">Thank you, your request is in!</h2>
+        <p class="emp-booked__body">A SparXs specialist will reach out within one business day to schedule your demo.</p>
+        <button type="button" class="emp-booked__close" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

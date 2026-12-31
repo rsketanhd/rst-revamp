@@ -44,7 +44,7 @@ export type SidePanelProps = {
 
 const DEFAULT_WIDTH_CLASS = 'w-full max-w-[32rem]'
 /** Keep open + close the same length so both feel smooth. */
-const ANIMATION_MS = 400
+const ANIMATION_MS = 250 // --sx-time-panel
 
 export function SidePanel({
   open,
@@ -126,7 +126,7 @@ export function SidePanel({
         aria-label="Close panel backdrop"
         style={{ transitionDuration: `${ANIMATION_MS}ms` }}
         className={cn(
-          'absolute inset-0 bg-[var(--sx-neutral-900)]/45 backdrop-blur-[1px] transition-opacity ease-[cubic-bezier(0.32,0.72,0,1)]',
+          'absolute inset-0 bg-[var(--sx-overlay-scrim)] transition-opacity ease-[var(--sx-curve)]',
           entered ? 'opacity-100' : 'opacity-0',
         )}
         onClick={onClose}
@@ -138,8 +138,8 @@ export function SidePanel({
         aria-labelledby={titleId}
         style={panelStyle}
         className={cn(
-          'relative z-10 flex h-full max-h-full flex-col bg-white shadow-[-8px_0_32px_rgba(22,22,22,0.18)]',
-          'transition-transform ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform',
+          'relative z-10 flex h-full max-h-full flex-col bg-white shadow-[var(--sx-shadow-side-panel)]',
+          'transition-transform ease-[var(--sx-curve)] will-change-transform',
           entered ? 'translate-x-0' : 'translate-x-full',
           width ? 'max-w-full' : widthClassName,
           className,
@@ -147,7 +147,7 @@ export function SidePanel({
       >
         <header
           className={cn(
-            'flex h-14 shrink-0 items-center justify-between px-5 sm:px-6',
+            'flex h-14 shrink-0 items-center justify-between pl-4 pr-2 sm:pl-6 sm:pr-3',
             headerClassName ?? 'bg-[var(--sx-neutral-900)]',
           )}
         >
@@ -155,7 +155,7 @@ export function SidePanel({
             <h2
               id={titleId}
               className={cn(
-                'min-w-0 truncate text-base font-semibold tracking-tight',
+                'min-w-0 truncate text-base font-semibold leading-6',
                 titleClassName ?? 'text-white',
               )}
             >
@@ -170,9 +170,9 @@ export function SidePanel({
               onClick={onClose}
               aria-label="Close"
               className={cn(
-                'inline-flex size-8 items-center justify-center rounded-full transition-colors',
+                'inline-flex size-10 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]',
                 closeButtonClassName ??
-                  'text-white/90 hover:bg-white/10 hover:text-white',
+                  'text-white hover:bg-white/10',
               )}
             >
               <X className="size-5" aria-hidden="true" />
@@ -182,7 +182,7 @@ export function SidePanel({
 
         <div
           className={cn(
-            'min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6',
+            'min-h-0 flex-1 overflow-y-auto p-4 sm:p-6',
             bodyClassName,
           )}
         >
@@ -192,7 +192,7 @@ export function SidePanel({
         {footer ? (
           <footer
             className={cn(
-              'flex shrink-0 gap-3 border-t border-[var(--sx-neutral-100)] bg-white px-5 py-4 sm:px-6',
+              'flex shrink-0 gap-3 border-t border-[var(--sx-border)] bg-white px-4 py-3 sm:px-6 sm:py-4',
               footerClassName ?? 'justify-end',
             )}
           >

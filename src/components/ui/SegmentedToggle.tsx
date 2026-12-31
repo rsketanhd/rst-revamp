@@ -16,7 +16,8 @@ export type SegmentedToggleProps<T extends string> = {
 }
 
 /**
- * Compact two/three-option pill toggle (e.g. Keep Existing / Accept New).
+ * Compact view switch (e.g. Keep existing / Accept new), same look as
+ * SegmentedControl: white pill, thin line, chosen option black.
  */
 export function SegmentedToggle<T extends string>({
   value,
@@ -31,7 +32,7 @@ export function SegmentedToggle<T extends string>({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        'inline-flex shrink-0 rounded-full border border-[var(--sx-neutral-200)] bg-white p-0.5',
+        'inline-flex h-9 shrink-0 items-stretch rounded-full border border-[var(--sx-border)] bg-white p-[3px]',
         disabled && 'opacity-50',
         className,
       )}
@@ -43,12 +44,13 @@ export function SegmentedToggle<T extends string>({
             key={option.value}
             type="button"
             disabled={disabled}
+            aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'inline-flex h-7 items-center justify-center rounded-full px-3 text-[11px] font-semibold whitespace-nowrap transition-colors',
+              'inline-flex items-center justify-center rounded-full px-3 text-sm whitespace-nowrap transition-colors duration-[var(--sx-time-fast)] focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)] disabled:cursor-not-allowed',
               active
-                ? 'bg-[var(--sx-neutral-900)] text-white shadow-sm'
-                : 'bg-transparent text-[var(--sx-neutral-600)] hover:text-[var(--sx-neutral-900)]',
+                ? 'bg-[var(--sx-neutral-900)] font-semibold text-white'
+                : 'bg-transparent font-medium text-[var(--sx-text-secondary)] enabled:hover:text-[var(--sx-neutral-900)]',
             )}
           >
             {option.label}

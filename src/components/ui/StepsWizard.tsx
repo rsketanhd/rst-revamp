@@ -1,5 +1,4 @@
-import { useEffect, useId, useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, Lock } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 export type WizardStep = {
@@ -12,138 +11,199 @@ export type StepsWizardProps = {
   /** Zero-based index of the active (current) step */
   currentStep: number
   /**
-   * Highest step the user has reached (inclusive).
+   * Furthest step that can be opened (inclusive). Steps after it are locked.
    * Defaults to `currentStep`.
    */
   completedThrough?: number
+  /**
+   * Whether a step is complete. Defaults to every step before
+   * `max(currentStep, completedThrough)`.
+   */
+  isStepComplete?: (index: number) => boolean
+  /** Editing a published item: no step is locked. */
+  allStepsOpen?: boolean
   onStepClick?: (index: number) => void
   className?: string
 }
 
+type StepState = 'current' | 'ready' | 'complete' | 'locked'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+
 /**
- * Vertical multi-step wizard navigation (Create Job design).
- * - Active: square navy fill (no radius), white badge, caret past rail border
- * - Default: light badge + full-width bottom rule
- * - Completed: green check
+ * Inner navigation (SparXs guide): the step rail on the left of a wizard.
+ * - You are here: black row, white text, arrow pointing at the content
+ * - Ready: number in a black outline, "Ready to open"
+ * - Complete: black check, can be opened again
+ * - Locked: grey row with a lock, says which step to finish first
+ * A step opens when every step before it is complete.
  *
- * Note: parent rail should not use overflow that clips the caret
- * (see CreateJobPage). Prefer vertical scroll only when needed with scrollbar-none.
+ * Desktop (lg): 256px rail, 56px rows. Below lg: one row above the
+ * content where only the current step shows its name.
+ *
+ * The parent aside must not clip horizontally, or the arrow is cut off.
  */
 export function StepsWizard({
   steps,
   currentStep,
   completedThrough = currentStep,
+  isStepComplete,
+  allStepsOpen = false,
   onStepClick,
   className,
 }: StepsWizardProps) {
-  const listId = useId()
-  const [expanded, setExpanded] = useState(false)
+  const reached = Math.max(currentStep, completedThrough)
+  const complete = (index: number) =>
+    isStepComplete ? isStepComplete(index) : index < reached
 
-  useEffect(() => {
-    setExpanded(false)
-  }, [currentStep])
+  const items = steps.map((step, index) => {
+    const isComplete = complete(index)
+    const isCurrent = index === currentStep
+    const locked = !allStepsOpen && !isCurrent && !isComplete && index > completedThrough
+    const state: StepState = isCurrent
+      ? 'current'
+      : locked
+        ? 'locked'
+        : isComplete
+          ? 'complete'
+          : 'ready'
+    const blocker = steps.find((_, i) => i < index && !complete(i)) ?? steps[completedThrough]
+    const sublabel =
+      state === 'current'
+        ? isComplete
+          ? 'You are here · complete'
+          : 'You are here'
+        : state === 'complete'
+          ? 'Complete'
+          : state === 'ready'
+            ? 'Ready to open'
+            : `Complete ${blocker?.label ?? 'the step before'} first`
+    const clickable = Boolean(onStepClick) && state !== 'locked'
+    return { step, index, state, isComplete, sublabel, clickable }
+  })
+
+  const marker = (state: StepState, isComplete: boolean, index: number) => {
+    const base = 'inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold leading-none tabular-nums'
+    if (state === 'current') {
+      return <span className={cn(base, 'bg-white text-[var(--sx-neutral-900)]')}>{pad(index + 1)}</span>
+    }
+    if (state === 'locked') {
+      return (
+        <span className={cn(base, 'border border-[var(--sx-border-control)] bg-white text-[var(--sx-text-disabled)]')}>
+          <Lock className="size-3.5" strokeWidth={2} aria-hidden="true" />
+        </span>
+      )
+    }
+    if (isComplete) {
+      return (
+        <span className={cn(base, 'bg-[var(--sx-neutral-900)] text-white')}>
+          <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+        </span>
+      )
+    }
+    return (
+      <span className={cn(base, 'border-[1.5px] border-[var(--sx-neutral-900)] bg-white text-[var(--sx-neutral-900)]')}>
+        {pad(index + 1)}
+      </span>
+    )
+  }
+
+  const current = items[currentStep]
 
   return (
-    <nav
-      aria-label="Wizard steps"
-      className={cn('w-full min-w-0', className)}
-    >
-      {/* Phones: one summary row, so the form starts near the top */}
-      <button
-        type="button"
-        aria-expanded={expanded}
-        aria-controls={listId}
-        onClick={() => setExpanded((current) => !current)}
-        className="flex w-full items-center justify-between gap-3 rounded-md bg-[var(--sx-neutral-900)] px-3.5 py-2.5 text-left text-[13px] text-white sm:hidden"
-      >
-        <span className="min-w-0 truncate">
-          Step {currentStep + 1} of {steps.length}
-          <span className="font-semibold"> · {steps[currentStep]?.label}</span>
-        </span>
-        <ChevronDown
-          className={cn(
-            'size-4 shrink-0 transition-transform',
-            expanded && 'rotate-180',
-          )}
-          aria-hidden="true"
-        />
-      </button>
-      <ol
-        id={listId}
-        className={cn(
-          'w-full min-w-0 flex-col sm:flex',
-          expanded ? 'flex' : 'hidden',
-        )}
-      >
-        {steps.map((step, index) => {
-          const isActive = index === currentStep
-          const showCompleted = index < currentStep
-          const isClickable =
-            Boolean(onStepClick) && (showCompleted || index <= completedThrough)
-          const stepNumber = String(index + 1).padStart(2, '0')
-          const isLast = index === steps.length - 1
-
-          return (
-            <li
-              key={step.id}
+    <nav aria-label="Steps" className={cn('w-full min-w-0', className)}>
+      {/* Desktop rail */}
+      <ol className="hidden w-full min-w-0 flex-col lg:flex">
+        {items.map(({ step, index, state, isComplete, sublabel, clickable }) => (
+          <li key={step.id} className="relative min-w-0 border-b border-[var(--sx-border)]">
+            <button
+              type="button"
+              disabled={!clickable}
+              aria-disabled={state === 'locked' || undefined}
+              onClick={() => onStepClick?.(index)}
+              aria-current={state === 'current' ? 'step' : undefined}
               className={cn(
-                'relative min-w-0',
-                !isActive && !isLast && 'border-b border-[var(--sx-neutral-200)]',
+                'relative flex h-14 w-full min-w-0 items-center gap-3 px-4 text-left transition-colors duration-[var(--sx-time-fast)]',
+                'focus-visible:z-10 focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--sx-border-focus),var(--sx-focus-ring)]',
+                state === 'current' && 'bg-[var(--sx-neutral-900)] text-white',
+                state === 'locked' && 'cursor-not-allowed bg-[var(--sx-bg-surface)]',
+                (state === 'ready' || state === 'complete') && 'bg-white',
+                clickable && state !== 'current' && 'hover:bg-[var(--sx-bg-surface)]',
+                !clickable && state !== 'locked' && 'cursor-default',
               )}
             >
-              <button
-                type="button"
-                disabled={!isClickable}
-                onClick={() => onStepClick?.(index)}
-                aria-current={isActive ? 'step' : undefined}
-                className={cn(
-                  'relative flex w-full min-w-0 items-center gap-2.5 py-3 pl-3 pr-2.5 text-left sm:pl-3.5',
-                  isActive && 'bg-[var(--sx-neutral-900)] text-white',
-                  !isActive && 'bg-white text-[var(--sx-neutral-600)]',
-                  !isActive && isClickable && 'hover:bg-[var(--sx-neutral-50)]',
-                  !isClickable && !isActive && 'cursor-default',
-                )}
-              >
-                {isActive ? (
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold leading-none text-[var(--sx-neutral-900)]">
-                    {stepNumber}
-                  </span>
-                ) : showCompleted ? (
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--sx-success-500)] text-white">
-                    <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                ) : (
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[11px] font-semibold leading-none text-[var(--sx-neutral-600)]">
-                    {stepNumber}
-                  </span>
-                )}
-
+              {marker(state, isComplete, index)}
+              <span className="flex min-w-0 flex-col">
                 <span
                   className={cn(
-                    'min-w-0 truncate text-[13px] leading-none',
-                    isActive && 'font-semibold text-white',
-                    !isActive && showCompleted && 'font-medium text-[var(--sx-success-500)]',
-                    !isActive && !showCompleted && 'font-medium text-[var(--sx-neutral-600)]',
+                    'truncate text-sm font-semibold leading-5',
+                    state === 'current' && 'text-white',
+                    state === 'locked' && 'text-[var(--sx-text-disabled)]',
+                    (state === 'ready' || state === 'complete') && 'text-[var(--sx-neutral-900)]',
                   )}
                 >
                   {step.label}
                 </span>
-
-                {/*
-                  Caret is positioned on the right edge and shifted fully past
-                  the rail border (parent aside must allow overflow).
-                */}
-                {isActive ? (
-                  <span
-                    className="pointer-events-none absolute top-1/2 right-0 z-30 size-0 translate-x-full -translate-y-1/2 border-y-[7px] border-l-[8px] border-y-transparent border-l-[var(--sx-neutral-900)]"
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </button>
-            </li>
-          )
-        })}
+                <span
+                  className={cn(
+                    'truncate text-xs leading-4',
+                    state === 'current' && 'text-white/75',
+                    state === 'ready' && 'font-medium text-[var(--sx-text-brand)]',
+                    state === 'complete' && 'text-[var(--sx-text-secondary)]',
+                    state === 'locked' && 'text-[var(--sx-text-disabled)]',
+                  )}
+                >
+                  {sublabel}
+                </span>
+              </span>
+              {state === 'current' ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 -right-px z-30 size-0 translate-x-full -translate-y-1/2 border-y-[8px] border-l-[8px] border-y-transparent border-l-[var(--sx-neutral-900)]"
+                />
+              ) : null}
+            </button>
+          </li>
+        ))}
       </ol>
+
+      {/* Phones and tablets: one row, only the current step is named */}
+      <ol className="flex h-14 w-full min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+        {items.map(({ step, index, state, isComplete, sublabel, clickable }) => (
+          <li key={step.id} className="flex shrink-0 items-center gap-1">
+            {index > 0 ? (
+              <span aria-hidden="true" className="h-px w-3 shrink-0 bg-[var(--sx-border-control)]" />
+            ) : null}
+            <button
+              type="button"
+              disabled={!clickable}
+              aria-disabled={state === 'locked' || undefined}
+              onClick={() => onStepClick?.(index)}
+              aria-current={state === 'current' ? 'step' : undefined}
+              aria-label={`${pad(index + 1)} ${step.label}, ${sublabel}`}
+              className={cn(
+                'flex h-10 shrink-0 items-center gap-2 rounded-full transition-colors duration-[var(--sx-time-fast)]',
+                'focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]',
+                state === 'current'
+                  ? 'bg-[var(--sx-neutral-900)] pr-4 pl-1.5 text-white'
+                  : 'p-1.5',
+                state === 'locked' && 'cursor-not-allowed',
+                clickable && state !== 'current' && 'hover:bg-[var(--sx-bg-surface)]',
+              )}
+            >
+              {marker(state, isComplete, index)}
+              {state === 'current' ? (
+                <span className="text-sm font-semibold whitespace-nowrap">{step.label}</span>
+              ) : null}
+            </button>
+          </li>
+        ))}
+      </ol>
+      {current ? (
+        <p className="sr-only lg:hidden" aria-live="polite">
+          Step {currentStep + 1} of {steps.length}: {current.step.label}
+        </p>
+      ) : null}
     </nav>
   )
 }

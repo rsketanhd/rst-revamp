@@ -7,10 +7,6 @@ import {
   type SimilarJobMatch,
 } from './aiCreateJobData'
 
-const outlineBtnClass =
-  '!h-10 !rounded-md !border-[var(--sx-neutral-900)]/40 !px-4 !text-[var(--sx-neutral-900)] hover:!bg-[var(--sx-neutral-50)]'
-const primaryBtnClass =
-  '!h-10 !rounded-md !bg-[var(--sx-action)] !px-5 text-sm font-semibold text-white hover:!bg-[var(--sx-action-hover)]'
 
 export type AiCreateJobDuplicatePanelProps = {
   open: boolean
@@ -51,16 +47,15 @@ export function AiCreateJobDuplicatePanel({
     <SidePanel
       open={open}
       onClose={onClose}
-      title="Create Job"
-      widthClassName="w-full sm:w-[85%] lg:w-[60%]"
-      footerClassName="flex-wrap justify-between gap-3 border-t border-[var(--sx-neutral-100)]"
+      title="Create job"
+      widthClassName="w-full sm:w-[80%] sm:max-w-[71.875rem]"
+      footerClassName="flex-wrap justify-between gap-3"
       footer={
         <>
           <Button
             type="button"
             variant="outline"
             onClick={onPrevious}
-            className={outlineBtnClass}
           >
             Previous
           </Button>
@@ -69,48 +64,45 @@ export function AiCreateJobDuplicatePanel({
               type="button"
               variant="outline"
               onClick={() => onSaveDraft()}
-              className={outlineBtnClass}
             >
-              Save as Draft
+              Save as draft
             </Button>
             <Button
               type="button"
               variant="outline"
               onClick={onClose}
-              className={outlineBtnClass}
             >
               Cancel
             </Button>
             <Button
               type="button"
               onClick={() => onSkipAndContinue(selected)}
-              className={primaryBtnClass}
             >
-              Skip & Continue
+              Skip and continue
             </Button>
           </div>
         </>
       }
     >
       <div className="flex flex-col gap-5">
-        <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--sx-neutral-100)] px-3 py-1.5">
+        <div className="inline-flex w-fit items-center gap-1.5 rounded-md bg-[var(--sx-info-50)] px-2 py-1">
           <Info
-            className="size-3.5 text-[var(--sx-primary-600)]"
+            className="size-4 text-[var(--sx-info-600)]"
             strokeWidth={2}
             aria-hidden="true"
           />
-          <span className="text-xs font-semibold text-[var(--sx-primary-600)]">
-            Similar Jobs Detected
+          <span className="text-xs font-medium text-[var(--sx-info-600)]">
+            Similar jobs found
           </span>
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
+          <h2 className="text-xl font-semibold leading-7 text-[var(--sx-neutral-900)]">
             Avoid duplicate listings
           </h2>
-          <p className="mt-1 text-sm text-[var(--sx-neutral-600)]">
-            We found active roles that are highly similar to your description.
-            Duplicate listings may confuse candidates.
+          <p className="mt-1 text-sm leading-5 text-[var(--sx-text-secondary)]">
+            These active jobs are very similar to your description. Duplicate
+            jobs can confuse candidates.
           </p>
         </div>
 
@@ -127,27 +119,27 @@ export function AiCreateJobDuplicatePanel({
                   )
                 }
                 className={cn(
-                  'flex items-start gap-3 rounded-xl border p-4 text-left transition-colors',
+                  'flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]',
                   active
-                    ? 'border-[var(--sx-primary-400)] bg-[var(--sx-neutral-50)]'
-                    : 'border-[var(--sx-neutral-200)] bg-white hover:border-[var(--sx-primary-400)]/50 hover:bg-[var(--sx-neutral-50)]',
+                    ? 'border-[var(--sx-primary-300)] bg-[var(--sx-bg-selected)]'
+                    : 'border-[var(--sx-border)] bg-white hover:border-[var(--sx-border-control)] hover:bg-[var(--sx-bg-surface)]',
                 )}
               >
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-[var(--sx-neutral-300)] bg-white text-[var(--sx-primary-600)]">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-bg-surface)] text-[var(--sx-neutral-900)]">
                   <Briefcase
-                    className="size-4"
-                    strokeWidth={1.75}
+                    className="size-5"
+                    strokeWidth={2}
                     aria-hidden="true"
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[var(--sx-neutral-900)]">
+                  <span className="block text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">
                     {job.title}
                   </span>
-                  <span className="mt-1 block text-xs text-[var(--sx-neutral-600)]">
+                  <span className="mt-1 block text-sm leading-5 text-[var(--sx-text-secondary)]">
                     {job.department}{' '}
-                    <span className="font-semibold text-[var(--sx-success-500)]">
-                      • {job.matchPercent}% match
+                    <span className="font-semibold text-[var(--sx-text-brand)]">
+                      · {job.matchPercent} match score
                     </span>
                   </span>
                 </span>

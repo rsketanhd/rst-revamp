@@ -258,7 +258,6 @@ export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
     title: 'Settings Hub',
     items: [
       { id: 'recruiter-profile', label: 'Recruiter Profile' },
-      { id: 'company-branding', label: 'Company & Branding' },
       { id: 'notification-config', label: 'Notification Config' },
       { id: 'templates', label: 'Templates' },
       { id: 'triggers', label: 'Triggers' },
@@ -268,6 +267,7 @@ export const SETTINGS_NAV_GROUPS: SettingsNavGroup[] = [
     id: 'platform-admin',
     title: 'Platform Administration',
     items: [
+      { id: 'company-branding', label: 'Company & Branding' },
       {
         id: 'billing',
         label: 'Billing & Payments',

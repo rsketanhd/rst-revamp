@@ -317,30 +317,30 @@ export function draftCriteria(form: CreateJobFormState): CreateJobFormState['cri
 
 export function validateJobInformation(form: CreateJobFormState): CreateStepErrors {
   const errors: CreateStepErrors = {}
-  if (form.method === 'copy' && !form.sourceJobId) errors.sourceJobId = 'Choose the job to copy.'
-  if (!form.jobReqId.trim()) errors.jobReqId = 'Enter the Job Req ID.'
-  if (!form.jobTitle.trim()) errors.jobTitle = 'Enter the job title.'
+  if (form.method === 'copy' && !form.sourceJobId) errors.sourceJobId = 'Choose the job to copy'
+  if (!form.jobReqId.trim()) errors.jobReqId = 'Enter the Job Req ID'
+  if (!form.jobTitle.trim()) errors.jobTitle = 'Enter a job title'
   const words = countWords(form.jobDescription)
-  if (words === 0) errors.jobDescription = 'Enter the job description.'
+  if (words === 0) errors.jobDescription = 'Enter a job description'
   else if (words < JD_MIN_WORDS)
-    errors.jobDescription = `Add more detail: the job description has ${words} ${words === 1 ? 'word' : 'words'}, at least ${JD_MIN_WORDS} are needed.`
+    errors.jobDescription = `Add more detail. The job description has ${words} ${words === 1 ? 'word' : 'words'} and needs at least ${JD_MIN_WORDS}`
   else if (htmlToText(form.jobDescription).length > JD_MAX_CHARS)
-    errors.jobDescription = `Keep the job description under ${JD_MAX_CHARS.toLocaleString('en-GB')} characters.`
+    errors.jobDescription = `Shorten this to ${JD_MAX_CHARS.toLocaleString('en-US')} characters`
   return errors
 }
 
 export function validateJobDetails(form: CreateJobFormState, today = new Date()): DetailsStepErrors {
   const errors: DetailsStepErrors = {}
-  if (!form.primaryCountry) errors.primaryCountry = 'Select a country.'
-  else if (statesOf(form.primaryCountry).length && !form.primaryState) errors.primaryState = 'Select a state.'
-  else if (citiesOf(form.primaryCountry, form.primaryState).length && !form.primaryCity) errors.primaryCity = 'Select a city.'
-  if (!form.jobRadius) errors.jobRadius = 'Select a job radius.'
+  if (!form.primaryCountry) errors.primaryCountry = 'Choose a country'
+  else if (statesOf(form.primaryCountry).length && !form.primaryState) errors.primaryState = 'Choose a state'
+  else if (citiesOf(form.primaryCountry, form.primaryState).length && !form.primaryCity) errors.primaryCity = 'Choose a city'
+  if (!form.jobRadius) errors.jobRadius = 'Choose a job radius'
   const todayIso = today.toISOString().slice(0, 10)
-  if (!form.jobExpiryDate) errors.jobExpiryDate = 'Select the job expiry date.'
-  else if (form.jobExpiryDate < todayIso) errors.jobExpiryDate = 'The expiry date can’t be in the past.'
-  if (!form.jobCategory) errors.jobCategory = 'Select a job category.'
-  if (!form.jobType) errors.jobType = 'Select a job type.'
-  if (!Number.isInteger(form.openings) || form.openings < 1) errors.openings = 'Enter at least 1 opening.'
-  else if (form.openings > 999) errors.openings = 'Enter 999 or fewer openings.'
+  if (!form.jobExpiryDate) errors.jobExpiryDate = 'Choose an expiry date'
+  else if (form.jobExpiryDate < todayIso) errors.jobExpiryDate = 'Choose today or a later date'
+  if (!form.jobCategory) errors.jobCategory = 'Choose a job category'
+  if (!form.jobType) errors.jobType = 'Choose a job type'
+  if (!Number.isInteger(form.openings) || form.openings < 1) errors.openings = 'Enter at least 1 opening'
+  else if (form.openings > 999) errors.openings = 'Enter 999 or fewer openings'
   return errors
 }

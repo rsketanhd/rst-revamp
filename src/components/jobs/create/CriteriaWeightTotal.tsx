@@ -16,12 +16,13 @@ export function CriteriaWeightPill({
   return (
     <span
       className={cn(
-        'rounded-full px-2.5 py-1 text-[11px] font-semibold',
+        'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium',
         total === 100
           ? 'bg-[var(--sx-success-50)] text-[var(--sx-success-600)]'
           : 'bg-[var(--sx-warning-50)] text-[var(--sx-warning-700)]',
       )}
     >
+      <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       Total weight: {total}%
     </span>
   )
@@ -42,11 +43,11 @@ export function CriteriaWeightWarning({
   return (
     <div
       role="status"
-      className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--sx-warning-200)] bg-[var(--sx-warning-50)] px-4 py-3"
+      className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--sx-warning-600)] bg-[var(--sx-warning-50)] px-4 py-3"
     >
-      <p className="flex min-w-0 flex-1 items-start gap-2 text-sm text-[var(--sx-warning-700)]">
+      <p className="flex min-w-0 flex-1 items-start gap-3 text-sm leading-5 text-[var(--sx-neutral-900)]">
         <AlertTriangle
-          className="mt-0.5 size-4 shrink-0"
+          className="mt-0.5 size-5 shrink-0 text-[var(--sx-warning-600)]"
           strokeWidth={2}
           aria-hidden="true"
         />
@@ -57,8 +58,8 @@ export function CriteriaWeightWarning({
         <Button
           type="button"
           variant="outline"
+          size="sm"
           onClick={() => onBalance(balanceCriteriaWeights(criteria))}
-          className="!h-9 !rounded-md !border-[var(--sx-neutral-900)]/40 !px-3 !text-[var(--sx-neutral-900)]"
         >
           Balance to 100%
         </Button>

@@ -21,6 +21,8 @@ import { KnowledgebaseArticlePage } from './pages/KnowledgebaseArticlePage'
 import { KnowledgebasePage } from './pages/KnowledgebasePage'
 import { CopilotSetupPage } from './pages/CopilotSetupPage'
 import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
+import { SetPasswordPage } from './pages/SetPasswordPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ModulePage } from './pages/ModulePage'
 import { MyApplicationsPage } from './pages/MyApplicationsPage'
@@ -61,6 +63,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/set-password" element={<SetPasswordPage />} />
 
           <Route
             path="/copilot-setup"

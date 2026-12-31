@@ -1,0 +1,40 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="500" height="340" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Illustration / Privacy Policy" filter="url(#filter0_d_0_4)">
+<g clip-path="url(#clip0_0_4)">
+<rect x="30" width="440" height="280" rx="16" fill="white"/>
+<path id="Vector" d="M453.5 0.5H46.5C37.6634 0.5 30.5 7.66344 30.5 16.5V263.5C30.5 272.337 37.6634 279.5 46.5 279.5H453.5C462.337 279.5 469.5 272.337 469.5 263.5V16.5C469.5 7.66344 462.337 0.5 453.5 0.5Z" fill="white" stroke="#E8E1D4"/>
+<path id="Vector_2" d="M30.5 44V16.5C30.5 12.2565 32.1857 8.18687 35.1863 5.18629C38.1869 2.18571 42.2565 0.5 46.5 0.5H453.5C457.743 0.5 461.813 2.18571 464.814 5.18629C467.814 8.18687 469.5 12.2565 469.5 16.5V44H30.5Z" fill="#FBF8F2" stroke="#E8E1D4"/>
+<path id="Vector_3" d="M54 27C56.7614 27 59 24.7614 59 22C59 19.2386 56.7614 17 54 17C51.2386 17 49 19.2386 49 22C49 24.7614 51.2386 27 54 27Z" fill="#E4472B"/>
+<path id="Vector_4" d="M72 27C74.7614 27 77 24.7614 77 22C77 19.2386 74.7614 17 72 17C69.2386 17 67 19.2386 67 22C67 24.7614 69.2386 27 72 27Z" fill="#F0E4D3"/>
+<path id="Vector_5" d="M90 27C92.7614 27 95 24.7614 95 22C95 19.2386 92.7614 17 90 17C87.2386 17 85 19.2386 85 22C85 24.7614 87.2386 27 90 27Z" fill="#F0E4D3"/>
+<path id="Vector_6" d="M208 82H66C63.7909 82 62 83.7909 62 86C62 88.2091 63.7909 90 66 90H208C210.209 90 212 88.2091 212 86C212 83.7909 210.209 82 208 82Z" fill="#161616"/>
+<path id="Vector_7" d="M234 98H66C63.7909 98 62 99.7909 62 102C62 104.209 63.7909 106 66 106H234C236.209 106 238 104.209 238 102C238 99.7909 236.209 98 234 98Z" fill="#E8E1D4"/>
+<path id="Vector_8" d="M180 126H66C63.7909 126 62 127.791 62 130C62 132.209 63.7909 134 66 134H180C182.209 134 184 132.209 184 130C184 127.791 182.209 126 180 126Z" fill="#161616"/>
+<path id="Vector_9" d="M218 142H66C63.7909 142 62 143.791 62 146C62 148.209 63.7909 150 66 150H218C220.209 150 222 148.209 222 146C222 143.791 220.209 142 218 142Z" fill="#E8E1D4"/>
+<path id="Vector_10" d="M196 170H66C63.7909 170 62 171.791 62 174C62 176.209 63.7909 178 66 178H196C198.209 178 200 176.209 200 174C200 171.791 198.209 170 196 170Z" fill="#161616"/>
+<path id="Vector_11" d="M242 186H66C63.7909 186 62 187.791 62 190C62 192.209 63.7909 194 66 194H242C244.209 194 246 192.209 246 190C246 187.791 244.209 186 242 186Z" fill="#E8E1D4"/>
+<path id="Vector_12" d="M154 214H66C63.7909 214 62 215.791 62 218C62 220.209 63.7909 222 66 222H154C156.209 222 158 220.209 158 218C158 215.791 156.209 214 154 214Z" fill="#161616"/>
+<path id="Vector_13" d="M190 230H66C63.7909 230 62 231.791 62 234C62 236.209 63.7909 238 66 238H190C192.209 238 194 236.209 194 234C194 231.791 192.209 230 190 230Z" fill="#E8E1D4"/>
+<g id="Group">
+<path id="Vector_14" d="M358 78C378 93 400 99 420 100V150C420 188 394 212 358 228C322 212 296 188 296 150V100C316 99 338 93 358 78Z" fill="#F4DDD0"/>
+<path id="Vector_15" d="M358 98C373 108 388 113 403 115V150C403 176 385 194 358 207C331 194 313 176 313 150V115C328 113 343 108 358 98Z" fill="#E4472B"/>
+</g>
+<path id="Vector_16" d="M338 153L352 167L379 137" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="0" width="500" height="340" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="30" operator="erode" in="SourceAlpha" result="effect1_dropShadow_0_4"/>
+<feOffset dy="30"/>
+<feGaussianBlur stdDeviation="30"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.086 0 0 0 0 0.086 0 0 0 0 0.086 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+<clipPath id="clip0_0_4">
+<rect x="30" width="440" height="280" rx="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -274,7 +274,7 @@ export function CampaignsPage() {
             setScope(next)
             setPage(1)
           }}
-          className="!h-auto shadow-[0_1px_2px_rgba(22,22,22,0.04)] [&_button]:h-8 [&_button]:px-3.5 [&_button]:text-xs"
+         
         />
       </div>
 

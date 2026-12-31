@@ -2,12 +2,13 @@ import {
   AlertTriangle,
   Check,
   ChevronDown,
+  Info,
   Pencil,
   Plus,
   Trash2,
   X,
 } from 'lucide-react'
-import { useState, type KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import {
   Button,
   ConfirmDeleteModal,
@@ -17,6 +18,7 @@ import {
   toast,
 } from '../../ui'
 import { FieldInput } from './StepChrome'
+import { fieldLabelClass, fieldWrapperBase } from '../../ui/fieldStyles'
 import { CriteriaWeightPill, CriteriaWeightWarning } from './CriteriaWeightTotal'
 import {
   jobTitleAnalyzerTags,
@@ -116,15 +118,15 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
     const draft = (draftValueInput[row.id] ?? '').trim()
     if (draft) addGeneralValue(row.id, draft)
     if (!row.label.trim()) {
-      toast.error('Enter a name for the criterion.', { title: 'Job Analyzer' })
+      toast.error('Enter a name for the criterion', { title: 'Criterion not saved' })
       return
     }
     if (!(row.tags?.length || row.value.trim() || draft)) {
-      toast.error('Add at least one value to look for.', { title: 'Job Analyzer' })
+      toast.error('Add at least one value to look for', { title: 'Criterion not saved' })
       return
     }
     setEditing(row.id, false)
-    toast.success(`“${row.label.trim()}” saved.`, { title: 'Job Analyzer' })
+    toast.success(`“${row.label.trim()}” saved`)
   }
 
   function addPenalty() {
@@ -172,21 +174,17 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
     <div>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[var(--sx-neutral-900)]">
+          <h2 className="text-xl font-semibold leading-7 text-[var(--sx-neutral-900)]">
             Job Analyzer
           </h2>
-          <p className="mt-0.5 text-sm text-[var(--sx-neutral-600)]">
-            Market benchmark and standard analysis
+          <p className="mt-1 text-sm leading-5 text-[var(--sx-text-secondary)]">
+            The criteria SniperAI scores candidates against, with market benchmarks. You decide the weights.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            onClick={addCriteria}
-            className="h-9 !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            Add New
+          <Button type="button" variant="outline" size="sm" onClick={addCriteria}>
+            <Plus className="size-5" strokeWidth={2} aria-hidden="true" />
+            Add criterion
           </Button>
         </div>
       </div>
@@ -196,21 +194,22 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         onBalance={(criteria) => onChange({ criteria })}
       />
 
-      <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-[var(--sx-neutral-50)]">
+      <div className="rounded-2xl border border-[var(--sx-border)] bg-[var(--sx-bg-surface)]">
         <button
           type="button"
           onClick={() => setGeneralOpen((v) => !v)}
-          className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left"
+          aria-expanded={generalOpen}
+          className="flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-4 text-left focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)] sm:px-6"
         >
-          <span className="text-[15px] font-bold text-[var(--sx-neutral-900)]">
-            General Criteria
+          <span className="text-base font-semibold leading-6 text-[var(--sx-neutral-900)]">
+            General criteria
           </span>
           <div className="flex items-center gap-2">
             <CriteriaWeightPill criteria={value.criteria} />
             <ChevronDown
               className={cn(
-                'size-5 text-[var(--sx-neutral-600)] transition-transform',
-                !generalOpen && '-rotate-90',
+                'size-5 text-[var(--sx-neutral-900)] transition-transform duration-200',
+                generalOpen && 'rotate-180',
               )}
               strokeWidth={1.75}
               aria-hidden="true"
@@ -219,11 +218,14 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         </button>
 
         {generalOpen ? (
-          <div className="flex flex-col gap-3 border-t border-[var(--sx-neutral-100)] px-5 pb-5 pt-4">
+          <div className="flex flex-col gap-3 border-t border-[var(--sx-border)] px-4 pb-4 pt-4 sm:px-6 sm:pb-6">
             {value.criteria.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[var(--sx-neutral-300)] bg-white px-4 py-8 text-center text-sm text-[var(--sx-neutral-600)]">
-                No criteria yet. Add them with Add New, or they will be generated when the job is created.
-              </p>
+              <div className="rounded-2xl border border-[var(--sx-border)] bg-white px-4 py-8 text-center">
+                <p className="text-base font-semibold leading-6 text-[var(--sx-neutral-900)]">No criteria yet</p>
+                <p className="mt-1 text-sm leading-5 text-[var(--sx-text-secondary)]">
+                  Add one with Add criterion, or SniperAI suggests them when the job is created.
+                </p>
+              </div>
             ) : null}
             {value.criteria.map((row) =>
               editing(row.id) ? (
@@ -258,57 +260,53 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         ) : null}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--sx-danger-200)] bg-[var(--sx-neutral-50)]">
-        <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-3.5">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--sx-border)] bg-[var(--sx-bg-surface)]">
+        <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-4 sm:px-6">
           <button
             type="button"
             onClick={() => setPenaltyOpen((v) => !v)}
-            className="flex min-w-0 flex-1 items-start gap-3 text-left"
+            aria-expanded={penaltyOpen}
+            className="flex min-w-0 flex-1 items-start gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]"
           >
-            <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--sx-danger-50)]">
+            <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--sx-warning-50)]">
               <AlertTriangle
-                className="size-4 text-[var(--sx-danger-500)]"
+                className="size-4 text-[var(--sx-warning-600)]"
                 strokeWidth={2}
                 aria-hidden="true"
               />
             </span>
             <span className="min-w-0">
               <span className="inline-flex flex-wrap items-center gap-2">
-                <span className="text-[15px] font-bold text-[var(--sx-danger-500)]">
-                  Penalty Criteria
+                <span className="text-base font-semibold leading-6 text-[var(--sx-neutral-900)]">
+                  Penalty criteria
                 </span>
                 {value.penaltyCriteria.length > 0 ? (
-                  <span className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--sx-danger-500)] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--sx-sand)] px-1.5 text-xs font-medium text-[var(--sx-neutral-900)]">
                     {value.penaltyCriteria.length}
                   </span>
                 ) : null}
               </span>
-              <span className="mt-0.5 block text-sm text-[var(--sx-neutral-600)]">
-                Criteria that count against a candidate.
+              <span className="mt-0.5 block text-sm leading-5 text-[var(--sx-text-secondary)]">
+                Criteria that lower a candidate’s match score.
               </span>
             </span>
           </button>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={addPenalty}
-              className="!h-9 !rounded-md !border-[var(--sx-danger-500)] !bg-white !px-3 !text-[var(--sx-danger-500)] hover:!bg-[var(--sx-danger-50)]"
-            >
-              <Plus className="size-4" strokeWidth={2} aria-hidden="true" />
-              Add Penalty
+            <Button type="button" variant="outline" size="sm" onClick={addPenalty}>
+              <Plus className="size-5" strokeWidth={2} aria-hidden="true" />
+              Add penalty
             </Button>
             <button
               type="button"
               onClick={() => setPenaltyOpen((v) => !v)}
               aria-label={penaltyOpen ? 'Collapse penalty criteria' : 'Expand penalty criteria'}
-              className="inline-flex size-8 items-center justify-center rounded-md text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
+              className="inline-flex size-9 items-center justify-center rounded-lg text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-bg-hover)] focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]"
             >
               <ChevronDown
                 className={cn(
-                  'size-5 transition-transform',
-                  !penaltyOpen && '-rotate-90',
+                  'size-5 transition-transform duration-200',
+                  penaltyOpen && 'rotate-180',
                 )}
                 strokeWidth={1.75}
                 aria-hidden="true"
@@ -318,21 +316,16 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         </div>
 
         {penaltyOpen ? (
-          <div className="border-t border-[var(--sx-danger-200)] bg-white px-5 py-4">
+          <div className="border-t border-[var(--sx-border)] px-4 py-4 sm:px-6 sm:pb-6">
             {value.penaltyCriteria.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[var(--sx-danger-200)] bg-white px-4 py-8 text-center">
-                <p className="text-sm text-[var(--sx-neutral-600)]">
-                  No penalty criteria yet — add one for anything that should
-                  lower a candidate&apos;s score.
+              <div className="rounded-2xl border border-[var(--sx-border)] bg-white px-4 py-8 text-center">
+                <p className="text-base font-semibold leading-6 text-[var(--sx-neutral-900)]">No penalty criteria yet</p>
+                <p className="mt-1 text-sm leading-5 text-[var(--sx-text-secondary)]">
+                  Add one for anything that should lower a candidate’s match score.
                 </p>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={addPenalty}
-                  className="mt-4 !h-9 !border-[var(--sx-danger-500)] !text-[var(--sx-danger-500)] hover:!bg-[var(--sx-danger-50)]"
-                >
-                  <Plus className="size-4" aria-hidden="true" />
-                  Add Penalty
+                <Button type="button" variant="outline" size="sm" onClick={addPenalty} className="mt-4">
+                  <Plus className="size-5" strokeWidth={2} aria-hidden="true" />
+                  Add penalty
                 </Button>
               </div>
             ) : (
@@ -352,9 +345,7 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
                     onRemoveValue={(tag) => removePenaltyValue(row.id, tag)}
                     onChange={(patch) => updatePenalty(row.id, patch)}
                     onSave={() =>
-                      toast.success(`“${row.label.trim() || 'Penalty'}” saved.`, {
-                        title: 'Job Analyzer',
-                      })
+                      toast.success(`“${row.label.trim() || 'Penalty'}” saved`)
                     }
                     onRemove={() =>
                       setPendingDelete({ kind: 'penalty', row })
@@ -371,8 +362,8 @@ export function StepJobAnalyzer({ value, onChange }: Props) {
         open={Boolean(pendingDelete)}
         title={
           pendingDelete?.kind === 'penalty'
-            ? 'Delete Penalty Criteria'
-            : 'Delete Criteria'
+            ? 'Delete this penalty?'
+            : 'Delete this criterion?'
         }
         itemName={pendingDelete?.row.label}
         onClose={() => setPendingDelete(null)}
@@ -417,10 +408,8 @@ function PenaltyCriteriaForm({
   return (
     <div
       className={cn(
-        'rounded-xl border bg-white p-4 sm:p-5',
-        tone === 'danger'
-          ? 'border-[var(--sx-danger-200)] border-l-4 border-l-[var(--sx-danger-500)]'
-          : 'border-[var(--sx-neutral-200)]',
+        'rounded-2xl border border-[var(--sx-border)] bg-white p-4 sm:p-6',
+        tone === 'danger' && 'border-l-4 border-l-[var(--sx-warning-500)]',
       )}
     >
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:gap-5">
@@ -429,28 +418,18 @@ function PenaltyCriteriaForm({
             label="Criterion name"
             value={row.label}
             onChange={(e) => onChange({ label: e.target.value })}
-            placeholder={tone === 'danger' ? 'Penalty Criterion' : 'New Criterion'}
+            placeholder={tone === 'danger' ? 'For example Work permit' : 'For example Leadership'}
             autoFocus={!row.label}
           />
 
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <label className="text-xs font-medium text-[var(--sx-neutral-900)]">Value</label>
-            <div
-              className={cn(
-                'flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1.5 focus-within:ring-2',
-                tone === 'danger'
-                  ? 'focus-within:border-[var(--sx-danger-500)] focus-within:ring-[var(--sx-danger-500)]/10'
-                  : 'focus-within:border-[var(--sx-neutral-900)] focus-within:ring-[var(--sx-neutral-900)]/10',
-              )}
-            >
+          <div className="flex min-w-0 flex-col gap-2">
+            <label className={fieldLabelClass}>Values</label>
+            <div className={cn('flex min-h-11 flex-wrap items-center gap-1.5 px-3 py-1.5', fieldWrapperBase)}>
               {(row.tags ?? []).map((tag) => (
                 <span
                   key={tag}
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium',
-                    tone === 'danger'
-                      ? 'bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)]'
-                      : 'bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)]',
+                    'inline-flex h-7 items-center gap-1 rounded-full bg-[var(--sx-blush)] pl-3 pr-1 text-sm font-medium text-[var(--sx-neutral-900)]',
                   )}
                 >
                   {tag}
@@ -458,9 +437,9 @@ function PenaltyCriteriaForm({
                     type="button"
                     aria-label={`Remove ${tag}`}
                     onClick={() => onRemoveValue(tag)}
-                        className="inline-flex opacity-70 hover:opacity-100"
+                    className="inline-flex size-5 items-center justify-center rounded-full hover:bg-[var(--sx-neutral-900)]/10"
                   >
-                    <X className="size-3" strokeWidth={2.25} aria-hidden="true" />
+                    <X className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
                   </button>
                 </span>
               ))}
@@ -476,52 +455,38 @@ function PenaltyCriteriaForm({
                   (row.tags?.length ?? 0) > 0
                     ? 'Add another value'
                     : tone === 'danger'
-                      ? 'Add what to look for — e.g. “No work permit for the UK”'
-                      : 'Criterion value'
+                      ? 'For example: No work permit for the UK'
+                      : 'Add a value'
                 }
-                className="min-w-[12rem] flex-1 border-0 bg-transparent py-1 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)]"
+                className="min-w-[12rem] flex-1 border-0 bg-transparent py-1 text-base text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-text-placeholder)]"
               />
             </div>
-            <p className="text-xs text-[var(--sx-neutral-600)]">
-              Press Enter or a comma to add each value
+            <p className="text-sm leading-5 text-[var(--sx-text-secondary)]">
+              Press Enter or a comma after each value
             </p>
           </div>
         </div>
 
         <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
           <div className="w-full sm:w-[11rem]">
-            <p className="mb-1 text-xs font-medium text-[var(--sx-neutral-900)]">Weight</p>
+            <p className={cn('mb-2', fieldLabelClass)}>Weight</p>
             <PercentSlider
               value={row.weight}
               onChange={(weight) => onChange({ weight })}
-              tone={tone === 'danger' ? 'danger' : undefined}
               aria-label={`${row.label || 'New criterion'} weight`}
               className="max-w-none"
             />
           </div>
 
           <div className="flex items-center gap-2 pb-1">
-            <Button
-              type="button"
-              onClick={onSave}
-              className={cn(
-                '!h-10 !rounded-full !px-5 text-sm font-semibold text-white',
-                tone === 'danger'
-                  ? '!bg-[var(--sx-danger-500)] hover:!bg-[var(--sx-danger-600)]'
-                  : '!bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]',
-              )}
-            >
-              <Check className="size-4" strokeWidth={2.25} aria-hidden="true" />
+            {/* Second button (black): the page keeps one orange button */}
+            <Button type="button" variant="secondary" size="sm" onClick={onSave}>
+              <Check className="size-5" strokeWidth={2} aria-hidden="true" />
               Save
             </Button>
-            <button
-              type="button"
-              aria-label={`Delete ${row.label || 'new criterion'}`}
-              onClick={onRemove}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-[var(--sx-danger-200)] bg-white text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
-            >
-              <Trash2 className="size-4" strokeWidth={1.75} aria-hidden="true" />
-            </button>
+            <IconAction label={`Delete ${row.label || 'new criterion'}`} onClick={onRemove}>
+              <Trash2 className="size-5" strokeWidth={2} aria-hidden="true" />
+            </IconAction>
           </div>
         </div>
       </div>
@@ -535,11 +500,9 @@ function CriteriaInfoIcon({ content }: { content: string }) {
       <button
         type="button"
         aria-label="More information"
-        className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--sx-neutral-200)] text-[10px] font-bold leading-none text-[var(--sx-neutral-600)] outline-none transition-colors hover:bg-[var(--sx-neutral-300)] hover:text-[var(--sx-neutral-900)] focus-visible:ring-2 focus-visible:ring-[var(--sx-neutral-900)]/25"
+        className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-[var(--sx-text-secondary)] outline-none transition-colors hover:text-[var(--sx-neutral-900)] focus-visible:shadow-[var(--sx-focus-ring)]"
       >
-        <span aria-hidden="true" className="translate-y-px">
-          i
-        </span>
+        <Info className="size-4" strokeWidth={2} aria-hidden="true" />
       </button>
     </Tooltip>
   )
@@ -564,21 +527,21 @@ function CriteriaRow({
         : []
 
   return (
-    <div className="rounded-xl border border-[var(--sx-neutral-200)] bg-white px-4 py-4 sm:px-5">
+    <div className="rounded-2xl border border-[var(--sx-border)] bg-white p-4 sm:px-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
         <div className="min-w-0 flex-1">
           <SegmentedToggle
             aria-label={`${row.label} source`}
             value={row.source}
             options={[
-              { value: 'old', label: 'Keep Existing' },
-              { value: 'new', label: 'Accept New' },
+              { value: 'old', label: 'Keep existing' },
+              { value: 'new', label: 'Accept new' },
             ]}
             onChange={(source) => onChange({ source })}
           />
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-[13px] font-semibold text-[var(--sx-neutral-600)]">
+            <span className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">
               {row.label}
             </span>
             <CriteriaInfoIcon
@@ -588,7 +551,7 @@ function CriteriaRow({
               }
             />
             {row.badge ? (
-              <span className="inline-flex items-center rounded-full bg-[var(--sx-neutral-900)] px-2 py-0.5 text-[10px] font-semibold leading-none text-white">
+              <span className="inline-flex items-center rounded-md bg-[var(--sx-sand)] px-2 py-0.5 text-xs font-medium text-[var(--sx-neutral-900)]">
                 {row.badge}
               </span>
             ) : null}
@@ -605,22 +568,12 @@ function CriteriaRow({
             />
           </div>
           <div className="flex shrink-0 items-center gap-2 pt-5">
-            <button
-              type="button"
-              aria-label={`Edit ${row.label}`}
-              onClick={onEdit}
-              className="inline-flex size-9 items-center justify-center rounded-full bg-[var(--sx-neutral-100)] text-[var(--sx-neutral-900)] transition-colors hover:bg-[var(--sx-neutral-200)]"
-            >
-              <Pencil className="size-4" strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label={`Delete ${row.label}`}
-              onClick={onRemove}
-              className="inline-flex size-9 items-center justify-center rounded-full bg-[var(--sx-danger-50)] text-[var(--sx-danger-500)] transition-colors hover:bg-[var(--sx-danger-50)]"
-            >
-              <Trash2 className="size-4" strokeWidth={1.75} aria-hidden="true" />
-            </button>
+            <IconAction label={`Edit ${row.label}`} onClick={onEdit}>
+              <Pencil className="size-5" strokeWidth={2} aria-hidden="true" />
+            </IconAction>
+            <IconAction label={`Delete ${row.label}`} onClick={onRemove}>
+              <Trash2 className="size-5" strokeWidth={2} aria-hidden="true" />
+            </IconAction>
           </div>
         </div>
       </div>
@@ -630,17 +583,33 @@ function CriteriaRow({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex rounded-md bg-[var(--sx-neutral-100)] px-2.5 py-1.5 text-xs font-medium text-[var(--sx-neutral-700)]"
+              className="inline-flex h-8 items-center rounded-full border border-[var(--sx-border-control)] bg-white px-3 text-sm font-medium text-[var(--sx-neutral-900)]"
             >
               {tag}
             </span>
           ))}
         </div>
       ) : (
-        <p className="mt-3 text-sm leading-snug text-[var(--sx-neutral-900)]">
-          {row.value || '—'}
+        <p className="mt-3 text-base leading-6 text-[var(--sx-neutral-900)]">
+          {row.value || '–'}
         </p>
       )}
     </div>
+  )
+}
+
+/** Outline icon button, 40 wide, with a tooltip (style guide: icon buttons always have one) */
+function IconAction({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return (
+    <Tooltip content={label} side="top">
+      <button
+        type="button"
+        aria-label={label}
+        onClick={onClick}
+        className="inline-flex size-10 items-center justify-center rounded-lg border border-[var(--sx-border-control)] bg-white text-[var(--sx-neutral-900)] transition-colors hover:border-[var(--sx-neutral-900)] hover:bg-[var(--sx-bg-surface)] focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]"
+      >
+        {children}
+      </button>
+    </Tooltip>
   )
 }

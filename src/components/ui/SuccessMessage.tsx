@@ -39,22 +39,22 @@ export function SuccessMessage({
       )}
       role="status"
     >
-      <div className="mb-6 inline-flex size-16 items-center justify-center rounded-full bg-[var(--sx-success-500)] text-white shadow-[0_8px_24px_rgba(34,164,90,0.28)]">
-        {icon ?? <Check className="size-8" strokeWidth={2.5} aria-hidden="true" />}
+      <div className="mb-5 inline-flex size-14 items-center justify-center rounded-full bg-[var(--sx-action)] text-white">
+        {icon ?? <Check className="size-7" strokeWidth={2.5} aria-hidden="true" />}
       </div>
 
-      <h2 className="text-xl font-bold tracking-tight text-[var(--sx-neutral-900)] sm:text-2xl">
+      <h2 className="text-xl font-semibold leading-7 text-[var(--sx-neutral-900)]">
         {title}
       </h2>
       {description ? (
-        <p className="mt-2 max-w-md text-sm text-[var(--sx-neutral-600)]">{description}</p>
+        <p className="mt-2 max-w-md text-base leading-6 text-[var(--sx-text-secondary)]">{description}</p>
       ) : null}
 
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Button
           type="button"
           onClick={primaryAction.onClick}
-          className="min-w-[9.5rem] !bg-[var(--sx-action)] hover:!bg-[var(--sx-action-hover)]"
+          className="min-w-[9.5rem]"
         >
           {primaryAction.label}
         </Button>
@@ -63,7 +63,7 @@ export function SuccessMessage({
             type="button"
             variant="outline"
             onClick={secondaryAction.onClick}
-            className="min-w-[9.5rem] border-[var(--sx-neutral-900)]/40 text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-50)]"
+            className="min-w-[9.5rem]"
           >
             {secondaryAction.label}
           </Button>

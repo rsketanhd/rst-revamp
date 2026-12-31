@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const APP_TITLE = 'Recruitment SMART'
+const APP_TITLE = 'SparXs'
 
 /** Sets the browser tab title while a page is open. */
 export function usePageTitle(title: string) {

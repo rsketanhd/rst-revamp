@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { Search, X } from 'lucide-react'
 import { cn } from '../../lib/cn'
+import { fieldWrapperBase } from './fieldStyles'
 
 export type SearchSelectOption = {
   value: string
@@ -268,7 +269,7 @@ export function SearchSelect({
             <span
               key={item}
               data-measure-chip
-              className="inline-flex max-w-[12rem] items-center gap-1 rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-0.5 text-xs font-medium text-white"
+              className="inline-flex max-w-[12rem] items-center gap-1 rounded-full bg-[var(--sx-blush)] px-2.5 py-0.5 text-xs font-medium text-[var(--sx-neutral-900)]"
             >
               <span className="truncate">{labelByValue.get(item) ?? item}</span>
               <span className="inline-flex size-4 shrink-0" />
@@ -280,9 +281,9 @@ export function SearchSelect({
       <div
         ref={fieldRef}
         className={cn(
-          'flex min-h-11 w-full items-center gap-1.5 rounded-md border border-[var(--sx-neutral-300)] bg-white px-2.5 py-1.5',
-          'transition-colors focus-within:border-[var(--sx-neutral-900)] focus-within:ring-2 focus-within:ring-[var(--sx-neutral-900)]/10',
-          disabled && 'cursor-not-allowed opacity-60',
+          'flex min-h-11 items-center gap-1.5 px-3 py-1.5',
+          fieldWrapperBase,
+          disabled && 'cursor-not-allowed !border-[var(--sx-neutral-200)] !bg-[var(--sx-bg-menu)] text-[var(--sx-text-disabled)]',
         )}
         onClick={() => {
           if (disabled) return
@@ -299,14 +300,14 @@ export function SearchSelect({
           {visibleValues.map((item) => (
             <span
               key={item}
-              className="inline-flex max-w-[10rem] shrink-0 items-center gap-1 rounded-full bg-[var(--sx-neutral-900)] px-2.5 py-0.5 text-xs font-medium text-white"
+              className="inline-flex max-w-[10rem] shrink-0 items-center gap-1 rounded-full bg-[var(--sx-blush)] px-2.5 py-0.5 text-xs font-medium text-[var(--sx-neutral-900)]"
             >
               <span className="truncate">{labelByValue.get(item) ?? item}</span>
               <button
                 type="button"
                 disabled={disabled}
                 aria-label={`Remove ${labelByValue.get(item) ?? item}`}
-                className="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
+                className="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[var(--sx-neutral-700)] transition-colors hover:bg-[var(--sx-neutral-900)]/10 hover:text-[var(--sx-neutral-900)]"
                 onClick={(event) => {
                   event.stopPropagation()
                   removeValue(item)
@@ -381,7 +382,7 @@ export function SearchSelect({
             value={query}
             disabled={disabled}
             placeholder={value.length === 0 ? placeholder : ''}
-            className="min-w-[6rem] flex-1 border-0 bg-transparent py-1 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-neutral-600)]"
+            className="min-w-[6rem] flex-1 border-0 bg-transparent py-1 text-sm text-[var(--sx-neutral-900)] outline-none placeholder:text-[var(--sx-text-placeholder)]"
             role="combobox"
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
@@ -407,7 +408,8 @@ export function SearchSelect({
           id={listboxId}
           role="listbox"
           className={cn(
-            'absolute left-0 right-0 z-20 mt-1 max-h-48 overflow-y-auto rounded-md border border-[var(--sx-neutral-300)] bg-white py-1 shadow-[0_8px_24px_rgba(22,22,22,0.12)]',
+            'absolute left-0 right-0 z-20 mt-1 max-h-80 overflow-y-auto rounded-[10px] border border-[var(--sx-border)] bg-white p-1 shadow-[var(--sx-shadow-popover)]',
+            'animate-[fade-in_150ms_var(--sx-curve)_both]',
             listClassName,
           )}
         >
@@ -421,10 +423,10 @@ export function SearchSelect({
                   <button
                     type="button"
                     className={cn(
-                      'flex w-full px-3 py-2 text-left text-sm transition-colors',
+                      'flex w-full rounded-lg px-3 py-2 text-left text-sm transition-colors',
                       active
-                        ? 'bg-[var(--sx-neutral-900)] text-white'
-                        : 'text-[var(--sx-neutral-900)] hover:bg-[var(--sx-neutral-100)]',
+                        ? 'bg-[var(--sx-bg-selected)] text-[var(--sx-text-brand)]'
+                        : 'text-[var(--sx-neutral-900)] hover:bg-[var(--sx-bg-menu)]',
                     )}
                     onMouseEnter={() => setHighlightIndex(index)}
                     onClick={() => addValue(option.value)}

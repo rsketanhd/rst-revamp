@@ -72,17 +72,17 @@ export function RangeSlider({
       ? 'bg-[var(--sx-primary-700)]'
       : accent === 'teal'
         ? 'bg-[var(--sx-success-500)]'
-        : 'bg-[var(--sx-neutral-900)]'
+        : 'bg-[var(--sx-action)]'
   const thumbColor =
     accent === 'suitability'
       ? 'border-[var(--sx-primary-700)] bg-[var(--sx-primary-700)] focus-visible:ring-[var(--sx-primary-700)]/30'
       : accent === 'teal'
         ? 'border-[var(--sx-success-500)] bg-[var(--sx-success-500)] focus-visible:ring-[var(--sx-success-500)]/30'
-        : 'border-[var(--sx-neutral-900)] bg-[var(--sx-neutral-900)] focus-visible:ring-[var(--sx-neutral-900)]/30'
+        : 'border-[var(--sx-action)] bg-white focus-visible:ring-[var(--sx-action)]/30'
   const inputFocusRing =
     accent === 'teal'
       ? 'focus-within:border-[var(--sx-success-500)] focus-within:ring-[var(--sx-success-500)]/15'
-      : 'focus-within:border-[var(--sx-neutral-900)] focus-within:ring-[var(--sx-neutral-900)]/15'
+      : 'focus-within:border-[var(--sx-border-focus)] focus-within:ring-[var(--sx-action)]/25'
   const showGrip = accent === 'teal' || showInputs
 
   const formatValue = useCallback(
@@ -243,11 +243,11 @@ export function RangeSlider({
     <div className={cn('flex min-w-0 flex-col gap-2', className)}>
       {label ? (
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span id={id} className="text-xs font-medium text-[var(--sx-neutral-600)]">
+          <span id={id} className="text-sm font-semibold leading-5 text-[var(--sx-neutral-900)]">
             {label}
           </span>
           {displayLabel ? (
-            <span className="text-xs font-semibold text-[var(--sx-neutral-900)]">
+            <span className="text-sm leading-5 text-[var(--sx-text-secondary)]">
               {displayLabel}
             </span>
           ) : null}
@@ -280,7 +280,7 @@ export function RangeSlider({
         </div>
       ) : null}
       {showInputs ? (
-        <p role="status" className="text-xs text-[var(--sx-warning-600)] empty:hidden">
+        <p role="status" className="text-sm leading-5 text-[var(--sx-warning-600)] empty:hidden">
           {correction}
         </p>
       ) : null}
@@ -293,7 +293,7 @@ export function RangeSlider({
         )}
         aria-labelledby={label ? id : undefined}
       >
-        <div className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-[var(--sx-neutral-300)]" />
+        <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[var(--sx-sand)]" />
         <div
           className={cn(
             'absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full',
@@ -320,8 +320,8 @@ export function RangeSlider({
               onKeyDown={(e) => onKey(thumb, e)}
               onPointerDown={(e) => startDrag(thumb, e)}
               className={cn(
-                'absolute top-1/2 -translate-x-1/2 -translate-y-1/2 shadow-sm',
-                'focus-visible:outline-none focus-visible:ring-2',
+                'absolute top-1/2 -translate-x-1/2 -translate-y-1/2 shadow-[0_1px_3px_rgba(22,22,22,0.2)]',
+                'focus-visible:outline-none focus-visible:shadow-[var(--sx-focus-ring)]',
                 showGrip
                   ? 'inline-flex size-5 items-center justify-center rounded-md border-0 text-white'
                   : 'size-[18px] rounded-full border-2',
@@ -369,15 +369,15 @@ function RangeNumberInput({
   return (
     <div
       className={cn(
-        'inline-flex h-7 min-w-[3.25rem] max-w-[4.75rem] items-center rounded border border-[var(--sx-neutral-300)] bg-white px-1.5',
-        'focus-within:ring-2',
+        'inline-flex h-9 min-w-[3.5rem] max-w-[5rem] items-center rounded-lg border border-[var(--sx-border-control)] bg-white px-2.5 transition-[border-color,box-shadow]',
+        'hover:border-[var(--sx-neutral-900)] focus-within:!border-[var(--sx-border-focus)] focus-within:shadow-[var(--sx-focus-ring)]',
         focusRingClassName,
         disabled && 'opacity-50',
         className,
       )}
     >
       {prefix ? (
-        <span className="mr-0.5 shrink-0 text-[11px] text-[var(--sx-neutral-600)]">
+        <span className="mr-0.5 shrink-0 text-sm text-[var(--sx-text-secondary)]">
           {prefix}
         </span>
       ) : null}
@@ -397,7 +397,7 @@ function RangeNumberInput({
           }
         }}
         className={cn(
-          'min-w-0 flex-1 bg-transparent text-[12px] leading-none text-[var(--sx-neutral-900)] outline-none',
+          'min-w-0 flex-1 bg-transparent text-sm leading-none text-[var(--sx-neutral-900)] outline-none',
           className?.includes('text-right') && 'text-right',
         )}
       />
